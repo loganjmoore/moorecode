@@ -134,16 +134,17 @@
 
   <section class="direct-answer" aria-labelledby="fdm-process-comparison">
     <h2 id="fdm-process-comparison">FDM vs SLA vs SLS</h2>
-    <table>
+    <table tabindex="0" aria-label="FDM, SLA, and SLS process comparison">
       <thead>
         <tr><th scope="col">Process</th><th scope="col">Resolution</th><th scope="col">Material</th><th scope="col">Typical use</th><th scope="col">Relative cost</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>FDM / FFF</strong></td><td>Lowest fine-feature detail of these three</td><td>Thermoplastic filament</td><td>Larger functional parts and fast revisions</td><td>Lowest</td></tr>
-        <tr><td><strong>SLA</strong></td><td>Highest fine-feature detail of these three</td><td>Liquid photopolymer resin</td><td>Small detailed parts and smooth presentation surfaces</td><td>Higher than budget FDM</td></tr>
-        <tr><td><strong>SLS</strong></td><td>Fine detail with complex, support-free geometry</td><td>Polymer powder, commonly nylon</td><td>Complex nylon parts, moving assemblies, and nested batches</td><td>Industrial equipment or service pricing</td></tr>
+        <tr><td><strong>FDM / FFF</strong></td><td>Nozzle, layer settings, and geometry constrain fine features; layer lines are common</td><td>Thermoplastic filament</td><td>Larger functional parts and fast revisions</td><td>Budget desktop setups are available; include support removal and finishing</td></tr>
+        <tr><td><strong>SLA</strong></td><td>Fine features depend on the machine, resin, and exposure settings</td><td>Liquid photopolymer resin</td><td>Small detailed parts and smooth presentation surfaces</td><td>Include resin handling, washing, curing, and equipment in the comparison</td></tr>
+        <tr><td><strong>SLS</strong></td><td>Powder and process settings affect feature limits and surface texture</td><td>Polymer powder, commonly nylon</td><td>Complex nylon parts, moving assemblies, and nested batches</td><td>Compare equipment or service costs, build utilization, and powder handling</td></tr>
       </tbody>
     </table>
+    <p>Compare a representative part at the settings your job needs before ranking detail or cost. <a href="https://formlabs.com/blog/fdm-vs-sla-vs-sls-how-to-choose-the-right-3d-printing-technology/">Formlabs' process comparison</a> covers differences in materials, workflow, and post-processing; equipment price alone does not establish the cost of a finished part.</p>
     <p>Read the <a href="/blog/when-resin-3d-printing-beats-fdm.html">resin 3D printing guide</a> for the SLA workflow, or compare powder bed fusion, binder jetting, metal FFF, and directed energy deposition in the <a href="/blog/3d-printing-metal-processes-compared.html">metal 3D printing guide</a>.</p>
   </section>
 
