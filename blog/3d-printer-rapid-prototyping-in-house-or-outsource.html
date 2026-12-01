@@ -140,20 +140,21 @@
   </section>
 
   <section class="direct-answer" aria-labelledby="rapid-prototyping-decision">
-    <h2 id="rapid-prototyping-decision">When is a desktop FDM printer enough for rapid prototyping?</h2>
-    <p>A desktop FDM printer is enough when its output can answer the next design question with a measurement you trust.</p>
-    <table>
+    <h2 id="rapid-prototyping-decision">When to outsource vs. print in-house</h2>
+    <p>Print in-house when the available machine can answer the next design question with a measurement you trust. Outsource when the required size, material, finish, capacity, or evidence exceeds that setup.</p>
+    <table tabindex="0" aria-label="In-house or outsourced prototype decision">
       <thead>
-        <tr><th>Question to answer</th><th>Keep it in-house when</th><th>Send it out when</th></tr>
+        <tr><th>Decision factor</th><th>Print in-house when</th><th>Outsource when</th></tr>
       </thead>
       <tbody>
-        <tr><td>Does the shape fit the assembly?</td><td>The printer can make the mating features and you can measure the fit.</td><td>The interface needs tighter capability or formal inspection.</td></tr>
-        <tr><td>Can someone hold or operate it?</td><td>Size, reach, clearance, and handling are the real test.</td><td>Surface finish or exact weight controls the evaluation.</td></tr>
-        <tr><td>Will it survive the load?</td><td>Your filament, orientation, fixture, and test reproduce the service condition.</td><td>The final material, isotropy, certification, or process is unavailable in-house.</td></tr>
-        <tr><td>Can it be shown to a stakeholder?</td><td>Layer lines and a simple finish do not change the decision.</td><td>Fine detail, transparency, color, or presentation finish affects approval.</td></tr>
-        <tr><td>Can we repeat the result?</td><td>You can print, measure, and record enough copies consistently.</td><td>Quantity or inspection would consume the printer and operator needed for other work.</td></tr>
+        <tr><td><strong>Lead time</strong></td><td>Fast design revisions matter and each print answers a narrow question.</td><td>A non-standard process, larger part, or outside capability is required.</td></tr>
+        <tr><td><strong>Part size</strong></td><td>The part or a representative section fits the build volume and still answers the test question.</td><td>Full-scale geometry, an uninterrupted part, or the real assembly behavior is required.</td></tr>
+        <tr><td><strong>Material</strong></td><td>A supported filament can represent the fit, handling, or low-risk function being tested.</td><td>The test depends on final material behavior, isotropy, certification, or a process unavailable in-house.</td></tr>
+        <tr><td><strong>Quantity</strong></td><td>You can print, measure, and record enough copies without blocking other work.</td><td>The batch or inspection work would consume the printer and operator needed elsewhere.</td></tr>
+        <tr><td><strong>Cost driver</strong></td><td>Repeated revisions and direct control matter more than presentation finish or formal reporting.</td><td>Special material, finish, equipment, inspection, or operator time drives the job.</td></tr>
       </tbody>
     </table>
+    <p>Use the <a href="/calculators/3d-printing-price-calculator.html">3D printing price calculator</a> to estimate the in-house job, then capture requirements in the <a href="/resources/prototype-brief.html">prototype brief</a> before requesting an outside quote.</p>
   </section>
 
   <p>The <a href="https://www.nist.gov/additive-manufacturing/what-additive-manufacturing">National Institute of Standards and Technology</a> says additive manufacturing fabricates parts layer by layer from digital designs. That method makes revisions quick, but the printer doesn't define the test. My <a href="/hobbies.html">3D-printing notes</a> mention functional parts, custom mounts, and brackets because those are useful desktop jobs. Each one still needs a written reason for being printed.</p>

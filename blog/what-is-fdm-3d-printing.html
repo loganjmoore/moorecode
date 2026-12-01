@@ -125,25 +125,26 @@
 <header class="post-head">
 <p class="post-meta">Published October 6, 2026 · Updated November 1, 2026 · By Logan Moore</p>
   <h1>What Is FDM 3D Printing?</h1>
+  <p class="entity-definition"><strong>FDM in one paragraph:</strong> Fused deposition modeling is a material-extrusion process that feeds solid thermoplastic filament into a heated nozzle, which deposits the melted plastic in paths that join layer by layer into a finished part.</p>
 </header>
 
 <section class="prose">
   <img class="post-cover" src="/blog/images/what-is-fdm-3d-printing.svg" width="1200" height="630" alt="Cutaway diagram of an FDM nozzle laying stacked orange lines beside SLA resin and SLS powder symbols." />
-
-  <p class="lede">FDM 3D printing is a material-extrusion process, short for fused deposition modeling, that melts solid plastic filament and deposits it through a nozzle one layer at a time.</p>
+  <p class="lede">FDM 3D printing is a material-extrusion process that melts solid thermoplastic filament and deposits it through a nozzle one layer at a time.</p>
 
   <section class="direct-answer" aria-labelledby="fdm-process-comparison">
     <h2 id="fdm-process-comparison">FDM vs SLA vs SLS</h2>
-    <table>
+    <table tabindex="0" aria-label="FDM, SLA, and SLS process comparison">
       <thead>
-        <tr><th scope="col">Process</th><th scope="col">How it works</th><th scope="col">Choose this when</th></tr>
+        <tr><th scope="col">Process</th><th scope="col">Resolution</th><th scope="col">Material</th><th scope="col">Typical use</th><th scope="col">Relative cost</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>FDM / FFF</strong></td><td>A nozzle deposits melted filament</td><td>You need affordable, larger functional parts or fast revisions</td></tr>
-        <tr><td><strong>SLA</strong></td><td>Light cures liquid resin</td><td>You need fine features or smooth visible surfaces</td></tr>
-        <tr><td><strong>SLS</strong></td><td>A laser fuses polymer powder</td><td>You need complex nylon parts without attached supports</td></tr>
+        <tr><td><strong>FDM / FFF</strong></td><td>Nozzle, layer settings, and geometry constrain fine features; layer lines are common</td><td>Thermoplastic filament</td><td>Larger functional parts and fast revisions</td><td>Budget desktop setups are available; include support removal and finishing</td></tr>
+        <tr><td><strong>SLA</strong></td><td>Fine features depend on the machine, resin, and exposure settings</td><td>Liquid photopolymer resin</td><td>Small detailed parts and smooth presentation surfaces</td><td>Include resin handling, washing, curing, and equipment in the comparison</td></tr>
+        <tr><td><strong>SLS</strong></td><td>Powder and process settings affect feature limits and surface texture</td><td>Polymer powder, commonly nylon</td><td>Complex nylon parts, moving assemblies, and nested batches</td><td>Compare equipment or service costs, build utilization, and powder handling</td></tr>
       </tbody>
     </table>
+    <p>Compare a representative part at the settings your job needs before ranking detail or cost. <a href="https://formlabs.com/blog/fdm-vs-sla-vs-sls-how-to-choose-the-right-3d-printing-technology/">Formlabs' process comparison</a> covers differences in materials, workflow, and post-processing; equipment price alone does not establish the cost of a finished part.</p>
     <p>Read the <a href="/blog/when-resin-3d-printing-beats-fdm.html">resin 3D printing guide</a> for the SLA workflow, or compare powder bed fusion, binder jetting, metal FFF, and directed energy deposition in the <a href="/blog/3d-printing-metal-processes-compared.html">metal 3D printing guide</a>.</p>
   </section>
 
