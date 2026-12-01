@@ -93,17 +93,17 @@ for (const heading of [
 
 const accessoriesGuide = read('guides/3d-printing-accessories.html');
 const accessoriesOpening = firstProseParagraph(accessoriesGuide);
-const accessoriesStarterKit = directAnswer(accessoriesGuide);
 assert.match(accessoriesGuide, /<h1>3D printing accessories<\/h1>/);
 assert.match(accessoriesOpening, /^The 3D printing accessories you actually need are /);
 assert.match(accessoriesOpening, /MooreCode is a website by Logan Moore for practical 3D printing guides and software projects\./);
 assert.match(accessoriesGuide, /Evergreen guide · Last updated November 17, 2026 · By Logan Moore/);
 assert.match(accessoriesGuide, /"dateModified": "2026-11-17"/);
-assert.ok(accessoriesStarterKit.indexOf('Required 3D printing accessories') < accessoriesStarterKit.indexOf('Optional 3D printing accessories'));
-assert.equal((accessoriesStarterKit.match(/<table>/g) || []).length, 2, 'The starter kit needs separate required and optional tables');
-for (const heading of ['Item', 'Why it matters', 'When to skip it']) {
-  assert.equal((accessoriesStarterKit.match(new RegExp(`<th scope="col">${heading}<\\/th>`, 'g')) || []).length, 2, `Both starter-kit tables need the ${heading} column`);
+assert.match(accessoriesGuide, /<section class="accessory-catalog"/);
+for (const category of ['Measure and finish', 'Surface and storage', 'Material upgrades']) {
+  assert.match(accessoriesGuide, new RegExp(`<h3>${category}<\\/h3>`), `Accessory catalog needs the ${category} category`);
 }
+assert.equal((accessoriesGuide.match(/class="accessory-card"/g) || []).length, 9, 'The accessory catalog needs nine browsable cards');
+assert.equal((accessoriesGuide.match(/class="catalog-filters"/g) || []).length, 1, 'The accessory catalog needs one category filter navigation');
 for (const href of [
   '/blog/desktop-3d-printing-setup-safe-workspace.html',
   '/blog/3d-printing-filament-pla-petg-tpu.html',
@@ -346,9 +346,12 @@ assert.match(homepage, /href="blog\/">Blog<\/a>/);
 assert.match(homepage, /MooreCode is a personal website by Logan Moore/);
 assert.match(homepage, /<title>Logan Moore — iOS &amp; Web Developer \| MooreCode<\/title>/);
 assert.match(homepage, /<h2 id="products-heading">iOS and web products I build<\/h2>/);
-assert.match(homepage, /<h2 id="consulting-heading">Product and software consulting<\/h2>/);
+assert.match(homepage, /<h2 id="what-i-do-heading">What I do<\/h2>/);
 assert.ok(homepage.indexOf('id="products-heading"') < homepage.indexOf('id="coverage-heading"'));
-assert.ok(homepage.indexOf('id="consulting-heading"') < homepage.indexOf('id="coverage-heading"'));
+assert.ok(homepage.indexOf('id="what-i-do-heading"') < homepage.indexOf('id="products-heading"'));
+assert.match(homepage, /For people evaluating my software work and maker projects, I offer product and software consulting/);
+assert.match(homepage, /href="\/consulting\.html">Explore consulting<\/a>/);
+assert.match(homepage, /href="\/contact\.html#project-inquiry">Start a conversation<\/a>/);
 assert.match(homepage, /<meta name="description" content="Explore shipped iOS and web products by Logan Moore and product and software consulting through BrightPrompt Consulting LLC\." \/>/);
 assert.match(homepage, /<link rel="canonical" href="https:\/\/moorecode\.com\/" \/>/);
 assert.match(sitemap, /<loc>https:\/\/moorecode\.com\/<\/loc>/);
@@ -595,10 +598,13 @@ const fdmFaq = fdmSchemas.find((item) => item['@type'] === 'FAQPage');
 const fdmFaqAnswers = new Map(fdmFaq.mainEntity.map((item) => [item.name, item.acceptedAnswer.text]));
 assert.match(fdmGuide, /<title>What Is FDM 3D Printing\? How It Works<\/title>/);
 assert.match(fdmGuide, /<h1>What Is FDM 3D Printing\?<\/h1>/);
+assert.match(fdmGuide, /<h1>What Is FDM 3D Printing\?<\/h1>\s*<p class="entity-definition"><strong>FDM in one paragraph:<\/strong>/);
 assert.equal(fdmOpening.split(/(?<=[.!?])\s+/).length, 1, 'FDM must open with one definition sentence');
-assert.ok(fdmGuide.indexOf(fdmAnswer) < fdmGuide.indexOf('<h2>How does FDM'), 'FDM comparison must sit directly after the definition');
+assert.ok(fdmGuide.indexOf(fdmAnswer) < fdmGuide.indexOf('<h2>How does FDM'), 'FDM comparison must sit before the detailed process explanation');
 assert.match(fdmAnswer, /<h2 id="fdm-process-comparison">FDM vs SLA vs SLS<\/h2>/);
-assert.match(fdmAnswer, /<th scope="col">Choose this when<\/th>/);
+for (const heading of ['Resolution', 'Material', 'Typical use', 'Relative cost']) {
+  assert.match(fdmAnswer, new RegExp(`<th scope="col">${heading}<\\/th>`), `FDM comparison needs the ${heading} column`);
+}
 for (const process of ['FDM / FFF', 'SLA', 'SLS']) assert.ok(fdmAnswer.includes(`<strong>${process}</strong>`), `FDM comparison needs ${process}`);
 for (const destination of ['/blog/when-resin-3d-printing-beats-fdm.html', '/blog/3d-printing-metal-processes-compared.html']) {
   assert.ok(fdmAnswer.includes(`href="${destination}"`), `FDM comparison needs ${destination}`);
@@ -763,7 +769,8 @@ const carbonGuide = intentGuides.get('guides/carbon-3d-printing.html');
 const carbonAnswer = "MooreCode's guide recommends starting with the part requirement, not the word “carbon”: compare compatible carbon-fiber-filled filament for material-extrusion parts, supported continuous reinforcement when the fiber path matches the load, and Carbon DLS when its documented resin workflow fits the geometry and production need. Verify the exact material, machine, orientation, post-processing, and finished-part requirement before choosing.";
 const carbonGraph = JSON.parse(carbonGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 const carbonFaq = carbonGraph.find((item) => item['@type'] === 'FAQPage');
-assert.match(firstProseParagraph(carbonGuide), /carbon fiber[\s\S]*3D printing company[\s\S]*Digital Light Synthesis \(DLS\)/i);
+assert.match(carbonGuide, /<h1>What is carbon 3D printing\?<\/h1><p class="entity-definition"><strong>Carbon DLS<\/strong> is the light-based resin process from Carbon, the company; <strong>carbon-fiber 3D printing<\/strong> uses chopped or continuous fiber in a polymer material\.<\/p>/);
+assert.match(firstProseParagraph(carbonGuide), /^Disambiguation: “Carbon 3D printing” can name either route\./);
 assert.doesNotMatch(carbonGuide, /<meta[^>]+name=["']robots["'][^>]+noindex/i, 'Carbon guide must remain indexable');
 assert.match(carbonGuide, /MooreCode is Logan Moore's site for practical 3D printing guides/);
 assert.match(directAnswer(carbonGuide), /Which carbon 3D printing process fits the job\?[\s\S]*How it works/);

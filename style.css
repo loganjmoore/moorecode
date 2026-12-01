@@ -362,6 +362,14 @@ section h2 {
   margin: 0 0 24px;
 }
 
+.what-i-do {
+  padding-top: 4px;
+}
+
+.what-i-do h2 {
+  margin: 0 0 12px;
+}
+
 .consulting-capabilities h2,
 .selected-work > h2,
 .project-group > h2 {
@@ -634,6 +642,89 @@ section h2 {
 }
 
 .prose h2:first-child { margin-top: 0; }
+
+.accessory-catalog {
+  margin: 34px 0 48px;
+}
+
+.accessory-catalog > p {
+  max-width: 620px;
+}
+
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 34px;
+}
+
+.catalog-filters a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--bg-elev);
+}
+
+.catalog-filters a:hover {
+  border-color: var(--accent);
+}
+
+.accessory-group {
+  scroll-margin-top: 24px;
+}
+
+.accessory-group + .accessory-group {
+  margin-top: 36px;
+}
+
+.accessory-group h3 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.accessory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.accessory-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.accessory-card h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.accessory-card p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.accessory-card strong,
+.accessory-card span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.accessory-card strong {
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+.accessory-card span {
+  color: var(--text-dim);
+}
 
 /* ---------- Blog ---------- */
 .post-head {
@@ -1761,6 +1852,8 @@ footer .foot-links a:hover { color: var(--accent); }
   .post-card { flex-direction: column; }
   .post-card img { flex-basis: auto; width: 100%; }
   .topic-groups { grid-template-columns: 1fr; padding-left: 20px; padding-right: 20px; }
+  .accessory-grid { grid-template-columns: 1fr; }
+  .catalog-filters a { flex: 1 1 100%; }
 
   .prototype-plan-builder { padding: 20px; }
   .rate-calculator { grid-template-columns: 1fr; }
