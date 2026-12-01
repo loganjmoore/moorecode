@@ -806,6 +806,26 @@ section h2 {
   background: var(--bg-elev);
 }
 
+.price-range-summary {
+  margin: 28px 0;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.prose .price-range-summary h2 {
+  margin-top: 0;
+}
+
+.prose .price-range-summary p {
+  margin-bottom: 0;
+}
+
+.ranked-materials strong {
+  color: var(--text);
+}
+
 .decision-worksheet {
   margin: 34px 0;
   padding: 24px;

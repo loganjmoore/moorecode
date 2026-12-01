@@ -209,7 +209,7 @@ assert.deepEqual(newestFeedLinks, [
   'https://moorecode.com/blog/high-speed-3d-printer-numbers-compared.html',
 ], 'The three November 16 posts must lead the feed in requested order');
 for (const [path, expectedTitle, expectedModified] of [
-  ['blog/3d-printing-materials-after-pla-clamp-fails.html', '3D Printing Materials: Types, Properties & Uses', '2026-11-03'],
+  ['blog/3d-printing-materials-after-pla-clamp-fails.html', '3D Printing Materials: Types, Properties & Uses', '2026-12-01'],
   ['blog/3d-printing-rates-small-job-pricing.html', '3D Printing Price Calculator: Estimate Rates & Margin', '2026-11-17'],
 ]) {
   const article = read(path);
@@ -235,8 +235,10 @@ const materialsGuide = read('blog/3d-printing-materials-after-pla-clamp-fails.ht
 const materialsComparison = directAnswer(materialsGuide);
 assert.match(materialsGuide, /<h1>3D Printing Materials: Types, Properties, and Uses<\/h1>/);
 assert.match(materialsComparison, /<h2 id="materials-quick-answer">3D printing material types compared<\/h2>/);
+assert.match(materialsComparison, /<ol class="ranked-materials">/);
 for (const materialType of ['Thermoplastic filament', 'Liquid photopolymer resin', 'Polymer powder', 'Metal feedstocks']) {
   assert.ok(materialsComparison.includes(materialType), `Materials overview needs ${materialType}`);
+  assert.match(materialsComparison, new RegExp(`<li><strong>${materialType}:<\\/strong>`), `Materials overview must rank ${materialType}`);
 }
 assert.ok(materialsGuide.indexOf(materialsComparison) < materialsGuide.indexOf('Worked example: why did the PLA clamp fail'), 'The material-type overview must come before the clamp example');
 
@@ -263,6 +265,20 @@ assert.match(workedRateExample, /0\.5 hours × \$30\/hour/);
 assert.match(workedRateExample, /Failure allowance/);
 assert.match(workedRateExample, /Price at 25% target gross margin/);
 assert.match(workedRateExample, /href="\/calculators\/3d-printing-price-calculator\.html">MooreCode 3D printing price calculator<\/a>/);
+
+const billingGuide = read('blog/simple-invoicing-app-pricing-service-businesses.html');
+const billingGraph = JSON.parse(billingGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+const billingPost = billingGraph.find((item) => item['@type'] === 'BlogPosting');
+const billingFaq = billingGraph.find((item) => item['@type'] === 'FAQPage');
+const priceRangeQuestion = 'What are typical billing software price ranges?';
+const priceRangeAnswer = "In this five-provider sample, entry-level billing plans run from free to $10 a month when billed annually, mid-tier billing plans run from $10 to $29 a month when billed annually, and Jobber's all-in-one field-service plans run from $29 to $399 a month when billed annually. Jobber lists one included user on Core and five on Plus, making Plus about $79.80 per included user per month; these are sample bands, not market-wide ranges.";
+assert.equal(billingPost.dateModified, '2026-12-01');
+assert.match(billingGuide, /<title>Billing Software Pricing:/);
+assert.match(billingGuide, /<h1>Billing &amp; Invoicing Software Pricing/);
+assert.match(firstParagraphAfterH1(billingGuide), /^Billing software pricing is /);
+assert.match(billingGuide, /<h2 id="typical-price-ranges">Typical billing software price ranges<\/h2>/);
+assert.equal(billingFaq.mainEntity.find((item) => item.name === priceRangeQuestion).acceptedAnswer.text, priceRangeAnswer);
+assert.ok(billingGuide.includes(`<h3>${priceRangeQuestion}</h3>\n  <p>${priceRangeAnswer}</p>`));
 
 const fdmRankingGuide = read('blog/what-is-fdm-3d-printing.html');
 assert.match(fdmRankingGuide, /<h2>What is FDM 3D printing used for\?<\/h2>\s*<p>FDM 3D printing is used for functional parts and fast revisions/);
@@ -410,6 +426,7 @@ assert.equal((projects.match(/class="card"/g) || []).length, 11);
 assert.equal((projects.match(/class="verified-facts"/g) || []).length, 11);
 assert.equal(projectList.numberOfItems, 11);
 assert.equal(projectList.itemListElement.length, 11);
+assert.match(projects, /href="\/blog\/simple-invoicing-app-pricing-service-businesses\.html">Compare billing software pricing<\/a>/);
 assert.ok(questionHeadingCount(projects) >= 2, 'Projects page needs at least two question-style headings');
 assert.match(projects, /As of October 13, 2026, this page lists 11 products: eight iOS apps and three web products\./);
 assert.match(read('blog/3d-printmaking-checklist-mirrored-art-inked-proof.html'), /covers six stages from SVG to finished impression/);
