@@ -117,6 +117,11 @@ const accessoriesFaq = accessoriesGraph.find((item) => item['@type'] === 'FAQPag
 assert.ok(accessoriesGuide.includes(`<p>${accessoriesFaq.acceptedAnswer.text}</p>`), 'Accessory FAQ schema must exactly match visible copy');
 
 const dentistsGuide = read('guides/3d-printing-for-dentists.html');
+assert.match(dentistsGuide, /<h2 id="dental-materials-use-cases">Materials and use cases<\/h2>/);
+assert.match(dentistsGuide, /This overview is not clinical advice\./);
+for (const useCase of ['Models', 'Guides', 'Temporary restorations', 'Aligners']) {
+  assert.match(dentistsGuide, new RegExp(`<th scope="row">${useCase}<\\/th>`), `Dental materials table needs ${useCase}`);
+}
 assert.match(dentistsGuide, /<h2 id="dental-buying-worksheet">Dental 3D printer buying worksheet<\/h2>/);
 for (const row of ['Intended appliance or item', 'Patient-contact status', 'Current outsourced cost and turnaround', 'Expected monthly volume', 'Owner of validation and records']) {
   assert.ok(dentistsGuide.includes(`<td>${row}</td>`), `Dental worksheet needs ${row}`);
@@ -129,6 +134,20 @@ const rapidPrototypeGuide = read('blog/3d-printer-rapid-prototyping-in-house-or-
 assert.match(rapidPrototypeGuide, /Download the prototype brief/);
 assert.match(rapidPrototypeGuide, /Need help turning a product question into a testable prototype brief\?/);
 assert.ok(existsSync(new URL('../../resources/prototype-brief.html', import.meta.url)), 'Downloadable prototype brief must exist');
+
+const jewelryGuide = read('guides/3d-printing-jewelry.html');
+assert.match(jewelryGuide, /<h2 id="jewelry-process-glance">Process at a glance<\/h2>[\s\S]*?<ol>[\s\S]*?Model:[\s\S]*?Print:[\s\S]*?Cast or finish:[\s\S]*?Polish:[\s\S]*?<\/ol>/);
+assert.match(jewelryGuide, /href="\/guides\/painting-3d-prints\.html">finish the printed piece<\/a>/);
+
+const manufacturingGuide = read('guides/3d-printing-manufacturing.html');
+assert.match(manufacturingGuide, /<h2 id="manufacturing-workflow-fit">Where 3D printing fits in a manufacturing workflow<\/h2>[\s\S]*?<ol>[\s\S]*?Design:[\s\S]*?Prototype:[\s\S]*?Tooling or jig:[\s\S]*?Bridge production:[\s\S]*?End-use part:[\s\S]*?<\/ol>/);
+assert.match(manufacturingGuide, /href="\/blog\/3d-printer-rapid-prototyping-in-house-or-outsource\.html"/);
+
+const aiStrategyHomepage = read('index.html');
+assert.match(aiStrategyHomepage, /<h2 id="what-i-do-heading">What I do<\/h2>/);
+assert.match(aiStrategyHomepage, /people evaluating my software work and maker projects/);
+assert.match(aiStrategyHomepage, /product and software consulting/);
+assert.match(aiStrategyHomepage, /href="\/consulting\.html">Explore consulting<\/a>/);
 
 const consulting = read('consulting.html');
 const graphs = [...consulting.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
@@ -290,7 +309,7 @@ const dentistGuide = read('guides/3d-printing-for-dentists.html');
 const dentistGraph = JSON.parse(dentistGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 const dentistArticle = dentistGraph.find((item) => item['@type'] === 'Article');
 const dentistFaq = dentistGraph.find((item) => item['@type'] === 'FAQPage');
-assert.equal(dentistArticle.dateModified, '2026-11-24');
+assert.equal(dentistArticle.dateModified, '2026-12-03');
 assert.equal(dentistFaq.mainEntity.length, 4);
 assert.match(dentistGuide, /<h2 id="dental-questions">Dental 3D printing questions<\/h2>/);
 assert.match(dentistGuide, /<h2>What should a dental practice decide before buying a printer\?<\/h2>/);
