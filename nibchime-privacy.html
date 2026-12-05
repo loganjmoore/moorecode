@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nibchime privacy policy · MooreCode</title>
+<meta name="description" content="How the Nibchime iPhone app and keyboard process microphone audio, dictated text, model downloads and support requests." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://moorecode.com/nibchime-privacy.html" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="style.css" />
+<style>.page-head { max-width: 760px; }</style>
+<script src="navigation.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="consulting.html">Consulting</a>
+    <a href="hobbies.html">Hobbies</a>
+    <a href="youtube.html">YouTube</a>
+    <a href="about.html">About</a>
+    <a href="blog/">Blog</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main>
+<section class="page-head">
+  <h1>Nibchime privacy policy</h1>
+  <p class="lead">Nibchime processes dictation on your iPhone. Your recording and transcript stay on the device during recognition and cleanup.</p>
+  <p>Effective December 5, 2026</p>
+</section>
+<section class="prose">
+  <h2>Your voice and microphone</h2>
+  <p>With your permission, Nibchime uses the microphone to capture a phrase and runs Whisper on your iPhone to transcribe it. During a timed keyboard session, the microphone stays active between phrases and Nibchime discards the audio from those intervals. <strong>Turn mic off</strong> ends the session.</p>
+  <p>Some system-initiated recordings use a temporary audio file on the device. The app removes it after reading it and clears abandoned temporary recordings on its next launch. Optional cleanup uses Apple’s on-device language model when available.</p>
+  <h2>Your keyboard and history</h2>
+  <p>Allow Full Access lets the keyboard and Nibchime exchange commands and recent results through shared storage on your device. The keyboard reads nearby text for editing actions such as inserting a space or clearing the field. The optional session notification contains a recording prompt, without your dictated words.</p>
+  <p>Up to 50 recent transcripts, your dictionary, and settings are stored locally. Tapping a history entry copies it to the system clipboard. Inserting text into another app makes that text available to the receiving app under its own privacy practices.</p>
+  <h2>Model downloads and diagnostics</h2>
+  <p>During setup, the app downloads the speech model from Hugging Face. The download host receives ordinary connection information such as your IP address and which model files were requested. <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a>.</p>
+  <p>Nibchime requires no account and includes no advertising or third-party analytics SDK. Local diagnostic logs record technical events such as model loading and microphone errors. Dictation audio, transcripts, and keyboard input are never uploaded by Nibchime. Apple may share diagnostics with the developer according to your iPhone’s diagnostic-sharing settings.</p>
+  <h2>Removing your data</h2>
+  <p>Use <strong>Delete App</strong> on your iPhone to remove Nibchime and its local data. Text already inserted into another app can be removed in that app. Your device backup and clipboard settings are managed by iOS.</p>
+  <h2>Privacy questions</h2>
+  <p>Logan Moore develops Nibchime. If you email <a href="mailto:loganjmoore@gmail.com?subject=Nibchime%20privacy">loganjmoore@gmail.com</a>, the email service delivers your address and the information you choose to send. Logan uses those details to respond to your request. For help using the keyboard, visit <a href="nibchime-support.html">Nibchime support</a>.</p>
+</section>
+</main>
+<footer>
+  <p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p>
+  <div class="foot-links">
+    <a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a>
+    <a href="contact.html">Contact</a>
+  </div>
+<address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address>
+</footer>
+
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
