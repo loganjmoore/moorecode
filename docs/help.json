@@ -1,0 +1,690 @@
+{
+ "hubTitle": "MooreCode Help Center",
+ "hubDescription": "Get app support, prepare a consulting inquiry, find privacy information, and use MooreCode’s maker guides and project resources.",
+ "articles": [
+  {
+   "slug": "get-blackjack-now-support",
+   "category": "App support",
+   "title": "Get help with Blackjack Now",
+   "description": "Find Blackjack Now support, understand its practice-only gameplay, and prepare a useful question for Logan.",
+   "summary": "Blackjack Now is a blackjack practice game and basic-strategy trainer for iPhone and iPad. Use its support page to check documented behavior or email Logan when you need help with a specific problem.",
+   "steps": [
+    "Open https://moorecode.com/blackjack-support.html and read the question that most closely matches what you are trying to do.",
+    "For questions about your results, remember that win rate divides hands won by all hands played, including pushes.",
+    "Check Home for your record, Sessions for recent hands, and Stats for results over time so you can identify where your question arises.",
+    "For sound or vibration questions, open Settings and review the Sound and Haptics toggles; sound also respects your device’s mute switch.",
+    "Email loganjmoore@gmail.com if the page does not resolve your question, explaining the action you took and the result you saw."
+   ],
+   "tips": [
+    "Blackjack Now does not involve real-money gambling, bets, chips, balances, or currency, and you cannot win money or prizes.",
+    "The support page says responses usually arrive within 1–2 business days; treat that as the stated usual timing rather than a guaranteed deadline.",
+    "The current version has no advertising, in-app purchases, or tracking permission prompt."
+   ],
+   "faq": [
+    {
+     "q": "Where should I ask about a purchase?",
+     "a": "The support page says the current version has no in-app purchases. If you need clarification about something you encountered, describe it in an email to Logan."
+    }
+   ],
+   "related": [
+    "practice-blackjack-strategy",
+    "report-an-app-bug",
+    "find-app-privacy-information"
+   ]
+  },
+  {
+   "slug": "practice-blackjack-strategy",
+   "category": "App support",
+   "title": "Practice strategy and review your Blackjack Now results",
+   "description": "Use Trainer, Strategy Chart, table rules, and recorded results to understand your Blackjack Now practice.",
+   "summary": "Blackjack Now provides Trainer for basic-strategy decisions and Strategy Chart for a reference based on your selected rules. Your recorded win rate describes hand results, including pushes in the total number of hands played.",
+   "steps": [
+    "Open Settings and review the table rules before beginning the practice you want to evaluate.",
+    "Choose whether the dealer hits soft 17, whether surrender and double-after-split are allowed, the maximum split hands, and the number of decks.",
+    "Return to Home and open Trainer to practice basic-strategy decisions.",
+    "Open Strategy Chart from Home when you want a reference based on the rules you selected.",
+    "Review Home for your record, Sessions for recent hands, and Stats for your results over time.",
+    "If a result or rule remains unclear, describe the selected rules and your question in an email to loganjmoore@gmail.com."
+   ],
+   "tips": [
+    "Read win rate as hands won divided by all hands played, rather than excluding pushes from the calculation.",
+    "Use the chart associated with your selected rules when checking a decision, since the support page describes the reference as rule-dependent.",
+    "This is practice-only gameplay: each hand is recorded as a win, loss, or push, with no money or prizes."
+   ],
+   "faq": [
+    {
+     "q": "Where do I change sound during practice?",
+     "a": "Open Settings and use the Sound and Haptics toggles. Sound also respects your device’s mute switch."
+    }
+   ],
+   "related": [
+    "get-blackjack-now-support",
+    "report-an-app-bug",
+    "find-app-privacy-information"
+   ]
+  },
+  {
+   "slug": "get-mathsteps-help",
+   "category": "App support",
+   "title": "Start MathSteps and report a staircase problem",
+   "description": "Understand MathSteps progression and include the right arithmetic and staircase details when requesting help.",
+   "summary": "MathSteps: Staircase Sprint is an arithmetic staircase game with short timed rounds. Its support page identifies it as a development preview being prepared for its first App Store release.",
+   "steps": [
+    "Open https://moorecode.com/mathsteps-support.html to review the documented starting and progression behavior.",
+    "Choose the first unlocked staircase and answer the arithmetic questions to move up the stairs.",
+    "Work toward clearing the current summit to open the next challenge; later stages introduce additional operations and climbing rules.",
+    "If you answer incorrectly, try the round again, keeping in mind that a wrong answer can cost time or momentum.",
+    "When reporting a problem, note the app version, iOS version, staircase name, and what happened.",
+    "Email those details to loganjmoore@gmail.com, including the full question and the answer shown if an arithmetic answer seems wrong."
+   ],
+   "tips": [
+    "Identify the staircase by name so your report points to the challenge where you encountered the issue.",
+    "Include the complete arithmetic question rather than only saying that an answer was incorrect.",
+    "Use the support page’s development-preview status when evaluating availability; the page does not describe a completed first App Store release."
+   ],
+   "faq": [
+    {
+     "q": "Which kinds of arithmetic appear?",
+     "a": "The support page describes addition, subtraction, multiplication, and division questions. Later stages introduce additional operations and climbing rules."
+    }
+   ],
+   "related": [
+    "report-an-app-bug",
+    "check-project-availability",
+    "find-app-privacy-information"
+   ]
+  },
+  {
+   "slug": "connect-mybutter-server",
+   "category": "App support",
+   "title": "Connect MyButter to your own Butter server",
+   "description": "Prepare your Butter server, enter its address in MyButter, and understand what the app requires.",
+   "summary": "MyButter is a native client for a Butter server that you supply. It does not include a hosted service, and its features and responses depend on the server you configure.",
+   "steps": [
+    "Read https://moorecode.com/mybutter-support.html before connecting so you understand the server requirement and development-preview status.",
+    "Confirm that your own Butter server is running and reachable from your phone.",
+    "Open the app’s server settings and enter the address of that Butter server.",
+    "Try loading a conversation after entering the address, keeping the phone’s network connection available.",
+    "If the conversation does not load, recheck the server address, your network connection, and whether the server is still running.",
+    "Email loganjmoore@gmail.com if you need help, providing your app version, iOS version, and a description of the problem."
+   ],
+   "tips": [
+    "MyButter cannot connect to a server that is stopped or unavailable, so check server availability before repeating the same connection attempt.",
+    "Do not email passwords, server tokens, or private conversation content when describing your configuration problem.",
+    "The app organizes conversations in folders and sessions, reads streaming responses, and provides a slash-command palette."
+   ],
+   "faq": [
+    {
+     "q": "Does installing MyButter provide a hosted assistant?",
+     "a": "No. You need a configured Butter server, and the support page states that features and responses depend on that server."
+    }
+   ],
+   "related": [
+    "troubleshoot-mybutter-conversations",
+    "report-an-app-bug",
+    "check-project-availability"
+   ]
+  },
+  {
+   "slug": "troubleshoot-mybutter-conversations",
+   "category": "Troubleshooting",
+   "title": "Check why a MyButter conversation will not load",
+   "description": "Check your server address, network, and server availability before sending a MyButter support request.",
+   "summary": "A MyButter conversation depends on a reachable Butter server. The support page directs you to check the address, network connection, and server state when a conversation does not load.",
+   "steps": [
+    "Open MyButter’s server settings and check the address you entered for your own Butter server.",
+    "Check your phone’s network connection and whether it can reach the server you intend to use.",
+    "Confirm that the Butter server is running, since MyButter cannot connect to a stopped or unavailable server.",
+    "Try the conversation again after addressing any problem you found with the address, connection, or server availability.",
+    "If the problem continues, write down the app version, iOS version, and a description of what failed to load.",
+    "Send your report to loganjmoore@gmail.com, leaving out passwords, server tokens, and private conversation content."
+   ],
+   "tips": [
+    "Describe which of the documented checks you completed so your request explains what you have already observed.",
+    "Keep the report focused on behavior, such as the conversation failing to load, rather than including the conversation’s private contents.",
+    "The support page identifies MyButter as a development preview being prepared for its first App Store release."
+   ],
+   "faq": [
+    {
+     "q": "Can MyButter supply responses if my server is unavailable?",
+     "a": "The app does not include a hosted service. A configured Butter server is required, and MyButter cannot connect to one that is stopped or unavailable."
+    }
+   ],
+   "related": [
+    "connect-mybutter-server",
+    "report-an-app-bug",
+    "find-app-privacy-information"
+   ]
+  },
+  {
+   "slug": "explore-southside-and-get-help",
+   "category": "App support",
+   "title": "Explore Southside and report a rendering problem",
+   "description": "Use Southside Explorer’s documented navigation and send the device and scene details needed for rendering support.",
+   "summary": "Southside Explorer is an interactive 3D walkthrough of the Southside Christmas scene. Its support page describes a development preview where you move through themed lands and explore the layout from a visitor’s perspective.",
+   "steps": [
+    "Open https://moorecode.com/southside-support.html to review the app’s navigation and support information.",
+    "Use the on-screen movement and turning controls to move through the Christmas scene and look around.",
+    "Open the Go to menu when you want to select a location in the scene.",
+    "Use Aerial view when it is available to look over the layout, then return to the walkthrough.",
+    "If something renders incorrectly, note the land or view where the issue occurs and describe what you see.",
+    "Email loganjmoore@gmail.com with that description, your app version, iOS version, and device model."
+   ],
+   "tips": [
+    "Name the affected land or view so your report identifies the part of the scene that needs investigation.",
+    "Treat Aerial view as available only where the app provides it; the support page explicitly qualifies that feature with availability.",
+    "Use the app to explore the scene, rather than as a source for reservations or attraction operating dates."
+   ],
+   "faq": [
+    {
+     "q": "Can I buy attraction tickets in Southside Explorer?",
+     "a": "No. The app does not sell attraction tickets, take reservations, or announce operating dates."
+    }
+   ],
+   "related": [
+    "report-an-app-bug",
+    "check-project-availability",
+    "find-app-privacy-information"
+   ]
+  },
+  {
+   "slug": "set-up-nibchime-keyboard",
+   "category": "App support",
+   "title": "Set up the Nibchime keyboard on your iPhone",
+   "description": "Prepare Nibchime’s speech model, add its keyboard, and enable the access described on its support page.",
+   "summary": "Nibchime setup includes microphone access, preparation of its speech model, and adding its iPhone keyboard. Follow the support page’s setup sequence before starting a dictation session in another app.",
+   "steps": [
+    "Open Nibchime and allow microphone access.",
+    "Keep the app open while it downloads and prepares the speech model; the first download is about 630 MB.",
+    "In iPhone Settings, go to General → Keyboard → Keyboards → Add New Keyboard and select Nibchime.",
+    "Tap Nibchime in the keyboards list and turn on Allow Full Access.",
+    "Open a text field in your writing app, hold the globe key, and choose Nibchime when you are ready to use the keyboard.",
+    "If setup does not behave as described, email loganjmoore@gmail.com with your iPhone model, iOS version, and a description of the steps you followed."
+   ],
+   "tips": [
+    "Allow Full Access lets the keyboard and app exchange recording commands and text locally, according to the support page.",
+    "Let the initial model download and preparation finish while Nibchime remains open.",
+    "Read the Nibchime privacy policy linked from https://moorecode.com/nibchime-support.html if you want privacy information before proceeding."
+   ],
+   "faq": [
+    {
+     "q": "Does choosing the keyboard start recording immediately?",
+     "a": "The documented first-session flow requires tapping Start session and opening Nibchime within one minute. Recording begins when Nibchime opens."
+    }
+   ],
+   "related": [
+    "dictate-with-nibchime",
+    "recover-nibchime-dictation",
+    "find-app-privacy-information"
+   ]
+  },
+  {
+   "slug": "dictate-with-nibchime",
+   "category": "App support",
+   "title": "Dictate a phrase and end a Nibchime session",
+   "description": "Start a Nibchime keyboard session, insert phrases, and use Turn mic off when you want to end the session.",
+   "summary": "Nibchime starts recording when you open the app after requesting a keyboard session. Stopping a phrase inserts your words, while Turn mic off ends the keyboard session immediately.",
+   "steps": [
+    "Tap a text field in your writing app, hold the globe key, and choose the Nibchime keyboard.",
+    "Tap Start session, then open Nibchime within one minute.",
+    "If you enabled the optional session banner, use that notification to open Nibchime; recording begins when the app opens.",
+    "Return to your writing app, speak your phrase, and tap Stop to insert your words.",
+    "For each additional phrase in the same session, tap the keyboard mic, speak, and tap Stop.",
+    "Tap Turn mic off when you want to end the session immediately, or review the idle timeout in Nibchime Settings."
+   ],
+   "tips": [
+    "A keyboard session keeps the microphone ready between phrases, which explains why the microphone indicator can remain on after a phrase.",
+    "The support page says Nibchime discards audio between dictations.",
+    "If text is missing, return to the original field and look for Insert last dictation before preparing a support request."
+   ],
+   "faq": [
+    {
+     "q": "Why does the microphone indicator remain on after Stop?",
+     "a": "Stop completes the phrase, while the keyboard session keeps the microphone ready between phrases. Use Turn mic off to end that session immediately."
+    }
+   ],
+   "related": [
+    "set-up-nibchime-keyboard",
+    "recover-nibchime-dictation",
+    "report-an-app-bug"
+   ]
+  },
+  {
+   "slug": "recover-nibchime-dictation",
+   "category": "Troubleshooting",
+   "title": "Recover missing Nibchime text and request help",
+   "description": "Look for Insert last dictation or a completed phrase in History, then describe the issue to support.",
+   "summary": "If your words are missing from a text field, Nibchime’s support page provides two places to check for completed text. Return to the original field first, then check the app’s History if needed.",
+   "steps": [
+    "Return to the original text field in the writing app where you intended to insert your words.",
+    "Select the Nibchime keyboard in that field.",
+    "Tap Insert last dictation if that option appears.",
+    "If you still need the completed phrase, open Nibchime’s History and tap the phrase to copy it.",
+    "If you need support, note your iPhone model, iOS version, the app you were typing in, and what happened after you tapped the mic.",
+    "Email that description to loganjmoore@gmail.com; the support page says a description of the steps is enough."
+   ],
+   "tips": [
+    "Insert last dictation is conditional, so look for it rather than assuming it appears in every situation.",
+    "History is described as containing completed phrases; the support page does not promise recovery of every recording attempt.",
+    "If you are also concerned about an active microphone session, tap Turn mic off to end it immediately."
+   ],
+   "faq": [
+    {
+     "q": "Do I need to send the words I dictated?",
+     "a": "The support page asks for your device, iOS version, writing app, and what happened after tapping the mic. It says a description of the steps is enough."
+    }
+   ],
+   "related": [
+    "dictate-with-nibchime",
+    "set-up-nibchime-keyboard",
+    "report-an-app-bug"
+   ]
+  },
+  {
+   "slug": "report-an-app-bug",
+   "category": "Troubleshooting",
+   "title": "Write a useful MooreCode app bug report",
+   "description": "Describe the steps and app-specific details that MooreCode’s support pages request, while keeping private data out.",
+   "summary": "Send app problems to loganjmoore@gmail.com with a clear description of what happened. The support pages request different details for different apps, so use the requirements for the product you were using.",
+   "steps": [
+    "Name the app and describe the steps leading to the problem, including what you tried to do and the result you observed.",
+    "For MathSteps, include the app and iOS versions, the staircase name, and the full question and answer shown if the arithmetic seems wrong.",
+    "For MyButter, include the app version, iOS version, and a description of the problem without passwords, server tokens, or private conversation content.",
+    "For Southside Explorer, include the app and iOS versions, device model, and the land or view where the rendering issue occurs.",
+    "For Nibchime, include your iPhone model, iOS version, writing app, and what happened after you tapped the mic.",
+    "Review the message for passwords, payment information, and private customer data before emailing Logan."
+   ],
+   "tips": [
+    "Use the exact staircase, land, view, or writing app involved so the report identifies where the issue occurs.",
+    "For a MyButter loading problem, explain what you found when checking the address, network connection, and running server.",
+    "Keep a report understandable through its description of the steps; Nibchime explicitly says that description is enough."
+   ],
+   "faq": [
+    {
+     "q": "Is there one response-time promise for all apps?",
+     "a": "The Blackjack Now support page states a usual response time of 1–2 business days. The other listed support pages do not state that timing."
+    }
+   ],
+   "related": [
+    "get-mathsteps-help",
+    "troubleshoot-mybutter-conversations",
+    "recover-nibchime-dictation"
+   ]
+  },
+  {
+   "slug": "find-app-privacy-information",
+   "category": "Privacy",
+   "title": "Find app privacy information and data-removal guidance",
+   "description": "Locate the documented Blackjack Now and Nibchime privacy routes and distinguish app data from website analytics.",
+   "summary": "Use the privacy information for the specific app you are asking about. MooreCode separately provides a website analytics details page, so website analytics information should not replace an app’s privacy policy.",
+   "steps": [
+    "For Blackjack Now, open https://moorecode.com/blackjack-privacy.html or follow Privacy Policy from its support page.",
+    "For Nibchime, open https://moorecode.com/nibchime-support.html and follow the link to the Nibchime privacy policy.",
+    "If you want to remove Blackjack Now’s local data, read its support guidance before deleting the app.",
+    "Account for the stated distinction: deleting Blackjack Now removes local hand history, trainer progress, and settings, while optional Apple Game Center scores are managed by Apple.",
+    "For website analytics questions, open https://moorecode.com/posthog-privacy.html.",
+    "If you cannot find privacy information for the product you need, email loganjmoore@gmail.com and name that product."
+   ],
+   "tips": [
+    "Blackjack Now does not require an account, according to its support page.",
+    "Deleting Blackjack Now does not delete scores submitted through optional Apple Game Center.",
+    "Do not include passwords, payment information, or private customer data when asking a privacy question."
+   ],
+   "faq": [
+    {
+     "q": "Does the website analytics page describe every app’s data handling?",
+     "a": "It is identified as the website analytics details page. Use the relevant app policy or ask Logan for the product-specific information you need."
+    }
+   ],
+   "related": [
+    "review-website-analytics-consent",
+    "get-blackjack-now-support",
+    "set-up-nibchime-keyboard"
+   ]
+  },
+  {
+   "slug": "review-website-analytics-consent",
+   "category": "Privacy",
+   "title": "Review MooreCode’s website analytics consent",
+   "description": "Find the website analytics details page and use its guidance to understand optional PostHog analytics and your choice.",
+   "summary": "MooreCode identifies its PostHog website analytics as optional and provides a dedicated page about collection, consent, and managing your choice. Use that page for the site’s documented analytics information.",
+   "steps": [
+    "Open https://moorecode.com/posthog-privacy.html to reach Website analytics details.",
+    "Read the page’s explanation of what MooreCode’s optional PostHog analytics collect.",
+    "Review the consent explanation before deciding how you want to handle website analytics.",
+    "Follow the instructions on that page for managing your analytics choice.",
+    "If an instruction or available control is unclear, email loganjmoore@gmail.com with a description of the page and the question you have."
+   ],
+   "tips": [
+    "Keep website analytics questions separate from questions about an individual app’s privacy policy.",
+    "Use the published details page for the exact consent instructions instead of assuming a particular settings label or control.",
+    "When asking for clarification, describe the instruction you are reading and what you are trying to change without sending passwords or private customer data."
+   ],
+   "faq": [
+    {
+     "q": "Where can I learn what the website analytics collect?",
+     "a": "The Website analytics details page is specifically described as explaining collection, consent, and how to manage your analytics choice."
+    },
+    {
+     "q": "Is this also the Blackjack Now privacy policy?",
+     "a": "No. Blackjack Now has its own privacy page at https://moorecode.com/blackjack-privacy.html."
+    }
+   ],
+   "related": [
+    "find-app-privacy-information",
+    "use-blog-and-rss",
+    "send-consulting-email"
+   ]
+  },
+  {
+   "slug": "start-consulting-inquiry",
+   "category": "Consulting",
+   "title": "Start a product or software consulting inquiry",
+   "description": "Explain your goal, current workflow, and useful first result when contacting BrightPrompt Consulting LLC.",
+   "summary": "BrightPrompt Consulting LLC is Logan Moore’s product and software consulting practice. Start your inquiry with the three items the consulting page requests: your goal, current workflow and tools, and a useful first result.",
+   "steps": [
+    "Review https://moorecode.com/consulting.html to understand the documented scope and selected work.",
+    "Describe what you want the product or software to accomplish in practical terms.",
+    "Explain how the work happens today, including the current workflow and tools.",
+    "Identify the smallest useful outcome that would move the project forward.",
+    "Add timing and a budget if you know them; the contact page says it is fine to be exploring.",
+    "Open https://moorecode.com/contact.html and use the consulting email outline or downloadable project brief to prepare your message."
+   ],
+   "tips": [
+    "Documented consulting scope includes product and software design and build, iOS and web products, web presence, software platforms, and internal tooling.",
+    "Keep the first result specific enough to explain what progress would look like in your current workflow.",
+    "Leave out passwords, payment information, and private customer data when describing the project."
+   ],
+   "faq": [
+    {
+     "q": "Do I need a finished budget before contacting Logan?",
+     "a": "No. The contact page asks you to add timing and a budget if you know them and explicitly says it is fine to be exploring."
+    }
+   ],
+   "related": [
+    "send-consulting-email",
+    "write-prototype-brief",
+    "check-project-availability"
+   ]
+  },
+  {
+   "slug": "send-consulting-email",
+   "category": "Consulting",
+   "title": "Use the consulting email outline or text fallback",
+   "description": "Open and review the editable consulting email, or download the project brief if your mail app does not open.",
+   "summary": "MooreCode’s consulting inquiry workflow opens an editable email outline and offers a downloadable text fallback. The website does not send or store your inquiry, so you must review and send the email yourself.",
+   "steps": [
+    "Open https://moorecode.com/contact.html and find the consulting project section.",
+    "Select Draft a consulting email to open the editable outline in your mail app.",
+    "Fill in your goal, current workflow and tools, and the useful first result you want.",
+    "Add timing and a budget if known, then review the complete message before sending.",
+    "If no mail app opens, select Download the project brief (TXT) and use that outline to prepare your inquiry.",
+    "Email the completed inquiry to loganjmoore@gmail.com, removing passwords, payment information, and private customer data first."
+   ],
+   "tips": [
+    "Opening the email outline is preparation; it does not mean the website has submitted your inquiry.",
+    "Use the downloadable text brief when the email link does not open a mail app.",
+    "You can contact Logan while still exploring the project, provided you explain the goal and the first result that would help."
+   ],
+   "faq": [
+    {
+     "q": "Does MooreCode save a copy of the inquiry on the website?",
+     "a": "The consulting and contact pages state that the site does not send or store your inquiry."
+    }
+   ],
+   "related": [
+    "start-consulting-inquiry",
+    "write-prototype-brief",
+    "review-website-analytics-consent"
+   ]
+  },
+  {
+   "slug": "write-prototype-brief",
+   "category": "Consulting",
+   "title": "Write a prototype brief around a test question",
+   "description": "Replace MooreCode’s fictional enclosure example with your own test question, dimensions, checks, and evidence requirements.",
+   "summary": "The Prototype Brief resource starts with the question you need the prototype to answer. Its handheld electronics enclosure is a fictional example, so replace its assumptions with the evidence your team actually needs.",
+   "steps": [
+    "Open https://moorecode.com/resources/prototype-brief.html and identify your prototype revision and required quantity.",
+    "Write a test question before choosing a process, describing the specific fit, access, or functional requirement you need to evaluate.",
+    "Record critical dimensions from your controlled drawing and add numeric tolerances only after your team defines them.",
+    "Specify the material, finish requirements, and due date for your own test instead of retaining the example’s choices automatically.",
+    "Define pass/fail checks that directly answer the test question and identify the measurements you will record.",
+    "Complete the inspection-record requirements, then use Print or save as PDF to keep the brief with your project."
+   ],
+   "tips": [
+    "The example uses PLA for a form-and-fit check and does not evaluate finish; those are example assumptions, not universal requirements.",
+    "The example checks board installation, cover-tab engagement, and button access against a controlled drawing.",
+    "Change the brief when the next revision tests functional load or a required production material."
+   ],
+   "faq": [
+    {
+     "q": "Should I copy the example’s tolerances?",
+     "a": "The resource does not supply numeric tolerances to copy. It directs you to add them only after your team defines them."
+    }
+   ],
+   "related": [
+    "record-prototype-inspection",
+    "choose-prototype-production-route",
+    "start-consulting-inquiry"
+   ]
+  },
+  {
+   "slug": "record-prototype-inspection",
+   "category": "Maker resources",
+   "title": "Record evidence from a prototype inspection",
+   "description": "Use the Prototype Brief’s inspection fields to connect your printed part, measurements, and pass/fail result.",
+   "summary": "MooreCode’s Prototype Brief lists the information needed to document a prototype inspection. Use the record to connect the part you tested with its file revision, production setup, measurements, and result.",
+   "steps": [
+    "Start with the test question and pass/fail checks in your completed prototype brief.",
+    "Record the file revision, printer and profile, material, and print orientation for the part being evaluated.",
+    "Identify the measuring tool and the named measurements required by the controlled drawing.",
+    "Perform the specified checks and record measurements against the drawing, together with photos and the result.",
+    "Add the reviewer and date so the inspection record identifies who evaluated that revision.",
+    "For a later functional or production-material test, update the load direction, material, finish, tolerances, quantity, checks, and inspection requirements."
+   ],
+   "tips": [
+    "Keep the inspection tied to the actual revision being tested instead of carrying a result forward to a changed part without review.",
+    "In the fictional enclosure example, the checks include installation without forcing, both tabs engaging, and access to the real button.",
+    "Outsource when your local process cannot represent or document the evidence required by the brief."
+   ],
+   "faq": [
+    {
+     "q": "Is a photograph the entire inspection record?",
+     "a": "No. Photos are one listed element alongside the file revision, production setup, measuring tool, named measurements, result, reviewer, and date."
+    }
+   ],
+   "related": [
+    "write-prototype-brief",
+    "choose-prototype-production-route",
+    "estimate-3d-printing-cost"
+   ]
+  },
+  {
+   "slug": "find-right-3d-printing-guide",
+   "category": "Maker resources",
+   "title": "Choose a MooreCode guide for your 3D printing task",
+   "description": "Find the guide that matches your workspace, materials, finishing, or prototype question.",
+   "summary": "MooreCode publishes practical 3D printing guides and project notes for different stages of a maker workflow. Start with the task you need to complete, then choose the resource whose stated scope matches that task.",
+   "steps": [
+    "Open https://moorecode.com/blog/ or the maker-resource links on the MooreCode home page.",
+    "For a first setup, use the home-printing or desktop-printing guidance to review printer categories, workspace requirements, materials, and operating considerations.",
+    "For PLA, PETG, or TPU questions, use the materials and filament resources rather than assuming one material suits every project.",
+    "For equipment planning, use the accessories guide or small-workbench article to review tools, placement, and workspace needs.",
+    "For finishing or file preparation, choose the painting guide or the scanning-to-printing article that matches your next step.",
+    "For prototype decisions, use the in-house-or-outsource guide and Prototype Brief to define the evidence you need."
+   ],
+   "tips": [
+    "MooreCode’s home page says it does not currently publish a guide specific to automotive parts.",
+    "Treat the resources as practical guidance to compare against your own workflow, requirements, and quotes.",
+    "Choose a focused article before combining advice from several different printing processes."
+   ],
+   "faq": [
+    {
+     "q": "Where should I start if my main question is price?",
+     "a": "Use the 3D Print Cost & Price Calculator and the rates-and-margin article, which cover the cost factors listed by MooreCode."
+    }
+   ],
+   "related": [
+    "compare-3d-printing-processes",
+    "estimate-3d-printing-cost",
+    "use-blog-and-rss"
+   ]
+  },
+  {
+   "slug": "compare-3d-printing-processes",
+   "category": "Maker resources",
+   "title": "Use the guides to compare FDM, resin, and SLS",
+   "description": "Match your part requirements to the documented process comparisons and read the relevant workflow limits.",
+   "summary": "MooreCode’s process resources compare printing methods by the parts and workflows they suit. Begin with your requirements for detail, material behavior, size, and finishing rather than selecting a process from its name alone.",
+   "steps": [
+    "Write down what the part must demonstrate, including the detail, finish, material behavior, and size relevant to your project.",
+    "Read the FDM guide for the filament-based workflow, suitable parts, and limitations.",
+    "Consider FDM for larger functional parts and quick, affordable revisions, as described on the MooreCode home page.",
+    "Read the resin guide when fine surface detail, small features, or a smooth finish matters more than low material cost and simple cleanup.",
+    "Review SLS when you need complex geometry, durable nylon behavior, or support-free nesting that would be difficult with FDM.",
+    "Compare the selected process with your prototype brief before deciding whether your own equipment can provide the required evidence."
+   ],
+   "tips": [
+    "The resin resource includes washing, curing, ventilation, and personal protective equipment as part of the workflow to consider.",
+    "SLS requires industrial equipment and powder handling, so MooreCode notes that a service bureau is often more practical than buying a machine.",
+    "Use the metal-printing guide for its separate process comparison rather than extending desktop-filament assumptions to metal."
+   ],
+   "faq": [
+    {
+     "q": "Does finer surface detail automatically make resin the right choice?",
+     "a": "The guides present tradeoffs. Review the required detail alongside cost, cleanup, and the resin workflow before choosing."
+    }
+   ],
+   "related": [
+    "find-right-3d-printing-guide",
+    "choose-prototype-production-route",
+    "write-prototype-brief"
+   ]
+  },
+  {
+   "slug": "estimate-3d-printing-cost",
+   "category": "Maker resources",
+   "title": "Use the 3D printing calculator for a planning estimate",
+   "description": "Prepare material, electricity, labor, machine-time, and failure assumptions before estimating a print job.",
+   "summary": "MooreCode’s browser-based 3D Print Cost & Price Calculator covers material, electricity, labor, machine time, failed prints, markup, and margin. Treat its estimate as a planning aid that you verify against your own workflow and quotes.",
+   "steps": [
+    "Open https://moorecode.com/calculators/3d-printing-price-calculator.html.",
+    "Gather the material and print-time information for the job you want to estimate.",
+    "Prepare assumptions for electricity, labor, machine time, and failed prints so the estimate reflects more than material alone.",
+    "Use the calculator’s available inputs to represent those assumptions and review its cost and selling-price information.",
+    "Read the linked rates-and-margin article if you need context for the cost categories or its two-part example.",
+    "Check the estimate against your actual workflow and relevant quotes before relying on it for a project decision."
+   ],
+   "tips": [
+    "Keep your assumptions visible in your own project notes so you can explain what the estimate represents.",
+    "Review markup and margin as part of the pricing exercise instead of treating material cost as the whole selling price.",
+    "The resource is described as requiring no signup, but its estimate is not a supplier quote or a verified customer outcome."
+   ],
+   "faq": [
+    {
+     "q": "Can I treat the result as a supplier’s confirmed price?",
+     "a": "No. MooreCode explicitly describes cost estimates as planning aids, not supplier quotes, and directs users to verify them against their own workflow and quotes."
+    }
+   ],
+   "related": [
+    "choose-prototype-production-route",
+    "write-prototype-brief",
+    "find-right-3d-printing-guide"
+   ]
+  },
+  {
+   "slug": "choose-prototype-production-route",
+   "category": "Maker resources",
+   "title": "Decide whether to print a prototype or outsource it",
+   "description": "Compare your evidence requirements with the material, tolerance, finish, size, and inspection limits of your local process.",
+   "summary": "MooreCode’s rapid-prototyping guide describes desktop FDM as useful for fast fit checks. Consider outsourcing when your prototype’s requirements exceed what your local process can represent or document.",
+   "steps": [
+    "Open the in-house-or-outsource guide from the MooreCode home page or blog.",
+    "Write the prototype’s test question using the Prototype Brief before choosing how to produce the part.",
+    "List the material, critical dimensions and tolerances, finish, size, quantity, and inspection evidence that the test requires.",
+    "Compare those requirements with what your local printer and workflow can actually produce and document.",
+    "Consider desktop FDM for a fast fit check, and consider an outside service when material, tolerance, finish, size, or inspection requirements exceed your setup.",
+    "Update the brief when moving from a fit-check revision to functional loading or a required production material."
+   ],
+   "tips": [
+    "A successful form-and-fit check does not answer a different test question about functional load or required production material.",
+    "Name the load direction when a later revision evaluates functional loading, as the Prototype Brief instructs.",
+    "Use the cost calculator to support planning, then verify estimates with your own workflow and quotes."
+   ],
+   "faq": [
+    {
+     "q": "When does the Prototype Brief recommend outsourcing?",
+     "a": "It says to outsource when the local process cannot represent or document the evidence required for the test."
+    }
+   ],
+   "related": [
+    "write-prototype-brief",
+    "record-prototype-inspection",
+    "estimate-3d-printing-cost"
+   ]
+  },
+  {
+   "slug": "use-blog-and-rss",
+   "category": "Site resources",
+   "title": "Find project notes and ask about the RSS feed",
+   "description": "Browse MooreCode’s practical guides, identify the article you need, and request the RSS feed address if necessary.",
+   "summary": "MooreCode publishes practical guides and project notes on its blog, and the site includes an RSS feed. Use the blog to find a specific resource and the contact route if you need help locating the feed.",
+   "steps": [
+    "Open https://moorecode.com/blog/ or choose Blog from the site navigation.",
+    "Identify the task you need help with, such as preparing a workspace, comparing materials, pricing a job, or planning a prototype.",
+    "Choose an article whose title and description match that task, then read its assumptions and workflow before applying the guidance.",
+    "Use the individual article’s address when referring to a particular guide in a project note or question to Logan.",
+    "If you need the RSS feed address and cannot locate it on the site, email loganjmoore@gmail.com and ask for the MooreCode RSS feed."
+   ],
+   "tips": [
+    "The blog includes both practical printing guidance and project notes, so choose by the question you need answered.",
+    "For a prototype project, combine the relevant guide with the Prototype Brief rather than treating a general article as your test specification.",
+    "Use the site’s contact route for a feed-location question instead of assuming a feed URL."
+   ],
+   "faq": [
+    {
+     "q": "Does MooreCode have an RSS feed?",
+     "a": "Yes. MooreCode’s product documentation lists an RSS feed among the site’s existing resources, although it does not provide its address in the supplied resource list."
+    }
+   ],
+   "related": [
+    "find-right-3d-printing-guide",
+    "review-website-analytics-consent",
+    "check-project-availability"
+   ]
+  },
+  {
+   "slug": "check-project-availability",
+   "category": "Site resources",
+   "title": "Check an app’s availability and find its support route",
+   "description": "Read each project’s availability label and distinguish public destinations from contact routes and development previews.",
+   "summary": "MooreCode’s project collection gives each listed product an availability label and destination. Read the individual entry or support page before assuming that an app is publicly available.",
+   "steps": [
+    "Open https://moorecode.com/projects.html and find the product you want to explore.",
+    "Read its availability label and follow the listed App Store page, product website, MooreCode support page, or contact route.",
+    "For PancakeBudget, use its inquiry route while noting that the project collection labels it closed to the public.",
+    "For Math Prizes, use the contact route because the project collection asks you to contact Logan for availability.",
+    "For MathSteps, MyButter, or Southside Explorer, read the corresponding support page, which identifies each as a development preview being prepared for its first App Store release.",
+    "Email loganjmoore@gmail.com if the listed destination does not answer your availability or support question."
+   ],
+   "tips": [
+    "The project collection’s count is dated October 13, 2026: 11 products comprising eight iOS apps and three web products.",
+    "Math Prizes in the project collection and MathSteps: Staircase Sprint on its support page have different names; identify the exact app in your inquiry.",
+    "A support page can provide useful documentation while still describing an app as a development preview."
+   ],
+   "faq": [
+    {
+     "q": "Does every portfolio entry link to an App Store listing?",
+     "a": "No. Entries can point to an App Store page, a product website, a MooreCode support page, or a contact route, depending on the product."
+    }
+   ],
+   "related": [
+    "get-mathsteps-help",
+    "connect-mybutter-server",
+    "explore-southside-and-get-help"
+   ]
+  }
+ ],
+ "published": "2026-12-16"
+}
