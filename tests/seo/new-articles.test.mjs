@@ -60,6 +60,9 @@ for (const article of batch.articles) {
   assert.ok(html.includes('src="/posthog-web.js"'));
   assert.ok(html.includes('href="/feed.xml"'));
   const body = html.match(/<section class="prose">([\s\S]*?)<\/section>/)[1];
+  assert.match(html, /<section class="prose">[\s\S]*?<\/section>\s*<\/article>/, `${slug}: all article content must stay inside its topic-specific prose section`);
+  assert.equal((html.match(/<section class="prose">/g) || []).length, 1);
+  assert.equal((html.match(/<\/section>/g) || []).length, 1, `${slug}: unexpected appended section`);
   assert.match(body.trim(), /^<p class="lede">/);
   assert.ok((body.match(/<h2>/g) || []).length >= 4);
   assert.match(body, /<ul>[\s\S]*?<li>/);
