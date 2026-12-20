@@ -7,7 +7,7 @@
   <url><loc>https://moorecode.com/youtube.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://moorecode.com/about.html</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://moorecode.com/contact.html</loc><lastmod>2026-10-25</lastmod></url>
-  <url><loc>https://moorecode.com/blog/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://moorecode.com/blog/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://moorecode.com/calculators/3d-printing-price-calculator.html</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://moorecode.com/guides/3d-printing-at-home.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://moorecode.com/guides/3d-printing-accessories.html</loc><lastmod>2026-11-17</lastmod></url>
@@ -43,6 +43,56 @@
   <url><loc>https://moorecode.com/mybutter-support.html</loc></url>
   <url><loc>https://moorecode.com/mathsteps-support.html</loc></url>
   <url><loc>https://moorecode.com/southside-support.html</loc></url>
+  <url><loc>https://moorecode.com/blog/solo-developer-vs-agency-small-business-software.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/custom-software-vs-spreadsheet-handoff-problems.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/off-the-shelf-vs-custom-software-workflow-fit.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/paid-discovery-vs-full-software-build.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/compare-software-consulting-proposals.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/define-mvp-one-complete-workflow.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/acceptance-criteria-internal-business-tool.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/software-project-handover-checklist-owner.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/software-maintenance-budget-beyond-launch.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/prioritize-internal-automation-time-savings.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/website-vs-web-app-service-business.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/native-ios-vs-mobile-web-first-release.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/legacy-tool-replace-or-improve.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/data-migration-checklist-small-business-app.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/fixed-scope-vs-time-based-software-project.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/service-business-intake-tool-requirements.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/small-team-approval-workflow-software.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/customer-portal-vs-email-service-updates.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/internal-dashboard-metrics-before-build.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/custom-business-calculator-requirements.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/best-first-software-project-small-service-team.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/software-for-small-landlord-workflow-selection.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/service-business-invoice-workflow-before-app.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/software-pilot-without-disrupting-operations.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/software-vendor-demo-script-small-business.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/drifta-daily-routine-too-many-tasks.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/task-list-vs-calendar-daily-planning.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/weekly-task-reset-recurring-routines.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/parent-curated-video-library-checklist.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/caregivers-consistent-video-approval-workflow.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/voice-dictation-editing-workflow-short-drafts.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/tilt-controlled-game-evaluation-iphone.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/evaluate-arithmetic-game-short-practice-rounds.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/delivery-driver-trip-record-review-workflow.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-export-checklist-before-switching-tools.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/focused-app-vs-all-in-one-business-suite.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-evaluation-checklist-personal-access-needs.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/development-preview-vs-production-app-evaluation.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/batch-3d-printing-labor-per-job-vs-per-part.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/3d-print-estimate-vs-actual-job-review.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/3d-printer-utilization-machine-hour-allowance.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/minimum-charge-small-3d-print-order.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/budget-3d-print-prototype-revisions.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/3d-printing-queue-promised-delivery-date.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/repeat-3d-print-order-production-record.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/custom-3d-printed-organizer-measurement-checklist.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/personalized-3d-printed-label-batch-proof.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/support-removal-finishing-labor-3d-print-quote.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://moorecode.com/help/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://moorecode.com/help/get-blackjack-now-support/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://moorecode.com/help/practice-blackjack-strategy/</loc><lastmod>2026-12-16</lastmod></url>

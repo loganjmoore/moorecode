@@ -1,0 +1,519 @@
+{
+  "published": "2026-12-20",
+  "baselineCommit": "57da119c91c7af218210b90c4432b69a2fe9dc60",
+  "existingBlogCount": 20,
+  "existingGuideCount": 8,
+  "existingHelpCount": 22,
+  "existingInventory": [
+    {
+      "path": "blog/3d-printer-rapid-prototyping-in-house-or-outsource.html",
+      "title": "3D Printer Rapid Prototyping: In-House or Outsource?"
+    },
+    {
+      "path": "blog/3d-printing-filament-pla-petg-tpu.html",
+      "title": "PLA 3D printing: settings, uses, and PLA vs PETG"
+    },
+    {
+      "path": "blog/3d-printing-materials-after-pla-clamp-fails.html",
+      "title": "3D Printing Materials: Types, Properties, and Uses"
+    },
+    {
+      "path": "blog/3d-printing-metal-processes-compared.html",
+      "title": "What is metal 3D printing?"
+    },
+    {
+      "path": "blog/3d-printing-prototype-four-stage-test-plan.html",
+      "title": "3D printing prototype test plan and checklist"
+    },
+    {
+      "path": "blog/3d-printing-rates-small-job-pricing.html",
+      "title": "3D Printing Price Calculator for Small-Job Rates"
+    },
+    {
+      "path": "blog/3d-printmaking-checklist-mirrored-art-inked-proof.html",
+      "title": "3D Printmaking Checklist: Mirrored Art to Inked Proof"
+    },
+    {
+      "path": "blog/3d-scanning-to-printing-repair-scale-slice.html",
+      "title": "3D Scanning to Printing: Repair, Scale, Slice"
+    },
+    {
+      "path": "blog/best-3d-printing-websites-files-2026.html",
+      "title": "Best 3D Printing Websites for Files: 2026 Maker Guide"
+    },
+    {
+      "path": "blog/can-a-3d-printer-print-another-3d-printer-checklist.html",
+      "title": "Can a 3D Printer Print Another 3D Printer? A Checklist"
+    },
+    {
+      "path": "blog/common-build-mistakes-3d-printed-3d-printer.html",
+      "title": "Common Build Mistakes in a 3D-Printed 3D Printer"
+    },
+    {
+      "path": "blog/desktop-3d-printing-setup-safe-workspace.html",
+      "title": "What is desktop 3D printing?"
+    },
+    {
+      "path": "blog/free-blackjack-basic-strategy-trainer-iphone.html",
+      "title": "Free blackjack basic strategy trainer for iPhone compared"
+    },
+    {
+      "path": "blog/fused-deposition-modelling-mistakes-to-fix.html",
+      "title": "7 Fused Deposition Modelling Mistakes to Fix"
+    },
+    {
+      "path": "blog/high-speed-3d-printer-numbers-compared.html",
+      "title": "High-Speed 3D Printers: Compare the Numbers That Matter"
+    },
+    {
+      "path": "blog/index.html",
+      "title": "3D printing guides and project notes"
+    },
+    {
+      "path": "blog/mileage-tracker-delivery-drivers-tax-deduction.html",
+      "title": "Mileage tracker for delivery drivers: what the IRS lets you deduct"
+    },
+    {
+      "path": "blog/simple-invoicing-app-pricing-service-businesses.html",
+      "title": "Billing & Invoicing Software Pricing for Service Businesses (2026)"
+    },
+    {
+      "path": "blog/small-3d-printing-setup-measure-workbench-first.html",
+      "title": "Small 3D Printing Setup: Measure the Workbench First"
+    },
+    {
+      "path": "blog/what-is-fdm-3d-printing.html",
+      "title": "What Is FDM 3D Printing?"
+    },
+    {
+      "path": "blog/when-resin-3d-printing-beats-fdm.html",
+      "title": "When Resin 3D Printing Beats FDM"
+    },
+    {
+      "path": "guides/3d-printing-accessories.html",
+      "title": "3D printing accessories"
+    },
+    {
+      "path": "guides/3d-printing-at-home.html",
+      "title": "How to start 3D printing at home"
+    },
+    {
+      "path": "guides/3d-printing-for-dentists.html",
+      "title": "3D printing in dentistry: applications, materials, and workflow"
+    },
+    {
+      "path": "guides/3d-printing-jewelry.html",
+      "title": "What is 3D printing for jewelry?"
+    },
+    {
+      "path": "guides/3d-printing-manufacturing.html",
+      "title": "What is 3D printing in manufacturing?"
+    },
+    {
+      "path": "guides/carbon-3d-printing.html",
+      "title": "What is carbon 3D printing?"
+    },
+    {
+      "path": "guides/painting-3d-prints.html",
+      "title": "How to paint 3D prints"
+    },
+    {
+      "path": "guides/start-a-3d-printing-business.html",
+      "title": "How to start a 3D printing business step by step"
+    },
+    {
+      "path": "help/check-project-availability/index.html",
+      "title": "Check an app’s availability and find its support route"
+    },
+    {
+      "path": "help/choose-prototype-production-route/index.html",
+      "title": "Decide whether to print a prototype or outsource it"
+    },
+    {
+      "path": "help/compare-3d-printing-processes/index.html",
+      "title": "Use the guides to compare FDM, resin, and SLS"
+    },
+    {
+      "path": "help/connect-mybutter-server/index.html",
+      "title": "Connect MyButter to your own Butter server"
+    },
+    {
+      "path": "help/dictate-with-nibchime/index.html",
+      "title": "Dictate a phrase and end a Nibchime session"
+    },
+    {
+      "path": "help/estimate-3d-printing-cost/index.html",
+      "title": "Use the 3D printing calculator for a planning estimate"
+    },
+    {
+      "path": "help/explore-southside-and-get-help/index.html",
+      "title": "Explore Southside and report a rendering problem"
+    },
+    {
+      "path": "help/find-app-privacy-information/index.html",
+      "title": "Find app privacy information and data-removal guidance"
+    },
+    {
+      "path": "help/find-right-3d-printing-guide/index.html",
+      "title": "Choose a MooreCode guide for your 3D printing task"
+    },
+    {
+      "path": "help/get-blackjack-now-support/index.html",
+      "title": "Get help with Blackjack Now"
+    },
+    {
+      "path": "help/get-mathsteps-help/index.html",
+      "title": "Start MathSteps and report a staircase problem"
+    },
+    {
+      "path": "help/index.html",
+      "title": "MooreCode Help Center"
+    },
+    {
+      "path": "help/practice-blackjack-strategy/index.html",
+      "title": "Practice strategy and review your Blackjack Now results"
+    },
+    {
+      "path": "help/record-prototype-inspection/index.html",
+      "title": "Record evidence from a prototype inspection"
+    },
+    {
+      "path": "help/recover-nibchime-dictation/index.html",
+      "title": "Recover missing Nibchime text and request help"
+    },
+    {
+      "path": "help/report-an-app-bug/index.html",
+      "title": "Write a useful MooreCode app bug report"
+    },
+    {
+      "path": "help/review-website-analytics-consent/index.html",
+      "title": "Review MooreCode’s website analytics consent"
+    },
+    {
+      "path": "help/send-consulting-email/index.html",
+      "title": "Use the consulting email outline or text fallback"
+    },
+    {
+      "path": "help/set-up-nibchime-keyboard/index.html",
+      "title": "Set up the Nibchime keyboard on your iPhone"
+    },
+    {
+      "path": "help/start-consulting-inquiry/index.html",
+      "title": "Start a product or software consulting inquiry"
+    },
+    {
+      "path": "help/troubleshoot-mybutter-conversations/index.html",
+      "title": "Check why a MyButter conversation will not load"
+    },
+    {
+      "path": "help/use-blog-and-rss/index.html",
+      "title": "Find project notes and ask about the RSS feed"
+    },
+    {
+      "path": "help/write-prototype-brief/index.html",
+      "title": "Write a prototype brief around a test question"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "solo-developer-vs-agency-small-business-software",
+      "title": "Solo developer vs agency: which fits a small business software project?",
+      "description": "Compare a solo developer and an agency by project scope, continuity, communication, and the evidence to request before hiring.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "custom-software-vs-spreadsheet-handoff-problems",
+      "title": "Custom software vs a spreadsheet: when do handoffs justify a change?",
+      "description": "Evaluate spreadsheet handoff failures before commissioning custom software, using ownership, validation, and a small pilot workflow.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "off-the-shelf-vs-custom-software-workflow-fit",
+      "title": "Off-the-shelf vs custom software: test workflow fit before buying",
+      "description": "Use one representative workflow to compare existing software, a custom build, and a hybrid approach without relying on feature counts.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "paid-discovery-vs-full-software-build",
+      "title": "Software discovery vs a full build: what should you buy first?",
+      "description": "Decide whether a bounded discovery phase is useful, and specify outputs that make the next software investment reviewable.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "compare-software-consulting-proposals",
+      "title": "How to compare software consulting proposals with different scopes",
+      "description": "Normalize consulting proposals by deliverables, assumptions, acceptance, operating costs, and handover before comparing prices.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "define-mvp-one-complete-workflow",
+      "title": "How to define an MVP around one complete customer workflow",
+      "description": "Scope a first software release around a complete user task, with exceptions, acceptance checks, and a deliberate list of deferred features.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "acceptance-criteria-internal-business-tool",
+      "title": "Acceptance criteria template for an internal business tool",
+      "description": "Write observable acceptance checks for an internal tool, including invalid inputs, permissions, exports, and handover evidence.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "software-project-handover-checklist-owner",
+      "title": "Software project handover checklist for a business owner",
+      "description": "Prepare for software handover with account ownership, source files, operating notes, recovery responsibilities, and a practical rehearsal.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "software-maintenance-budget-beyond-launch",
+      "title": "How to budget for software maintenance beyond launch",
+      "description": "Build a maintenance budget from real operating responsibilities, recurring services, support needs, and planned improvements rather than a guessed percentage.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "prioritize-internal-automation-time-savings",
+      "title": "How to prioritize internal automation by measurable time savings",
+      "description": "Choose an automation candidate using observed workload, exceptions, human review, and an explicitly hypothetical cost-benefit calculation.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "website-vs-web-app-service-business",
+      "title": "Website vs web app: what does a service business actually need?",
+      "description": "Distinguish an informational website from a transactional web app by user tasks, stored records, and ongoing operating responsibilities.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "native-ios-vs-mobile-web-first-release",
+      "title": "Native iOS app vs mobile web: choosing a first release",
+      "description": "Compare native iOS and mobile web through audience, device tasks, distribution, and maintenance rather than assuming every idea needs an app.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "legacy-tool-replace-or-improve",
+      "title": "Replace or improve a legacy internal tool? A decision checklist",
+      "description": "Assess whether an existing internal tool needs a focused repair or replacement using workflow evidence, maintainability, and migration risk.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "data-migration-checklist-small-business-app",
+      "title": "Data migration checklist for a small business app replacement",
+      "description": "Plan a small-business data migration with field mapping, sample records, reconciliation, cutover ownership, and a clear recovery decision.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "fixed-scope-vs-time-based-software-project",
+      "title": "Fixed scope vs time-based software work: how to compare agreements",
+      "description": "Compare fixed-scope and time-based software arrangements through uncertainty, change handling, progress evidence, and spending boundaries.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "service-business-intake-tool-requirements",
+      "title": "What should a service business intake tool collect?",
+      "description": "Design a service-request intake workflow around decisions, required fields, incomplete requests, and a clear staff handoff.",
+      "category": "Business workflows"
+    },
+    {
+      "slug": "small-team-approval-workflow-software",
+      "title": "How to scope approval workflow software for a small team",
+      "description": "Map approval states, decision owners, revisions, and exceptions before buying or building a small-team approval tool.",
+      "category": "Business workflows"
+    },
+    {
+      "slug": "customer-portal-vs-email-service-updates",
+      "title": "Customer portal vs email: when do service updates need a portal?",
+      "description": "Evaluate a customer portal against a disciplined email workflow using repeat visits, shared records, support effort, and status ownership.",
+      "category": "Business workflows"
+    },
+    {
+      "slug": "internal-dashboard-metrics-before-build",
+      "title": "What metrics belong in an internal dashboard before you build it?",
+      "description": "Choose dashboard metrics from decisions, data definitions, update timing, and the person who acts when a number changes.",
+      "category": "Business workflows"
+    },
+    {
+      "slug": "custom-business-calculator-requirements",
+      "title": "How to brief a developer on a custom business calculator",
+      "description": "Specify a browser calculator with units, formulas, assumptions, invalid-input behavior, rounding, and reviewable example outputs.",
+      "category": "Business workflows"
+    },
+    {
+      "slug": "best-first-software-project-small-service-team",
+      "title": "What is the best first software project for a small service team?",
+      "description": "Choose a first internal software project by repeated friction, ownership, measurable outcomes, and a manageable path from request to completion.",
+      "category": "Business workflows"
+    },
+    {
+      "slug": "software-for-small-landlord-workflow-selection",
+      "title": "How should a small landlord evaluate property management software?",
+      "description": "Evaluate property software for a handful of units with a realistic workflow trial, migration questions, and explicit feature verification.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "service-business-invoice-workflow-before-app",
+      "title": "How to organize an invoice workflow before choosing an app",
+      "description": "Map service completion, invoice preparation, delivery, corrections, and record ownership before evaluating invoicing software.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "software-pilot-without-disrupting-operations",
+      "title": "How to pilot new business software without disrupting daily work",
+      "description": "Plan a limited software pilot with participants, source-of-truth rules, feedback, stopping criteria, and a clear expansion decision.",
+      "category": "Business workflows"
+    },
+    {
+      "slug": "software-vendor-demo-script-small-business",
+      "title": "A software demo script for small business buyers",
+      "description": "Ask vendors to demonstrate your real workflow, including corrections, exceptions, exports, and handover instead of watching only a sales tour.",
+      "category": "Consulting decisions"
+    },
+    {
+      "slug": "drifta-daily-routine-too-many-tasks",
+      "title": "How to build a manageable daily routine when your task list is too long",
+      "description": "Use a smaller daily task selection and recurring routine review, with Drifta's documented task-planning purpose as a practical starting point.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "task-list-vs-calendar-daily-planning",
+      "title": "Task list vs calendar: where should daily work go?",
+      "description": "Separate time commitments from flexible actions and use a task-planning app such as Drifta without assuming calendar integration.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "weekly-task-reset-recurring-routines",
+      "title": "A weekly task reset checklist for recurring routines",
+      "description": "Review stale tasks, oversized actions, and outdated recurrence rules so a daily planner remains useful instead of becoming a backlog mirror.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "parent-curated-video-library-checklist",
+      "title": "How to plan a parent-curated video library for children",
+      "description": "Create a manageable video approval process with clear selection criteria, review habits, and PARE's documented parent-controlled curation purpose.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "caregivers-consistent-video-approval-workflow",
+      "title": "How can caregivers keep video approvals consistent?",
+      "description": "Create shared household video-selection rules and a simple handoff without assuming unlisted multi-user features in a curation app.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "voice-dictation-editing-workflow-short-drafts",
+      "title": "A voice dictation editing workflow for short drafts on iPhone",
+      "description": "Turn short dictated phrases into reviewed drafts with a deliberate capture, correction, and insertion workflow using Nibchime's documented behavior.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "on-device-dictation-vs-destination-app-privacy",
+      "title": "On-device dictation vs the receiving app: where does your text go?",
+      "description": "Understand the boundary between Nibchime's local recognition, transcript history, clipboard copying, and the app that receives inserted text.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "mobile-ai-client-vs-hosted-assistant-mybutter",
+      "title": "Mobile AI client vs hosted assistant: what does MyButter provide?",
+      "description": "Distinguish a native conversation client from a hosted assistant service using MyButter's documented server requirement and development-preview status.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "tilt-controlled-game-evaluation-iphone",
+      "title": "How to evaluate a tilt-controlled iPhone game before committing time",
+      "description": "Use TILT's documented motion-based play as a starting point for evaluating control comfort, learning clarity, and short-session fit.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "evaluate-arithmetic-game-short-practice-rounds",
+      "title": "How to evaluate an arithmetic game for short practice rounds",
+      "description": "Assess arithmetic game fit through question clarity, time pressure, feedback, and the documented limits of the MathSteps development preview.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "delivery-driver-trip-record-review-workflow",
+      "title": "A delivery driver's end-of-shift trip record review checklist",
+      "description": "Review delivery trip records for completeness, missing context, and usable exports without treating app records as automatic tax conclusions.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "app-export-checklist-before-switching-tools",
+      "title": "App export checklist: what to verify before switching tools",
+      "description": "Evaluate whether an app's exports preserve dates, units, identifiers, relationships, and meaning before making a new tool your source of truth.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "focused-app-vs-all-in-one-business-suite",
+      "title": "Focused app vs all-in-one suite: which reduces work for a solo operator?",
+      "description": "Compare focused software and broad suites by complete tasks, duplicate entry, operating effort, and verified connections between tools.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "app-evaluation-checklist-personal-access-needs",
+      "title": "An app evaluation checklist for your everyday access needs",
+      "description": "Test an app's readability, controls, recovery, and device fit through a realistic task without assuming accessibility features from marketing labels.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "development-preview-vs-production-app-evaluation",
+      "title": "Development preview vs production app: how to set evaluation expectations",
+      "description": "Evaluate a preview as a bounded learning experience, distinguish demonstrated features from release promises, and avoid relying on an unfinished workflow.",
+      "category": "Product workflows"
+    },
+    {
+      "slug": "batch-3d-printing-labor-per-job-vs-per-part",
+      "title": "Batch 3D printing costs: separate per-job labor from per-part inputs",
+      "description": "Avoid multiplying setup labor twice when estimating a batch of 3D prints with MooreCode's cost calculator.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "3d-print-estimate-vs-actual-job-review",
+      "title": "How to compare a 3D print estimate with actual job costs",
+      "description": "Review material, machine time, labor, reprints, and scope changes after a print job so future estimates improve without hiding differences.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "3d-printer-utilization-machine-hour-allowance",
+      "title": "How printer utilization changes a machine-hour cost allowance",
+      "description": "Build an inspectable machine-hour allowance from your own cost period and expected productive hours instead of copying a universal printing rate.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "minimum-charge-small-3d-print-order",
+      "title": "How to evaluate a minimum charge for a tiny 3D print order",
+      "description": "Assess small-order preparation, communication, inspection, and packaging costs before deciding whether a minimum job charge is justified.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "budget-3d-print-prototype-revisions",
+      "title": "How to budget for several 3D-printed prototype revisions",
+      "description": "Estimate prototype iterations as separate learning steps, distinguish repeated setup from reusable work, and define a stopping decision before printing.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "3d-printing-queue-promised-delivery-date",
+      "title": "How to plan a 3D printing queue before promising a delivery date",
+      "description": "Translate sliced print time into a realistic delivery plan that includes preparation, machine availability, inspection, finishing, and contingency decisions.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "repeat-3d-print-order-production-record",
+      "title": "What to save for a repeat 3D print order",
+      "description": "Create a repeat-order production record that preserves approved geometry, material, profile, inspection criteria, and the actual cost assumptions.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "custom-3d-printed-organizer-measurement-checklist",
+      "title": "Custom 3D-printed organizer checklist: measure before printing the full set",
+      "description": "Plan a custom drawer organizer with usable dimensions, object clearances, retrieval tests, and one sample compartment before a full batch.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "personalized-3d-printed-label-batch-proof",
+      "title": "How to proof a batch of personalized 3D-printed labels",
+      "description": "Prevent spelling, orientation, and readability mistakes in personalized print batches with an approval list and representative physical proof.",
+      "category": "Maker workflows"
+    },
+    {
+      "slug": "support-removal-finishing-labor-3d-print-quote",
+      "title": "How to include support removal and finishing labor in a 3D print quote",
+      "description": "Estimate the finished-part workflow separately from machine time, using an approved surface standard and a representative finishing sample.",
+      "category": "Maker workflows"
+    }
+  ]
+}

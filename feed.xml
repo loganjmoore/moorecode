@@ -7,6 +7,356 @@
     <language>en-us</language>
     <atom:link href="https://moorecode.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Solo developer vs agency: which fits a small business software project?</title>
+      <link>https://moorecode.com/blog/solo-developer-vs-agency-small-business-software.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/solo-developer-vs-agency-small-business-software.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare a solo developer and an agency by project scope, continuity, communication, and the evidence to request before hiring.</description>
+    </item>
+    <item>
+      <title>Custom software vs a spreadsheet: when do handoffs justify a change?</title>
+      <link>https://moorecode.com/blog/custom-software-vs-spreadsheet-handoff-problems.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/custom-software-vs-spreadsheet-handoff-problems.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate spreadsheet handoff failures before commissioning custom software, using ownership, validation, and a small pilot workflow.</description>
+    </item>
+    <item>
+      <title>Off-the-shelf vs custom software: test workflow fit before buying</title>
+      <link>https://moorecode.com/blog/off-the-shelf-vs-custom-software-workflow-fit.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/off-the-shelf-vs-custom-software-workflow-fit.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use one representative workflow to compare existing software, a custom build, and a hybrid approach without relying on feature counts.</description>
+    </item>
+    <item>
+      <title>Software discovery vs a full build: what should you buy first?</title>
+      <link>https://moorecode.com/blog/paid-discovery-vs-full-software-build.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/paid-discovery-vs-full-software-build.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Decide whether a bounded discovery phase is useful, and specify outputs that make the next software investment reviewable.</description>
+    </item>
+    <item>
+      <title>How to compare software consulting proposals with different scopes</title>
+      <link>https://moorecode.com/blog/compare-software-consulting-proposals.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/compare-software-consulting-proposals.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Normalize consulting proposals by deliverables, assumptions, acceptance, operating costs, and handover before comparing prices.</description>
+    </item>
+    <item>
+      <title>How to define an MVP around one complete customer workflow</title>
+      <link>https://moorecode.com/blog/define-mvp-one-complete-workflow.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/define-mvp-one-complete-workflow.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Scope a first software release around a complete user task, with exceptions, acceptance checks, and a deliberate list of deferred features.</description>
+    </item>
+    <item>
+      <title>Acceptance criteria template for an internal business tool</title>
+      <link>https://moorecode.com/blog/acceptance-criteria-internal-business-tool.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/acceptance-criteria-internal-business-tool.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Write observable acceptance checks for an internal tool, including invalid inputs, permissions, exports, and handover evidence.</description>
+    </item>
+    <item>
+      <title>Software project handover checklist for a business owner</title>
+      <link>https://moorecode.com/blog/software-project-handover-checklist-owner.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-project-handover-checklist-owner.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Prepare for software handover with account ownership, source files, operating notes, recovery responsibilities, and a practical rehearsal.</description>
+    </item>
+    <item>
+      <title>How to budget for software maintenance beyond launch</title>
+      <link>https://moorecode.com/blog/software-maintenance-budget-beyond-launch.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-maintenance-budget-beyond-launch.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Build a maintenance budget from real operating responsibilities, recurring services, support needs, and planned improvements rather than a guessed percentage.</description>
+    </item>
+    <item>
+      <title>How to prioritize internal automation by measurable time savings</title>
+      <link>https://moorecode.com/blog/prioritize-internal-automation-time-savings.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/prioritize-internal-automation-time-savings.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose an automation candidate using observed workload, exceptions, human review, and an explicitly hypothetical cost-benefit calculation.</description>
+    </item>
+    <item>
+      <title>Website vs web app: what does a service business actually need?</title>
+      <link>https://moorecode.com/blog/website-vs-web-app-service-business.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/website-vs-web-app-service-business.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Distinguish an informational website from a transactional web app by user tasks, stored records, and ongoing operating responsibilities.</description>
+    </item>
+    <item>
+      <title>Native iOS app vs mobile web: choosing a first release</title>
+      <link>https://moorecode.com/blog/native-ios-vs-mobile-web-first-release.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/native-ios-vs-mobile-web-first-release.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare native iOS and mobile web through audience, device tasks, distribution, and maintenance rather than assuming every idea needs an app.</description>
+    </item>
+    <item>
+      <title>Replace or improve a legacy internal tool? A decision checklist</title>
+      <link>https://moorecode.com/blog/legacy-tool-replace-or-improve.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/legacy-tool-replace-or-improve.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Assess whether an existing internal tool needs a focused repair or replacement using workflow evidence, maintainability, and migration risk.</description>
+    </item>
+    <item>
+      <title>Data migration checklist for a small business app replacement</title>
+      <link>https://moorecode.com/blog/data-migration-checklist-small-business-app.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/data-migration-checklist-small-business-app.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Plan a small-business data migration with field mapping, sample records, reconciliation, cutover ownership, and a clear recovery decision.</description>
+    </item>
+    <item>
+      <title>Fixed scope vs time-based software work: how to compare agreements</title>
+      <link>https://moorecode.com/blog/fixed-scope-vs-time-based-software-project.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/fixed-scope-vs-time-based-software-project.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare fixed-scope and time-based software arrangements through uncertainty, change handling, progress evidence, and spending boundaries.</description>
+    </item>
+    <item>
+      <title>What should a service business intake tool collect?</title>
+      <link>https://moorecode.com/blog/service-business-intake-tool-requirements.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/service-business-intake-tool-requirements.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Design a service-request intake workflow around decisions, required fields, incomplete requests, and a clear staff handoff.</description>
+    </item>
+    <item>
+      <title>How to scope approval workflow software for a small team</title>
+      <link>https://moorecode.com/blog/small-team-approval-workflow-software.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/small-team-approval-workflow-software.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Map approval states, decision owners, revisions, and exceptions before buying or building a small-team approval tool.</description>
+    </item>
+    <item>
+      <title>Customer portal vs email: when do service updates need a portal?</title>
+      <link>https://moorecode.com/blog/customer-portal-vs-email-service-updates.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/customer-portal-vs-email-service-updates.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate a customer portal against a disciplined email workflow using repeat visits, shared records, support effort, and status ownership.</description>
+    </item>
+    <item>
+      <title>What metrics belong in an internal dashboard before you build it?</title>
+      <link>https://moorecode.com/blog/internal-dashboard-metrics-before-build.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/internal-dashboard-metrics-before-build.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose dashboard metrics from decisions, data definitions, update timing, and the person who acts when a number changes.</description>
+    </item>
+    <item>
+      <title>How to brief a developer on a custom business calculator</title>
+      <link>https://moorecode.com/blog/custom-business-calculator-requirements.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/custom-business-calculator-requirements.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Specify a browser calculator with units, formulas, assumptions, invalid-input behavior, rounding, and reviewable example outputs.</description>
+    </item>
+    <item>
+      <title>What is the best first software project for a small service team?</title>
+      <link>https://moorecode.com/blog/best-first-software-project-small-service-team.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/best-first-software-project-small-service-team.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose a first internal software project by repeated friction, ownership, measurable outcomes, and a manageable path from request to completion.</description>
+    </item>
+    <item>
+      <title>How should a small landlord evaluate property management software?</title>
+      <link>https://moorecode.com/blog/software-for-small-landlord-workflow-selection.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-for-small-landlord-workflow-selection.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate property software for a handful of units with a realistic workflow trial, migration questions, and explicit feature verification.</description>
+    </item>
+    <item>
+      <title>How to organize an invoice workflow before choosing an app</title>
+      <link>https://moorecode.com/blog/service-business-invoice-workflow-before-app.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/service-business-invoice-workflow-before-app.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Map service completion, invoice preparation, delivery, corrections, and record ownership before evaluating invoicing software.</description>
+    </item>
+    <item>
+      <title>How to pilot new business software without disrupting daily work</title>
+      <link>https://moorecode.com/blog/software-pilot-without-disrupting-operations.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-pilot-without-disrupting-operations.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Plan a limited software pilot with participants, source-of-truth rules, feedback, stopping criteria, and a clear expansion decision.</description>
+    </item>
+    <item>
+      <title>A software demo script for small business buyers</title>
+      <link>https://moorecode.com/blog/software-vendor-demo-script-small-business.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-vendor-demo-script-small-business.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Ask vendors to demonstrate your real workflow, including corrections, exceptions, exports, and handover instead of watching only a sales tour.</description>
+    </item>
+    <item>
+      <title>How to build a manageable daily routine when your task list is too long</title>
+      <link>https://moorecode.com/blog/drifta-daily-routine-too-many-tasks.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/drifta-daily-routine-too-many-tasks.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use a smaller daily task selection and recurring routine review, with Drifta&#39;s documented task-planning purpose as a practical starting point.</description>
+    </item>
+    <item>
+      <title>Task list vs calendar: where should daily work go?</title>
+      <link>https://moorecode.com/blog/task-list-vs-calendar-daily-planning.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/task-list-vs-calendar-daily-planning.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Separate time commitments from flexible actions and use a task-planning app such as Drifta without assuming calendar integration.</description>
+    </item>
+    <item>
+      <title>A weekly task reset checklist for recurring routines</title>
+      <link>https://moorecode.com/blog/weekly-task-reset-recurring-routines.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/weekly-task-reset-recurring-routines.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review stale tasks, oversized actions, and outdated recurrence rules so a daily planner remains useful instead of becoming a backlog mirror.</description>
+    </item>
+    <item>
+      <title>How to plan a parent-curated video library for children</title>
+      <link>https://moorecode.com/blog/parent-curated-video-library-checklist.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/parent-curated-video-library-checklist.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Create a manageable video approval process with clear selection criteria, review habits, and PARE&#39;s documented parent-controlled curation purpose.</description>
+    </item>
+    <item>
+      <title>How can caregivers keep video approvals consistent?</title>
+      <link>https://moorecode.com/blog/caregivers-consistent-video-approval-workflow.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/caregivers-consistent-video-approval-workflow.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Create shared household video-selection rules and a simple handoff without assuming unlisted multi-user features in a curation app.</description>
+    </item>
+    <item>
+      <title>A voice dictation editing workflow for short drafts on iPhone</title>
+      <link>https://moorecode.com/blog/voice-dictation-editing-workflow-short-drafts.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/voice-dictation-editing-workflow-short-drafts.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Turn short dictated phrases into reviewed drafts with a deliberate capture, correction, and insertion workflow using Nibchime&#39;s documented behavior.</description>
+    </item>
+    <item>
+      <title>On-device dictation vs the receiving app: where does your text go?</title>
+      <link>https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Understand the boundary between Nibchime&#39;s local recognition, transcript history, clipboard copying, and the app that receives inserted text.</description>
+    </item>
+    <item>
+      <title>Mobile AI client vs hosted assistant: what does MyButter provide?</title>
+      <link>https://moorecode.com/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Distinguish a native conversation client from a hosted assistant service using MyButter&#39;s documented server requirement and development-preview status.</description>
+    </item>
+    <item>
+      <title>How to evaluate a tilt-controlled iPhone game before committing time</title>
+      <link>https://moorecode.com/blog/tilt-controlled-game-evaluation-iphone.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/tilt-controlled-game-evaluation-iphone.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use TILT&#39;s documented motion-based play as a starting point for evaluating control comfort, learning clarity, and short-session fit.</description>
+    </item>
+    <item>
+      <title>How to evaluate an arithmetic game for short practice rounds</title>
+      <link>https://moorecode.com/blog/evaluate-arithmetic-game-short-practice-rounds.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/evaluate-arithmetic-game-short-practice-rounds.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Assess arithmetic game fit through question clarity, time pressure, feedback, and the documented limits of the MathSteps development preview.</description>
+    </item>
+    <item>
+      <title>A delivery driver&#39;s end-of-shift trip record review checklist</title>
+      <link>https://moorecode.com/blog/delivery-driver-trip-record-review-workflow.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/delivery-driver-trip-record-review-workflow.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review delivery trip records for completeness, missing context, and usable exports without treating app records as automatic tax conclusions.</description>
+    </item>
+    <item>
+      <title>App export checklist: what to verify before switching tools</title>
+      <link>https://moorecode.com/blog/app-export-checklist-before-switching-tools.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-export-checklist-before-switching-tools.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate whether an app&#39;s exports preserve dates, units, identifiers, relationships, and meaning before making a new tool your source of truth.</description>
+    </item>
+    <item>
+      <title>Focused app vs all-in-one suite: which reduces work for a solo operator?</title>
+      <link>https://moorecode.com/blog/focused-app-vs-all-in-one-business-suite.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/focused-app-vs-all-in-one-business-suite.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare focused software and broad suites by complete tasks, duplicate entry, operating effort, and verified connections between tools.</description>
+    </item>
+    <item>
+      <title>An app evaluation checklist for your everyday access needs</title>
+      <link>https://moorecode.com/blog/app-evaluation-checklist-personal-access-needs.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-evaluation-checklist-personal-access-needs.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Test an app&#39;s readability, controls, recovery, and device fit through a realistic task without assuming accessibility features from marketing labels.</description>
+    </item>
+    <item>
+      <title>Development preview vs production app: how to set evaluation expectations</title>
+      <link>https://moorecode.com/blog/development-preview-vs-production-app-evaluation.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/development-preview-vs-production-app-evaluation.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate a preview as a bounded learning experience, distinguish demonstrated features from release promises, and avoid relying on an unfinished workflow.</description>
+    </item>
+    <item>
+      <title>Batch 3D printing costs: separate per-job labor from per-part inputs</title>
+      <link>https://moorecode.com/blog/batch-3d-printing-labor-per-job-vs-per-part.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/batch-3d-printing-labor-per-job-vs-per-part.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Avoid multiplying setup labor twice when estimating a batch of 3D prints with MooreCode&#39;s cost calculator.</description>
+    </item>
+    <item>
+      <title>How to compare a 3D print estimate with actual job costs</title>
+      <link>https://moorecode.com/blog/3d-print-estimate-vs-actual-job-review.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-print-estimate-vs-actual-job-review.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review material, machine time, labor, reprints, and scope changes after a print job so future estimates improve without hiding differences.</description>
+    </item>
+    <item>
+      <title>How printer utilization changes a machine-hour cost allowance</title>
+      <link>https://moorecode.com/blog/3d-printer-utilization-machine-hour-allowance.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printer-utilization-machine-hour-allowance.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Build an inspectable machine-hour allowance from your own cost period and expected productive hours instead of copying a universal printing rate.</description>
+    </item>
+    <item>
+      <title>How to evaluate a minimum charge for a tiny 3D print order</title>
+      <link>https://moorecode.com/blog/minimum-charge-small-3d-print-order.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/minimum-charge-small-3d-print-order.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Assess small-order preparation, communication, inspection, and packaging costs before deciding whether a minimum job charge is justified.</description>
+    </item>
+    <item>
+      <title>How to budget for several 3D-printed prototype revisions</title>
+      <link>https://moorecode.com/blog/budget-3d-print-prototype-revisions.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/budget-3d-print-prototype-revisions.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Estimate prototype iterations as separate learning steps, distinguish repeated setup from reusable work, and define a stopping decision before printing.</description>
+    </item>
+    <item>
+      <title>How to plan a 3D printing queue before promising a delivery date</title>
+      <link>https://moorecode.com/blog/3d-printing-queue-promised-delivery-date.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printing-queue-promised-delivery-date.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Translate sliced print time into a realistic delivery plan that includes preparation, machine availability, inspection, finishing, and contingency decisions.</description>
+    </item>
+    <item>
+      <title>What to save for a repeat 3D print order</title>
+      <link>https://moorecode.com/blog/repeat-3d-print-order-production-record.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/repeat-3d-print-order-production-record.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Create a repeat-order production record that preserves approved geometry, material, profile, inspection criteria, and the actual cost assumptions.</description>
+    </item>
+    <item>
+      <title>Custom 3D-printed organizer checklist: measure before printing the full set</title>
+      <link>https://moorecode.com/blog/custom-3d-printed-organizer-measurement-checklist.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/custom-3d-printed-organizer-measurement-checklist.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Plan a custom drawer organizer with usable dimensions, object clearances, retrieval tests, and one sample compartment before a full batch.</description>
+    </item>
+    <item>
+      <title>How to proof a batch of personalized 3D-printed labels</title>
+      <link>https://moorecode.com/blog/personalized-3d-printed-label-batch-proof.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/personalized-3d-printed-label-batch-proof.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Prevent spelling, orientation, and readability mistakes in personalized print batches with an approval list and representative physical proof.</description>
+    </item>
+    <item>
+      <title>How to include support removal and finishing labor in a 3D print quote</title>
+      <link>https://moorecode.com/blog/support-removal-finishing-labor-3d-print-quote.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/support-removal-finishing-labor-3d-print-quote.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Estimate the finished-part workflow separately from machine time, using an approved surface standard and a representative finishing sample.</description>
+    </item>
+    <item>
       <title>Can a 3D Printer Print Another 3D Printer? A Checklist</title>
       <link>https://moorecode.com/blog/can-a-3d-printer-print-another-3d-printer-checklist.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/can-a-3d-printer-print-another-3d-printer-checklist.html</guid>
