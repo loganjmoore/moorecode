@@ -1,0 +1,266 @@
+@ prevent-double-submit | How do you prevent duplicate form submissions? | Software engineering
+
+Prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved. Disabling the submit button improves feedback, but it cannot protect against a repeated network request, a refreshed page, or two open tabs. Design the interface and the storage rule together so a retry returns the original result instead of creating another record. Duplicate submission protection is a rule that lets repeated attempts represent one intended operation.
+
+## Separate a click from an operation
+
+A click is an interface event. An operation is the user's intended change, such as creating a service request. Several clicks can represent one operation, and one click can trigger several network attempts. Decide when a fresh operation begins before deciding how to recognize a duplicate.
+
+For a new request, create an operation identifier when the user begins submission. Preserve it while the outcome is uncertain. Once the saved result is confirmed, a deliberate new request should receive a new identifier. Do not identify duplicates solely by matching names or descriptions: two legitimate jobs can have identical text.
+
+## Put the rule at the save boundary
+
+Store the operation identifier with its result under a uniqueness rule. The check and the creation must act as one protected operation. A separate check followed by a separate insert can allow two simultaneous requests to pass the check before either insert finishes.
+
+Associate the identifier with the appropriate account and operation type. Reusing an identifier with different submitted data should produce an explicit conflict rather than silently returning an unrelated result. Keep enough information to return the saved record's identifier and outcome to a retrying client.
+
+## Give an uncertain request an honest state
+
+Show submitting feedback immediately, then distinguish confirmed success from a connection failure. A timeout does not prove that saving failed. The server may have saved the request while the response was lost. Offer a retry that preserves the operation identity or a way to check its status.
+
+Avoid clearing the form before confirmation. Preserve entered information and make the next action obvious. A message such as "We could not confirm whether this request was saved" is more accurate than "Nothing was saved" when the client does not know.
+
+## Test a fictional booking request
+
+Suppose a customer submits a workshop appointment and loses connectivity after the server saves it. The first attempt uses operation A. The retry also uses A, so it receives the existing appointment rather than creating a second appointment. A later intentional booking uses operation B, even if its description is identical.
+
+Run the following checks against a test environment with fictional records:
+
+- Double-click submit and verify there is one saved appointment.
+- Send two simultaneous requests with the same operation identifier.
+- Lose the response after saving, then retry the same operation.
+- Reuse an identifier with changed data and confirm the conflict is clear.
+- Start a deliberate second booking and confirm it remains possible.
+- Reload the result page and check the saved appointment identifier.
+
+Check related effects too. One saved appointment with two confirmation messages is still a duplicate-action problem. Give downstream work its own reliable association with the original operation so retrying a notification does not recreate the booking.
+
+## Frequently asked questions
+
+### Is disabling the button enough?
+
+No. It reduces accidental repeated clicks in one interface, but other tabs, client retries, and delayed requests can bypass that interface state. Enforce the rule where the operation is persisted.
+
+### Should identical form data always be rejected?
+
+No. Identical data can describe separate valid requests. Distinguish the identity of an intended operation from the content of the record it creates.
+
+### How long should operation identifiers be retained?
+
+Choose a retention period that covers the supported retry window and operational requirements. Document what happens after it expires. Do not promise duplicate protection beyond the period the system actually remembers.
+
+@ retry-background-jobs | How should a small app retry failed background jobs? | Software engineering
+
+Retry background jobs only when the failure could reasonably be temporary, and make repeating the job safe. Set a maximum number of attempts, space them apart, preserve the original job identity, and provide a visible path for jobs that still fail. An unlimited retry loop can turn one unavailable dependency into a growing operational problem. A retry policy is a set of rules for repeating interrupted or unsuccessful work.
+
+## Classify the failure before retrying
+
+Separate temporary failures from permanent input problems. A short connection interruption may succeed later. A missing required field will usually keep failing until someone corrects the data. Record a useful failure category rather than treating every exception as a reason to run again immediately.
+
+Avoid writing sensitive request contents into error messages. A job identifier, operation type, attempt count, and sanitized error category are often enough to begin investigation. Detailed records should follow the application's access and retention rules.
+
+## Define the unit of work
+
+A job should have a clear result that can be checked after interruption. If it creates a report, record whether the report has already been generated and where it is stored. If it sends a message, distinguish preparing the message from handing it to the delivery service.
+
+Do not assume that an exception means no external action occurred. The remote service might accept a request before the connection closes. Use the service's established duplicate-prevention mechanism when available, or reconcile the outcome before repeating an action that could inconvenience users.
+
+## Write a bounded retry policy
+
+- Retry only the error categories your team has classified as temporary.
+- Increase the wait between repeated failures instead of hammering a dependency.
+- Add variation to waits when many jobs might restart together.
+- Set an attempt limit and a maximum age for useful work.
+- Preserve the original payload version and operation identity.
+- Move exhausted jobs into an inspectable failed state.
+- Make manual replay deliberate and record who initiated it.
+
+A job can become obsolete while waiting. A reminder for an appointment that has already passed should not blindly send because its fifth attempt finally runs. Recheck relevant business state immediately before performing the final effect.
+
+## Walk through a delayed export
+
+Imagine a fictional app that generates a weekly inventory file. Its storage destination is temporarily unavailable. The job records a failed upload attempt but retains the generated file and its reporting period. A later attempt uploads that same result rather than recalculating against a newer inventory snapshot without explanation.
+
+If the report is no longer needed, an operator can cancel it. If generation itself failed, the retry policy should make clear whether a new snapshot is acceptable. This distinction prevents a file labeled "Monday inventory" from quietly containing Wednesday's stock levels.
+
+## Inspect recovery rather than just execution
+
+Test a temporary dependency failure, an invalid payload, a worker restart, and a failure immediately after the external action. For each case, inspect the stored result and the user-visible effect. A green worker log is insufficient if the customer receives duplicate messages or cannot find the promised export.
+
+Keep the failed-job view small and actionable. Show the job type, age, error category, last attempt, and available recovery action. A queue full of opaque exception strings makes maintenance harder for a solo developer returning after several days away.
+
+## Frequently asked questions
+
+### Should every failure retry three times?
+
+No universal count fits all work. Choose limits based on the action's usefulness window, the dependency's behavior, and the consequences of repetition. Invalid input needs correction, not repeated execution.
+
+### Can users press retry themselves?
+
+Yes, if the action preserves the original operation identity and checks whether the result already exists. Explain whether retry means checking status, resuming work, or starting a new operation.
+
+### What should happen when retries are exhausted?
+
+Keep a visible failed state with enough context to diagnose and recover. Notify an appropriate operator when the failure affects a promised result, rather than silently discarding the work.
+
+@ database-change-compatible-release | How can you change a database without breaking an older app? | Software engineering
+
+Change a database in stages when old and new application versions may run at the same time. Add compatible structures first, move reads and writes deliberately, verify the transition, and remove obsolete structures only after older consumers no longer need them. A deployment that succeeds technically can still break users whose installed app expects yesterday's data shape. A compatible migration is a staged data change that keeps supported consumers working during the transition.
+
+## Inventory the readers and writers
+
+List every consumer of the affected data: the website, installed apps, scheduled tasks, exports, support tools, and scripts. For each, identify what it reads and what it writes. Do not assume the main web deployment is the only client because it is the easiest one to update.
+
+Write down the period during which versions may overlap. A background worker can keep running old code after a website release. An installed client may remain old much longer. Your migration plan must account for actual supported clients, not just the newest source tree.
+
+## Expand before you remove
+
+Suppose you want to split one address field into separate address components. Add the new fields while preserving the old field. Decide how new records populate both representations during the transition and how old records will be converted. Do not discard ambiguous source text simply because a parser cannot confidently divide it.
+
+Backfill existing records in bounded groups with progress tracking. Make the conversion restartable and avoid assuming that a partially completed run can safely begin from scratch. Measure the affected records before and after each stage so missing data does not hide behind a successful command exit.
+
+## Plan the cutover explicitly
+
+- Define which representation is authoritative during each stage.
+- Test old-client writes against the expanded schema.
+- Check new-client reads of records that have not been converted.
+- Record conversion failures for review instead of inventing values.
+- Switch reads only after the required data is ready.
+- Stop obsolete writes before removing their destination.
+- Keep a rollback plan that matches the current schema state.
+
+Avoid permanent dual writing without a clear ownership rule. If two fields can disagree, the team needs to know which value wins and how disagreement is detected. Otherwise the migration creates a lasting data consistency problem.
+
+## Work through a fictional address change
+
+A small delivery app stores "12 Oak Street, Unit 4" in one field. The new dispatch view wants a separate unit field. During the transition, the original text remains available, while reviewed records also receive structured components. Records that cannot be separated reliably stay flagged for review.
+
+An older client then edits the original address. The system must either update the structured representation through an agreed conversion path or mark it stale. Quietly retaining the previous unit field would present a misleading combination of old and new information to dispatch staff.
+
+## Rehearse with representative data
+
+Use a restored test copy or fictional fixtures that cover blank values, unusual punctuation, large records, and partially converted rows. Test the migration, the new application, and the supported older application against the same staged database. Include interruption and restart, not just a clean run from an empty database.
+
+Record the evidence needed to move between stages. Removing the old column should be a separate decision backed by consumer checks and a recovery plan. It should not happen automatically merely because the new interface looks correct.
+
+## Frequently asked questions
+
+### Can every schema change be reversed?
+
+No. Removing or transforming information can make exact reversal impossible without a suitable backup or preserved source values. Review data reversibility separately from reverting application code.
+
+### Is a maintenance window simpler?
+
+It can simplify coordination when all consumers can stop and the interruption is acceptable. It does not remove the need to test conversion correctness or preserve a recovery path.
+
+### Should old fields stay forever?
+
+Not necessarily. Retire them after supported consumers have moved and verification is complete. Indefinite compatibility can increase confusion, so name an owner and an explicit removal condition.
+
+@ verify-backup-by-restoring | How do you know whether an app backup can actually restore? | Software engineering
+
+Verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data. A successful backup job proves that a process ran, not that the application can recover. Check the recovery time, the newest recoverable data, attached files, configuration requirements, and the consistency of related records. A restore rehearsal is a controlled recovery exercise using an actual backup.
+
+## Define what recovery means
+
+Start with two practical questions: how much recent work could be lost, and how long could the service be unavailable? These targets determine whether the backup schedule and restore procedure are adequate. Give them explicit values for your own project rather than borrowing arbitrary targets from another app.
+
+List the components needed for a useful recovery. A database dump may omit uploaded images, generated documents, environment configuration, or account ownership information. Keep credentials in their established secure storage and document how an authorized operator obtains them without copying them into a general recovery guide.
+
+## Restore somewhere that cannot act on customers
+
+Use an isolated destination with outbound messages, payments, and scheduled production work disabled. Confirm its identity before running destructive restore commands. A recovery rehearsal should not accidentally send old reminders or overwrite a working database.
+
+Choose a specific backup and record its timestamp, source, and restore start time. Follow the written procedure as if you were returning to the project after a long absence. Note missing instructions instead of relying on undocumented knowledge to make the test appear successful.
+
+## Check relationships and real tasks
+
+- Compare counts for important record types with expected backup-time counts.
+- Open records with attachments and confirm the files can be retrieved.
+- Check parent-child relationships such as projects and their tasks.
+- Verify that settings required for the application to start are documented.
+- Sign in through a safe test account and complete a representative read workflow.
+- Make a reversible test edit and verify that the application can save changes.
+- Measure elapsed recovery time and record any manual repairs.
+
+Counts alone are not enough. A restored collection can have the expected number of records while its attachment references point to missing files. Select examples that exercise different relationships and older records, not only the newest simple item.
+
+## A fictional recovery rehearsal
+
+Imagine a project tracker whose database restores in twelve minutes. The team initially marks the backup successful. Opening a project then reveals that its uploaded drawings are unavailable because those files lived in a separate storage location that was never included in the procedure.
+
+The useful result of the rehearsal is identifying that gap before an outage. Add the file recovery step, restore again, and open the same drawings. Record the full time until the representative project is usable. The twelve-minute database restore is only one component of that recovery time.
+
+## Keep the procedure usable
+
+Store the recovery checklist where an authorized operator can reach it during a service outage. Avoid making the failed application itself the only place that holds its recovery instructions. Rehearse after meaningful changes to storage, deployment, or the data model, and track unresolved findings with owners.
+
+Keep rehearsal evidence concise: backup identity, restore destination, start and finish times, tested tasks, failures, and cleanup confirmation. Delete temporary restored data according to the project's handling rules once the test is complete.
+
+## Frequently asked questions
+
+### Is opening the backup file a sufficient test?
+
+No. It may establish that the file exists and can be read, but it does not prove that the application can use its contents or retrieve associated files.
+
+### Should production credentials be copied into the test?
+
+Only use the minimum authorized configuration needed for a safe rehearsal. Prefer isolated services and disabled external effects. Do not casually duplicate production secrets into test environments.
+
+### How often should restores be rehearsed?
+
+Choose a schedule based on recovery requirements and change frequency. Repeat the rehearsal after changes that could invalidate the instructions, even if the next calendar-based test is not yet due.
+
+@ offline-edit-conflict-policy | What should an app do when two offline edits conflict? | Indie app building
+
+When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them. Do not silently overwrite meaningful user work merely because one device reconnects later. Decide which fields can merge automatically, which changes require a choice, and how users can recover the version that did not become current. A synchronization conflict is a disagreement between changes based on different or outdated versions of the same data.
+
+## Describe the conflict precisely
+
+Two devices editing different records usually do not conflict. Two devices changing the same field from the same starting version do. Track the version a client originally edited so the server can distinguish an ordinary update from a change based on stale information.
+
+Some data can merge naturally. Adding separate checklist items is different from replacing a single note body. Treat the actual operation as part of the design. A whole-record overwrite can destroy an unrelated field change even when the users never edited the same field.
+
+## Choose rules by the meaning of the data
+
+For low-stakes preferences, a documented latest-change rule may be acceptable. For substantial notes or business records, show both versions or preserve a conflict copy. For quantities and ordered actions, consider whether the system should record operations rather than simply replacing a final value.
+
+Do not use device clock time as unquestioned proof of user intent. Devices can disagree about time, and the last arrival is not necessarily the most recent deliberate edit. Explain any automatic rule in terms the user can understand, including what information it preserves.
+
+## Build the recovery path before the polish
+
+- Save the local edit before attempting synchronization.
+- Retain the starting version or revision identifier.
+- Detect whether the remote version changed meanwhile.
+- Merge only the changes whose meaning is unambiguous.
+- Present a choice when important content would otherwise be discarded.
+- Keep a recoverable copy according to the app's retention policy.
+- Confirm the selected result on both devices after synchronization.
+
+A conflict message should identify the affected record and the available action. Avoid asking users to understand database terminology. "This note changed on another device" is more useful than a generic sync failure when the app already knows the cause.
+
+## Walk through a shared packing list
+
+In a fictional trip app, one device adds "charger" while offline and another adds "rain jacket." If each addition has its own identity, the combined list can contain both. Replacing the entire list with whichever copy reconnects last would unnecessarily lose one addition.
+
+Now imagine both devices edit the trip's single meeting location. Combining the strings would not produce a sensible answer. Preserve both proposed locations and ask the user to choose. The appropriate policy depends on the field's meaning, even within one small app.
+
+## Test reconnection in several orders
+
+Repeat the scenario with device A reconnecting first, then device B reconnecting first. Close the app before the sync response, reconnect with a weak connection, and reopen the conflict screen. Verify that retries do not create duplicate conflict copies or apply the same addition twice.
+
+Document the expected final state for each scenario before testing. A sync indicator disappearing is not enough evidence. Inspect the content on both devices and verify that the discarded or deferred version remains available exactly as promised.
+
+## Frequently asked questions
+
+### Is last-write-wins always wrong?
+
+No. It can be reasonable for data where overwriting has little cost and the rule is clear. It is a poor default when it silently discards substantial user-created content.
+
+### Must every conflict interrupt the user?
+
+No. Independent additions or clearly separate field edits may merge safely. Ask for a choice only when the application cannot infer a reliable result from the operation's meaning.
+
+### Can a conflict be tested with one device?
+
+You can simulate two client states in automated tests, but also rehearse the supported device workflow. Persistence, reconnection, and app lifecycle behavior can reveal problems beyond the merge function.

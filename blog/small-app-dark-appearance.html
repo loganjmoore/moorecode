@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you plan a small app&#39;s dark appearance? | MooreCode</title>
+<meta name="description" content="A dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface." />
+<link rel="canonical" href="https://moorecode.com/blog/small-app-dark-appearance.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you plan a small app&#39;s dark appearance?" />
+<meta property="og:description" content="A dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/small-app-dark-appearance.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/small-app-dark-appearance.html#post",
+      "headline": "How do you plan a small app's dark appearance?",
+      "description": "A dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface.",
+      "url": "https://moorecode.com/blog/small-app-dark-appearance.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/small-app-dark-appearance.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/small-app-dark-appearance.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should dark appearance use pure black everywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Choose surfaces according to readability and hierarchy. Several carefully related dark values can distinguish layers more clearly than one uniform background."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the app follow the device's appearance choice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can when supported by the implementation. If an app-level override exists, label the choices clearly and explain which option follows the device so users understand future changes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is checking the home screen enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Forms, dialogs, selected rows, errors, and images often contain independent styling. A complete task pass reveals failures that a polished landing screenshot cannot establish."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you plan a small app&#39;s dark appearance?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface. Plan it around readable hierarchy and recognizable states rather than simply inverting colors. Verify the app&#39;s real tasks in both appearances, including errors, disabled controls, illustrations, and user-provided content.</p>
+
+<h2>Define roles before choosing colors</h2>
+
+<p>Name the visual roles the app needs: main background, raised surface, primary text, secondary text, borders, accent, warning, and selection. Assign values to those roles for each appearance. This is easier to maintain than scattering literal colors through individual screens.</p>
+
+<p>Keep meaning consistent. A selected row should remain distinguishable, and a warning should not resemble a decorative accent. Dark appearance may require different relationships between surfaces, not merely darker versions of the same values.</p>
+
+<h2>Check hierarchy without relying on shadows</h2>
+
+<p>Subtle shadows that separate cards on a light background may become difficult to perceive on a dark one. Use appropriate surface differences, borders, spacing, or other deliberate cues where separation matters. Avoid adding bright outlines everywhere as a blanket repair.</p>
+
+<p>Review disabled states carefully. Making text faint can communicate inactivity, but it can also make explanations unreadable. A disabled control may still need a legible label and a nearby reason describing how it becomes available.</p>
+
+<h2>Inventory content that does not recolor itself</h2>
+
+<p>Icons, logos, charts, screenshots, and user images may need separate treatment. A dark icon exported with a transparent background can disappear. A white rectangular image may be appropriate content, but it should not be mistaken for an unstyled panel.</p>
+
+<ul>
+  <li>Inspect text on every surface role.</li>
+  <li>Check selected, pressed, disabled, and error states.</li>
+  <li>Review icons and illustrations against both backgrounds.</li>
+  <li>Make chart categories distinguishable beyond color alone.</li>
+  <li>Test transitions while a screen or dialog remains open.</li>
+</ul>
+
+<p>Do not recolor user content indiscriminately. A photograph or drawing usually needs faithful presentation. Adapt its surrounding frame and controls while preserving the content&#39;s meaning and appearance unless the product explicitly provides an editing effect.</p>
+
+<h2>Review a fictional recipe notebook</h2>
+
+<p>A recipe notebook uses a pale card for ingredients in its light appearance. In the dark appearance, the card becomes a subtly raised surface, while headings and amounts remain clearly distinguishable. Checked ingredients use both a state indicator and text treatment, so completion is not communicated by color alone.</p>
+
+<p>The app&#39;s empty-state illustration originally contains dark outlines that vanish on the new background. The developer supplies an appropriate variant or adjusts the illustration&#39;s container. They also inspect a bright recipe photo to ensure the surrounding controls remain readable without altering the photo.</p>
+
+<p>Finally, they open an error dialog over the recipe. The dialog, its buttons, and the dimmed background must form a coherent hierarchy. Testing only the main screen would miss this layered state.</p>
+
+<h2>Verify tasks in realistic conditions</h2>
+
+<p>Walk through creation, editing, selection, errors, and settings in both appearances. Include larger text and a range of display brightness settings without claiming that one environment represents every user. Look for glare, indistinct boundaries, and status colors that become confusing.</p>
+
+<p>Record exceptions where content requires special handling. Keep those exceptions narrow and intentional so later screens can use the shared roles. The result should feel like the same product in a different appearance, with the same actions and information hierarchy still easy to understand.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should dark appearance use pure black everywhere?</h3>
+
+<p>Not necessarily. Choose surfaces according to readability and hierarchy. Several carefully related dark values can distinguish layers more clearly than one uniform background.</p>
+
+<h3>Can the app follow the device&#39;s appearance choice?</h3>
+
+<p>It can when supported by the implementation. If an app-level override exists, label the choices clearly and explain which option follows the device so users understand future changes.</p>
+
+<h3>Is checking the home screen enough?</h3>
+
+<p>No. Forms, dialogs, selected rows, errors, and images often contain independent styling. A complete task pass reveals failures that a polished landing screenshot cannot establish.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

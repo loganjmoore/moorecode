@@ -1,0 +1,57 @@
+{
+  "method": "Maximum shared five-word sequence fraction relative to the shorter article. Supplementary lexical check, not a substitute for editorial intent review.",
+  "comparisons": 12850,
+  "highestPairs": [
+    {
+      "sharedFraction": 0.006134969325153374,
+      "first": "blog/prevent-filename-case-deployment-errors.html",
+      "second": "blog/preview-batch-file-renames.html"
+    },
+    {
+      "sharedFraction": 0.00558659217877095,
+      "first": "blog/database-change-compatible-release.html",
+      "second": "blog/voice-dictation-editing-workflow-short-drafts.html"
+    },
+    {
+      "sharedFraction": 0.005128205128205128,
+      "first": "blog/diagnose-stale-css-static-website.html",
+      "second": "blog/what-is-fdm-3d-printing.html"
+    },
+    {
+      "sharedFraction": 0.0049504950495049506,
+      "first": "blog/curved-cad-mesh-export-quality.html",
+      "second": "guides/3d-printing-for-dentists.html"
+    },
+    {
+      "sharedFraction": 0.004777070063694267,
+      "first": "blog/alignment-pins-printed-halves.html",
+      "second": "blog/interlocking-printed-tile-registration.html"
+    },
+    {
+      "sharedFraction": 0.004451038575667656,
+      "first": "blog/printable-internal-passages.html",
+      "second": "blog/removable-cable-pass-through.html"
+    },
+    {
+      "sharedFraction": 0.0038535645472061657,
+      "first": "blog/mirrored-printed-parts-handedness.html",
+      "second": "blog/repeat-3d-print-order-production-record.html"
+    },
+    {
+      "sharedFraction": 0.0038240917782026767,
+      "first": "blog/diagnose-stale-css-static-website.html",
+      "second": "blog/weekly-task-reset-recurring-routines.html"
+    },
+    {
+      "sharedFraction": 0.0037735849056603774,
+      "first": "blog/privacy-conscious-app-diagnostic-report.html",
+      "second": "blog/small-team-approval-workflow-software.html"
+    },
+    {
+      "sharedFraction": 0.003745318352059925,
+      "first": "blog/printed-mount-irregular-surface.html",
+      "second": "blog/software-project-handover-checklist-owner.html"
+    }
+  ],
+  "editorialReview": "New titles, openings, and section outlines reviewed against existing blog, guide, help, and resource inventory. No duplicate search intents identified."
+}

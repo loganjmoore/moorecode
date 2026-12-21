@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you export curved CAD parts without visibly faceted surfaces? | MooreCode</title>
+<meta name="description" content="Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size." />
+<link rel="canonical" href="https://moorecode.com/blog/curved-cad-mesh-export-quality.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you export curved CAD parts without visibly faceted surfaces?" />
+<meta property="og:description" content="Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/curved-cad-mesh-export-quality.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/curved-cad-mesh-export-quality.html#post",
+      "headline": "How do you export curved CAD parts without visibly faceted surfaces?",
+      "description": "Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size.",
+      "url": "https://moorecode.com/blog/curved-cad-mesh-export-quality.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/curved-cad-mesh-export-quality.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/curved-cad-mesh-export-quality.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will a finer layer height fix a coarse mesh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It does not recreate curved geometry that was already replaced by large flat segments in the file. Check the exported shape first, then evaluate printing settings separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the largest mesh always the safest choice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Very dense files can be cumbersome without improving the features the printer can reproduce. Choose sufficient detail based on inspection and a representative result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should small holes receive the same attention as visible curves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when their geometry affects fit. A hidden opening can be functionally important even if nobody sees it after assembly. Evaluate both appearance and interfaces when selecting export detail."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you export curved CAD parts without visibly faceted surfaces?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size. A mesh approximation is a surface represented by many flat elements. More elements can improve a curve&#39;s approximation, but an unnecessarily huge file does not automatically produce a better print.</p>
+
+<h2>Identify the curves that matter</h2>
+
+<p>A large visible arc, a small hidden fillet, and a round mating hole have different consequences when approximated coarsely. Mark the surfaces whose appearance or fit is important. Evaluate the export in relation to those surfaces rather than selecting the largest available file settings by habit.</p>
+
+<p>Keep the editable CAD model as the source of truth. The mesh is an output for the next stage, not a replacement for the original design. Save the export settings with the revision so later files can be compared on equal terms.</p>
+
+<h2>Understand the preview you are seeing</h2>
+
+<p>A CAD application&#39;s shaded viewport may display a smooth representation even when the exported file is coarse. Open the actual exported mesh and inspect its edges or surface structure where the application allows it. Do not infer mesh quality solely from the original CAD view.</p>
+
+<p>Likewise, a rendered mesh can use shading that makes flat elements look smooth. Examine the silhouette and the geometry at critical curves. The outline often reveals faceting more clearly than a polished shaded face, especially on large circular profiles.</p>
+
+<h2>Balance detail with the downstream process</h2>
+
+<p>Increase mesh detail where the current approximation changes the intended shape visibly or affects an interface. Then verify whether further refinement changes anything meaningful in the sliced result. The printing process has its own limitations, so extra mesh detail can eventually add handling cost without a practical benefit.</p>
+
+<p>Avoid a universal export number. Appropriate settings depend on the model&#39;s size, curves, export controls, and downstream workflow. Use a comparison method: produce two deliberate levels of detail, inspect both, and keep the lighter file if it preserves the features you need equally well.</p>
+
+<h2>Compare a fictional curved desk tray</h2>
+
+<p>A maker designs a shallow tray with a broad rounded front edge. The CAD view looks smooth, but the first exported mesh shows visible straight segments along the outline. The slicer reproduces those segments, so adjusting layer height would not restore the missing curve.</p>
+
+<p>The maker exports a finer mesh and compares the outline at the actual tray size. A short section of the front edge is printed from each version. The finer export removes the objectionable shape change, while an even denser export shows no useful difference for this trial. The selected settings are saved with the CAD revision.</p>
+
+<h2>Verify the export before printing</h2>
+
+<ul>
+  <li>Confirm the file contains the intended bodies and revision.</li>
+  <li>Check the model&#39;s physical dimensions and units.</li>
+  <li>Inspect silhouettes and critical mating curves.</li>
+  <li>Compare the mesh with the original CAD geometry.</li>
+  <li>Review the sliced perimeter at curved regions.</li>
+  <li>Print a representative curved section if appearance or fit remains uncertain.</li>
+</ul>
+
+<p>If a faceted result appears, locate the stage where it first occurs. It may originate in the CAD geometry, export approximation, or another transformation. Changing an unrelated print setting can waste time while leaving the original shape unchanged. Keep the diagnosis tied to the actual file passed between stages.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Will a finer layer height fix a coarse mesh?</h3>
+
+<p>It does not recreate curved geometry that was already replaced by large flat segments in the file. Check the exported shape first, then evaluate printing settings separately.</p>
+
+<h3>Is the largest mesh always the safest choice?</h3>
+
+<p>No. Very dense files can be cumbersome without improving the features the printer can reproduce. Choose sufficient detail based on inspection and a representative result.</p>
+
+<h3>Should small holes receive the same attention as visible curves?</h3>
+
+<p>Yes, when their geometry affects fit. A hidden opening can be functionally important even if nobody sees it after assembly. Evaluate both appearance and interfaces when selecting export detail.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

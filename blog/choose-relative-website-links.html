@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Should a static website use relative or root-relative links? | MooreCode</title>
+<meta name="description" content="Use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths." />
+<link rel="canonical" href="https://moorecode.com/blog/choose-relative-website-links.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="Should a static website use relative or root-relative links?" />
+<meta property="og:description" content="Use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/choose-relative-website-links.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/choose-relative-website-links.html#post",
+      "headline": "Should a static website use relative or root-relative links?",
+      "description": "Use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths.",
+      "url": "https://moorecode.com/blog/choose-relative-website-links.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/choose-relative-website-links.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/choose-relative-website-links.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are full URLs better for every internal link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They remove ambiguity about the origin, but they can send preview visitors to production unexpectedly. They also make domain changes more involved. Use them when the destination genuinely requires a particular public origin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a link work when clicked but fail when pasted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The clicked destination and the pasted address may differ because of path resolution or redirects. Compare their complete addresses, including trailing slashes, rather than assuming they represent the same request."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a link checker prove the convention is correct?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can catch many missing destinations, but it must model the deployment path correctly. Combine automated checking with direct visits to representative nested pages in a production-like preview."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>Should a static website use relative or root-relative links?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths. Neither style is universally safer. The right choice depends on where the published files will live and whether your preview reproduces that location. Choose one intentional convention, then test links from nested pages rather than only from the homepage. A root-relative link is a path resolved from the website origin rather than the current document directory.</p>
+
+<h2>Understand what the browser resolves</h2>
+
+<p>A document-relative link starts from the current page&#39;s directory. From a page inside a guides folder, a sibling filename points into that folder. A path beginning with a slash starts from the origin&#39;s root instead. A full URL includes an origin and therefore selects a particular website rather than inheriting the current one.</p>
+
+<p>This distinction matters when a preview runs under a project subdirectory. A root-relative stylesheet can escape that subdirectory and request a file that does not exist. Conversely, a document-relative navigation link copied from the homepage into a nested article may accidentally point inside the article folder.</p>
+
+<h2>Write down the publishing shape</h2>
+
+<p>Before changing link syntax, record whether the site is published at the domain root, inside a subdirectory, or in both configurations. Include assets, downloadable files, navigation, and article links. Decide whether local previews must support the same configuration or whether a build step supplies a different base path.</p>
+
+<p>Keep canonical URLs separate from ordinary navigation decisions. Canonicals identify the preferred public URL and generally need the published origin. A local preview should not become the canonical destination merely because navigation works there. Likewise, an external reference should remain a full URL when it intentionally leaves the site.</p>
+
+<h2>Test four representative locations</h2>
+
+<ul>
+  <li>Open the homepage and follow a navigation link.</li>
+  <li>Open a deeply nested page directly, without visiting the homepage first.</li>
+  <li>Load a stylesheet, an image, and a downloadable file from that page.</li>
+  <li>Repeat under the actual deployment base path, including any subdirectory.</li>
+  <li>Follow a same-page fragment and a fragment on a different article.</li>
+</ul>
+
+<p>Inspect the final requested address when something fails. The literal link text is only part of the evidence. Browser resolution, redirects, and a base element can change where the request goes. An unexpected base element can affect many otherwise correct relative links at once.</p>
+
+<h2>Work through a fictional documentation folder</h2>
+
+<p>Imagine a small documentation site with a homepage, a guides folder, and an images folder. Its guide uses a sibling reference to another guide and a parent-directory reference to the shared images. This package can move beneath a new project directory without rewriting every internal link.</p>
+
+<p>Now imagine the same team adds a root-relative logo link. That single reference works on the public root deployment but fails when the package is previewed under a project path. The repair is not to replace every slash mechanically. The team first decides whether subdirectory portability is a requirement, then makes its shared template follow that decision.</p>
+
+<h2>Prevent mixed conventions from spreading</h2>
+
+<p>Put link rules beside the publishing instructions. Include an example for a nested article, an asset, an external page, and a canonical. A small link checker should resolve links against each source page or served URL, not simply search the repository for the raw path string.</p>
+
+<p>When moving a page, examine its outgoing links as well as links pointing to it. A move changes the starting directory for document-relative paths. Reusing a shared navigation component or generator reduces the number of places that need manual correction, but generated output still needs inspection.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Are full URLs better for every internal link?</h3>
+
+<p>They remove ambiguity about the origin, but they can send preview visitors to production unexpectedly. They also make domain changes more involved. Use them when the destination genuinely requires a particular public origin.</p>
+
+<h3>Why does a link work when clicked but fail when pasted?</h3>
+
+<p>The clicked destination and the pasted address may differ because of path resolution or redirects. Compare their complete addresses, including trailing slashes, rather than assuming they represent the same request.</p>
+
+<h3>Can a link checker prove the convention is correct?</h3>
+
+<p>It can catch many missing destinations, but it must model the deployment path correctly. Combine automated checking with direct visits to representative nested pages in a production-like preview.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

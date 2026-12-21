@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you keep first-layer expansion from blocking a printed mating edge? | MooreCode</title>
+<meta name="description" content="Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment." />
+<link rel="canonical" href="https://moorecode.com/blog/first-layer-mating-edge-clearance.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you keep first-layer expansion from blocking a printed mating edge?" />
+<meta property="og:description" content="Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/first-layer-mating-edge-clearance.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/first-layer-mating-edge-clearance.html#post",
+      "headline": "How do you keep first-layer expansion from blocking a printed mating edge?",
+      "description": "Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment.",
+      "url": "https://moorecode.com/blog/first-layer-mating-edge-clearance.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/first-layer-mating-edge-clearance.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/first-layer-mating-edge-clearance.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is sanding the bottom edge an acceptable fix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be a deliberate finishing step for a one-off part. For repeated production, record the method and verify consistency. Uncontrolled hand removal can change fit from one copy to another."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every printed edge receive a chamfer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Add relief where it serves a purpose. Some edges establish position, contact a surface, or need a specific shape. Understand those roles before changing them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a small coupon fit while the full tray does not?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The larger part may have additional distortion or alignment differences. A coupon isolates a local edge question, while the full assembly confirms that the entire geometry works together."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you keep first-layer expansion from blocking a printed mating edge?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment. First-layer expansion is an outward enlargement near the build surface. It can obstruct an otherwise correctly sized lid, tab, or locating shoulder.</p>
+
+<h2>Confirm where the interference occurs</h2>
+
+<p>Inspect the mating edge from the side and compare the lowest region with the layers above it. If the part enters after the bottom edge is lightly relieved, that is useful evidence, but do not immediately assume every fit issue has the same cause.</p>
+
+<p>Look for other sources of interference such as a seam, rough support contact, or incorrect dimensions throughout the part. A joint that is tight along its entire height may need a different correction from one blocked only at the first few layers. Record the location before changing the model or printer profile.</p>
+
+<h2>Protect the functional reference</h2>
+
+<p>Decide which surface establishes position. A small chamfer or relief at a nonlocating entry edge can prevent the bed-facing region from controlling fit. Keep enough unchanged surface above it to perform the actual locating function.</p>
+
+<p>Do not remove material indiscriminately from a face that sets alignment or height. A relief should have a clear purpose and extent. If the part sits on the same surface that also locates the assembly, consider whether a separate reference shoulder would make the design less sensitive to the first layer.</p>
+
+<h2>Keep model and process changes traceable</h2>
+
+<p>A slicer compensation and a CAD relief can both affect the same edge. Record which one is used so they do not accidentally combine into excessive clearance. When transferring the model to another printer or profile, recheck the physical result.</p>
+
+<p>Inspect the first layer and follow the printer&#39;s normal setup guidance if the process itself is visibly inconsistent. A geometry allowance should not become a way to ignore a poorly formed base. The goal is a repeatable joint with a documented printing method, not a single successful forced assembly.</p>
+
+<h2>Fix a fictional stacking tray</h2>
+
+<p>A maker prints trays that stack using a shallow locating rim. The upper tray stops at the lower tray&#39;s opening even though measurements higher on the rim appear correct. A side inspection shows the bed-facing edge is slightly wider than the rest.</p>
+
+<p>The maker prints a short corner sample with a small entry relief, leaving the upper locating surface unchanged. It seats without catching and still keeps the trays aligned. A full tray is then checked because large flat parts can introduce additional distortion that the small sample does not represent. The relief addresses the observed edge while preserving the intended reference.</p>
+
+<h2>Verify more than initial insertion</h2>
+
+<ul>
+  <li>Identify the actual bed-facing mating surfaces.</li>
+  <li>Check the printed edge profile before cleanup.</li>
+  <li>Apply only the planned relief or documented process adjustment.</li>
+  <li>Test entry, full seating, and removal separately.</li>
+  <li>Inspect whether the joint has gained unwanted movement.</li>
+  <li>Repeat with a full-size part before standardizing the change.</li>
+</ul>
+
+<p>Save the successful sample and note how it was printed. If future parts begin catching again, compare the first-layer condition and settings before enlarging the entire joint. Otherwise repeated compensations can gradually remove the locating geometry that made the assembly useful.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is sanding the bottom edge an acceptable fix?</h3>
+
+<p>It can be a deliberate finishing step for a one-off part. For repeated production, record the method and verify consistency. Uncontrolled hand removal can change fit from one copy to another.</p>
+
+<h3>Should every printed edge receive a chamfer?</h3>
+
+<p>No. Add relief where it serves a purpose. Some edges establish position, contact a surface, or need a specific shape. Understand those roles before changing them.</p>
+
+<h3>Why does a small coupon fit while the full tray does not?</h3>
+
+<p>The larger part may have additional distortion or alignment differences. A coupon isolates a local edge question, while the full assembly confirms that the entire geometry works together.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

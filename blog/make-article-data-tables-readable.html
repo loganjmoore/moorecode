@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I make an article table readable on small screens and with assistive technology? | MooreCode</title>
+<meta name="description" content="A data table is a structured relationship between rows, columns, and their headings." />
+<link rel="canonical" href="https://moorecode.com/blog/make-article-data-tables-readable.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I make an article table readable on small screens and with assistive technology?" />
+<meta property="og:description" content="A data table is a structured relationship between rows, columns, and their headings." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/make-article-data-tables-readable.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/make-article-data-tables-readable.html#post",
+      "headline": "How do I make an article table readable on small screens and with assistive technology?",
+      "description": "A data table is a structured relationship between rows, columns, and their headings.",
+      "url": "https://moorecode.com/blog/make-article-data-tables-readable.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/make-article-data-tables-readable.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/make-article-data-tables-readable.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every table turn into cards on a phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cards can make individual records readable but weaken side-by-side comparison. Choose the pattern based on the reading task and preserve labels, order, and access to all values."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a screenshot of a table acceptable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a poor substitute when readers need to search, select, resize, or interpret structured data. Prefer actual table content and use images only when the visual artifact itself is part of the explanation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can color alone indicate the best value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Add a text label or another understandable cue. Also explain the criterion for calling a value best, since different readers may prioritize different dimensions of the comparison."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I make an article table readable on small screens and with assistive technology?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A data table is a structured relationship between rows, columns, and their headings. Make it readable by preserving those relationships in the markup, limiting unnecessary columns, and testing how the table behaves at narrow widths. Do not solve overflow by shrinking every word until the content fits but becomes difficult to read.</p>
+
+<h2>Decide whether the information needs a table</h2>
+
+<p>Use a table when readers need to compare values along consistent dimensions. A list may be clearer for a few unrelated recommendations. If each row requires several paragraphs to explain, the table may be trying to summarize content that deserves separate sections.</p>
+
+<p>Write a short caption or introduction that tells readers what comparison they are seeing. Define units and abbreviations before they become obstacles. A table of measurements without a shared unit forces readers to infer meaning that should be explicit in the content.</p>
+
+<h2>Preserve header relationships</h2>
+
+<p>Use actual table markup for tabular data, with appropriate header cells and clear associations. A visually bold first row is not the same as a programmatically identified header. Simple tables with one header row and meaningful row labels are easier to maintain than complex merged arrangements.</p>
+
+<p>If a table needs several levels of headers, verify the relationships carefully and consider whether splitting it into smaller tables would make the comparison clearer. Do not simplify by discarding information the reader needs to interpret a value. The goal is less cognitive effort without losing meaning.</p>
+
+<h2>Design the narrow layout intentionally</h2>
+
+<p>A contained horizontal scrolling area can preserve a genuine table when its columns cannot fit. Make the availability of additional columns apparent and avoid causing the entire page to overflow sideways. Keep surrounding instructions and headings within the normal reading width.</p>
+
+<p>Another option is presenting each record as a labeled block on small screens, but every value still needs its label. Test the resulting reading order and document structure rather than relying only on how the blocks look. Do not duplicate two full copies of the table in a way that exposes both to readers unnecessarily.</p>
+
+<h2>Check practical readability</h2>
+
+<ul>
+  <li>Read the table at the smallest supported viewport.</li>
+  <li>Increase text size and look for clipped values or overlapping labels.</li>
+  <li>Confirm column and row headings identify every value clearly.</li>
+  <li>Navigate any scrolling container with the available input methods.</li>
+  <li>Inspect the table without color as the only distinguishing signal.</li>
+  <li>Compare the caption and units with the surrounding explanation.</li>
+</ul>
+
+<p>Alignment can help readers scan. Numeric values with shared units often benefit from consistent alignment, while prose needs enough width to avoid tall, fragmented cells. Avoid decorative stripes or icons that compete with the actual comparison.</p>
+
+<h2>Work through a fictional material inventory</h2>
+
+<p>A fictional article compares four storage bins using width, depth, height, and intended contents. On a phone-sized viewport, the five columns overflow the entire page. The author first removes an unnecessary notes column and moves its explanation into the paragraph below.</p>
+
+<p>The remaining table still needs more width than the viewport, so it gets a contained scrolling region. The author verifies that its caption explains the dimensions and that headers remain associated with values. A text-size check reveals one fixed-height row clipping a long item name, which is corrected before publication.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every table turn into cards on a phone?</h3>
+
+<p>No. Cards can make individual records readable but weaken side-by-side comparison. Choose the pattern based on the reading task and preserve labels, order, and access to all values.</p>
+
+<h3>Is a screenshot of a table acceptable?</h3>
+
+<p>It is a poor substitute when readers need to search, select, resize, or interpret structured data. Prefer actual table content and use images only when the visual artifact itself is part of the explanation.</p>
+
+<h3>Can color alone indicate the best value?</h3>
+
+<p>No. Add a text label or another understandable cue. Also explain the criterion for calling a value best, since different readers may prioritize different dimensions of the comparison.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

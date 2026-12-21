@@ -4,6 +4,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const batch = JSON.parse(read('docs/seo-articles-2026-12-20.json'));
+const nextBatch = JSON.parse(read('docs/seo-articles-2026-12-21.json'));
+const nextPaths = nextBatch.articles.map(({ slug }) => `blog/${slug}.html`);
+assert.equal(nextPaths.length, 100, 'The December 21 batch adds exactly 100 articles');
 const decode = (text) => text.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
   .replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
@@ -20,18 +23,18 @@ assert.equal(new Set(newPaths).size, 50, 'New slugs must be unique');
 const oldPaths = new Set(existingBlog.map(({ path }) => path));
 const actualNew = readdirSync(new URL('blog/', root)).filter((file) => file.endsWith('.html') && file !== 'index.html')
   .map((file) => `blog/${file}`).filter((path) => !oldPaths.has(path));
-assert.deepEqual(actualNew.sort(), [...newPaths].sort(), 'Exactly these 50 new blog articles must exist');
+assert.deepEqual(actualNew.sort(), [...newPaths, ...nextPaths].sort(), 'Both recorded batches must account for every added blog article');
 const titles = new Set(existing.map(({ title }) => normalized(title)));
 const slugs = new Set(existing.map(({ path }) => path.startsWith('help/') ? path.split('/')[1] : path.split('/').at(-1).replace(/\.html$/, '')));
 const index = read('blog/index.html');
 const blog = graph(index).find((node) => node['@type'] === 'Blog');
-assert.equal(blog.blogPost.length, 70);
+assert.equal(blog.blogPost.length, 170);
 const feed = read('feed.xml');
 const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
-assert.equal(feedItems.length, 70);
+assert.equal(feedItems.length, 170);
 const feedUrls = feedItems.map((item) => item.match(/<link>([^<]+)<\/link>/)[1]);
-assert.equal(new Set(feedUrls).size, 70);
-assert.deepEqual(feedUrls.slice(0, 50), newPaths.map((path) => `https://moorecode.com/${path}`));
+assert.equal(new Set(feedUrls).size, 170);
+assert.deepEqual(feedUrls.slice(100, 150), newPaths.map((path) => `https://moorecode.com/${path}`));
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.equal(locations.length, new Set(locations).size, 'No duplicate sitemap URLs');

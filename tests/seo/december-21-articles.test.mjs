@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const root = new URL('../../', import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const batch = JSON.parse(read('docs/seo-articles-2026-12-21.json'));
+const decode = text => text.replace(/&#(?:x([\da-f]+)|(\d+));/gi, (_, hex, dec) => String.fromCodePoint(parseInt(hex || dec, hex ? 16 : 10)))
+  .replaceAll('&quot;', '"').replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+const plain = text => decode(text.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+const normalize = text => plain(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const graph = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+const sitemap = read('sitemap.xml');
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const feed = [...read('feed.xml').matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
+const feedUrls = feed.map(item => item.match(/<link>([^<]+)<\/link>/)[1]);
+const index = read('blog/index.html');
+const posts = graph(index).find(n => n['@type'] === 'Blog').blogPost;
+const newPaths = batch.articles.map(a => `blog/${a.slug}.html`);
+const before = new Set(batch.existingInventory.filter(x => x.path.startsWith('blog/') && x.path !== 'blog/index.html').map(x => x.path));
+assert.equal(before.size, 70);
+assert.equal(batch.articles.length, 100);
+const after = readdirSync(new URL('blog/', root)).filter(x => x.endsWith('.html') && x !== 'index.html').map(x => `blog/${x}`);
+assert.equal(after.length, 170);
+assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths].sort());
+assert.equal(new Set(urls).size, urls.length);
+assert.equal(feed.length, 170);
+assert.deepEqual(feedUrls.slice(0, 100), newPaths.map(path => `https://moorecode.com/${path}`));
+assert.equal(posts.length, 170);
+
+const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
+for (const { path } of batch.existingInventory) {
+  const html = read(path);
+  titles.add(normalize(html.match(/<title>(.*?)<\/title>/s)?.[1] || ''));
+  headings.add(normalize(html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] || ''));
+  canonicals.add(html.match(/rel="canonical" href="([^"]+)"/)?.[1]);
+  const prose = html.match(/<section class="prose">([\s\S]*?)<\/section>/)?.[1] || '';
+  for (const m of prose.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
+    const p = plain(m[1]);
+    if (p.split(' ').length >= 30) paragraphs.set(p, path);
+  }
+}
+const counts = [];
+for (const [i, article] of batch.articles.entries()) {
+  const path = newPaths[i], url = `https://moorecode.com/${path}`, html = read(path);
+  const title = plain(html.match(/<title>(.*?)<\/title>/s)[1]);
+  const h1s = [...html.matchAll(/<h1[^>]*>(.*?)<\/h1>/gs)];
+  assert.equal(h1s.length, 1, path);
+  assert.equal(plain(h1s[0][1]), article.title);
+  assert.ok(!titles.has(normalize(title)), `Duplicate title: ${path}`);
+  assert.ok(!headings.has(normalize(article.title)), `Duplicate H1: ${path}`);
+  assert.ok(!canonicals.has(url), `Duplicate canonical: ${path}`);
+  titles.add(normalize(title)); headings.add(normalize(article.title)); canonicals.add(url);
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  assert.ok(html.includes(`rel="canonical" href="${url}"`));
+  assert.doesNotMatch(html, /—|lorem ipsum|\bTODO\b|\bTBD\b|noindex/);
+  const body = html.match(/<section class="prose">([\s\S]*?)<\/section>/)[1];
+  assert.equal((html.match(/<section class="prose">/g) || []).length, 1);
+  assert.match(body.trim(), /^<p class="lede">/);
+  const count = plain(body).match(/\b[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*\b/gu).length;
+  assert.ok(count >= 600 && count <= 1000, `${path}: ${count} words`);
+  counts.push(count);
+  assert.ok((body.match(/<h2>/g) || []).length >= 4, path);
+  assert.match(body, /<ul>[\s\S]*?<li>/);
+  for (const m of body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
+    const paragraph = plain(m[1]);
+    if (paragraph.split(' ').length < 30) continue;
+    assert.ok(!paragraphs.has(paragraph), `${path} repeats a substantial paragraph from ${paragraphs.get(paragraph)}`);
+    paragraphs.set(paragraph, path);
+  }
+  const nodes = graph(html), post = nodes.find(n => n['@type'] === 'BlogPosting');
+  assert.equal(post.headline, article.title);
+  assert.equal(post.description, article.description);
+  assert.equal(post.url, url); assert.equal(post.mainEntityOfPage, url);
+  assert.equal(post.datePublished, '2026-12-21'); assert.equal(post.dateModified, '2026-12-21');
+  const faq = nodes.find(n => n['@type'] === 'FAQPage').mainEntity;
+  assert.ok(faq.length >= 3);
+  const visible = [...body.matchAll(/<h3>(.*?)<\/h3>\s*<p>(.*?)<\/p>/gs)].map(m => [plain(m[1]), plain(m[2])]);
+  assert.deepEqual(visible, faq.map(q => [q.name, q.acceptedAnswer.text]));
+  assert.ok(index.includes(`href="/${path}"`));
+  assert.equal(posts.filter(p => p['@id'] === url + '#post').length, 1);
+  assert.equal(urls.filter(u => u === url).length, 1);
+  assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>2026-12-21</lastmod>`));
+  assert.ok(read('llms.txt').includes(`](${url})`));
+  assert.match(feed[i], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
+}
+
+// Crawl every public HTML page, including link fragments and local asset references.
+let links = 0;
+for (const url of urls) {
+  const pathname = new URL(url).pathname;
+  const file = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
+  const html = read(file.slice(1));
+  for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    const target = new URL(decode(m[1]), url);
+    if (target.origin !== 'https://moorecode.com') continue;
+    const local = decodeURIComponent(target.pathname).replace(/^\//, '');
+    const destination = new URL(local.endsWith('/') || !local ? local + 'index.html' : local, root);
+    assert.ok(existsSync(destination), `${url}: broken ${target.href} (${fileURLToPath(destination)})`);
+    if (target.hash && destination.pathname.endsWith('.html')) {
+      const body = readFileSync(destination, 'utf8');
+      const fragment = decodeURIComponent(target.hash.slice(1));
+      assert.ok([...body.matchAll(/\b(?:id|name)=["']([^"']+)["']/g)].some(x => decode(x[1]) === fragment), `${url}: missing fragment ${target.href}`);
+    }
+    links++;
+  }
+}
+console.log(`December 21: exactly 100 new articles; ${Math.min(...counts)}-${Math.max(...counts)} words; unique titles/H1s/canonicals; FAQs and discovery verified; ${links} internal links/assets checked.`);

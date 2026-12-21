@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you prepare interface text for localization? | MooreCode</title>
+<meta name="description" content="Localization readiness is a foundation for adapting an interface to different languages and conventions." />
+<link rel="canonical" href="https://moorecode.com/blog/prepare-app-text-localization.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you prepare interface text for localization?" />
+<meta property="og:description" content="Localization readiness is a foundation for adapting an interface to different languages and conventions." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/prepare-app-text-localization.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/prepare-app-text-localization.html#post",
+      "headline": "How do you prepare interface text for localization?",
+      "description": "Localization readiness is a foundation for adapting an interface to different languages and conventions.",
+      "url": "https://moorecode.com/blog/prepare-app-text-localization.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/prepare-app-text-localization.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/prepare-app-text-localization.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is localization only translation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It also includes how dates, numbers, units, names, and layouts fit the intended audience. Translation is one part of making the complete interaction understandable and usable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can machine translation finish the job?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can assist a draft, but ambiguous labels and consequential messages need review in context. Do not treat fluent wording as evidence that the intended action is correctly described."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should English text be shortened before translation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Remove unnecessary wording, but keep the meaning clear. Excessively compressed labels can create ambiguity. Flexible layouts and useful context are usually better than forcing every message into a tiny space."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you prepare interface text for localization?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Localization readiness is a foundation for adapting an interface to different languages and conventions. Build it by writing complete messages, giving translators context, and designing layouts that tolerate different lengths and reading patterns. Preparation starts before the first language is added and depends on how sentences, numbers, controls, and visual space are organized throughout the app.</p>
+
+<h2>Inventory text by meaning</h2>
+
+<p>Collect visible labels, error messages, empty states, notifications, onboarding instructions, and accessibility descriptions. Include text that appears only after failure. Those messages often matter most when a person is already confused.</p>
+
+<p>Give each message a stable identity based on its purpose. Two buttons that both say &quot;Open&quot; may need different translations when one opens a file and another changes a store&#39;s status. Shared English spelling does not prove shared meaning, so avoid merging messages solely to reduce the string count.</p>
+
+<h2>Write complete thoughts</h2>
+
+<p>Do not build sentences by joining fragments such as a count, a noun, and a suffix. Word order and grammatical agreement vary. Provide a complete message with named values and enough context to determine how those values behave.</p>
+
+<p>Handle counts deliberately. Zero items, one item, and several items may need different wording. The same applies to units, dates, and quantities. Keep formatting responsibilities clear so a translator is not forced to infer whether a value already includes its unit or punctuation.</p>
+
+<h2>Supply context that prevents guessing</h2>
+
+<p>A good translation note explains where the text appears, who sees it, and what action it describes. Include whether a label is a noun or a verb when ambiguity is possible. Mention important length constraints, but avoid imposing arbitrary limits merely because the initial English design was cramped.</p>
+
+<ul>
+  <li>Describe the screen and task for each ambiguous message.</li>
+  <li>Identify inserted values and provide realistic examples.</li>
+  <li>Explain any product terms that should remain consistent.</li>
+  <li>Include neighboring labels when they change the meaning.</li>
+  <li>Review error messages alongside the action that caused them.</li>
+</ul>
+
+<p>Screenshots can help, but they should complement written context. A screenshot of &quot;Done&quot; does not explain whether the button saves work, closes a sheet, or marks an item complete.</p>
+
+<h2>Try a fictional collection manager</h2>
+
+<p>An app displays &quot;3 items selected&quot; above a bulk-action bar. Instead of assembling the sentence from three independent text fragments, the developer treats it as one count-aware message. A note explains that the number represents currently selected records, not the collection&#39;s total size.</p>
+
+<p>The action labeled &quot;Move&quot; receives a separate note explaining that it relocates records into another collection. This prevents confusion with physical movement or a navigation command. The destination picker includes enough room for longer collection names and translated labels.</p>
+
+<p>The team then tests deliberately expanded text. A button that looked balanced in English wraps into two lines without clipping or covering the selection count. The exercise reveals layout assumptions before real translations arrive.</p>
+
+<h2>Review the whole interaction</h2>
+
+<p>Check forms, dialogs, navigation titles, and notification previews with long strings and large text. Ensure that critical actions remain available when labels grow. Avoid putting essential information only inside images that cannot adapt with the text.</p>
+
+<p>Plan a language review with someone who understands both the language and the task. A grammatically correct translation can still use the wrong product term. Record terminology decisions so subsequent screens remain consistent, and retest when the underlying English meaning changes.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is localization only translation?</h3>
+
+<p>No. It also includes how dates, numbers, units, names, and layouts fit the intended audience. Translation is one part of making the complete interaction understandable and usable.</p>
+
+<h3>Can machine translation finish the job?</h3>
+
+<p>It can assist a draft, but ambiguous labels and consequential messages need review in context. Do not treat fluent wording as evidence that the intended action is correctly described.</p>
+
+<h3>Should English text be shortened before translation?</h3>
+
+<p>Remove unnecessary wording, but keep the meaning clear. Excessively compressed labels can create ambiguity. Flexible layouts and useful context are usually better than forcing every message into a tiny space.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

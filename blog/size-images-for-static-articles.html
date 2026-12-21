@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should I size images for a fast, readable blog article? | MooreCode</title>
+<meta name="description" content="Size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes." />
+<link rel="canonical" href="https://moorecode.com/blog/size-images-for-static-articles.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should I size images for a fast, readable blog article?" />
+<meta property="og:description" content="Size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/size-images-for-static-articles.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/size-images-for-static-articles.html#post",
+      "headline": "How should I size images for a fast, readable blog article?",
+      "description": "Size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes.",
+      "url": "https://moorecode.com/blog/size-images-for-static-articles.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/size-images-for-static-articles.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/size-images-for-static-articles.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every article image have the same width?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Consistent alignment helps, but a small detail image and a wide comparison diagram serve different jobs. Choose a deliberate layout while keeping essential information readable in the available space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a high-resolution original always necessary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep one when available for editing and future reuse. The public page can serve smaller derivatives. Repeatedly resizing an already compressed copy tends to make later improvements harder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can image compression replace responsive sizing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Compression reduces bytes within an image, while responsive sizing avoids delivering unnecessary dimensions. Use both thoughtfully and inspect the final result for lost detail, artifacts, and layout problems."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How should I size images for a fast, readable blog article?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes. Preserve intrinsic dimensions so the browser can reserve space before loading. The smallest file is not always the best result: a diagram that becomes unreadable has failed even if it downloads quickly. An image variant is a derivative prepared for a particular range of display sizes.</p>
+
+<h2>Start with the image&#39;s job</h2>
+
+<p>Decide whether the image explains a step, shows a physical detail, or provides atmosphere. An explanatory screenshot needs legible interface text. A close-up of a printed joint needs visible edges. A decorative banner may tolerate more compression because readers do not need to inspect tiny features.</p>
+
+<p>Crop unnecessary margins before resizing. A full desktop screenshot reduced into a narrow article column often leaves the important dialog too small to read. A focused crop can preserve useful detail at a lower overall resolution. Keep an original outside the published asset set so future crops do not depend on an already degraded copy.</p>
+
+<h2>Match variants to the layout</h2>
+
+<p>Measure the article&#39;s rendered image width at narrow and wide viewports. Prepare variants that cover those realistic slots instead of publishing an enormous original everywhere. A responsive source selection should describe both the available files and the layout&#39;s expected display width accurately.</p>
+
+<p>Check the selected resource in the browser rather than assuming the largest or smallest file will be chosen. Device pixel density and viewport size affect selection. Avoid making a claim that a particular file size is universally correct; photos, interface captures, and line drawings compress differently and have different readability needs.</p>
+
+<h2>Reserve the correct shape</h2>
+
+<p>Include dimensions or an equivalent aspect-ratio reservation that matches the image. This helps keep paragraphs and links from jumping when the file arrives. If different crops are served at different breakpoints, ensure the reserved shape changes consistently with the selected crop.</p>
+
+<p>Use layout styles that keep the image within its container while preserving its intended proportions. Stretching a small image to fill a huge slot can blur meaningful detail. Constraining width without controlling overflow can cause a narrow page to scroll sideways, particularly with screenshots or diagrams.</p>
+
+<h2>Review a practical image checklist</h2>
+
+<ul>
+  <li>Remove unrelated browser chrome or empty margins when they distract from the lesson.</li>
+  <li>Confirm text and labels remain readable at the actual displayed size.</li>
+  <li>Inspect the image at narrow and wide viewport widths.</li>
+  <li>Compare the delivered resource with the original to spot damaging compression.</li>
+  <li>Preserve aspect ratio and reserve loading space.</li>
+  <li>Give meaningful images appropriate alternative text and nearby explanation.</li>
+</ul>
+
+<p>Consider loading behavior in context. Images far below the opening content can often wait until they approach the viewport. The main image readers immediately need should not be delayed merely because every image shares a blanket setting. Measure the actual page behavior after applying the rule.</p>
+
+<h2>Work through a fictional setup guide</h2>
+
+<p>A fictional guide includes a screenshot of a settings panel inside a large desktop capture. At article width, the setting names are unreadable. The author crops to the panel, removes unrelated notifications, and exports two appropriately sized versions. The caption explains which setting changed and why.</p>
+
+<p>The author then opens the article on a narrow viewport and discovers that one label is still too small. Instead of raising compression quality alone, the author adds the exact label in the surrounding instructions. Readers can now follow the step without zooming the image or relying on its pixels for essential text.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every article image have the same width?</h3>
+
+<p>No. Consistent alignment helps, but a small detail image and a wide comparison diagram serve different jobs. Choose a deliberate layout while keeping essential information readable in the available space.</p>
+
+<h3>Is a high-resolution original always necessary?</h3>
+
+<p>Keep one when available for editing and future reuse. The public page can serve smaller derivatives. Repeatedly resizing an already compressed copy tends to make later improvements harder.</p>
+
+<h3>Can image compression replace responsive sizing?</h3>
+
+<p>No. Compression reduces bytes within an image, while responsive sizing avoids delivering unnecessary dimensions. Use both thoughtfully and inspect the final result for lost detail, artifacts, and layout problems.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

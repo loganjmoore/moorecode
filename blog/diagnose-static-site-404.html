@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Why does a static page work locally but return 404 after deployment? | MooreCode</title>
+<meta name="description" content="A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule." />
+<link rel="canonical" href="https://moorecode.com/blog/diagnose-static-site-404.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="Why does a static page work locally but return 404 after deployment?" />
+<meta property="og:description" content="A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/diagnose-static-site-404.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/diagnose-static-site-404.html#post",
+      "headline": "Why does a static page work locally but return 404 after deployment?",
+      "description": "A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule.",
+      "url": "https://moorecode.com/blog/diagnose-static-site-404.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/diagnose-static-site-404.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/diagnose-static-site-404.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a successful build mean every page is published?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A build may succeed while omitting an unregistered source file. Compare the expected URL inventory with actual output and the deployed artifact rather than relying on the command's exit status alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every old URL redirect to the homepage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually that loses the visitor's intended destination. Redirect a moved page to its relevant replacement when one exists. Let genuinely missing content communicate that fact clearly instead of implying the original article is present."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can filename case matter only after deployment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Filesystems and servers can treat case differently. A local environment may accept a mismatch that production rejects. Keep filenames and references consistent and test them against the built file inventory."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>Why does a static page work locally but return 404 after deployment?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule. Compare the exact public URL with the build output before editing page content. Local development servers sometimes hide missing extensions, filename case differences, or fallback behavior that the production host does not provide. A 404 response is a signal that the requested resource was not found at that address.</p>
+
+<h2>Capture the failing request precisely</h2>
+
+<p>Copy the full address and record whether the failure happens after clicking a link, reloading, or opening the address directly. Include the path&#39;s letter case, extension, and trailing slash. A homepage that loads successfully does not establish that a nested page has been published.</p>
+
+<p>Check the response status rather than judging only the appearance. A custom error page may look like a normal site page while returning 404. The reverse is also possible: a missing path can return a friendly page with a success status. Both the body and the response metadata matter when diagnosing routing.</p>
+
+<h2>Follow the file through the build</h2>
+
+<p>Locate the source, identify the command that publishes it, and inspect the resulting output directory. If the source exists but the output does not, investigate ignored files, copy rules, content manifests, and generation failures. Editing the hosting configuration cannot publish a file that the build omitted.</p>
+
+<p>If the output contains the file, compare its path character by character with the request. A filename ending in .html does not automatically guarantee that the extensionless path works. Directory indexes and clean URL handling depend on the site&#39;s actual publishing rules. Test the established pattern instead of assuming a framework convention.</p>
+
+<h2>Separate three common failure classes</h2>
+
+<ul>
+  <li>Missing output: the page never reached the directory being deployed.</li>
+  <li>Wrong address: the file exists, but navigation requests another path.</li>
+  <li>Routing mismatch: the host interprets extensions or trailing slashes differently from the preview.</li>
+  <li>Case mismatch: the requested letters differ from the stored filename.</li>
+  <li>Stale deployment: the inspected source is newer than the version currently served.</li>
+</ul>
+
+<p>Identify which class applies before changing several things. A broad rewrite rule can conceal a missing article by returning the homepage. That makes the error less obvious without delivering the promised content. Verify the article heading and canonical after any routing repair.</p>
+
+<h2>Trace a hypothetical nested article</h2>
+
+<p>A fictional site publishes a guide as guides/tool-care.html. Its homepage accidentally links to guide/tool-care.html. The local server falls back to the homepage for unknown routes, so a casual click appears to work. On the production host, the same request correctly returns 404.</p>
+
+<p>The fix is the incorrect directory name in the link. Adding a catch-all response would obscure the actual defect. The maintainer then checks the navigation source, generated index, sitemap, and any related article references for the same typo. Finally, a direct request confirms the expected heading at the corrected address.</p>
+
+<h2>Verify the repaired route independently</h2>
+
+<p>Rebuild from the intended source and serve the output directory with routing behavior close to production. Open the page directly, refresh it, and follow a link from another page. Confirm that its assets load from that location and that the URL does not unexpectedly redirect elsewhere.</p>
+
+<p>Preserve a short regression check for the failed path. Assert both the expected response and a page-specific marker, such as its title. Checking only that a server returns something can allow a fallback page to masquerade as success. Also request one deliberately nonexistent address to understand how missing pages behave.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does a successful build mean every page is published?</h3>
+
+<p>No. A build may succeed while omitting an unregistered source file. Compare the expected URL inventory with actual output and the deployed artifact rather than relying on the command&#39;s exit status alone.</p>
+
+<h3>Should every old URL redirect to the homepage?</h3>
+
+<p>Usually that loses the visitor&#39;s intended destination. Redirect a moved page to its relevant replacement when one exists. Let genuinely missing content communicate that fact clearly instead of implying the original article is present.</p>
+
+<h3>Why can filename case matter only after deployment?</h3>
+
+<p>Filesystems and servers can treat case differently. A local environment may accept a mismatch that production rejects. Keep filenames and references consistent and test them against the built file inventory.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

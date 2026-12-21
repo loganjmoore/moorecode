@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you avoid left-right mistakes when mirroring a printed part? | MooreCode</title>
+<meta name="description" content="Avoid left-right mistakes by defining the assembly&#39;s viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context." />
+<link rel="canonical" href="https://moorecode.com/blog/mirrored-printed-parts-handedness.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you avoid left-right mistakes when mirroring a printed part?" />
+<meta property="og:description" content="Avoid left-right mistakes by defining the assembly&#39;s viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/mirrored-printed-parts-handedness.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/mirrored-printed-parts-handedness.html#post",
+      "headline": "How do you avoid left-right mistakes when mirroring a printed part?",
+      "description": "Avoid left-right mistakes by defining the assembly's viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context.",
+      "url": "https://moorecode.com/blog/mirrored-printed-parts-handedness.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/mirrored-printed-parts-handedness.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/mirrored-printed-parts-handedness.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I mirror the entire finished model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes, but inspect every functional feature afterward. Geometry that looks symmetrical may contain directional hardware, readable text, or access requirements that should not mirror with the main body."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I label parts from the user's viewpoint or the assembler's?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose the viewpoint that is clearest for the workflow and state it explicitly. Consistency matters more than an unexplained convention that different people interpret differently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do the mirrored parts fit separately but not together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Their assembly spacing, inward-facing features, or references may differ from what the individual views suggest. Test the pair around the actual or representative mating component and verify the shared dimensions."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you avoid left-right mistakes when mirroring a printed part?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Avoid left-right mistakes by defining the assembly&#39;s viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context. A handed part is a component whose left and right versions are not interchangeable. A mirrored outline does not guarantee that every functional detail belongs in the mirrored position.</p>
+
+<h2>Define left and right from one viewpoint</h2>
+
+<p>Write down the viewpoint used to name the parts. &quot;Left when facing the front of the assembled stand&quot; is clearer than an unexplained L in a filename. Include a simple assembly sketch if the object can be approached from several directions.</p>
+
+<p>Identify the plane across which the part is mirrored. Use a stable assembly reference rather than a temporary face that may move during editing. If the reference changes, both the original and mirrored component should remain related to the intended assembly, not to an obsolete modeling shortcut.</p>
+
+<h2>Classify features before mirroring</h2>
+
+<p>Some features should mirror, such as an outward-facing mounting ear. Others may need to remain readable or keep a fixed orientation. Text, connector openings, access slots, and interfaces to asymmetric purchased components deserve separate inspection.</p>
+
+<p>Threads and directional mechanisms require particular care because a geometric mirror may change their functional handedness. Do not assume mirrored thread geometry accepts the same hardware. For a simple hobby assembly, keeping the hardware interface as a separately checked feature can be easier than mirroring a finished part wholesale.</p>
+
+<h2>Make identification survive printing</h2>
+
+<p>Use a hidden but accessible identifier or keep a clear packaging and assembly note. If adding text to the model, ensure the text itself is readable in each version. Do not mirror the entire identifier and leave backward lettering as the only clue.</p>
+
+<p>Give exported files names that include the viewpoint-defined side and revision. Avoid names such as final-new-other that require the creator to remember their meaning. Keep the left and right files together with the assembly reference so future printing does not accidentally combine incompatible versions.</p>
+
+<h2>Check a fictional paired stand</h2>
+
+<p>A maker designs two side brackets for a lightweight tabletop display. Mirroring the complete left bracket produces a plausible right bracket, but its cable opening faces inward and its small label reads backward. The mounting outline is correct while two secondary features are wrong.</p>
+
+<p>The maker mirrors the main support geometry, then creates the cable opening and identifier from assembly-level references. A simplified pair is printed and placed around a dummy display panel. This confirms spacing, outside access, and the correct side designation before the finished brackets are produced.</p>
+
+<h2>Inspect the pair as an assembly</h2>
+
+<ul>
+  <li>Confirm the naming viewpoint and mirror plane.</li>
+  <li>Check every interface to an asymmetric component.</li>
+  <li>Verify that text and directional markings remain readable.</li>
+  <li>Confirm that fasteners can be inserted from the intended side.</li>
+  <li>Compare the two exported revisions before slicing.</li>
+  <li>Assemble both sides with the representative center component.</li>
+</ul>
+
+<p>Do not approve the pair by looking at two separate thumbnails. Place them in their real relationship and perform the intended assembly movements. A mirrored opening can look harmless until the surrounding component blocks access to it. Save an assembled reference image alongside the files to make later review easier.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Can I mirror the entire finished model?</h3>
+
+<p>Sometimes, but inspect every functional feature afterward. Geometry that looks symmetrical may contain directional hardware, readable text, or access requirements that should not mirror with the main body.</p>
+
+<h3>Should I label parts from the user&#39;s viewpoint or the assembler&#39;s?</h3>
+
+<p>Choose the viewpoint that is clearest for the workflow and state it explicitly. Consistency matters more than an unexplained convention that different people interpret differently.</p>
+
+<h3>Why do the mirrored parts fit separately but not together?</h3>
+
+<p>Their assembly spacing, inward-facing features, or references may differ from what the individual views suggest. Test the pair around the actual or representative mating component and verify the shared dimensions.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+@ delete-record-dependent-data | What should happen to related data when a record is deleted? | Software engineering
+
+Decide what happens to related data before allowing a record to be deleted. Some dependent records should disappear with their parent, some should remain as historical evidence, and others should block deletion until they are reassigned. Treat deletion as a domain operation with an explicit outcome, not simply a database command attached to a trash icon. A deletion policy is a definition of what disappears, survives, or must be resolved when an item is removed.
+
+## Map the relationships first
+
+List the records, files, scheduled work, and references connected to the item. A project may own tasks and attachments while also appearing in reports. Deleting the project row does not necessarily remove uploaded files or cancel a queued reminder. Follow the entire chain that matters to users.
+
+Classify each relationship by meaning. A temporary draft attachment may have no purpose without its draft. A completed activity record may need to remain understandable after the original project is gone. A reusable contact might belong to several projects and should not disappear when one project is deleted.
+
+## Choose a policy for each dependency
+
+Use removal when the dependent item has no independent value and the product's handling rules allow it. Use preservation when history must remain readable. Use reassignment when work can continue under a different owner. Use a blocking message when deleting now would leave an invalid business state.
+
+Soft deletion is an option, but it introduces its own obligations. Every relevant query must respect the deleted state, uniqueness rules may need review, and storage cleanup remains unresolved. Do not describe a hidden record as permanently erased if the system still retains its contents.
+
+## Make the consequence reviewable
+
+- Name the record being deleted in the confirmation.
+- Count the dependent items affected when that is practical.
+- Distinguish permanent removal from archival or hiding.
+- Explain any items that will be preserved or reassigned.
+- Cancel or reconcile queued work that references the record.
+- Verify access rules before carrying out the operation.
+- Provide recovery only when the system actually supports it.
+
+Avoid presenting an optimistic success state before the required cleanup is complete. If some cleanup is asynchronous, show the appropriate pending state and track failures. A partially deleted record needs a repair path rather than disappearing from every operational view.
+
+## Work through a fictional project deletion
+
+A workshop app contains a canceled project with three draft tasks, two uploaded sketches, and one completed inspection record. The team decides that draft tasks and project-only sketches can be removed, while the inspection record remains with a readable project label and an indication that the project was deleted.
+
+A queued reminder still references one draft task. The deletion process must cancel that reminder or make its worker recognize the missing task without sending a confusing message. The outcome is broader than deleting the project and task rows successfully.
+
+## Test interruption and recovery
+
+Create a representative record with several dependency types. Interrupt deletion after the first cleanup step, then repeat the request. The operation should converge on the intended final state without deleting unrelated shared records or producing repeated external effects.
+
+Inspect both visible and stored results. Check search, exports, history views, direct links, attachments, and background queues. Keep a small checklist of expected surviving data so a test cannot pass merely because the main detail page returns "not found."
+
+If deletion requirements change, review older retained records too. A new policy does not automatically clean up previous soft-deleted items. Plan any historical cleanup separately, with a clear scope and evidence that shared data remains intact.
+
+## Frequently asked questions
+
+### Is cascading deletion always appropriate?
+
+No. It is useful for dependencies that truly belong exclusively to the parent. Shared resources and meaningful historical records need a different policy based on their purpose.
+
+### Is soft deletion the safest default?
+
+It can support recovery, but it also creates hidden-state and retention complexity. Choose it deliberately and verify that searches, exports, and cleanup processes handle it consistently.
+
+### Should a failed cleanup restore the main record?
+
+That depends on the operation's design. Either restore a consistent state or retain an explicit pending-deletion state with a repair path. Do not silently leave the application between those two outcomes.
+
+@ small-app-permission-matrix | How do you define permissions for a small team app? | Software engineering
+
+Define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application's trusted boundary. A role name such as "manager" is not a complete permission specification. Write examples for viewing, editing, exporting, assigning, and deleting so the interface and server agree on what each user can do. A permission matrix is a compact map of roles, actions, and access conditions.
+
+## Separate role from record scope
+
+Two people with the same role may have access to different projects or organizations. Represent both the allowed action and the relevant scope. "Can edit tasks" is incomplete if the actual rule is "can edit tasks in assigned projects."
+
+Begin with the roles the workflow actually needs. Too many finely divided roles create administrative work and make behavior difficult to explain. Too few roles may grant broad access simply because the app cannot express a narrower responsibility. Use realistic tasks to find the appropriate distinction.
+
+## Build the matrix from verbs
+
+Create rows for actions such as view, create, edit, assign, approve, export, and delete. Create columns for roles. In each cell, include any scope condition rather than writing only yes or no. Note whether a user can act on their own records, team records, or all records in an organization.
+
+Also consider transitions. A person might be allowed to edit a draft but not an approved record. The permission depends on both identity and current state. Put that rule in the same policy model instead of scattering special cases across individual screens.
+
+## Verify the trusted boundary
+
+- Check authorization whenever protected data is read or changed.
+- Test direct requests even when the interface hides an action.
+- Verify access to exports and attachments, not only detail pages.
+- Recheck permissions when a user's role or assignment changes.
+- Keep organization boundaries explicit in queries and operations.
+- Give denied actions useful messages without revealing private details.
+- Record important administrative permission changes appropriately.
+
+Hiding a button improves the experience but does not enforce access. The application must reject an unauthorized operation even if someone sends the same request outside the ordinary screen. Use established framework authorization facilities where they fit the project.
+
+## A fictional workshop team
+
+A workshop coordinator can assign jobs, while a technician can update progress only on assigned jobs. Both can view the instructions for those jobs. Only the owner can export the full customer list. These are separate decisions even though all three users belong to one small business.
+
+Now reassign a job while the technician has its edit screen open. When the technician saves, the system should evaluate current authorization and explain any change. Trusting the permission check from the moment the page loaded would allow a stale screen to bypass the new assignment.
+
+## Test the matrix with paired records
+
+Create two fictional organizations, two projects, and users with each role. For every protected action, test an allowed record and a similarly shaped disallowed record. This makes it harder for a test to pass merely because the application recognizes the role name while ignoring record ownership.
+
+Include bulk actions, search results, counts, and background exports. A screen can correctly deny a detail page while still exposing a private title through search or an attachment URL. Keep the matrix as a maintained contract when new features add new actions.
+
+## Frequently asked questions
+
+### Does a small app need a permissions document?
+
+A compact matrix is often enough. Its value is removing ambiguity before implementation and giving tests concrete expected outcomes, not creating a large administrative manual.
+
+### Should owners bypass every rule?
+
+Only if that is the intended policy. Some actions may require additional conditions regardless of role. Avoid letting a broad owner shortcut accidentally cross organization boundaries.
+
+### What if users need temporary access?
+
+Define the scope, expiration, and revocation behavior explicitly. Test what happens to open sessions and queued work after access ends, and provide an understandable administrative record.
+
+@ feature-flag-removal-plan | How do you keep feature flags from becoming permanent clutter? | Software engineering
+
+Give each feature flag an owner, a purpose, a default, and a removal condition when you introduce it. A flag should support a specific release or operational decision. Without an exit plan, temporary branches accumulate into combinations that are difficult to test and harder to understand when something fails. A feature flag is a control that selects between supported behavior paths at runtime or deployment.
+
+## Distinguish release controls from preferences
+
+A release flag controls whether a capability is available during rollout. A user preference represents a supported choice that may remain indefinitely. A permission determines whether a person is allowed to perform an action. These concepts can interact, but they should not be treated as interchangeable switches.
+
+Write a sentence explaining why the flag exists. For example, it might allow a new report renderer to be enabled for a limited group while preserving the previous renderer. If the reason is simply "we might need it later," reconsider whether the additional branch is justified.
+
+## Define behavior on both sides
+
+Specify what happens when the flag is on, off, unavailable, or changed during a session. A missing configuration value should not accidentally enable an unfinished feature. Choose a safe default based on the actual capability and document it near the flag definition.
+
+Consider data compatibility. Turning off a screen does not undo data written while it was enabled. If the new path produces a different record format, the old path must still handle those records or the flag cannot serve as a reliable rollback control.
+
+## Track a small flag inventory
+
+- Name the feature and the reason for the flag.
+- Identify the person responsible for reviewing it.
+- Record the default and supported configuration sources.
+- List the expected on and off behaviors.
+- Specify the evidence required to expand rollout.
+- Set a review date and removal condition.
+- Identify code, tests, and configuration to delete at retirement.
+
+Keep the inventory close to the code or operating documentation so it is discoverable during maintenance. A separate spreadsheet that nobody checks can become stale while the application continues accumulating branches.
+
+## Work through a fictional report rollout
+
+A solo developer introduces a new report layout behind a flag. The initial group sees the new layout, while everyone else keeps the old one. Both paths read the same saved report data, so disabling the new renderer does not make recent reports unreadable.
+
+After the new layout passes the agreed checks, the developer enables it for all users. The flag's retirement task removes the old renderer, deletes the obsolete configuration entry, and simplifies tests to the supported behavior. Leaving the old path dormant would preserve maintenance cost without a clear operational benefit.
+
+## Test meaningful combinations
+
+Do not assume every possible combination of flags can be supported. Identify interactions and prevent combinations that make no sense. For independent flags, focused tests may be sufficient. For interacting changes, write explicit scenarios that cover the user journey affected by their combined state.
+
+When removing a flag, search for its name across code, deployment settings, documentation, and test fixtures. Verify the final behavior with the flag entirely absent. A retired flag that is still required in production configuration has not actually been retired.
+
+Record what evidence justified removal. That note helps a future maintainer understand why the previous path disappeared without having to reconstruct the rollout from scattered comments or old messages.
+
+## Frequently asked questions
+
+### Should every new feature use a flag?
+
+No. Flags add testing and operational work. Use them when staged exposure or a controlled fallback is valuable enough to justify that complexity.
+
+### Can a flag replace authorization?
+
+No. Availability and permission answer different questions. Protected operations still need their normal authorization checks even when a feature is hidden or disabled in the interface.
+
+### Is disabling a flag equivalent to rolling back a release?
+
+Only for the behavior the flag actually controls. It does not reverse migrations, external effects, or incompatible data changes that already occurred.
+
+@ plan-app-release-rollback | What makes an app release rollback plan usable? | Software engineering
+
+A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again. It must account for data and configuration changes as well as application code. "Deploy the previous version" is incomplete when the new release has changed what that version expects to read. A rollback plan is a documented route back to a verified working state.
+
+## Define the decision before release
+
+Name the person who can stop the rollout and the symptoms that justify doing so. Examples include failure of the primary save workflow or a new error affecting a critical integration. Avoid waiting for a vague consensus while users continue encountering a known severe problem.
+
+Distinguish a rollback from a forward repair. A small correction may be safer when data has already changed incompatibly. The plan should describe the conditions under which each option is reasonable, including what information the operator needs before acting.
+
+## Preserve a concrete recovery target
+
+Record the exact release identifier and configuration version that last passed the relevant checks. Keep the artifact or source available through the normal release system. A branch name that has since moved is not a precise recovery target.
+
+Review migrations, queued jobs, generated files, and external effects. An older worker might not understand jobs created by the new release. An older application might not tolerate newly populated fields or changed values. Test compatibility before treating the old release as a safe destination.
+
+## Prepare a short operational checklist
+
+- Confirm the affected environment and current release identity.
+- Pause new exposure or background work when the plan requires it.
+- Preserve useful diagnostic evidence without delaying urgent recovery.
+- Apply the chosen code and configuration recovery steps.
+- Check database compatibility and pending work.
+- Complete a representative user task against the recovered system.
+- Record the final release and any remaining data repairs.
+
+Avoid improvising destructive database reversals during an incident. If restoration is necessary, understand what newer data would be lost and who must authorize that consequence. A tested compatible migration strategy can reduce the need for that choice.
+
+## A fictional export regression
+
+A release changes an export worker and the website that starts exports. Users can still browse records, but export jobs fail. The rollback plan notes that the older worker understands the queued job payloads because their format was preserved during the release.
+
+The operator pauses job intake, restores the known worker version, resumes processing, and requests a fictional export. The test is complete only after the file can be downloaded and its contents match the selected records. Seeing the old worker start successfully is useful evidence, but not the end of recovery.
+
+## Rehearse without an incident
+
+Practice on a nonproduction environment using the same release mechanism. Time the procedure and note every missing permission, unavailable artifact, or ambiguous instruction. Include a case where a queue contains work from both versions so compatibility is exercised rather than assumed.
+
+After a real rollback, keep the failed release identifiable and record why it was withdrawn. Before trying again, reproduce the failure and verify the repair. Do not let the urgency of restoring service turn the next release into another untested experiment.
+
+Update the plan when deployment structure changes. A recovery note written for one service is not automatically correct after the app adds a separate worker, storage destination, or scheduled process.
+
+## Frequently asked questions
+
+### Does every release need a long rollback document?
+
+No. A concise, accurate checklist can be enough. The important part is that it names concrete versions, decisions, and verification steps rather than relying on memory.
+
+### Can a backup replace a rollback plan?
+
+No. A backup addresses data recovery, while a rollback plan coordinates code, configuration, work in progress, and user-visible validation. Restoring data may also discard legitimate newer work.
+
+### When should a rollback be considered complete?
+
+After the representative affected workflow succeeds and the recovered environment's identity is confirmed. Track residual cleanup separately instead of treating an initial health response as full recovery.
+
+@ small-project-dependency-upgrade | How do you review a dependency upgrade in a small project? | Software engineering
+
+Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary. A successful installation is only the first check. Keep the upgrade narrow enough that a failure can be connected to a specific change and reversed if necessary. A dependency upgrade is a change to software that your project relies on to build or run.
+
+## Find the actual usage surface
+
+Search for imports, configuration, wrappers, build plugins, and generated output related to the dependency. Some packages affect runtime behavior directly, while others change compilation or development tooling. The appropriate verification depends on that role.
+
+Record the current and intended versions using the project's normal dependency files. Inspect the lockfile diff for unexpected changes. A small direct upgrade can alter transitive dependencies, so do not judge the scope only by the single line changed in the manifest.
+
+## Read changes with a question in mind
+
+Focus on breaking changes, default changes, removed interfaces, and behavior the application actually uses. An extensive release note does not mean every item affects the project. Conversely, a short note about a changed default can matter even when the source code still compiles.
+
+Use the dependency's authoritative release notes and documentation when performing the real upgrade. This guide does not prescribe a current version or claim that any particular release is compatible. Record the sources and version-specific decisions in the upgrade review so they remain inspectable.
+
+## Keep the change reviewable
+
+- Start from a known working baseline with clean relevant tests.
+- Upgrade one coherent dependency group at a time.
+- Avoid unrelated formatting or refactoring in the same patch.
+- Inspect manifest and lockfile changes together.
+- Run the package's affected build or runtime path.
+- Test at least one meaningful user outcome across the boundary.
+- Preserve a straightforward way to restore the prior dependency state.
+
+Related packages sometimes need coordinated versions. Treat that as one coherent group and explain why the changes belong together. Do not split an inseparable upgrade merely to make the file count look smaller.
+
+## Work through a fictional date-library update
+
+An app uses a date library to format due dates and generate recurring reminders. A compilation check can verify that the imports still exist, but it cannot establish that recurrence behavior remains correct. The reviewer runs examples around month boundaries, time zones, and the application's documented recurrence rules.
+
+The upgrade also changes a transitive package in the lockfile. The reviewer checks whether that change is expected from the dependency graph rather than deleting it blindly. The final evidence includes the build result and the specific scheduling scenarios that passed.
+
+## Investigate failures at the boundary
+
+If a test fails, reduce the problem to a representative input and output. Determine whether the application relied on unsupported behavior, whether the dependency changed intentionally, or whether the upgrade introduced a defect. Avoid immediately weakening the test to accept the new result.
+
+If the correct behavior changes intentionally, update the product expectation and test together with an explanation. If the application needs a compatibility adjustment, keep it close to the integration boundary so the rest of the code does not accumulate version-specific branches.
+
+After merging an authorized upgrade in a real workflow, verify the deployed or packaged result through the project's normal release checks. Local success does not prove that a different build environment resolves or executes the same dependency tree.
+
+## Frequently asked questions
+
+### Should all dependencies be upgraded together?
+
+Only when they form a compatible group or the project's tooling requires it. Smaller coherent changes usually make diagnosis and review easier than an unexplained mass update.
+
+### Is a lockfile change suspicious?
+
+Not by itself. Lockfiles record resolved dependency state. Review unexpected changes, but preserve legitimate resolution updates required by the intended upgrade.
+
+### Can passing unit tests replace a build?
+
+No. Tests and builds exercise different boundaries. Run the relevant packaging or compilation step as well as tests that demonstrate the affected user behavior.

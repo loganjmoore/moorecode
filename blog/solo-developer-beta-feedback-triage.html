@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should a solo developer triage beta feedback? | MooreCode</title>
+<meta name="description" content="Beta feedback triage is the process of turning tester reports into clear investigation and release decisions." />
+<link rel="canonical" href="https://moorecode.com/blog/solo-developer-beta-feedback-triage.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should a solo developer triage beta feedback?" />
+<meta property="og:description" content="Beta feedback triage is the process of turning tester reports into clear investigation and release decisions." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/solo-developer-beta-feedback-triage.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/solo-developer-beta-feedback-triage.html#post",
+      "headline": "How should a solo developer triage beta feedback?",
+      "description": "Beta feedback triage is the process of turning tester reports into clear investigation and release decisions.",
+      "url": "https://moorecode.com/blog/solo-developer-beta-feedback-triage.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/solo-developer-beta-feedback-triage.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/solo-developer-beta-feedback-triage.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should the most requested feature always come first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Frequency is one signal. Consequence and the importance of the affected task matter too. A single credible report of lost work can outweigh many requests for customization."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a bug cannot be reproduced?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the report open with its evidence and uncertainty. Seek a smaller reproduction sequence or relevant diagnostic detail, and avoid calling it fixed solely because it did not happen on your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every tester receive a personal reply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reply where clarification or resolution needs a conversation. A concise shared update can cover repeated themes, while sensitive or account-specific reports should remain in an appropriate private support channel."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How should a solo developer triage beta feedback?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Beta feedback triage is the process of turning tester reports into clear investigation and release decisions. Separate observed failures from suggestions, group reports by the underlying problem, and prioritize blocked tasks before cosmetic preferences. Keep a small record of evidence, impact, and the next decision so the resulting release plan can be verified.</p>
+
+<h2>Capture the problem before proposing a fix</h2>
+
+<p>Record what the tester was trying to do, what happened, and what they expected. A request for a larger button may actually describe an obscured action, a confusing label, or a touch target problem. Accept the experience report without assuming that the proposed solution is the only answer.</p>
+
+<p>Preserve the app version and relevant conditions. Reports from an old build can remain useful, but they should not be mixed with current failures without checking. If evidence is incomplete, mark the uncertainty and identify the smallest follow-up needed to reproduce the issue.</p>
+
+<h2>Group reports around the same failure</h2>
+
+<p>Several comments may describe one underlying problem in different language. &quot;My entry vanished,&quot; &quot;Save did nothing,&quot; and &quot;The list did not update&quot; might share a cause, or they might be separate defects. Compare the sequence and resulting state before merging them.</p>
+
+<p>Keep the original reports linked to the grouped issue so important differences remain available. Do not erase a minority case merely because most testers experienced a simpler version. A rare data-loss path may deserve more attention than a frequently mentioned visual preference.</p>
+
+<h2>Use a practical priority order</h2>
+
+<p>Assess consequence, reach, reproducibility, and the existence of a workaround. Avoid turning prioritization into a complicated score that hides judgment. A short explanation of why an issue blocks release is more useful than an unexplained number.</p>
+
+<ul>
+  <li>Investigate lost work and incorrect consequential outcomes first.</li>
+  <li>Fix broken primary tasks before adding optional features.</li>
+  <li>Address confusing behavior that repeatedly sends users down the wrong path.</li>
+  <li>Schedule cosmetic inconsistencies according to their actual effect.</li>
+  <li>Keep speculative feature ideas separate from required repairs.</li>
+</ul>
+
+<p>When you defer an issue, record the reason and the condition that would change the decision. That prevents the same discussion from restarting whenever another similar comment arrives.</p>
+
+<h2>Sort a fictional beta session</h2>
+
+<p>Five testers try a small habit journal. Two report that the history screen looks sparse. One reports losing a note after switching apps. Another asks for twelve color themes. The fifth cannot find yesterday&#39;s entry because a date filter remains active.</p>
+
+<p>The lost note becomes the first investigation because it threatens user work. The hidden date filter becomes a usability repair with a clear reproduction path. The sparse screen feedback prompts a review of its empty and populated states. Additional themes remain a feature idea until there is stronger evidence of value.</p>
+
+<p>After fixing the note issue, the developer repeats the exact interruption sequence and asks the affected tester to try the new build. Closing the issue requires evidence that the work survives, not merely a successful compilation.</p>
+
+<h2>Close the feedback loop clearly</h2>
+
+<p>Use statuses that distinguish investigating, planned, fixed awaiting verification, and verified. A code change is not the same as a resolved user problem. Keep a concise release checklist of the specific journeys that must pass before sharing the next build.</p>
+
+<p>Tell testers what changed in terms they recognize. Avoid promising dates for ideas that have not been selected. A brief acknowledgment and honest status preserve trust better than marking every request as planned. Review recurring themes after each beta round to refine the product&#39;s next questions.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should the most requested feature always come first?</h3>
+
+<p>No. Frequency is one signal. Consequence and the importance of the affected task matter too. A single credible report of lost work can outweigh many requests for customization.</p>
+
+<h3>What if a bug cannot be reproduced?</h3>
+
+<p>Keep the report open with its evidence and uncertainty. Seek a smaller reproduction sequence or relevant diagnostic detail, and avoid calling it fixed solely because it did not happen on your device.</p>
+
+<h3>Should every tester receive a personal reply?</h3>
+
+<p>Reply where clarification or resolution needs a conversation. A concise shared update can cover repeated themes, while sensitive or account-specific reports should remain in an appropriate private support channel.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

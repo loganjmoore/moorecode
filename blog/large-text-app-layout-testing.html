@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you test large text without breaking app layouts? | MooreCode</title>
+<meta name="description" content="Large-text testing is a task-based check that increased text size preserves readable content and usable controls." />
+<link rel="canonical" href="https://moorecode.com/blog/large-text-app-layout-testing.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you test large text without breaking app layouts?" />
+<meta property="og:description" content="Large-text testing is a task-based check that increased text size preserves readable content and usable controls." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/large-text-app-layout-testing.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/large-text-app-layout-testing.html#post",
+      "headline": "How do you test large text without breaking app layouts?",
+      "description": "Large-text testing is a task-based check that increased text size preserves readable content and usable controls.",
+      "url": "https://moorecode.com/blog/large-text-app-layout-testing.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/large-text-app-layout-testing.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/large-text-app-layout-testing.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Must every screen fit without scrolling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Scrolling is often the correct response to larger text. The important requirement is that content and actions remain discoverable, reachable, and logically ordered."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is truncation ever acceptable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for secondary previews when the full content is available through a clear action. Avoid truncating essential action labels, critical warnings, or the only identifier distinguishing similar items."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should large text have a separate design?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It may need a different arrangement, but it should remain the same coherent product. Define responsive behavior in shared components so every screen does not invent its own workaround."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you test large text without breaking app layouts?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Large-text testing is a task-based check that increased text size preserves readable content and usable controls. Test complete screens and workflows, not just isolated labels. Let layouts grow, wrap, and scroll where necessary, and prioritize essential information over preserving the exact proportions of a default-size screenshot.</p>
+
+<h2>Identify the screens most likely to fail</h2>
+
+<p>Start with dense toolbars, forms, cards with fixed heights, dialogs, and rows containing both text and several actions. These arrangements often assume that a label fits on one line. Long names and translated text can expose the same underlying limitation.</p>
+
+<p>Choose realistic content rather than short placeholders. A collection named &quot;Notes&quot; will not reveal the behavior of &quot;Spring community garden planning.&quot; Include errors and helper text, because these often appear only after the layout is already crowded.</p>
+
+<h2>Decide what should adapt</h2>
+
+<p>A row can become a vertical stack. Secondary details can move below the title. A dialog can scroll while its primary action remains reachable. These are intentional layout decisions, not failures to preserve the original design.</p>
+
+<p>Avoid shrinking text to force it back into a fixed box. That defeats the person&#39;s chosen reading size. Similarly, truncating every important label may keep the screen tidy while making the task impossible to understand. Decide which text can be shortened and which must remain fully available.</p>
+
+<h2>Build a practical test pass</h2>
+
+<p>Run through the primary workflow at several supported sizes, including a large setting. Combine it with a compact screen and long content. Check that controls remain distinguishable and that reading order still matches the task.</p>
+
+<ul>
+  <li>Open navigation and identify each destination.</li>
+  <li>Complete a form with helper text and an error message.</li>
+  <li>Read a long item title and its secondary details.</li>
+  <li>Operate a dialog without clipped or unreachable actions.</li>
+  <li>Scroll to the end of a collection and use its final control.</li>
+</ul>
+
+<p>Inspect touch targets separately from typography. Larger letters do not automatically make a small control easier to activate. Conversely, increasing a target should not overlap neighboring controls or intercept scrolling unexpectedly.</p>
+
+<h2>Walk through a fictional reading timer</h2>
+
+<p>A reading timer shows a book title, elapsed time, and Pause and Finish buttons in one horizontal strip. At a larger text size, the title pushes Finish off the screen. Reducing the title size would preserve the strip but ignore the user&#39;s preference.</p>
+
+<p>The developer moves the title to its own line and places the timer above a full-width action row. The screen becomes taller, but every element remains understandable. A long title can wrap while the controls keep their labels.</p>
+
+<p>The test continues through Finish, where a summary dialog includes a note field. That dialog also needs room to grow and a reliable route to save. Fixing the timer screen alone would leave the same user blocked one step later.</p>
+
+<h2>Verify meaning after the layout changes</h2>
+
+<p>Check that labels still appear near the values they explain. When columns collapse into a stack, a number can become detached from its unit or heading. Preserve those relationships in both visual layout and assistive reading order.</p>
+
+<p>Capture the problematic state before repair and repeat the same content afterward. Record the size, orientation, and screen used. This creates a reproducible check for future changes. A successful result is a completed task with readable information, not merely a screenshot without overlapping rectangles.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Must every screen fit without scrolling?</h3>
+
+<p>No. Scrolling is often the correct response to larger text. The important requirement is that content and actions remain discoverable, reachable, and logically ordered.</p>
+
+<h3>Is truncation ever acceptable?</h3>
+
+<p>Yes, for secondary previews when the full content is available through a clear action. Avoid truncating essential action labels, critical warnings, or the only identifier distinguishing similar items.</p>
+
+<h3>Should large text have a separate design?</h3>
+
+<p>It may need a different arrangement, but it should remain the same coherent product. Define responsive behavior in shared components so every screen does not invent its own workaround.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

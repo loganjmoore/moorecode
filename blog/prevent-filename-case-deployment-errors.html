@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Why do image and page filenames break after moving from Mac to a server? | MooreCode</title>
+<meta name="description" content="A filename case mismatch is a difference between the letters in a reference and the letters stored in the actual filename." />
+<link rel="canonical" href="https://moorecode.com/blog/prevent-filename-case-deployment-errors.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="Why do image and page filenames break after moving from Mac to a server?" />
+<meta property="og:description" content="A filename case mismatch is a difference between the letters in a reference and the letters stored in the actual filename." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/prevent-filename-case-deployment-errors.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/prevent-filename-case-deployment-errors.html#post",
+      "headline": "Why do image and page filenames break after moving from Mac to a server?",
+      "description": "A filename case mismatch is a difference between the letters in a reference and the letters stored in the actual filename.",
+      "url": "https://moorecode.com/blog/prevent-filename-case-deployment-errors.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/prevent-filename-case-deployment-errors.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/prevent-filename-case-deployment-errors.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I lowercase every URL automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Existing public addresses may intentionally contain uppercase characters, and external URLs can be case-sensitive. Apply a deliberate convention to owned files and preserve or redirect published addresses appropriately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a local successful image load prove the spelling is correct?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The local filesystem or server may tolerate differences. Compare the reference with the exact published filename and use a check that does not erase case distinctions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did version control miss my capitalization change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The working environment may treat the old and new names as equivalent. Inspect the recorded rename and use a distinct intermediate filename when needed, following the repository's normal workflow."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>Why do image and page filenames break after moving from Mac to a server?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A filename case mismatch is a difference between the letters in a reference and the letters stored in the actual filename. Some local environments tolerate that difference while other servers do not. Keep paths exact, use a consistent naming convention, and verify case-sensitive matches against the published file inventory before deployment.</p>
+
+<h2>Compare spelling before changing configuration</h2>
+
+<p>When an image disappears, inspect the requested URL and the output filename. Compare uppercase letters, extensions, spaces, and punctuation. A reference to Setup-Photo.png is not necessarily the same path as setup-photo.png. The difference can be easy to miss when a local file browser displays both names similarly.</p>
+
+<p>Confirm that the asset is actually included in the build. Missing output and case mismatch can produce the same visible symptom. Fix the specific discrepancy rather than adding a general fallback that returns unrelated content for every missing asset.</p>
+
+<h2>Choose a portable naming rule</h2>
+
+<p>Lowercase words separated consistently by hyphens are often easy to type and review for public assets. The exact convention matters less than applying it predictably. Avoid names that differ only by case, because they can be difficult to manage across filesystems and collaborative workflows.</p>
+
+<p>Keep extensions consistent with the actual file format. Renaming a file&#39;s extension does not convert its contents. If an image needs conversion, use the appropriate export process and inspect the result. A naming cleanup should not silently change media quality or format assumptions.</p>
+
+<h2>Rename deliberately in version control</h2>
+
+<p>Case-only renames can behave unexpectedly in a working tree that treats case-insensitive names as equivalent. Use the repository&#39;s normal version-control workflow and inspect the recorded change. If necessary, move through a distinct temporary filename so the final case change is represented explicitly.</p>
+
+<p>Do not combine a broad naming cleanup with unrelated content edits unless the task calls for it. A small rename is easier to verify when the diff clearly shows the old path, new path, and updated references. Preserve any user changes already present in those files.</p>
+
+<h2>Check the complete path</h2>
+
+<ul>
+  <li>Compare every directory component as well as the final filename.</li>
+  <li>Search source files for the old spelling before renaming.</li>
+  <li>Update generated asset manifests through their source.</li>
+  <li>Confirm no two published paths differ only by case.</li>
+  <li>Rebuild and verify references against the output inventory.</li>
+  <li>Open the affected page through the site&#39;s HTTP preview.</li>
+</ul>
+
+<p>Directory names are easy to overlook. An image may have the correct lowercase filename while its reference points into Images instead of images. A checker that compares normalized lowercase paths alone can hide this defect, so retain exact-path checks as well as collision detection.</p>
+
+<h2>Work through a fictional screenshot repair</h2>
+
+<p>A developer adds a screenshot named SettingsPanel.png but writes a page reference to settingspanel.png. The image appears on their local setup, so they assume it is ready. A build check compares the URL with the exact output path and reports the mismatch before publication.</p>
+
+<p>The developer renames the asset to settings-panel.png, updates the article, and checks for any other references. The version-control diff confirms one deliberate rename and the link change. A fresh preview loads the image from the final path, and the team adds the naming convention to its asset notes.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should I lowercase every URL automatically?</h3>
+
+<p>No. Existing public addresses may intentionally contain uppercase characters, and external URLs can be case-sensitive. Apply a deliberate convention to owned files and preserve or redirect published addresses appropriately.</p>
+
+<h3>Does a local successful image load prove the spelling is correct?</h3>
+
+<p>No. The local filesystem or server may tolerate differences. Compare the reference with the exact published filename and use a check that does not erase case distinctions.</p>
+
+<h3>Why did version control miss my capitalization change?</h3>
+
+<p>The working environment may treat the old and new names as equivalent. Inspect the recorded rename and use a distinct intermediate filename when needed, following the repository&#39;s normal workflow.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

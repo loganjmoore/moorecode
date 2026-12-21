@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Where should an app round calculated amounts? | MooreCode</title>
+<meta name="description" content="Round calculated amounts at explicitly defined boundaries and use the same rules in previews, saved records, exports, and recalculations." />
+<link rel="canonical" href="https://moorecode.com/blog/consistent-money-rounding-code.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="Where should an app round calculated amounts?" />
+<meta property="og:description" content="Round calculated amounts at explicitly defined boundaries and use the same rules in previews, saved records, exports, and recalculations." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/consistent-money-rounding-code.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/consistent-money-rounding-code.html#post",
+      "headline": "Where should an app round calculated amounts?",
+      "description": "Round calculated amounts at explicitly defined boundaries and use the same rules in previews, saved records, exports, and recalculations.",
+      "url": "https://moorecode.com/blog/consistent-money-rounding-code.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/consistent-money-rounding-code.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/consistent-money-rounding-code.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is storing cents always sufficient?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be appropriate for some fixed-scale totals, but intermediate rates and currencies with other scales need deliberate handling. Start with the application's units and precision requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the browser and server calculate independently?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can, but they must share the same documented policy and representative test cases. Treat the server's accepted result as authoritative when the application persists it there."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should old totals change after a formula update?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not automatically. Decide how historical records are governed, retain the policy that produced them, and make any correction process explicit and reviewable."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>Where should an app round calculated amounts?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Round calculated amounts at explicitly defined boundaries and use the same rules in previews, saved records, exports, and recalculations. Decide whether rounding applies to each line or only to a total before writing the formula. This is an implementation contract for consistent arithmetic, not a recommendation about accounting or tax treatment.</p>
+
+<h2>Define the amount before choosing a type</h2>
+
+<p>An amount needs a unit and a scale. A whole-number representation of minor currency units can suit fixed-scale stored totals, while intermediate calculations may require additional precision. Do not treat every currency or every measured rate as though it necessarily uses the same number of decimal places.</p>
+
+<p>Use an established decimal representation or an appropriate integer strategy for the required calculation. Formatting a binary floating-point result to two visible decimals does not by itself define how the saved value was computed. Separate numeric calculation from the string shown in the interface.</p>
+
+<h2>Write the rounding policy in examples</h2>
+
+<p>Specify the rounding mode, precision, order of operations, and treatment of negative adjustments. Include values exactly halfway between representable results. A policy described only as &quot;round normally&quot; leaves room for different implementations to produce different answers.</p>
+
+<p>Choose whether discounts, adjustments, and other components are calculated per line or across the total according to the actual product requirements. Preserve the inputs and policy version needed to explain a saved result. Do not silently recompute historical records under a new rule unless that behavior is deliberately required.</p>
+
+<h2>Use a small hypothetical calculation</h2>
+
+<p>Imagine three fictional items, each with an unrounded calculated amount of 0.335 units. Rounding each item to 0.34 and adding yields 1.02. Adding first yields 1.005 before the final rounding decision. The difference comes from the rounding boundary, even before considering the chosen tie rule.</p>
+
+<p>Neither approach should be selected merely because it produces the preferred total in one example. The application needs a consistent rule agreed for its actual workflow. Show the line calculations and totals in test fixtures so a reviewer can see where rounding occurred.</p>
+
+<h2>Check every representation</h2>
+
+<ul>
+  <li>Use the same calculation policy in the preview and saved result.</li>
+  <li>Test zero, small fractions, large values, and negative adjustments.</li>
+  <li>Include halfway cases that expose the selected rounding mode.</li>
+  <li>Check that line totals reconcile according to the documented rule.</li>
+  <li>Export numeric values without losing their units or scale.</li>
+  <li>Reopen a saved record and compare it with its original calculation.</li>
+  <li>Confirm that displayed formatting does not change the underlying value.</li>
+</ul>
+
+<p>When the interface accepts a percentage, specify whether the stored input is a percentage value or a fractional multiplier. Confusing 5 with 0.05 creates a much larger error than a rounding discrepancy. Name variables and fields so the interpretation is visible to the next maintainer.</p>
+
+<h2>Keep corrections explainable</h2>
+
+<p>If a rounding defect is discovered, identify affected records and preserve the original evidence before making corrections. Decide whether the system should create an explicit adjustment, regenerate a draft, or require review. The right action depends on the record&#39;s meaning and the business process.</p>
+
+<p>Avoid fixing only the display. A screen that shows the expected amount while an export retains the old value creates two competing versions of the result. Verify the whole path from input through calculation, persistence, reopening, and export.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is storing cents always sufficient?</h3>
+
+<p>It can be appropriate for some fixed-scale totals, but intermediate rates and currencies with other scales need deliberate handling. Start with the application&#39;s units and precision requirements.</p>
+
+<h3>Can the browser and server calculate independently?</h3>
+
+<p>They can, but they must share the same documented policy and representative test cases. Treat the server&#39;s accepted result as authoritative when the application persists it there.</p>
+
+<h3>Should old totals change after a formula update?</h3>
+
+<p>Not automatically. Decide how historical records are governed, retain the policy that produced them, and make any correction process explicit and reviewable.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

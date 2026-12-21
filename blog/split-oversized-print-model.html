@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Where should you split a model that is larger than the print bed? | MooreCode</title>
+<meta name="description" content="Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part&#39;s purpose." />
+<link rel="canonical" href="https://moorecode.com/blog/split-oversized-print-model.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="Where should you split a model that is larger than the print bed?" />
+<meta property="og:description" content="Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part&#39;s purpose." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/split-oversized-print-model.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/split-oversized-print-model.html#post",
+      "headline": "Where should you split a model that is larger than the print bed?",
+      "description": "Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part's purpose.",
+      "url": "https://moorecode.com/blog/split-oversized-print-model.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/split-oversized-print-model.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/split-oversized-print-model.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the fewest possible pieces always best?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Fewer pieces reduce assembly steps, but an additional well-placed split can improve print orientation, tool access, and seam appearance. Compare the complete workflow rather than piece count alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I split directly on the bed-size limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Leave practical room for the chosen printing setup and verify the actual sliced footprint. The CAD bounding box alone does not account for every printing feature or orientation decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I scale the model down instead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if its purpose allows that change. Scaling also changes holes, wall thicknesses, and mating features. A decorative miniature may tolerate it, while a part that fits existing hardware often will not."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>Where should you split a model that is larger than the print bed?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part&#39;s purpose. Start with the final assembly and its important surfaces, then work backward to printable sections. A cut that merely fits the bed may create a difficult or visibly misaligned joint. A split joint is the interface that reconnects separately printed sections into the intended object.</p>
+
+<h2>Identify surfaces that must remain continuous</h2>
+
+<p>Mark surfaces that locate another part, display a continuous curve, or carry an intended load. Whenever practical, keep these surfaces within one printed section. Splitting directly through a critical mounting hole can turn one simple feature into two edges that must agree after assembly.</p>
+
+<p>Also mark hidden regions and natural visual boundaries. A seam beneath a decorative trim line may be easier to finish than one through the middle of a smooth face. This is a design choice, not a guarantee that the seam will disappear. The finishing process and access still need to be evaluated.</p>
+
+<h2>Choose the assembly method before cutting</h2>
+
+<p>A flat butt joint is easy to model but provides little help with alignment. A stepped joint, separate connector, locating pins, or overlapping region can establish position more clearly. Each option changes the material around the seam and the space required for assembly.</p>
+
+<p>Do not add a joint feature that can only be assembled by passing one finished section through another solid section. Sketch the actual movement of the pieces. Consider whether adhesive, screws, or clamps can reach the joint after neighboring pieces are installed. Plan any required dry fit before final attachment.</p>
+
+<h2>Check every section in its print orientation</h2>
+
+<p>A good split can improve printing by giving each section a useful flat base and reducing inaccessible support. A poor split may create long thin edges, unstable contact with the bed, or cavities that trap support material. Review the sliced preview for all sections rather than assuming the first printable piece represents the rest.</p>
+
+<p>Keep orientation effects in mind at the mating faces. Two sections printed in different directions may show different edge quality and dimensional behavior. Provide enough room for a deliberate locating and finishing process without turning the joint into an uncontrolled gap.</p>
+
+<h2>Work through a fictional display arch</h2>
+
+<p>Suppose a maker wants a freestanding decorative arch that is wider than the available bed. Dividing it at the visual center creates an obvious seam at the most visible point. Dividing it near each side creates three pieces and allows the central curve to remain continuous.</p>
+
+<p>The maker chooses hidden rear connector plates that can be attached while the arch lies face down. Before printing the whole object, they print short sections representing both joint types and one connector. This reveals whether the plates are reachable and whether the front surfaces align. The extra sample work tests the seam design rather than simply confirming that each file fits the printer.</p>
+
+<h2>Make an assembly map</h2>
+
+<p>Give each section a clear identifier and orientation mark on a hidden surface or accompanying drawing. Record the correct sequence, especially when one connector becomes inaccessible later.</p>
+
+<ul>
+  <li>List all printed sections and separate hardware.</li>
+  <li>Show the face that rests on the assembly surface.</li>
+  <li>Identify the first joint that establishes the overall shape.</li>
+  <li>State which joints remain loose until alignment is checked.</li>
+  <li>Record the final dimensions that confirm successful assembly.</li>
+</ul>
+
+<p>Dry fit the complete object before irreversible finishing. Check for cumulative error across several seams, not only local seam quality. If the assembled outline is wrong, adjusting the first joint may be more useful than trimming the last piece to disguise the accumulated mismatch.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is the fewest possible pieces always best?</h3>
+
+<p>No. Fewer pieces reduce assembly steps, but an additional well-placed split can improve print orientation, tool access, and seam appearance. Compare the complete workflow rather than piece count alone.</p>
+
+<h3>Should I split directly on the bed-size limit?</h3>
+
+<p>Leave practical room for the chosen printing setup and verify the actual sliced footprint. The CAD bounding box alone does not account for every printing feature or orientation decision.</p>
+
+<h3>Can I scale the model down instead?</h3>
+
+<p>Only if its purpose allows that change. Scaling also changes holes, wall thicknesses, and mating features. A decorative miniature may tolerate it, while a part that fits existing hardware often will not.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

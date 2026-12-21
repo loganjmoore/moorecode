@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you design a trustworthy progress indicator? | MooreCode</title>
+<meta name="description" content="A progress indicator is a statement about ongoing work, so it should show only what the app can actually determine." />
+<link rel="canonical" href="https://moorecode.com/blog/trustworthy-app-progress-indicators.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you design a trustworthy progress indicator?" />
+<meta property="og:description" content="A progress indicator is a statement about ongoing work, so it should show only what the app can actually determine." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/trustworthy-app-progress-indicators.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/trustworthy-app-progress-indicators.html#post",
+      "headline": "How do you design a trustworthy progress indicator?",
+      "description": "A progress indicator is a statement about ongoing work, so it should show only what the app can actually determine.",
+      "url": "https://moorecode.com/blog/trustworthy-app-progress-indicators.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/trustworthy-app-progress-indicators.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/trustworthy-app-progress-indicators.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is an indeterminate spinner acceptable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when the amount of remaining work is unknown. Pair it with a useful task description, and avoid leaving users without a recovery path if the operation stops making progress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should progress always move smoothly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Real work may advance unevenly. Smooth presentation can help readability, but it should not disguise a stalled operation or invent a misleading estimate of completion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can progress move backward?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes new work is discovered, but unexplained backward movement is confusing. Prefer stage-based messaging or explain the revised total when the underlying task genuinely changes."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you design a trustworthy progress indicator?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A progress indicator is a statement about ongoing work, so it should show only what the app can actually determine. Use a measured percentage when the total is known, stage descriptions when it is not, and a clear completion state when the result is ready. Avoid fabricated precision that makes uncertain work appear predictable.</p>
+
+<h2>Decide what can be measured</h2>
+
+<p>Countable work, such as processing a known set of files, can support a numeric indicator. Open-ended discovery or waiting for an unknown response may not. A percentage based on elapsed time alone can reach nearly complete while substantial work remains.</p>
+
+<p>Define the unit behind the indicator. &quot;12 of 20 images processed&quot; is understandable when each image is a meaningful unit, even if processing times differ. If the final assembly step is substantial, include it as a separate stage rather than allowing the count to imply that the entire task is finished.</p>
+
+<h2>Describe stages in user language</h2>
+
+<p>Stage labels can explain what the app is doing without exposing internal machinery. &quot;Preparing images,&quot; &quot;Creating the document,&quot; and &quot;Saving the file&quot; describe observable outcomes. Technical labels that only developers understand add detail without increasing clarity.</p>
+
+<p>Keep stages stable enough to follow. Rapidly cycling messages can look busy while conveying little. When the app is waiting, say so honestly and provide a relevant action if the wait becomes unusual. Do not promise a completion time unless the estimate is supported and appropriately qualified.</p>
+
+<h2>Connect completion to a usable result</h2>
+
+<p>The operation is complete when the result is available for the user&#39;s next step, not merely when one internal phase ends. A progress bar that reaches 100 percent and then waits indefinitely teaches users to distrust it.</p>
+
+<ul>
+  <li>Name the task being performed.</li>
+  <li>Show a real count, stage, or indeterminate state as appropriate.</li>
+  <li>Keep cancellation behavior distinct from hiding the indicator.</li>
+  <li>Explain failures without presenting incomplete output as finished.</li>
+  <li>Offer a clear way to open or use the completed result.</li>
+</ul>
+
+<p>If a task has multiple outputs, distinguish partial completion from total completion. Some files may be ready while others failed. Present that mixed result explicitly rather than using one green success message that hides the exceptions.</p>
+
+<h2>Review a fictional booklet export</h2>
+
+<p>A maker app exports a booklet containing ten project photos. It first prepares the photos, then assembles the pages, then saves the file. The preparation count reaches ten, but the overall indicator continues with &quot;Creating booklet&quot; instead of claiming that everything is done.</p>
+
+<p>After saving, the app shows &quot;Booklet ready&quot; and an Open action. If one photo could not be included, the result screen identifies the omission and lets the user decide whether to use the partial booklet or correct the source and retry.</p>
+
+<p>The developer tests with one unusually large image. The count pauses while that image processes, but the message remains accurate. A smooth fake animation would look more active while offering less useful information about the actual work.</p>
+
+<h2>Check slow and failed paths</h2>
+
+<p>Test the operation with small, large, and problematic inputs. Interrupt the task at different stages and verify that the indicator reflects the final state. An error should not leave a completed-looking bar behind it.</p>
+
+<p>Ask a tester what they think is happening and what they expect next. If they interpret a stage count as a total percentage, revise the label. Trust comes from consistent correspondence between the indicator and the result, not from visual motion alone.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is an indeterminate spinner acceptable?</h3>
+
+<p>Yes, when the amount of remaining work is unknown. Pair it with a useful task description, and avoid leaving users without a recovery path if the operation stops making progress.</p>
+
+<h3>Should progress always move smoothly?</h3>
+
+<p>No. Real work may advance unevenly. Smooth presentation can help readability, but it should not disguise a stalled operation or invent a misleading estimate of completion.</p>
+
+<h3>Can progress move backward?</h3>
+
+<p>Sometimes new work is discovered, but unexplained backward movement is confusing. Prefer stage-based messaging or explain the revised total when the underlying task genuinely changes.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

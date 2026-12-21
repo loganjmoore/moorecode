@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I keep heading links from breaking when I edit an article? | MooreCode</title>
+<meta name="description" content="Keep heading links stable by treating published fragment identifiers as part of the page&#39;s public address." />
+<link rel="canonical" href="https://moorecode.com/blog/keep-heading-anchor-links-stable.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I keep heading links from breaking when I edit an article?" />
+<meta property="og:description" content="Keep heading links stable by treating published fragment identifiers as part of the page&#39;s public address." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/keep-heading-anchor-links-stable.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/keep-heading-anchor-links-stable.html#post",
+      "headline": "How do I keep heading links from breaking when I edit an article?",
+      "description": "Keep heading links stable by treating published fragment identifiers as part of the page's public address.",
+      "url": "https://moorecode.com/blog/keep-heading-anchor-links-stable.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/keep-heading-anchor-links-stable.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/keep-heading-anchor-links-stable.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should heading IDs match every word in the heading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They need to identify the section clearly and remain stable. Exact text matching is a generator convenience, not a requirement for readers to understand or use a heading link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can two sections share an identifier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They should not. Duplicate IDs make fragment navigation ambiguous and can affect other document relationships. Check uniqueness after combining articles, inserting reusable blocks, or copying an FAQ section."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a section jump behind the navigation bar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fixed header can cover the target after scrolling. Adjust the page's fragment-scroll spacing and verify the result at different viewport sizes instead of adding arbitrary blank paragraphs above headings."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I keep heading links from breaking when I edit an article?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Keep heading links stable by treating published fragment identifiers as part of the page&#39;s public address. A heading&#39;s visible wording can improve without changing the identifier people have bookmarked. Use unique, deliberate IDs, preserve important old fragments when practical, and test direct links after reorganizing a long article. A fragment identifier is the section-targeting part of a URL after the hash symbol.</p>
+
+<h2>Separate the heading from its identifier</h2>
+
+<p>A fragment is the part of an address after the hash symbol. Browsers use it to locate a matching target within the document. Many publishing systems derive that identifier from the heading text, which is convenient until an editor rewrites the heading and unintentionally changes the destination.</p>
+
+<p>Check how your repository generates IDs before editing. Some systems support explicit identifiers, while others require a template or source change. Do not assume that punctuation removal, capitalization, or duplicate headings behave the same way across generators. Inspect the final HTML to learn the actual rule.</p>
+
+<h2>Choose identifiers for durability</h2>
+
+<p>Prefer a short description of the section&#39;s enduring subject over its current marketing wording. A section about measuring a part can keep a measurement-related identifier even if the heading becomes a more specific question. Avoid including a temporary sequence number unless the number itself is meaningful.</p>
+
+<p>Every identifier must be unique within its document. Repeated headings such as Overview or Common questions can produce surprising suffixes in automatic systems. If a newly inserted section changes those suffixes, older links may silently land on the wrong section instead of failing visibly.</p>
+
+<h2>Audit incoming and outgoing fragments</h2>
+
+<ul>
+  <li>List the article&#39;s existing section identifiers before restructuring it.</li>
+  <li>Search local pages for links containing those fragments.</li>
+  <li>Compare table-of-contents destinations with the final rendered IDs.</li>
+  <li>Open important fragments directly in a fresh tab.</li>
+  <li>Confirm the section remains visible beneath any fixed page header.</li>
+  <li>Check keyboard navigation around the destination when it is interactive.</li>
+</ul>
+
+<p>Repository searches cannot reveal every bookmark or external link. Preserve established identifiers when doing so is inexpensive, even if no local reference remains. An old fragment can sometimes be retained as a nearby compatibility target. Keep the markup understandable and avoid adding many unexplained empty targets indefinitely.</p>
+
+<h2>Handle section removal honestly</h2>
+
+<p>If a section disappears because its advice is outdated, decide whether a short replacement note belongs at the old destination. Sending readers to an unrelated section preserves a technical target but loses the original meaning. A clear explanation is often more useful than a silent jump to vaguely similar text.</p>
+
+<p>Ordinary server redirects do not generally receive the fragment because it is handled by the browser. Do not assume a hosting redirect can individually map every old heading identifier. When moving an entire article, test how the final page handles fragments and preserve relevant targets in its content where appropriate.</p>
+
+<h2>Work through a fictional guide revision</h2>
+
+<p>A guide&#39;s section titled First setup has a published fragment that several support pages reference. The author improves the heading to How should the work area be arranged? Automatically regenerating the identifier would break those direct links even though the section still answers the same question.</p>
+
+<p>The author keeps the established identifier and updates the visible heading. Later, the guide splits equipment storage into a new section with its own explicit ID. The table of contents is rebuilt from the final headings, and both old and new deep links are opened directly to confirm their destinations.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should heading IDs match every word in the heading?</h3>
+
+<p>No. They need to identify the section clearly and remain stable. Exact text matching is a generator convenience, not a requirement for readers to understand or use a heading link.</p>
+
+<h3>Can two sections share an identifier?</h3>
+
+<p>They should not. Duplicate IDs make fragment navigation ambiguous and can affect other document relationships. Check uniqueness after combining articles, inserting reusable blocks, or copying an FAQ section.</p>
+
+<h3>Why does a section jump behind the navigation bar?</h3>
+
+<p>A fixed header can cover the target after scrolling. Adjust the page&#39;s fragment-scroll spacing and verify the result at different viewport sizes instead of adding arbitrary blank paragraphs above headings.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

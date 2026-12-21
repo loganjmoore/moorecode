@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should an app behave when an external service is unavailable? | MooreCode</title>
+<meta name="description" content="When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior." />
+<link rel="canonical" href="https://moorecode.com/blog/external-service-outage-behavior.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should an app behave when an external service is unavailable?" />
+<meta property="og:description" content="When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/external-service-outage-behavior.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/external-service-outage-behavior.html#post",
+      "headline": "How should an app behave when an external service is unavailable?",
+      "description": "When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior.",
+      "url": "https://moorecode.com/blog/external-service-outage-behavior.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/external-service-outage-behavior.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/external-service-outage-behavior.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should the whole app go offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when its core guarantees cannot be maintained safely. Independent features can remain available if their behavior and access checks do not depend on the failed service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is cached data always a good fallback?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is useful only when its age and meaning are acceptable for the task. Clearly label stale information and avoid presenting it as a fresh authoritative result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can retries solve every outage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Retries cannot fix invalid credentials, malformed requests, or unsupported operations. Classify failures and bound repetition so recovery efforts do not create additional load or duplicate work."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How should an app behave when an external service is unavailable?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior. Degraded operation is a deliberately limited mode in which some capabilities remain available. It should be designed and tested, not improvised by swallowing errors and showing success.</p>
+
+<h2>Map the dependency&#39;s role</h2>
+
+<p>Identify whether the service is essential to every request or only to a specific action. A document conversion service may affect exports while leaving browsing intact. An identity service may affect new sign-ins differently from already authenticated sessions. The appropriate response depends on the application&#39;s actual architecture and access rules.</p>
+
+<p>List what can be safely queued, what can use a known cached result, and what must stop. A cached value needs an age and a meaning. Showing an old inventory count as current can be more misleading than clearly stating that live availability cannot be checked.</p>
+
+<h2>Bound waiting and repetition</h2>
+
+<p>Set timeouts appropriate to the user task and avoid leaving controls spinning indefinitely. Retry only when the operation can be repeated safely and the failure is likely temporary. Put limits on queued work so an outage does not create an unbounded backlog that overwhelms the service when it returns.</p>
+
+<p>Consider a temporary pause on repeated calls after a clear pattern of failure. Use established resilience mechanisms where suitable, and make the recovery behavior observable. A fallback that never attempts to recover can leave a feature disabled long after the dependency is healthy again.</p>
+
+<h2>Communicate the actual state</h2>
+
+<ul>
+  <li>Name the affected capability in user-facing language.</li>
+  <li>Preserve entered work when saving it locally is appropriate.</li>
+  <li>Distinguish queued work from completed work.</li>
+  <li>Label cached information with its relevant freshness context.</li>
+  <li>Offer an alternative only when it is genuinely supported.</li>
+  <li>Provide a bounded retry or status-check action.</li>
+  <li>Confirm the eventual outcome after service recovery.</li>
+</ul>
+
+<p>Avoid claiming that a third-party outage is the cause until the evidence supports it. The problem might be the application&#39;s configuration, account permissions, or request format. Internally separate those causes so permanent errors are not treated as temporary availability problems.</p>
+
+<h2>A fictional report conversion outage</h2>
+
+<p>A project app can display a report as HTML but uses an external service for a downloadable document. During an outage, the app continues to show the report and explains that document generation is unavailable. If queued generation is supported, it records a pending request with a visible status.</p>
+
+<p>After recovery, the worker checks that the request is still relevant and generates the document once. The app then shows a confirmed download. It does not claim the document was generated at the moment the request entered the queue.</p>
+
+<h2>Rehearse both failure and return</h2>
+
+<p>Simulate a connection timeout, a slow response, a rejected request, and a service that returns an unusable result. Verify that independent workflows still work and that dependent workflows fail with a useful explanation. Then restore the service and inspect how the backlog drains.</p>
+
+<p>Check for repeated effects during recovery. Several retries can produce multiple documents or messages unless the work has a stable identity. Also verify that stale cached information is replaced when fresh information becomes available.</p>
+
+<p>Record the limits of degraded operation in the operating notes. A solo maintainer should be able to tell which capabilities are intentionally unavailable and which failures indicate a new problem beyond the original dependency outage.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should the whole app go offline?</h3>
+
+<p>Only when its core guarantees cannot be maintained safely. Independent features can remain available if their behavior and access checks do not depend on the failed service.</p>
+
+<h3>Is cached data always a good fallback?</h3>
+
+<p>No. It is useful only when its age and meaning are acceptable for the task. Clearly label stale information and avoid presenting it as a fresh authoritative result.</p>
+
+<h3>Can retries solve every outage?</h3>
+
+<p>No. Retries cannot fix invalid credentials, malformed requests, or unsupported operations. Classify failures and bound repetition so recovery efforts do not create additional load or duplicate work.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

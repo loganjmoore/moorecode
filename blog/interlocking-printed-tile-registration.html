@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you keep modular printed tiles aligned across a large layout? | MooreCode</title>
+<meta name="description" content="Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout." />
+<link rel="canonical" href="https://moorecode.com/blog/interlocking-printed-tile-registration.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you keep modular printed tiles aligned across a large layout?" />
+<meta property="og:description" content="Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/interlocking-printed-tile-registration.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/interlocking-printed-tile-registration.html#post",
+      "headline": "How do you keep modular printed tiles aligned across a large layout?",
+      "description": "Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout.",
+      "url": "https://moorecode.com/blog/interlocking-printed-tile-registration.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/interlocking-printed-tile-registration.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/interlocking-printed-tile-registration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every edge connector be tight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Tight joints on every side can make a grid difficult to close. Decide which features locate the pieces and where controlled freedom is useful for assembly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do two tiles fit but a large layout does not?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small spacing differences can accumulate, and a grid introduces simultaneous constraints that a pair does not. Test a representative group before committing to a large batch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I solve height differences with the edge connectors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Possibly, if they are designed to establish height and supported appropriately. Also inspect tile flatness and the underlying surface, since connectors cannot reliably conceal every source of vertical variation."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you keep modular printed tiles aligned across a large layout?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout. A registration feature is a shape that establishes the relative position of adjoining pieces. It should guide assembly without forcing every tile into an overconstrained grid.</p>
+
+<h2>Define what alignment means</h2>
+
+<p>A tabletop display may need smooth visible seams, while a craft layout may care more about repeatable center spacing. Write down the required relationship. Distinguish lateral alignment, height alignment, and resistance to separation because one connector may not accomplish all three equally well.</p>
+
+<p>Choose an origin for the layout and identify which direction additional tiles extend. If tiles can rotate, decide whether all orientations are valid. A subtle asymmetric connector can prevent a wrong orientation, but it should be easy to understand rather than surprising during assembly.</p>
+
+<h2>Separate positioning from retention</h2>
+
+<p>A tongue and groove, loose key, or edge tab can establish position. A different feature can keep the tiles together. Combining both roles in a very tight joint may make the layout difficult to assemble or disassemble as its size grows.</p>
+
+<p>Leave room for ordinary print variation and inspect the assembled edge. Avoid using a connector to pull a visibly warped tile flat unless that behavior is intentional and tested. A connector that holds two small samples together may be inadequate when several full tiles compete for position.</p>
+
+<h2>Test a group rather than one pair</h2>
+
+<p>A two-tile test reveals local fit but not cumulative error. Assemble a row and a small rectangular group. Check whether the final seams close naturally and whether the outer outline remains consistent with the intended dimensions.</p>
+
+<p>If each joint introduces a small spacing difference, that difference can accumulate across the layout. Record both the individual tile size and the assembled group size. Enlarging one end connector to hide accumulated mismatch does not correct the underlying spacing rule.</p>
+
+<h2>Build a fictional miniature display base</h2>
+
+<p>A maker designs square tiles for a tabletop miniature scene. Two tiles fit well, but a larger rectangle develops a gap at the last corner. The design uses tight tabs on all four sides, so each tile must satisfy several neighboring positions at once.</p>
+
+<p>The maker revises the system to use loose connecting keys and a clear assembly order from one reference corner. A small group now assembles without forcing the final tile. The maker also checks top-surface height across seams because lateral alignment alone does not prevent a visible step between tiles.</p>
+
+<h2>Record a layout check</h2>
+
+<ul>
+  <li>Confirm that all tiles use compatible revisions and scale.</li>
+  <li>Inspect edge connectors for debris or damaged corners.</li>
+  <li>Assemble from the planned reference corner or edge.</li>
+  <li>Measure a row and a rectangular group.</li>
+  <li>Check visible seams and top-surface steps separately.</li>
+  <li>Disassemble and repeat to confirm the result is reproducible.</li>
+</ul>
+
+<p>Mark any directional parts on hidden faces. Keep keys or connectors identified if more than one size exists. Before printing a large batch, test tiles from the planned printing arrangement because variations across the bed or between runs can affect a system with many repeated joints.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every edge connector be tight?</h3>
+
+<p>No. Tight joints on every side can make a grid difficult to close. Decide which features locate the pieces and where controlled freedom is useful for assembly.</p>
+
+<h3>Why do two tiles fit but a large layout does not?</h3>
+
+<p>Small spacing differences can accumulate, and a grid introduces simultaneous constraints that a pair does not. Test a representative group before committing to a large batch.</p>
+
+<h3>Can I solve height differences with the edge connectors?</h3>
+
+<p>Possibly, if they are designed to establish height and supported appropriately. Also inspect tile flatness and the underlying surface, since connectors cannot reliably conceal every source of vertical variation.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

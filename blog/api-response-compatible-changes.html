@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you change an API response without breaking clients? | MooreCode</title>
+<meta name="description" content="Change an API response by identifying its consumers, preserving their documented assumptions, and testing old and new clients against the proposed contract." />
+<link rel="canonical" href="https://moorecode.com/blog/api-response-compatible-changes.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you change an API response without breaking clients?" />
+<meta property="og:description" content="Change an API response by identifying its consumers, preserving their documented assumptions, and testing old and new clients against the proposed contract." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/api-response-compatible-changes.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/api-response-compatible-changes.html#post",
+      "headline": "How do you change an API response without breaking clients?",
+      "description": "Change an API response by identifying its consumers, preserving their documented assumptions, and testing old and new clients against the proposed contract.",
+      "url": "https://moorecode.com/blog/api-response-compatible-changes.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/api-response-compatible-changes.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/api-response-compatible-changes.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is adding a field always backward compatible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some consumers reject unknown fields or depend on an exact shape. Additive changes are often easier to support, but compatibility still depends on actual consumer behavior."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every change create a new API version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Versioning is one coordination tool, not a substitute for clear semantics. Use it when the change cannot be supported cleanly within the existing contract."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do error responses need contract tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Clients often use error categories and field details to guide recovery. Changing those responses can break a workflow even when successful requests continue to work."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you change an API response without breaking clients?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Change an API response by identifying its consumers, preserving their documented assumptions, and testing old and new clients against the proposed contract. An API contract is the agreement about request and response meaning, including fields, types, errors, and optional values. A change can break that agreement even when the endpoint still returns a successful status.</p>
+
+<h2>Inventory the assumptions clients make</h2>
+
+<p>List the fields each supported client reads, which values it treats as required, and how it handles unknown data. Include installed apps, scripts, exports, and background workers. A web frontend deployed with the server is not necessarily the only consumer.</p>
+
+<p>Check ordering, nullability, and error shapes as well as field names. Changing an empty list to a missing field can break a client that expects to iterate. Changing a numeric identifier to a string may be sensible, but it still requires a compatibility plan for existing consumers.</p>
+
+<h2>Prefer explicit transitions</h2>
+
+<p>Adding an optional field can be compatible when consumers tolerate unknown fields, but verify that assumption rather than declaring every addition harmless. Removing a field, changing its meaning, or narrowing accepted values needs more deliberate coordination.</p>
+
+<p>When replacing a field, keep the old representation during an agreed transition if practical. Define which representation is authoritative and ensure both remain consistent. If a versioned endpoint is necessary, document the supported versions and retirement conditions rather than allowing indefinite undocumented divergence.</p>
+
+<h2>Build representative contract checks</h2>
+
+<ul>
+  <li>Save examples for an ordinary result and an empty result.</li>
+  <li>Include optional, missing, and explicitly null values where supported.</li>
+  <li>Check error responses as carefully as successful responses.</li>
+  <li>Exercise an older supported client against the changed service.</li>
+  <li>Verify pagination and ordering expectations when relevant.</li>
+  <li>Confirm that newly introduced values have a client fallback.</li>
+  <li>Record the migration and retirement plan for obsolete fields.</li>
+</ul>
+
+<p>Avoid testing only serialization in isolation. A response can have the right shape while representing the wrong record or an unauthorized result. Pair structural checks with a small meaningful operation that demonstrates the intended behavior.</p>
+
+<h2>A fictional status-field change</h2>
+
+<p>A task API originally returns &quot;open&quot; or &quot;done.&quot; A new release adds &quot;waiting.&quot; An older client may assume that every value other than &quot;done&quot; is editable, or it may crash because its status parser accepts only the original two values. The new value therefore needs consumer review even though no field was removed.</p>
+
+<p>The team defines a safe unknown-status display for supported clients and checks the actions available for each state. It then introduces &quot;waiting&quot; with clear behavior. The important question is what old clients do with the new meaning, not merely whether the response remains valid JSON.</p>
+
+<h2>Verify rollout conditions</h2>
+
+<p>Test the overlap period when old and new consumers both exist. Confirm that server and client deployment order does not create an unsupported interval. For installed clients, decide how long older versions remain supported and what happens when they encounter a capability they cannot use.</p>
+
+<p>Record observed consumer usage only through the application&#39;s established privacy-conscious telemetry or operational records. Do not invent adoption numbers to justify retirement. If you cannot establish that a consumer has migrated, preserve compatibility or make the support boundary explicit.</p>
+
+<p>Keep examples and documentation synchronized with the final response. A technically compatible change can still cause integration mistakes when the published example shows obsolete fields or misleading semantics.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is adding a field always backward compatible?</h3>
+
+<p>No. Some consumers reject unknown fields or depend on an exact shape. Additive changes are often easier to support, but compatibility still depends on actual consumer behavior.</p>
+
+<h3>Should every change create a new API version?</h3>
+
+<p>No. Versioning is one coordination tool, not a substitute for clear semantics. Use it when the change cannot be supported cleanly within the existing contract.</p>
+
+<h3>Do error responses need contract tests?</h3>
+
+<p>Yes. Clients often use error categories and field details to guide recovery. Changing those responses can break a workflow even when successful requests continue to work.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

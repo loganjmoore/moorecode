@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I clean up duplicate project files without losing the original? | MooreCode</title>
+<meta name="description" content="A duplicate-file cleanup is a decision about which copies are redundant and which serve different roles." />
+<link rel="canonical" href="https://moorecode.com/blog/clean-up-duplicate-project-files.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I clean up duplicate project files without losing the original?" />
+<meta property="og:description" content="A duplicate-file cleanup is a decision about which copies are redundant and which serve different roles." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/clean-up-duplicate-project-files.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/clean-up-duplicate-project-files.html#post",
+      "headline": "How do I clean up duplicate project files without losing the original?",
+      "description": "A duplicate-file cleanup is a decision about which copies are redundant and which serve different roles.",
+      "url": "https://moorecode.com/blog/clean-up-duplicate-project-files.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/clean-up-duplicate-project-files.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/clean-up-duplicate-project-files.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the newest timestamp identify the best copy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Timestamps can change during copying or extraction. Compare actual contents and the documented editing workflow before declaring one file authoritative."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are identical files always safe to consolidate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They may serve separate path contracts, public links, or packaging requirements. Consolidate only after checking references and preserving any public behavior the project still needs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I remove all generated files to reduce clutter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Follow the repository's policy. Some generated files are intentionally tracked or deployed. Cleanup should remove unnecessary duplication without breaking the build or erasing authoritative editing sources."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I clean up duplicate project files without losing the original?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A duplicate-file cleanup is a decision about which copies are redundant and which serve different roles. Compare contents, references, and provenance before deleting anything. Similar names do not prove duplication, and identical bytes do not prove that one path is unused. Start with a review inventory and preserve a recoverable copy until the project works without the removed files.</p>
+
+<h2>Classify what looks duplicated</h2>
+
+<p>Separate exact copies from alternate versions, exported derivatives, and generated output. A full-resolution image and its compressed web version are not redundant if they support different tasks. A source template and generated HTML may contain similar text while both belong in the established workflow.</p>
+
+<p>Record each candidate&#39;s path, size, modification context, and apparent purpose. Modification times can help investigation but are not reliable proof of authorship or freshness. Copying or extracting files can change timestamps without changing the underlying content.</p>
+
+<h2>Compare contents and ownership</h2>
+
+<p>Use an appropriate comparison tool for the file type. Text diffs can reveal a small correction hidden behind similar filenames. Image inspection can distinguish a crop from a lower-quality copy. Exact-content comparison can group identical files, but deciding which path to keep still requires understanding references.</p>
+
+<p>Look for original editing formats when media is involved. An editable diagram source may be much larger than its published image and still be the important master. Deleting it because the exported image looks the same removes future editing capability rather than harmless clutter.</p>
+
+<h2>Trace references before removal</h2>
+
+<ul>
+  <li>Search source files and configuration for each candidate path.</li>
+  <li>Check generated manifests and publishing scripts.</li>
+  <li>Identify public downloads or links that depend on the path.</li>
+  <li>Determine whether the file is an authoritative source or a derivative.</li>
+  <li>Record the chosen retained copy and why it is authoritative.</li>
+  <li>Plan how references will change if a path is removed.</li>
+</ul>
+
+<p>An unreferenced file can still be a deliberate source asset or archived input. Conversely, a referenced duplicate may be removable after its consumers point to the retained copy. Keep the cleanup scoped to a clear purpose instead of trying to maximize the number of deleted files.</p>
+
+<h2>Stage the cleanup for recovery</h2>
+
+<p>Use version control or a deliberate backup appropriate to the project. Move uncertain candidates into a review location outside the published output rather than immediately destroying them. Make sure the review location itself does not accidentally ship as part of the website.</p>
+
+<p>After updating references, rebuild from the normal source and check affected pages or workflows. If generated output recreates the file, investigate the generator before repeatedly deleting it. A successful build is useful evidence, but inspect representative images and downloads to confirm the correct retained version is being used.</p>
+
+<h2>Work through a fictional asset folder</h2>
+
+<p>A developer finds diagram.png, diagram-copy.png, and diagram-final.png. Two are identical exports, while the third includes corrected labels. A separate editable source file produces the corrected version. The developer identifies that source as the master and retains one published export with a descriptive name.</p>
+
+<p>The old article still references the uncorrected export. Updating that reference is part of the cleanup, not an optional finishing step. After rebuilding, the developer opens the article and verifies the corrected labels. The redundant exports remain recoverable until review confirms that no other pages need them.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does the newest timestamp identify the best copy?</h3>
+
+<p>No. Timestamps can change during copying or extraction. Compare actual contents and the documented editing workflow before declaring one file authoritative.</p>
+
+<h3>Are identical files always safe to consolidate?</h3>
+
+<p>They may serve separate path contracts, public links, or packaging requirements. Consolidate only after checking references and preserving any public behavior the project still needs.</p>
+
+<h3>Should I remove all generated files to reduce clutter?</h3>
+
+<p>Follow the repository&#39;s policy. Some generated files are intentionally tracked or deployed. Cleanup should remove unnecessary duplication without breaking the build or erasing authoritative editing sources.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

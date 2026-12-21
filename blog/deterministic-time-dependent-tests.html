@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you test code that depends on the current time? | MooreCode</title>
+<meta name="description" content="Test time-dependent code with an explicit, controllable clock and examples on both sides of important boundaries." />
+<link rel="canonical" href="https://moorecode.com/blog/deterministic-time-dependent-tests.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you test code that depends on the current time?" />
+<meta property="og:description" content="Test time-dependent code with an explicit, controllable clock and examples on both sides of important boundaries." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/deterministic-time-dependent-tests.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/deterministic-time-dependent-tests.html#post",
+      "headline": "How do you test code that depends on the current time?",
+      "description": "Test time-dependent code with an explicit, controllable clock and examples on both sides of important boundaries.",
+      "url": "https://moorecode.com/blog/deterministic-time-dependent-tests.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/deterministic-time-dependent-tests.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/deterministic-time-dependent-tests.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is freezing the clock enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps with current-time calculations, but scheduled callbacks may need separate timer control. Confirm what your test framework replaces and what continues to use real time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should tests use the local machine's time zone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use an explicit zone when the rule depends on one. Otherwise the same test may behave differently across developer machines and build environments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can long sleeps make flaky tests reliable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They may hide timing problems while making the suite slower. Prefer a controlled clock or a wait for a meaningful condition with a clear timeout."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you test code that depends on the current time?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Test time-dependent code with an explicit, controllable clock and examples on both sides of important boundaries. A test clock is a replaceable source of the current time that lets a test choose when an operation occurs. Avoid making correctness depend on the actual day or on sleeping long enough for a timeout to happen.</p>
+
+<h2>Identify the kind of time involved</h2>
+
+<p>Calendar time answers questions such as whether a deadline has passed. Elapsed time answers how long an operation took. Scheduling may involve both. Keep those meanings separate so a wall-clock adjustment does not accidentally change a duration calculation.</p>
+
+<p>Find every place the code obtains the current time. Passing a clock into the relevant component is often clearer than replacing global behavior throughout the process. Keep the production default straightforward while allowing tests to provide a fixed or advancing source.</p>
+
+<h2>Write boundary examples before code</h2>
+
+<p>For an expiration rule, test just before the deadline, exactly at it, and just after it. Decide whether equality counts as expired. For a daily reset, specify the intended time zone and the meaning of a day. These are product rules, not merely implementation details.</p>
+
+<p>Use explicit dates and times in fixtures, with a note explaining why each matters. A date chosen only because it was &quot;today&quot; when the test was written can become confusing later. Descriptive scenario names make the boundary understandable without reading every timestamp.</p>
+
+<h2>Control timers deliberately</h2>
+
+<ul>
+  <li>Advance the test clock instead of waiting in real time where supported.</li>
+  <li>Flush scheduled callbacks through the test framework&#39;s established tools.</li>
+  <li>Check that canceled timers do not perform their actions later.</li>
+  <li>Restore any replaced clock or timer state after each test.</li>
+  <li>Include repeated scheduling to detect duplicate callbacks.</li>
+  <li>Keep integration coverage for the real event-loop boundary.</li>
+  <li>Verify the saved outcome, not only that a callback was invoked.</li>
+</ul>
+
+<p>Fake timers can make tests fast, but they can also conceal integration mistakes if used without understanding the runtime. Use them at the narrow component boundary and retain a small real-behavior check where scheduling interacts with persistence or external work.</p>
+
+<h2>A fictional draft expiration rule</h2>
+
+<p>An app discards an unsaved server draft after a documented inactivity interval. The test creates a draft at a fixed instant, advances to just before expiration, and verifies that the draft remains available. It then advances to the exact boundary and checks the agreed rule.</p>
+
+<p>Another test edits the draft midway through the interval. The expiration should now follow the most recent qualifying activity if that is the intended policy. This catches a common mistake where the original creation time is used even though the interface promises an inactivity-based interval.</p>
+
+<h2>Keep tests independent</h2>
+
+<p>Do not let one test&#39;s advanced clock leak into another. Create fresh state or restore the clock consistently. Parallel test execution makes hidden global time state especially troublesome because tests can affect each other in ways that disappear when run individually.</p>
+
+<p>If a test still needs a real wait, use a bounded condition rather than an arbitrary long pause. Wait for the observable event with a timeout and a useful failure message. The test should fail because the promised behavior did not occur, not because one machine happened to be slower than another.</p>
+
+<p>Review time-based tests when changing recurrence, expiration, or retention rules. Updating only the displayed message can leave the actual saved timestamps governed by the old behavior.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is freezing the clock enough?</h3>
+
+<p>It helps with current-time calculations, but scheduled callbacks may need separate timer control. Confirm what your test framework replaces and what continues to use real time.</p>
+
+<h3>Should tests use the local machine&#39;s time zone?</h3>
+
+<p>Use an explicit zone when the rule depends on one. Otherwise the same test may behave differently across developer machines and build environments.</p>
+
+<h3>Can long sleeps make flaky tests reliable?</h3>
+
+<p>They may hide timing problems while making the suite slower. Prefer a controlled clock or a wait for a meaningful condition with a clear timeout.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

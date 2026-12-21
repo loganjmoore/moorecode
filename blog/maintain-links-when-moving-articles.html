@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I move an article without leaving broken internal links? | MooreCode</title>
+<meta name="description" content="An article move is a change to a published address as well as a file location." />
+<link rel="canonical" href="https://moorecode.com/blog/maintain-links-when-moving-articles.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I move an article without leaving broken internal links?" />
+<meta property="og:description" content="An article move is a change to a published address as well as a file location." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/maintain-links-when-moving-articles.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/maintain-links-when-moving-articles.html#post",
+      "headline": "How do I move an article without leaving broken internal links?",
+      "description": "An article move is a change to a published address as well as a file location.",
+      "url": "https://moorecode.com/blog/maintain-links-when-moving-articles.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/maintain-links-when-moving-articles.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/maintain-links-when-moving-articles.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should internal links keep using the old redirected address?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Update them to the preferred new address when practical. Redirects preserve older external references and bookmarks, but current internal navigation should express the site's current structure clearly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a repository search find every incoming link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It finds local references but not private bookmarks or all external websites. That is one reason to preserve useful old public addresses through an intentional redirect policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is deleting the old file enough if the sitemap changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A sitemap does not repair navigation or bookmarks. Check routing, links, metadata, and the moved page's own dependencies as separate parts of the migration."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I move an article without leaving broken internal links?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">An article move is a change to a published address as well as a file location. Preserve the old route when appropriate, update references to the preferred new address, and verify both incoming and outgoing links. Moving the file alone leaves navigation, metadata, feeds, and section links vulnerable to inconsistent destinations.</p>
+
+<h2>Inventory references before the move</h2>
+
+<p>Search the repository for the full URL, relative path, filename, and important fragment identifiers. Shared indexes may build references from metadata rather than containing the complete address literally. Check the article catalog, navigation data, sitemap generator, feed source, and any related-content lists.</p>
+
+<p>Keep a short move record containing the old address, new address, reason, and expected redirect behavior. This is particularly useful when several articles move together. It also helps distinguish a deliberate replacement from an accidental deletion when someone later reviews a broken-link report.</p>
+
+<h2>Decide whether the public address must change</h2>
+
+<p>Sometimes a source file can move while its public URL stays stable. A generator may support a path field independent of source location. If the task is simply organizing the repository, retaining the published address can avoid unnecessary redirects and updates to external references.</p>
+
+<p>If the public address must change, use the hosting system&#39;s established redirect mechanism. The old address should lead to the relevant replacement, not automatically to the homepage. Check for existing redirects so the new rule does not create a chain or a loop.</p>
+
+<h2>Update outgoing links too</h2>
+
+<p>Document-relative links are resolved from the article&#39;s location. Moving a page into another folder can change where its image, stylesheet, download, or sibling article references point. Review the moved page itself, even if every incoming link has been updated successfully.</p>
+
+<p>Fragments need separate attention. If the move also reorganizes headings, a reader&#39;s old deep link may arrive at the correct page but miss the intended section. Preserve durable section identifiers when the content still exists, and verify the behavior of old addresses containing fragments.</p>
+
+<h2>Use a controlled move checklist</h2>
+
+<ul>
+  <li>Record old and new public URLs before editing.</li>
+  <li>Move the authoritative source and update its route metadata.</li>
+  <li>Update navigation, related links, sitemap, feed, and canonical sources.</li>
+  <li>Add the intended redirect if the public address changes.</li>
+  <li>Rebuild and check the moved page&#39;s own assets and links.</li>
+  <li>Open the old address, the new address, and an important old fragment.</li>
+</ul>
+
+<p>Use an internal-link checker against the built artifact, not only the source tree. Generated paths can differ from source paths. Also inspect the link labels: a technically valid destination can still be misleading if it points to a broader article that no longer answers the promised question.</p>
+
+<h2>Follow a fictional guide reorganization</h2>
+
+<p>A small site moves a maintenance article from a general blog folder into a guides section. The team updates its index card but overlooks a related link in an older article. They also leave a relative image reference pointing to the previous folder&#39;s asset location.</p>
+
+<p>The build inventory catches the missing image, while the link scan identifies the older reference. The team fixes both sources and adds a single redirect from the old article path. A direct visit confirms the new canonical and heading. A request to the old path reaches that same article without an extra intermediate redirect.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should internal links keep using the old redirected address?</h3>
+
+<p>Update them to the preferred new address when practical. Redirects preserve older external references and bookmarks, but current internal navigation should express the site&#39;s current structure clearly.</p>
+
+<h3>Can a repository search find every incoming link?</h3>
+
+<p>No. It finds local references but not private bookmarks or all external websites. That is one reason to preserve useful old public addresses through an intentional redirect policy.</p>
+
+<h3>Is deleting the old file enough if the sitemap changes?</h3>
+
+<p>No. A sitemap does not repair navigation or bookmarks. Check routing, links, metadata, and the moved page&#39;s own dependencies as separate parts of the migration.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

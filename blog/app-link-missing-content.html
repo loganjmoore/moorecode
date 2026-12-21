@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What should happen when an app opens a link to missing content? | MooreCode</title>
+<meta name="description" content="A missing-content destination is a recovery screen for a link whose intended item cannot be shown." />
+<link rel="canonical" href="https://moorecode.com/blog/app-link-missing-content.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What should happen when an app opens a link to missing content?" />
+<meta property="og:description" content="A missing-content destination is a recovery screen for a link whose intended item cannot be shown." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/app-link-missing-content.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/app-link-missing-content.html#post",
+      "headline": "What should happen when an app opens a link to missing content?",
+      "description": "A missing-content destination is a recovery screen for a link whose intended item cannot be shown.",
+      "url": "https://moorecode.com/blog/app-link-missing-content.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/app-link-missing-content.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/app-link-missing-content.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should an invalid link open the home screen immediately?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually it should first explain that the requested destination could not be opened. An immediate redirect hides the failure and leaves users wondering whether they tapped the wrong link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the app restore deleted content from a link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if a real recovery feature exists and the user is authorized to use it. Do not imply that every missing destination can be restored merely because its identifier remains in a link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should old links survive item renaming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ideally, when the app's link design supports stable item identity. Test that behavior explicitly rather than assuming a title-based path will continue working after changes."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>What should happen when an app opens a link to missing content?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A missing-content destination is a recovery screen for a link whose intended item cannot be shown. Explain the condition the app can verify, preserve a useful route into the app, and avoid pretending that an unavailable item never existed. Distinguish missing content from loading failure and restricted access when those differences can be established safely.</p>
+
+<h2>Treat the link as a user intention</h2>
+
+<p>Someone opening a link expects a particular item, not merely the app&#39;s home screen. If that item is unavailable, silently redirecting to the home screen leaves the original intention unresolved. A short explanation should acknowledge what happened before offering another destination.</p>
+
+<p>Use whatever context is safe and reliable. A link may identify an item without containing a trustworthy title. Do not display arbitrary link text as if it were verified app content. When a title cannot be established, a general reference to &quot;this item&quot; is clearer than an invented description.</p>
+
+<h2>Separate the possible conditions</h2>
+
+<p>The item might have been removed, the link might be invalid, loading might have failed, or the user might need an appropriate account. These conditions call for different next steps. Retry is useful for a temporary loading problem but frustrating for permanently removed content.</p>
+
+<p>Avoid revealing restricted information through the error message. If the app cannot safely distinguish a missing item from one the current user cannot access, use wording that reflects that limitation. Product clarity must work within the actual access model.</p>
+
+<h2>Offer a relevant recovery route</h2>
+
+<p>Provide a way to return to the containing collection when it is known and accessible. Otherwise, offer a recognizable home or search destination. If signing in is appropriate, preserve the original destination so successful sign-in can resume the attempt.</p>
+
+<ul>
+  <li>Explain why the requested content cannot currently be shown.</li>
+  <li>Offer retry only when another attempt could help.</li>
+  <li>Keep a clear route to usable app content.</li>
+  <li>Preserve the original destination through required setup.</li>
+  <li>Avoid trapping the user in repeated redirects.</li>
+</ul>
+
+<p>If the link opens while another task is in progress, protect that work. A failed destination should not erase an unsaved draft merely because the app attempted to navigate elsewhere. Define how external navigation interacts with editing before implementing the error screen.</p>
+
+<h2>Follow a fictional shared collection</h2>
+
+<p>A craft-planning app supports links to project cards. A user saves a link to a card, then the card is removed later. Opening the saved link shows that the project is unavailable and offers the collection if the user still has access to it.</p>
+
+<p>On another attempt, the app cannot load the card because the connection fails. This time the screen says it could not load the project and offers Retry. It does not claim that the card was deleted, because the app has no evidence for that conclusion.</p>
+
+<p>The developer tests both links from a closed app and from an active editing screen. In the second case, the existing draft remains recoverable. The recovery experience respects both the linked task and the work already underway.</p>
+
+<h2>Test links after the world changes</h2>
+
+<p>Create test links, then rename, move, remove, or restrict the destination according to the app&#39;s supported behavior. Open them from different entry points and account states. Verify that the final screen matches the actual condition.</p>
+
+<p>Check repeated attempts too. A broken link should not create a navigation loop or continually reopen an unavailable screen after the user chooses Home. Keep the destination handling small enough to reason about, and document which cases intentionally share a general unavailable message.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should an invalid link open the home screen immediately?</h3>
+
+<p>Usually it should first explain that the requested destination could not be opened. An immediate redirect hides the failure and leaves users wondering whether they tapped the wrong link.</p>
+
+<h3>Can the app restore deleted content from a link?</h3>
+
+<p>Only if a real recovery feature exists and the user is authorized to use it. Do not imply that every missing destination can be restored merely because its identifier remains in a link.</p>
+
+<h3>Should old links survive item renaming?</h3>
+
+<p>Ideally, when the app&#39;s link design supports stable item identity. Test that behavior explicitly rather than assuming a title-based path will continue working after changes.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

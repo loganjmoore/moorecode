@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you design an internal passage that does not trap print supports? | MooreCode</title>
+<meta name="description" content="Design an internal passage by checking whether it can print in the chosen orientation and whether every required support can be reached and removed afterward." />
+<link rel="canonical" href="https://moorecode.com/blog/printable-internal-passages.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you design an internal passage that does not trap print supports?" />
+<meta property="og:description" content="Design an internal passage by checking whether it can print in the chosen orientation and whether every required support can be reached and removed afterward." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/printable-internal-passages.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/printable-internal-passages.html#post",
+      "headline": "How do you design an internal passage that does not trap print supports?",
+      "description": "Design an internal passage by checking whether it can print in the chosen orientation and whether every required support can be reached and removed afterward.",
+      "url": "https://moorecode.com/blog/printable-internal-passages.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/printable-internal-passages.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/printable-internal-passages.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I simply turn supports off?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the passage geometry and process can produce the required result without them. Disabling support does not remove the need to inspect unsupported features and test the printed interior."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a split part always the best answer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It improves access but introduces alignment and fastening work. Compare it with orientation changes, alternative cross sections, and planned covers based on the passage's real purpose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I inspect a long hidden passage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Design an inspection method before printing. A representative object, visible access points, or a removable cover may help. If the required condition cannot be checked, reconsider the geometry rather than declaring it clear from the outside."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you design an internal passage that does not trap print supports?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Design an internal passage by checking whether it can print in the chosen orientation and whether every required support can be reached and removed afterward. A trapped support is an internal obstruction with no practical removal path. Changing the passage shape, splitting the part, or adding planned access may be more effective than trying to clean an inaccessible cavity.</p>
+
+<h2>Start with the passage&#39;s purpose</h2>
+
+<p>A cable route, decorative opening, and airflow path have different functional needs. Define what must pass through the opening and whether its internal surface quality matters. A passage that only needs to carry a loose cord may tolerate a different shape from one that must guide a rigid component.</p>
+
+<p>Do not assume a round cross section is required just because it is easy to sketch. A different upper profile may suit the printing orientation while preserving the necessary clear space. Keep the actual functional envelope visible in the model so a print-friendly revision does not accidentally block its purpose.</p>
+
+<h2>Inspect the sliced interior</h2>
+
+<p>Review the layers that form the passage roof and sidewalls. Look for unsupported regions, unexpected internal fill, and support structures placed inside the cavity. The outside preview can look complete while the passage itself is obstructed.</p>
+
+<p>If supports are generated, trace their removal route. Ask which tool can reach them, where detached material exits, and how you will verify that the passage is clear. A small access opening may admit a tool but still be too small to remove a broken support cluster.</p>
+
+<h2>Compare geometry changes</h2>
+
+<p>Changing print orientation can make a difficult roof into an easier wall, but it may create problems elsewhere. Splitting the part can expose the passage for printing and inspection, though it adds a seam and assembly method. An access cover can preserve a one-piece main body while allowing cleanup.</p>
+
+<p>Evaluate these choices across the complete object. A passage that prints cleanly is not a success if the chosen orientation weakens a needed attachment or makes a critical exterior surface unusable. Use a short representative section to test the interior before producing the full part.</p>
+
+<h2>Evaluate a fictional cable-routing stand</h2>
+
+<p>Suppose a maker designs a desktop stand with a curved internal route for a charging cable. The initial round passage runs horizontally through a thick base. The slicer fills part of it with supports that cannot be reached from either end.</p>
+
+<p>The maker changes the route to an open channel covered by a separate underside plate. The cable can now be laid into place, and the channel can be inspected before closure. A sample confirms that the connector fits the assembly route and that the plate does not pinch the cable. The design solves both printing access and future cable replacement.</p>
+
+<h2>Verify the finished route</h2>
+
+<ul>
+  <li>Inspect the entire passage in the sliced layer view.</li>
+  <li>Print a section containing the most difficult interior feature.</li>
+  <li>Remove support using the intended accessible method.</li>
+  <li>Confirm that loose debris can exit the part.</li>
+  <li>Pass the representative object through the complete route.</li>
+  <li>Check the route again after any covers are installed.</li>
+</ul>
+
+<p>Record the orientation and support strategy with the model. If a later profile automatically adds supports, the same geometry may produce a different internal result. Preserve evidence of the actual open passage rather than assuming a successful exterior print proves the interior is usable.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Can I simply turn supports off?</h3>
+
+<p>Only if the passage geometry and process can produce the required result without them. Disabling support does not remove the need to inspect unsupported features and test the printed interior.</p>
+
+<h3>Is a split part always the best answer?</h3>
+
+<p>No. It improves access but introduces alignment and fastening work. Compare it with orientation changes, alternative cross sections, and planned covers based on the passage&#39;s real purpose.</p>
+
+<h3>How can I inspect a long hidden passage?</h3>
+
+<p>Design an inspection method before printing. A representative object, visible access points, or a removable cover may help. If the required condition cannot be checked, reconsider the geometry rather than declaring it clear from the outside.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+"""Render the December 21 editorial batch into the existing static publishing surfaces.
+
+The source format intentionally supports only paragraphs, headings, unordered lists,
+and links. It is not a general Markdown implementation.
+"""
+from pathlib import Path
+import html
+import json
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+DATE = "2026-12-21"
+SITE = "https://moorecode.com"
+MANIFEST = ROOT / f"docs/seo-articles-{DATE}.json"
+CHECK = "--check" in sys.argv
+manifest = json.loads(MANIFEST.read_text())
+outputs = {}
+
+
+def esc(value):
+    return html.escape(value, quote=True).replace("&#x27;", "&#39;")
+
+
+def inline(value):
+    return re.sub(r"\[([^\]]+)\]\((/[^\s)]+)\)",
+                  lambda m: f'<a href="{m[2]}">{m[1]}</a>', esc(value))
+
+
+def plain(value):
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
+
+
+articles = []
+for source in sorted((ROOT / f"docs/article-batch-{DATE}").glob("*.txt")):
+    for raw in re.split(r"(?m)^@ ", source.read_text())[1:]:
+        header, body = raw.split("\n\n", 1)
+        slug, title, category = [s.strip() for s in header.split("|")]
+        assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug), slug
+        blocks = re.split(r"\n\s*\n", body.strip())
+        description = plain(blocks[0]).split(". ")[0].rstrip(".") + "."
+        rendered, faq = [], []
+        for i, block in enumerate(blocks):
+            if block.startswith("### "):
+                rendered.append(f"<h3>{inline(block[4:])}</h3>")
+                assert i + 1 < len(blocks) and not blocks[i + 1].startswith(("#", "-"))
+                faq.append({"@type": "Question", "name": plain(block[4:]), "acceptedAnswer": {
+                    "@type": "Answer", "text": plain(blocks[i + 1])}})
+            elif block.startswith("## "):
+                rendered.append(f"<h2>{inline(block[3:])}</h2>")
+            elif block.startswith("- "):
+                assert all(line.startswith("- ") for line in block.splitlines()), slug
+                rendered.append("<ul>\n" + "\n".join(f"  <li>{inline(line[2:])}</li>" for line in block.splitlines()) + "\n</ul>")
+            else:
+                assert "\n" not in block, f"Unexpected wrapped source paragraph: {slug}"
+                rendered.append(f'<p{" class=\"lede\"" if i == 0 else ""}>{inline(block)}</p>')
+        assert len(faq) >= 3, slug
+        assert "—" not in raw, slug
+        words = len(re.findall(r"\b\w+(?:['’-]\w+)*\b", plain(body)))
+        assert 600 <= words <= 1000, (slug, words)
+        articles.append({"slug": slug, "title": title, "description": description,
+                         "category": category, "source": str(source.relative_to(ROOT)),
+                         "wordCount": words, "body": "\n\n".join(rendered), "faq": faq})
+
+assert len(articles) == 100, f"Expected exactly 100 articles, found {len(articles)}"
+assert len({a['slug'] for a in articles}) == 100
+assert len({a['title'].casefold() for a in articles}) == 100
+existing = {x['path'] for x in manifest['existingInventory']}
+assert not existing & {f"blog/{a['slug']}.html" for a in articles}
+
+template = (ROOT / "blog/acceptance-criteria-internal-business-tool.html").read_text()
+old_title = "Acceptance criteria template for an internal business tool"
+old_description = "Write observable acceptance checks for an internal tool, including invalid inputs, permissions, exports, and handover evidence."
+old_slug = "acceptance-criteria-internal-business-tool"
+graph_pattern = r'(<script type="application/ld\+json">)\s*([\s\S]*?)(</script>)'
+base_graph = json.loads(re.search(graph_pattern, template)[2])
+for a in articles:
+    url = f"{SITE}/blog/{a['slug']}.html"
+    page = template.replace(old_title, esc(a['title'])).replace(old_description, esc(a['description'])).replace(old_slug, a['slug'])
+    graph = json.loads(json.dumps(base_graph))
+    post = graph['@graph'][0]
+    post.update({'@id': url + '#post', 'headline': a['title'], 'description': a['description'],
+                 'url': url, 'mainEntityOfPage': url, 'datePublished': DATE, 'dateModified': DATE,
+                 'articleSection': a['category']})
+    graph['@graph'][1].update({'@id': url + '#faq', 'mainEntity': a['faq']})
+    page = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(graph, indent=2, ensure_ascii=False).replace('<', '\\u003c') + '\n' + m[3], page)
+    page = page.replace('December 20, 2026 · By Logan Moore · Consulting decisions',
+                        'December 21, 2026 · By Logan Moore · ' + esc(a['category']))
+    page = re.sub(r'<section class="prose">[\s\S]*?</section>',
+                  lambda _: '<section class="prose">\n' + a['body'] + '\n<p><a href="/blog/">Browse all MooreCode articles</a></p>\n</section>', page)
+    outputs[f"blog/{a['slug']}.html"] = page
+
+def replace_region(text, label, content, anchor):
+    start, end = f'<!-- {label}:start -->', f'<!-- {label}:end -->'
+    region = start + '\n' + content + '\n' + end
+    if start in text:
+        return re.sub(re.escape(start) + r'[\s\S]*?' + re.escape(end), lambda _: region, text)
+    assert anchor in text, label
+    return text.replace(anchor, anchor + '\n' + region, 1)
+
+urls = [f"{SITE}/blog/{a['slug']}.html" for a in articles]
+index = (ROOT / 'blog/index.html').read_text()
+index_graph = json.loads(re.search(graph_pattern, index)[2])
+blog = next(n for n in index_graph['@graph'] if n['@type'] == 'Blog')
+blog['blogPost'] = [{'@id': url + '#post'} for url in urls] + [x for x in blog['blogPost'] if x['@id'].removesuffix('#post') not in urls]
+assert len(blog['blogPost']) == 170
+index = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(index_graph, indent=2, ensure_ascii=False) + '\n' + m[3], index)
+cards = '\n\n'.join(f'''  <li class="post-card">
+    <div>
+      <h2><a href="/blog/{a['slug']}.html">{esc(a['title'])}</a></h2>
+      <p>{esc(a['description'])}</p>
+      <a class="arrow" href="/blog/{a['slug']}.html">Read the post ›</a>
+    </div>
+  </li>''' for a in articles)
+index = replace_region(index, 'articles-2026-12-21', cards, '<ul class="blog-list">')
+groups = []
+for category in dict.fromkeys(a['category'] for a in articles):
+    identifier = re.sub(r'[^a-z0-9]+', '-', category.lower()).strip('-') + '-2026-12-21'
+    links = '\n'.join(f'      <li><a href="/blog/{a["slug"]}.html">{esc(a["title"])}</a></li>' for a in articles if a['category'] == category)
+    groups.append(f'  <section aria-labelledby="{identifier}">\n    <h2 id="{identifier}">{esc(category)}</h2>\n    <ul>\n{links}\n    </ul>\n  </section>')
+topic_anchor = re.search(r'<nav class="topic-groups"[^>]*>', index)[0]
+index = replace_region(index, 'article-topics-2026-12-21', '\n'.join(groups), topic_anchor)
+index = index.replace('collection of seventy practical guides', 'collection of 170 practical guides')
+outputs['blog/index.html'] = index
+
+feed = (ROOT / 'feed.xml').read_text()
+items = '\n'.join(f'''    <item>
+      <title>{esc(a['title'])}</title>
+      <link>{url}</link>
+      <guid isPermaLink="true">{url}</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>{esc(a['description'])}</description>
+    </item>''' for a, url in zip(articles, urls))
+outputs['feed.xml'] = replace_region(feed, 'articles-2026-12-21', items,
+    '<atom:link href="https://moorecode.com/feed.xml" rel="self" type="application/rss+xml" />')
+
+sitemap = (ROOT / 'sitemap.xml').read_text()
+sitemap = '\n'.join(line for line in sitemap.split('\n') if not any(f'<loc>{url}</loc>' in line for url in urls))
+sitemap = re.sub(r'(<loc>https://moorecode.com/blog/</loc><lastmod>)[^<]+', r'\g<1>' + DATE, sitemap)
+entries = '\n'.join(f'  <url><loc>{url}</loc><lastmod>{DATE}</lastmod></url>' for url in urls) + '\n'
+anchor = '  <url><loc>https://moorecode.com/help/</loc>'
+assert anchor in sitemap
+sitemap = sitemap.replace(anchor, entries + anchor, 1)
+outputs['sitemap.xml'] = sitemap
+
+llms = (ROOT / 'llms.txt').read_text()
+section = '\n## December 21 engineering and maker articles\n\n'
+llms = re.sub(re.escape(section) + r'[\s\S]*?(?=\n## Help center)', '', llms)
+lines = '\n'.join(f"- [{a['title']} | MooreCode]({url}): {a['description']}" for a, url in zip(articles, urls))
+assert '\n## Help center' in llms
+outputs['llms.txt'] = llms.replace('\n## Help center', section + lines + '\n\n## Help center', 1)
+manifest['articles'] = [{k: v for k, v in a.items() if k not in ('body', 'faq')} for a in articles]
+outputs[str(MANIFEST.relative_to(ROOT))] = json.dumps(manifest, indent=2, ensure_ascii=False) + '\n'
+
+stale = [name for name, content in outputs.items() if not (ROOT / name).exists() or (ROOT / name).read_text() != content]
+if CHECK:
+    assert not stale, 'Stale article output: ' + ', '.join(stale)
+else:
+    for name, content in outputs.items():
+        (ROOT / name).write_text(content)
+print(f"{'Verified' if CHECK else 'Built'} 100 article pages and all five publishing records; {min(a['wordCount'] for a in articles)}-{max(a['wordCount'] for a in articles)} source words.")

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you paginate a list that changes while people browse? | MooreCode</title>
+<meta name="description" content="Paginate a changing list with a stable ordering and an explicit rule for where the next page begins." />
+<link rel="canonical" href="https://moorecode.com/blog/stable-pagination-changing-list.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you paginate a list that changes while people browse?" />
+<meta property="og:description" content="Paginate a changing list with a stable ordering and an explicit rule for where the next page begins." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/stable-pagination-changing-list.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/stable-pagination-changing-list.html#post",
+      "headline": "How do you paginate a list that changes while people browse?",
+      "description": "Paginate a changing list with a stable ordering and an explicit rule for where the next page begins.",
+      "url": "https://moorecode.com/blog/stable-pagination-changing-list.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/stable-pagination-changing-list.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/stable-pagination-changing-list.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are page numbers always a bad idea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They are useful when users need direct navigation and the collection is sufficiently stable. Their limitations matter most when records are frequently inserted, deleted, or reordered during browsing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a cursor guarantee a consistent snapshot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It defines a continuation boundary. Snapshot consistency requires additional decisions about which records and field values belong to the browsing session."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should happen when a cursor is invalid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Return a clear recovery path, usually restarting the list with the current filters. Avoid an unexplained empty page that looks like a valid search result."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you paginate a list that changes while people browse?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Paginate a changing list with a stable ordering and an explicit rule for where the next page begins. Include a unique tie-breaker when several records share the same sort value. Decide whether users should see a live collection or a fixed snapshot, because those experiences require different promises about missing, repeated, and newly added results. Pagination is a way of dividing a collection into smaller, navigable result sets.</p>
+
+<h2>Start with the browsing promise</h2>
+
+<p>An activity feed and a downloadable report do not need identical behavior. A feed can reasonably show new entries after refresh. A report may need a stable view of everything that matched when generation began. Write down which experience the feature provides before choosing a pagination technique.</p>
+
+<p>Sorting by a date alone is often incomplete. Two records can have the same timestamp. Add a unique record identifier as a secondary order so repeated requests have a deterministic result. Use the same complete ordering when selecting records and when calculating where the following page starts.</p>
+
+<h2>Understand position and continuation</h2>
+
+<p>Position-based pagination asks for records after a certain number of earlier results. If records are inserted or removed before that position, the boundaries can shift. It can still be appropriate for small, mostly stable collections where direct page numbers matter and occasional movement is acceptable.</p>
+
+<p>A continuation cursor describes the boundary in the ordering, such as the last returned date and identifier. It avoids relying only on the number of earlier records. However, it does not automatically create a snapshot. If a record&#39;s sort value changes, it may still move across the browsing boundary.</p>
+
+<h2>Keep filters attached to the sequence</h2>
+
+<p>Treat a changed filter or sort choice as a new browsing sequence. Do not reuse a continuation from &quot;open requests&quot; after the user switches to &quot;all requests.&quot; Preserve the active query with the continuation or validate that the continuation belongs to the same query.</p>
+
+<p>Check permissions on every request. A cursor is a navigation mechanism, not permission to read a record. If access changes between pages, the result must still respect the current access rules. Avoid exposing private data in a human-readable continuation value.</p>
+
+<h2>Test a fictional request list</h2>
+
+<p>Suppose the first page contains ten requests ordered by newest creation time, then identifier. While the operator reads them, another person creates two requests. With a position offset, the second page may begin with records already seen because the new requests displaced the old positions.</p>
+
+<p>With a boundary based on the last displayed creation time and identifier, the next request asks for older records beyond that boundary. The two new requests can appear when the operator refreshes the first page. Tell the user when new results are available rather than unexpectedly moving the row they are about to select.</p>
+
+<h2>Verification checklist</h2>
+
+<ul>
+  <li>Create multiple records with exactly the same visible date.</li>
+  <li>Insert a new record between the first and second page requests.</li>
+  <li>Delete a record from the first page before loading the next one.</li>
+  <li>Change a filter and confirm the continuation resets.</li>
+  <li>Change a record&#39;s sort field and inspect the documented behavior.</li>
+  <li>Verify the empty final page and the end-of-results message.</li>
+  <li>Repeat with permissions that hide some matching records.</li>
+</ul>
+
+<p>For an export that must include every matching record exactly once, use a separately defined export strategy. Do not assume that scrolling through a live interface and collecting pages produces a consistent historical report.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Are page numbers always a bad idea?</h3>
+
+<p>No. They are useful when users need direct navigation and the collection is sufficiently stable. Their limitations matter most when records are frequently inserted, deleted, or reordered during browsing.</p>
+
+<h3>Does a cursor guarantee a consistent snapshot?</h3>
+
+<p>No. It defines a continuation boundary. Snapshot consistency requires additional decisions about which records and field values belong to the browsing session.</p>
+
+<h3>What should happen when a cursor is invalid?</h3>
+
+<p>Return a clear recovery path, usually restarting the list with the current filters. Avoid an unexplained empty page that looks like a valid search result.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

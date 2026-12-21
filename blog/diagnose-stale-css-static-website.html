@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Why is my website still showing old CSS after I publish changes? | MooreCode</title>
+<meta name="description" content="Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited." />
+<link rel="canonical" href="https://moorecode.com/blog/diagnose-stale-css-static-website.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="Why is my website still showing old CSS after I publish changes?" />
+<meta property="og:description" content="Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/diagnose-stale-css-static-website.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/diagnose-stale-css-static-website.html#post",
+      "headline": "Why is my website still showing old CSS after I publish changes?",
+      "description": "Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited.",
+      "url": "https://moorecode.com/blog/diagnose-stale-css-static-website.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/diagnose-stale-css-static-website.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/diagnose-stale-css-static-website.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I tell every visitor to hard refresh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That can help a particular visitor recover, but it is not a durable publishing strategy. Investigate asset references and caching behavior so normal navigation eventually receives the intended version without special instructions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an old page reference a new stylesheet incorrectly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Independently published HTML and assets can become mismatched. Keep compatible assets available during transitions or publish the site as a coherent artifact so pages and their dependencies agree."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is every styling problem a cache problem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. If the expected rule appears in the served response, inspect the cascade, media conditions, and selected elements. A fresh stylesheet can still contain a rule that never applies to the current page."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>Why is my website still showing old CSS after I publish changes?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited. Inspect the requested stylesheet and its response before repeatedly clearing caches. A hard refresh is a useful diagnostic step, but it does not explain why returning visitors might continue receiving stale assets. A stale stylesheet is a previously served version that no longer matches the intended published design.</p>
+
+<h2>Confirm which file the page requests</h2>
+
+<p>Open the browser&#39;s network tools and reload the affected page. Find the stylesheet request, inspect its complete URL, and search the response for a distinctive rule from your change. If that rule is absent, the problem is delivery or selection. If it is present, investigate the cascade, selector specificity, or an overriding rule instead.</p>
+
+<p>A page can request more than one stylesheet. Shared navigation, page-specific styles, and inline rules may interact. Record which rule actually supplies the visible property in the computed-style view. This avoids treating a perfectly current file as stale merely because another declaration wins.</p>
+
+<h2>Compare source, output, and served response</h2>
+
+<p>Check the source file you changed, the file in the build output, and the stylesheet returned by the deployed URL. These are separate stages. A build script might copy a different directory, or an HTML page might still reference an obsolete asset name after a rename.</p>
+
+<p>Also verify the deployment identity. If a preview and production site use similar addresses, it is easy to inspect one while editing the other. Write down the origin and the expected build version before clearing anything. A cache purge cannot correct publication to the wrong destination.</p>
+
+<h2>Inspect caching one layer at a time</h2>
+
+<ul>
+  <li>Reload with browser caching disabled in developer tools.</li>
+  <li>Check whether a service worker is serving the request, if the site has one.</li>
+  <li>Compare the response body from the expected asset URL with the built file.</li>
+  <li>Inspect cache-related response headers without assuming they explain every intermediary.</li>
+  <li>Check whether HTML still references an earlier asset version.</li>
+</ul>
+
+<p>Browser storage, intermediary caches, and deployment systems can all retain content. Change one layer at a time and record the result. Clearing every layer immediately may hide the cause and leave the same publishing defect waiting for the next release.</p>
+
+<h2>Use asset versions deliberately</h2>
+
+<p>Content-based asset filenames let changed files receive new addresses while unchanged files remain reusable. The HTML must be published with the matching new references. This approach works best when the build owns both the filename and the reference, so editors cannot accidentally update one without the other.</p>
+
+<p>For a simple site using stable asset names, choose caching rules that permit timely revalidation. Do not add arbitrary changing query strings to every request as a substitute for understanding the cache policy. The goal is predictable freshness with useful caching, not forcing every visitor to download everything repeatedly.</p>
+
+<h2>Follow a fictional header-color change</h2>
+
+<p>A maintainer changes a header color from blue to green. The output stylesheet contains green, but the public page requests an older filename that still contains blue. Disabling the browser cache does not help because the browser is correctly fetching the old address named by the HTML.</p>
+
+<p>The repair updates the page&#39;s generated asset reference and republishes the matching files together. The maintainer verifies a direct page load and a return visit from an already open tab. If the new rule had been present all along, the next step would instead be inspecting which competing selector controlled the header.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should I tell every visitor to hard refresh?</h3>
+
+<p>That can help a particular visitor recover, but it is not a durable publishing strategy. Investigate asset references and caching behavior so normal navigation eventually receives the intended version without special instructions.</p>
+
+<h3>Can an old page reference a new stylesheet incorrectly?</h3>
+
+<p>Yes. Independently published HTML and assets can become mismatched. Keep compatible assets available during transitions or publish the site as a coherent artifact so pages and their dependencies agree.</p>
+
+<h3>Is every styling problem a cache problem?</h3>
+
+<p>No. If the expected rule appears in the served response, inspect the cascade, media conditions, and selected elements. A fresh stylesheet can still contain a rule that never applies to the current page.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
   <url><loc>https://moorecode.com/youtube.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://moorecode.com/about.html</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://moorecode.com/contact.html</loc><lastmod>2026-10-25</lastmod></url>
-  <url><loc>https://moorecode.com/blog/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://moorecode.com/calculators/3d-printing-price-calculator.html</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://moorecode.com/guides/3d-printing-at-home.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://moorecode.com/guides/3d-printing-accessories.html</loc><lastmod>2026-11-17</lastmod></url>
@@ -93,6 +93,106 @@
   <url><loc>https://moorecode.com/blog/custom-3d-printed-organizer-measurement-checklist.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://moorecode.com/blog/personalized-3d-printed-label-batch-proof.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://moorecode.com/blog/support-removal-finishing-labor-3d-print-quote.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://moorecode.com/blog/prevent-double-submit.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/retry-background-jobs.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/database-change-compatible-release.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/verify-backup-by-restoring.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/offline-edit-conflict-policy.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-enclosure-service-access.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/captive-nut-pocket-design.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/alignment-pins-printed-halves.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/split-oversized-print-model.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/clearance-coupon-for-mating-parts.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-screw-boss-cracking.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/removable-cable-pass-through.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/separate-pin-printed-hinge.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/sliding-lid-binding-check.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/replaceable-wear-pad-design.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-hole-layout-template.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/straightedge-alignment-jig.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-mount-irregular-surface.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printable-internal-passages.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/first-layer-mating-edge-clearance.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-panel-flatness-check.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-desktop-bracket-orientation.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-magnet-pocket-retention.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/interlocking-printed-tile-registration.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-adjustment-slot-design.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/mirrored-printed-parts-handedness.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/cad-parameter-dependency-check.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/curved-cad-mesh-export-quality.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/shared-coordinate-exported-parts.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/printed-kit-assembly-sequence.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-first-launch-sample-data.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-device-permission-timing.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/useful-app-empty-states.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/undo-versus-confirmation-dialog.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-return-state-restoration.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/reduce-app-notification-fatigue.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/prepare-app-text-localization.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/software-keyboard-app-testing.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/solo-developer-beta-feedback-triage.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/actionable-app-release-notes.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/understandable-app-search-filters.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-long-running-task-cancellation.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/large-text-app-layout-testing.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/optional-drag-and-drop-controls.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/explain-app-unsaved-changes.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/trustworthy-app-progress-indicators.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/organize-small-app-settings.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-dates-across-midnight.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/small-app-dark-appearance.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-link-missing-content.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/test-first-run-app-tutorial.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/mobile-selection-bulk-actions.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-archived-items-design.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/app-sounds-haptics-feedback.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/choose-relative-website-links.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/diagnose-static-site-404.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/diagnose-stale-css-static-website.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/size-images-for-static-articles.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/validate-rss-feed-before-publishing.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/keep-heading-anchor-links-stable.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/create-print-styles-for-guides.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/preview-static-site-over-http.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/progressively-enhance-article-tools.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/keep-canonical-urls-consistent.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/maintain-links-when-moving-articles.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/prevent-filename-case-deployment-errors.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/find-text-encoding-damage.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/keep-tutorial-screenshots-current.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/publish-useful-csv-downloads.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/make-article-data-tables-readable.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/write-alt-text-for-technical-images.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/build-useful-article-table-of-contents.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/maintain-article-dates-correction-notes.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/distinguish-source-and-generated-files.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/package-project-zip-for-handoff.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/preview-batch-file-renames.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/clean-up-duplicate-project-files.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/write-page-descriptions-from-article-content.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/test-web-font-fallback-readability.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/stable-pagination-changing-list.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/schedule-time-zone-data-model.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/consistent-money-rounding-code.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/csv-import-preview-validation.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/audit-log-useful-change-history.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/delete-record-dependent-data.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/small-app-permission-matrix.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/feature-flag-removal-plan.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/plan-app-release-rollback.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/small-project-dependency-upgrade.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/diagnose-slow-list-query.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/client-server-validation-boundary.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/environment-config-startup-checks.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/deterministic-time-dependent-tests.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/investigate-flaky-test-failures.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/realistic-fictional-test-data.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/file-upload-limits-recovery.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/external-service-outage-behavior.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/transaction-boundary-multiple-writes.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://moorecode.com/blog/api-response-compatible-changes.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://moorecode.com/help/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://moorecode.com/help/get-blackjack-now-support/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://moorecode.com/help/practice-blackjack-strategy/</loc><lastmod>2026-12-16</lastmod></url>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you create useful test data without real customer records? | MooreCode</title>
+<meta name="description" content="Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content." />
+<link rel="canonical" href="https://moorecode.com/blog/realistic-fictional-test-data.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you create useful test data without real customer records?" />
+<meta property="og:description" content="Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/realistic-fictional-test-data.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/realistic-fictional-test-data.html#post",
+      "headline": "How do you create useful test data without real customer records?",
+      "description": "Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content.",
+      "url": "https://moorecode.com/blog/realistic-fictional-test-data.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/realistic-fictional-test-data.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/realistic-fictional-test-data.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should test data be completely random?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not usually. Deliberate examples are easier to understand and reproduce. Use controlled randomness for additional exploration, and retain the seed or minimized failing input."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can anonymized production data be used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only through an appropriate authorized process that addresses residual private information. Fictional fixtures are often sufficient and avoid making routine tests depend on real customer records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much data is enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enough to exercise the behavior and its important boundaries. Keep functional fixtures small and understandable, then add separate volume tests for performance or pagination requirements."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you create useful test data without real customer records?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content. A test fixture is a repeatable set of data prepared for a specific scenario. Its value comes from the behavior it exercises, not from how closely its names resemble actual customers.</p>
+
+<h2>Model the structure before the names</h2>
+
+<p>List the relationships the workflow depends on: organizations, members, projects, tasks, attachments, and statuses. Include the combinations that matter to the feature. A collection of unrelated rows may look realistic while failing to exercise the relationships that cause bugs.</p>
+
+<p>Give records stable identifiers when tests need to refer to them. Use clearly fictional names and harmless content. Keep a short description of each fixture&#39;s purpose so a maintainer understands why one project has no tasks while another has an archived owner or an unusually long title.</p>
+
+<h2>Cover variation deliberately</h2>
+
+<p>Include empty collections, optional fields, long text, repeated display names, unusual punctuation, and records near business-rule boundaries. Add volume separately from complexity. A large set of identical rows can test pagination, but it may not reveal problems caused by missing relationships or mixed statuses.</p>
+
+<p>Avoid generating every field randomly by default. Randomness can reveal useful combinations, but it also makes failures harder to reproduce. When generated data is appropriate, record the seed and preserve a small failing example after a defect is found.</p>
+
+<h2>Build a fixture checklist</h2>
+
+<ul>
+  <li>Name the user scenario each fixture supports.</li>
+  <li>Keep references valid unless broken references are the scenario.</li>
+  <li>Include at least one empty and one fully populated example.</li>
+  <li>Use deliberate long and unusual values in relevant fields.</li>
+  <li>Avoid real addresses, credentials, messages, or customer documents.</li>
+  <li>Make setup and cleanup repeatable in an isolated environment.</li>
+  <li>Keep expected outcomes beside the fixture&#39;s purpose.</li>
+</ul>
+
+<p>Do not make every fictional record perfect. If users can omit a phone number, the test data should contain that case. If the product supports duplicate display names, include them so the interface cannot accidentally depend on a name being unique.</p>
+
+<h2>A fictional project dashboard</h2>
+
+<p>A dashboard fixture contains three projects. The first has no tasks, the second has several completed tasks and one overdue task, and the third has a long title plus an unassigned task. Two team members share the same display name but have different stable identifiers.</p>
+
+<p>This small set tests empty states, summary counts, text wrapping, and correct identity handling. A thousand randomly named projects with one identical task each would exercise volume but miss those specific behaviors. Both kinds of data can be useful, but they answer different testing questions.</p>
+
+<h2>Keep demonstrations separate from assertions</h2>
+
+<p>Demo data helps a person explore an interface. Test fixtures establish predictable conditions for assertions. A visually attractive demo can change as the product evolves, while a regression fixture should remain stable unless the behavior under test changes intentionally.</p>
+
+<p>If the same source serves both purposes, document which fields tests rely on and avoid turning arbitrary presentation details into fragile expectations. Prefer assertions about meaningful outcomes, such as a task belonging to the correct person, over assertions about an incidental fictional name.</p>
+
+<p>Review fixtures when the data model changes. Update related records together and keep invalid-data scenarios explicitly labeled. Otherwise an accidentally broken fixture can consume debugging time that should have been spent investigating the application.</p>
+
+<p>Before sharing screenshots or exported fixture files, inspect them for accidentally introduced real information. A fictional database can still acquire a real email address during a manual test, so verify the actual artifact rather than assuming its origin guarantees cleanliness.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should test data be completely random?</h3>
+
+<p>Not usually. Deliberate examples are easier to understand and reproduce. Use controlled randomness for additional exploration, and retain the seed or minimized failing input.</p>
+
+<h3>Can anonymized production data be used?</h3>
+
+<p>Only through an appropriate authorized process that addresses residual private information. Fictional fixtures are often sufficient and avoid making routine tests depend on real customer records.</p>
+
+<h3>How much data is enough?</h3>
+
+<p>Enough to exercise the behavior and its important boundaries. Keep functional fixtures small and understandable, then add separate volume tests for performance or pagination requirements.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

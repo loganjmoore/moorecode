@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I add JavaScript to an article without making the article depend on it? | MooreCode</title>
+<meta name="description" content="Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready." />
+<link rel="canonical" href="https://moorecode.com/blog/progressively-enhance-article-tools.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I add JavaScript to an article without making the article depend on it?" />
+<meta property="og:description" content="Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/progressively-enhance-article-tools.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/progressively-enhance-article-tools.html#post",
+      "headline": "How do I add JavaScript to an article without making the article depend on it?",
+      "description": "Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready.",
+      "url": "https://moorecode.com/blog/progressively-enhance-article-tools.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/progressively-enhance-article-tools.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/progressively-enhance-article-tools.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does progressive enhancement prohibit rich interaction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It asks for a useful foundation and honest dependencies. Complex visual tools can still provide a summary, data explanation, or alternative workflow when the interactive layer is unavailable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Must every feature work without JavaScript?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some features inherently depend on it. Preserve the article's core answer and explain unavailable functions clearly rather than pretending every interaction has an equivalent static implementation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a no-script message enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually it is only part of the solution. Readers need useful content, not just a statement that scripting is required. Test whether the page still answers its main question before adding more fallback messaging."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I add JavaScript to an article without making the article depend on it?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready. This makes an article more resilient to loading failures and simpler to understand. Interactive behavior should improve the reading task without replacing the basic information readers came to find. Progressive enhancement is a method of building optional behavior on top of an already useful document.</p>
+
+<h2>Define the page&#39;s noninteractive value</h2>
+
+<p>Write down what a visitor should still learn if JavaScript never executes. For a calculator article, that might include the formula, input definitions, and a worked example. For a sortable comparison table, it includes the complete table in a sensible default order. For a copy button, it includes selectable text.</p>
+
+<p>The fallback does not need to reproduce every convenience. It needs to preserve the core answer honestly. If a function genuinely requires a server or script, explain that dependency near the control instead of leaving an apparently working button that does nothing.</p>
+
+<h2>Start with native document structure</h2>
+
+<p>Use real links for navigation and buttons for actions. Keep headings in a meaningful hierarchy. Put labels next to inputs and make initial table or list order useful. Native elements give the browser a clear starting point and reduce how much behavior your script must invent.</p>
+
+<p>Enhance only after locating the intended elements and attaching the required behavior. A script error elsewhere on the page should not erase the article. Avoid hiding all content until a large initialization routine completes. Readers should be able to begin reading while optional functionality becomes available.</p>
+
+<h2>Make readiness visible</h2>
+
+<p>If a control cannot work before initialization, reveal or enable it when ready. Avoid presenting a successful-looking interface before its event handlers exist. Show an understandable failure message if a requested operation cannot complete, while retaining the underlying information and the reader&#39;s input where feasible.</p>
+
+<p>Keep enhancement state local. A failed copy action should not disable the table of contents. A failed chart should leave the accompanying data summary available. This containment makes failures easier to test and prevents one optional feature from breaking an otherwise useful guide.</p>
+
+<h2>Test the reading task under failures</h2>
+
+<ul>
+  <li>Disable JavaScript and read the article from start to finish.</li>
+  <li>Delay the script and try the visible controls before it loads.</li>
+  <li>Block an optional dependency and inspect the remaining page.</li>
+  <li>Navigate with a keyboard through links and interactive controls.</li>
+  <li>Confirm that errors preserve useful content and entered values.</li>
+  <li>Check that successful actions provide feedback without moving focus unexpectedly.</li>
+</ul>
+
+<p>These tests should follow the reader&#39;s task, not merely count console errors. An error-free page can still depend on an empty placeholder for its main answer. A page with a failed optional enhancement can remain fully useful if its foundation is sound.</p>
+
+<h2>Work through a fictional cost example</h2>
+
+<p>A fictional article explains how to total material and labor inputs. Its HTML includes definitions, a sample calculation, and an editable form. JavaScript adds live recalculation and a copy-summary button. Without scripting, readers can still understand the method and work through the example manually.</p>
+
+<p>The developer tests a failed clipboard action and keeps the result text selectable with clear feedback. They also test a missing script and find that the copy button remains misleadingly visible. Moving its activation into the ready state fixes that mismatch without making the article itself conditional on JavaScript.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does progressive enhancement prohibit rich interaction?</h3>
+
+<p>No. It asks for a useful foundation and honest dependencies. Complex visual tools can still provide a summary, data explanation, or alternative workflow when the interactive layer is unavailable.</p>
+
+<h3>Must every feature work without JavaScript?</h3>
+
+<p>No. Some features inherently depend on it. Preserve the article&#39;s core answer and explain unavailable functions clearly rather than pretending every interaction has an equivalent static implementation.</p>
+
+<h3>Is a no-script message enough?</h3>
+
+<p>Usually it is only part of the solution. Readers need useful content, not just a statement that scripting is required. Test whether the page still answers its main question before adding more fallback messaging.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

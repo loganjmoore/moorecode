@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should an indie app use sample data on first launch? | MooreCode</title>
+<meta name="description" content="Sample data is a fictional example that demonstrates one useful outcome before users create their own records." />
+<link rel="canonical" href="https://moorecode.com/blog/app-first-launch-sample-data.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should an indie app use sample data on first launch?" />
+<meta property="og:description" content="Sample data is a fictional example that demonstrates one useful outcome before users create their own records." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/app-first-launch-sample-data.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/app-first-launch-sample-data.html#post",
+      "headline": "How should an indie app use sample data on first launch?",
+      "description": "Sample data is a fictional example that demonstrates one useful outcome before users create their own records.",
+      "url": "https://moorecode.com/blog/app-first-launch-sample-data.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/app-first-launch-sample-data.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/app-first-launch-sample-data.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should sample data appear automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can, when the example is unmistakably labeled and easy to dismiss. An optional preview is better when fictional content could be confused with sensitive or consequential records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can sample data double as a tutorial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Let users perform a small meaningful action in the example. Keep instructions nearby and avoid making the sample depend on a long sequence of mandatory pop-ups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should removing the sample require confirmation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a lightweight confirmation if sample edits will be lost. If removal is easily reversible, an Undo action can be clearer than an alarming deletion dialog."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How should an indie app use sample data on first launch?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Sample data is a fictional example that demonstrates one useful outcome before users create their own records. Clearly label it and let people remove it without affecting their own work. A first launch should explain what the app can help someone do. It should not leave users wondering whether fictional appointments, totals, or messages belong to a real account.</p>
+
+<h2>Choose the task the example should teach</h2>
+
+<p>Start with a single question: what should a new person understand after exploring the sample? In a packing app, that might be how a trip contains several lists. In a sketch organizer, it might be how a collection groups drawings. Populate enough information to show that relationship, then stop.</p>
+
+<p>Avoid filling every screen just because a full dashboard looks attractive. A crowded example can suggest that the user must configure dozens of things before receiving any value. The smallest coherent scenario usually teaches the structure more clearly than a collection of unrelated showcase records.</p>
+
+<h2>Make the fictional boundary visible</h2>
+
+<p>Give the demonstration a name such as &quot;Sample weekend trip.&quot; Include a persistent label in its detail view, because people may arrive there through search or navigation without seeing the welcome message. Do not rely entirely on a one-time explanation.</p>
+
+<p>Keep sample records out of totals that users might interpret as their actual activity. If an example is editable, explain whether edits remain in the demonstration or convert it into personal work. A user should not need to inspect implementation details to understand what saving means.</p>
+
+<p>Be especially careful with outgoing actions. Sample contacts should never be plausible real recipients, and demonstration workflows should not send messages or create real bookings. Show the result inside the example when a realistic action cannot safely be performed.</p>
+
+<h2>Provide a clean route to real work</h2>
+
+<p>Offer both &quot;Explore sample&quot; and a clear way to create a real item. Do not require people to delete fictional records individually before starting. Include a single remove-sample action with wording that explains its scope.</p>
+
+<ul>
+  <li>Keep the sample separate from user-created content.</li>
+  <li>Let users skip it without losing access to basic guidance.</li>
+  <li>Explain whether the sample can be restored later.</li>
+  <li>Preserve personal additions when removing the sample.</li>
+  <li>Test what happens after restarting the app midway through exploration.</li>
+</ul>
+
+<p>If users can duplicate an example into their workspace, make that a deliberate action. The copied title should invite editing, and fictional dates or participants should be easy to replace. Copying should not quietly enable notifications associated with the sample schedule.</p>
+
+<h2>Walk through a fictional gardening journal</h2>
+
+<p>Imagine a new gardening journal with a sample called &quot;Example balcony planter.&quot; It contains two observations and one photo illustration. Opening an observation demonstrates the date, plant name, and note structure. A banner explains that this is fictional content.</p>
+
+<p>The user creates a real entry for a basil plant. Later, they remove the sample from the welcome area. The basil entry remains. That simple sequence is the central acceptance test: the demonstration teaches the model without becoming mixed with personal work.</p>
+
+<p>If the user edits the fictional plant name, the app retains the sample label. Alternatively, it can offer &quot;Make this my planter&quot; and explain that the example will become a regular record. Either approach can work, but the transition must be visible and consistent.</p>
+
+<h2>Check comprehension instead of decoration</h2>
+
+<p>Ask a new tester to identify which records are theirs, create one real item, and remove the example. Watch whether they hesitate before deleting it. Ask what they expect to happen before they tap, rather than explaining the intended behavior afterward.</p>
+
+<p>Also inspect a fresh launch with no sample, a partially explored sample, and a restored example. These states often reveal assumptions hidden by a polished first screenshot. Success means the person understands the app&#39;s structure and can start independently.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should sample data appear automatically?</h3>
+
+<p>It can, when the example is unmistakably labeled and easy to dismiss. An optional preview is better when fictional content could be confused with sensitive or consequential records.</p>
+
+<h3>Can sample data double as a tutorial?</h3>
+
+<p>Yes. Let users perform a small meaningful action in the example. Keep instructions nearby and avoid making the sample depend on a long sequence of mandatory pop-ups.</p>
+
+<h3>Should removing the sample require confirmation?</h3>
+
+<p>Use a lightweight confirmation if sample edits will be lost. If removal is easily reversible, an Undo action can be clearer than an alarming deletion dialog.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should an app show archived items? | MooreCode</title>
+<meta name="description" content="An archive is a retained collection of items removed from ordinary active views." />
+<link rel="canonical" href="https://moorecode.com/blog/app-archived-items-design.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should an app show archived items?" />
+<meta property="og:description" content="An archive is a retained collection of items removed from ordinary active views." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/app-archived-items-design.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/app-archived-items-design.html#post",
+      "headline": "How should an app show archived items?",
+      "description": "An archive is a retained collection of items removed from ordinary active views.",
+      "url": "https://moorecode.com/blog/app-archived-items-design.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/app-archived-items-design.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/app-archived-items-design.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is archive the same as a trash folder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An archive generally retains useful inactive content. A trash area often represents pending deletion. Use distinct labels and explain any retention or removal rules your app actually implements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should archived items be editable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That depends on the purpose. Reference records may remain editable, while finalized records may require restoration first. Make the rule visible and consistent rather than disabling controls without explanation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should archiving affect totals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only according to the meaning of each total. An active-project count should change, while a historical activity summary may not. Label the scope so users can interpret the numbers correctly."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How should an app show archived items?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">An archive is a retained collection of items removed from ordinary active views. Explain that distinction from deletion, provide a discoverable archive destination, and define how archived items behave in search, reminders, and totals. Archiving should reduce everyday clutter without making users uncertain about whether their work still exists.</p>
+
+<h2>Define the purpose of archiving</h2>
+
+<p>Decide why users would archive an item. They might finish a project, pause a collection, or retain a record for reference. Those purposes influence whether archived items remain editable and whether they continue contributing to summaries.</p>
+
+<p>Avoid using Archive as a softer label for permanent deletion. If content is discarded, the interface must say so. Likewise, do not imply that archived content is a backup or a separate protected copy unless that is actually true. Archive describes a product state, not a guarantee against every kind of loss.</p>
+
+<h2>Make the destination easy to find</h2>
+
+<p>Place the archive where users reasonably look for older work, such as a collection filter or a clearly named navigation destination. It should not require remembering a special gesture. After archiving, tell the user where the item went.</p>
+
+<p>Keep the archived state visible in detail views. A person may arrive from search or a saved link without passing through the archive screen. A label prevents confusion when an older item lacks the active controls or reminders they expect.</p>
+
+<h2>Specify related behavior</h2>
+
+<p>Archiving often interacts with more than list visibility. Decide whether reminders stop, whether the item appears in search by default, and whether summary totals include it. These choices should follow the meaning of the product and be explained where they matter.</p>
+
+<ul>
+  <li>State that archived content is retained.</li>
+  <li>Provide an accessible archive view.</li>
+  <li>Explain how to restore an item to active use.</li>
+  <li>Define search and reporting treatment explicitly.</li>
+  <li>Keep permanent deletion separate and clearly labeled.</li>
+</ul>
+
+<p>When restoring, consider what happens to old schedules or settings. Automatically restarting a stale reminder may surprise the user. A restoration step can show the relevant settings for review rather than silently reviving every behavior associated with the item.</p>
+
+<h2>Follow a fictional project notebook</h2>
+
+<p>A maker finishes a bookshelf project and archives its notebook. The project disappears from the active list but remains in the archive with its measurements and photos. Search includes active projects by default and offers a clearly labeled option to include archived ones.</p>
+
+<p>Months later, the maker starts a matching shelf. They find the archived notebook and restore it. The app shows that its old reminder schedule is inactive and lets them choose whether to establish a new one. Restoring reference material does not unexpectedly generate overdue alerts.</p>
+
+<p>The developer verifies that restoring preserves the notebook&#39;s identity and associated content. Creating an accidental duplicate would complicate later searches and make it unclear which notebook contains the final measurements.</p>
+
+<h2>Test the entire lifecycle</h2>
+
+<p>Create an item, add meaningful content, archive it, find it again, restore it, and archive it a second time. Check related summaries and search results after each transition. An archive button that hides a row is only the first part of the workflow.</p>
+
+<p>Include an item with attachments and one with scheduled behavior if those features exist. Test the archive destination when it is empty and when it contains many similarly named records. Users need enough context to distinguish old items without restoring each one merely to inspect it.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is archive the same as a trash folder?</h3>
+
+<p>No. An archive generally retains useful inactive content. A trash area often represents pending deletion. Use distinct labels and explain any retention or removal rules your app actually implements.</p>
+
+<h3>Should archived items be editable?</h3>
+
+<p>That depends on the purpose. Reference records may remain editable, while finalized records may require restoration first. Make the rule visible and consistent rather than disabling controls without explanation.</p>
+
+<h3>Should archiving affect totals?</h3>
+
+<p>Only according to the meaning of each total. An active-project count should change, while a historical activity summary may not. Label the scope so users can interpret the numbers correctly.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you test a first-run tutorial with new users? | MooreCode</title>
+<meta name="description" content="A first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task." />
+<link rel="canonical" href="https://moorecode.com/blog/test-first-run-app-tutorial.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you test a first-run tutorial with new users?" />
+<meta property="og:description" content="A first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/test-first-run-app-tutorial.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/test-first-run-app-tutorial.html#post",
+      "headline": "How do you test a first-run tutorial with new users?",
+      "description": "A first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task.",
+      "url": "https://moorecode.com/blog/test-first-run-app-tutorial.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/test-first-run-app-tutorial.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/test-first-run-app-tutorial.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should the tutorial be mandatory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when skipping it would prevent necessary understanding or setup. Many apps benefit from a skippable introduction and contextual guidance that remains available during real work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can existing users test onboarding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can find obvious errors, but their familiarity limits what they reveal about first-time understanding. Include people who have not already learned the app's terminology and navigation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a high tutorial completion rate enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. People may finish the tutorial and still be unable to perform the task. Check independent action afterward and whether they can find the result they created."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you test a first-run tutorial with new users?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task. Observe the person using the tutorial, then ask them to repeat the task independently. Completion of a slide sequence is not evidence that the underlying workflow was learned.</p>
+
+<h2>Pick one learning outcome</h2>
+
+<p>Define the specific behavior the tutorial should teach. &quot;Create and find a first collection&quot; is testable. &quot;Understand the app&quot; is too broad. Limit the session to a meaningful first success rather than trying to introduce every feature.</p>
+
+<p>Write the task in user language without borrowing interface labels that reveal the answer. Asking someone to &quot;tap Add Collection&quot; tests reading and compliance. Asking them to organize two sketches into a group tests whether the interface and tutorial communicate the model.</p>
+
+<h2>Recruit genuinely unfamiliar testers</h2>
+
+<p>People who watched development may already know the terminology and hidden assumptions. Choose testers who have not been coached through the app. They do not need to represent every future audience for the session to reveal obvious confusion, but record who they are and what context they bring.</p>
+
+<p>Use a fresh app state. Old records, saved permissions, or dismissed prompts can remove the very conditions the tutorial must handle. Reset only the test environment, and verify that the screen sequence matches a real first launch.</p>
+
+<h2>Observe without taking over</h2>
+
+<p>Explain that the app is being tested, not the person. Ask them to describe what they expect before important actions, then let them proceed. Avoid correcting every hesitation. The hesitation is useful evidence about where the experience needs improvement.</p>
+
+<ul>
+  <li>Note where the tester pauses or rereads instructions.</li>
+  <li>Record words they interpret differently from your intent.</li>
+  <li>Watch whether they notice the primary action.</li>
+  <li>Ask them to recover from a small, realistic mistake.</li>
+  <li>Have them repeat the task after the tutorial is gone.</li>
+</ul>
+
+<p>If they become completely blocked, provide the smallest hint needed to continue and mark that assistance in the notes. A task completed with repeated coaching should not be reported as an independent success.</p>
+
+<h2>Try a fictional sketch organizer</h2>
+
+<p>A tutorial explains that drawings belong to collections. The tester creates a collection during the guided steps, then reaches the main screen. The evaluator asks them to add a second drawing to the same collection without instructions.</p>
+
+<p>The tester creates a second collection instead. This suggests that the tutorial taught button presses without clearly teaching the relationship between collections and drawings. Adding another explanatory slide may not solve it. The create controls and labels may need to make the distinction clearer in ordinary use.</p>
+
+<p>After revising the experience, the developer tests with a new person. Reusing only the original tester would introduce learning from the previous session. The new session checks whether the product improved rather than whether the first tester remembered the explanation.</p>
+
+<h2>Turn observations into narrow changes</h2>
+
+<p>Separate misunderstandings about the concept from problems with wording, navigation, or interaction. Fix the smallest cause supported by the observation. A missed button may need better placement, while a misunderstood object model may require changing the workflow itself.</p>
+
+<p>Keep a short record of the task, independent completion, hints required, and unresolved questions. Compare later sessions using the same outcome without treating a tiny sample as a broad statistical claim. The goal is practical evidence that the first-use experience is becoming more understandable.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should the tutorial be mandatory?</h3>
+
+<p>Only when skipping it would prevent necessary understanding or setup. Many apps benefit from a skippable introduction and contextual guidance that remains available during real work.</p>
+
+<h3>Can existing users test onboarding?</h3>
+
+<p>They can find obvious errors, but their familiarity limits what they reveal about first-time understanding. Include people who have not already learned the app&#39;s terminology and navigation.</p>
+
+<h3>Is a high tutorial completion rate enough?</h3>
+
+<p>No. People may finish the tutorial and still be unable to perform the task. Check independent action afterward and whether they can find the result they created.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

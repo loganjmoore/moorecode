@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>When should an app offer Undo instead of a confirmation dialog? | MooreCode</title>
+<meta name="description" content="Undo is a recovery action that restores the meaningful effects of a previous operation." />
+<link rel="canonical" href="https://moorecode.com/blog/undo-versus-confirmation-dialog.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="When should an app offer Undo instead of a confirmation dialog?" />
+<meta property="og:description" content="Undo is a recovery action that restores the meaningful effects of a previous operation." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/undo-versus-confirmation-dialog.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/undo-versus-confirmation-dialog.html#post",
+      "headline": "When should an app offer Undo instead of a confirmation dialog?",
+      "description": "Undo is a recovery action that restores the meaningful effects of a previous operation.",
+      "url": "https://moorecode.com/blog/undo-versus-confirmation-dialog.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/undo-versus-confirmation-dialog.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/undo-versus-confirmation-dialog.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Undo always better than confirmation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Undo is useful only when it can reverse the meaningful effects. Actions involving external recipients, irreversible changes, or substantial consequences may need a deliberate confirmation before execution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an archive action be described as deletion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Call it Archive when the item remains available in an archive. Accurate labels help people predict where content goes and how to retrieve it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can confirmation and Undo be combined?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when the action deserves deliberate consent and also supports recovery. Explain both honestly, and avoid adding two layers to low-risk actions merely because both controls are available."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>When should an app offer Undo instead of a confirmation dialog?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Undo is a recovery action that restores the meaningful effects of a previous operation. Offer it when the operation is readily reversible and restoration meets the user&#39;s reasonable expectations. Use confirmation before actions with consequences that cannot reliably be reversed. The decision depends on the operation&#39;s effects, not simply on whether a button happens to be labeled Delete.</p>
+
+<h2>Define what reversal actually restores</h2>
+
+<p>Write down everything the action changes. Removing a local draft might affect only one item. Sending an invitation may affect another person immediately. Reversing a screen update is not the same as reversing all consequences of the underlying action.</p>
+
+<p>For Undo, specify the restored content, its location, any related settings, and what happens to changes made afterward. If restoring an item loses its attachments or returns it to an unexpected collection, the reversal is incomplete from the user&#39;s perspective even if a record reappears.</p>
+
+<h2>Reserve interruption for meaningful risk</h2>
+
+<p>Frequent confirmation dialogs train people to dismiss them without reading. A reversible archive action usually does not need the same interruption as permanently destroying a collection. Evaluate the cost of an accidental action and the clarity of recovery.</p>
+
+<p>When confirmation is appropriate, identify the object and consequence. &quot;Permanently delete Weekend sketches and its 8 drawings?&quot; is more informative than &quot;Are you sure?&quot; Keep the cancel choice clear and avoid emotional language that pressures the decision.</p>
+
+<h2>Make Undo available where attention remains</h2>
+
+<p>Present the Undo control near the result of the action and keep it accessible long enough to notice and operate. Do not require a precise gesture or rely solely on a disappearing visual toast. Consider whether a recent-actions area or recoverable archive better fits the task.</p>
+
+<ul>
+  <li>State what changed in plain language.</li>
+  <li>Give the reversal a clear label.</li>
+  <li>Define how long recovery remains available.</li>
+  <li>Support repeated actions without confusing which one will be reversed.</li>
+  <li>Verify the restored item after navigating away and back.</li>
+</ul>
+
+<p>If only the latest action can be undone, make that relationship understandable. Several rapid deletions followed by one ambiguous Undo button can restore the wrong item from the user&#39;s point of view. Grouped actions may need a grouped reversal.</p>
+
+<h2>Work through a fictional reading list</h2>
+
+<p>In a reading-list app, swiping a saved article moves it to an archive. The screen says &quot;Archived Mountain trail notes&quot; and offers Undo. Reversal returns the item to its previous position and preserves its reading status. Because recovery is straightforward, a confirmation before every archive would add unnecessary friction.</p>
+
+<p>Permanent removal from the archive is different. The app explains what will be lost and asks for confirmation. If there is no dependable way to restore notes attached to the article, it should not show an Undo promise after deletion.</p>
+
+<p>Now imagine selecting five articles and archiving them together. The message should name the count and Undo should restore all five. Reversing only the final item would violate the apparent scope of the action.</p>
+
+<h2>Test timing and competing changes</h2>
+
+<p>Try Undo immediately, after scrolling, after switching screens, and after another edit. Specify what should happen if the original position no longer exists. Restoring an item into a reasonable visible location with an explanation may be safer than silently failing.</p>
+
+<p>Also test failure. If reversal cannot complete, preserve the opportunity to retry and explain the current state accurately. Do not dismiss the recovery control before the app knows the reversal succeeded. A comforting message is not a substitute for restored content.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is Undo always better than confirmation?</h3>
+
+<p>No. Undo is useful only when it can reverse the meaningful effects. Actions involving external recipients, irreversible changes, or substantial consequences may need a deliberate confirmation before execution.</p>
+
+<h3>Should an archive action be described as deletion?</h3>
+
+<p>Usually not. Call it Archive when the item remains available in an archive. Accurate labels help people predict where content goes and how to retrieve it.</p>
+
+<h3>Can confirmation and Undo be combined?</h3>
+
+<p>Yes, when the action deserves deliberate consent and also supports recovery. Explain both honestly, and avoid adding two layers to low-risk actions merely because both controls are available.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

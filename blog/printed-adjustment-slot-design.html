@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you design an adjustment slot in a printed part? | MooreCode</title>
+<meta name="description" content="Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part." />
+<link rel="canonical" href="https://moorecode.com/blog/printed-adjustment-slot-design.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you design an adjustment slot in a printed part?" />
+<meta property="og:description" content="Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/printed-adjustment-slot-design.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/printed-adjustment-slot-design.html#post",
+      "headline": "How do you design an adjustment slot in a printed part?",
+      "description": "Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part.",
+      "url": "https://moorecode.com/blog/printed-adjustment-slot-design.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/printed-adjustment-slot-design.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/printed-adjustment-slot-design.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is slot length the same as adjustment travel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The hardware occupies space within the slot, and surrounding parts may further limit movement. Measure the usable travel of the assembled component."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I omit the washer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That depends on the intended hardware and bearing surface. Evaluate how force reaches the printed part and whether the surface deforms. Do not assume a small screw head distributes force adequately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my adjustable part move while tightening?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The clamping surfaces may be uneven, the hardware may drag the part sideways, or the guide may allow unwanted rotation. Observe the motion during tightening and correct its cause rather than repeatedly guessing the starting position."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you design an adjustment slot in a printed part?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part. An adjustment slot is an elongated opening that allows a fastener or locating feature to move through a controlled range. Its useful range depends on the full assembly, not just the slot&#39;s drawn length.</p>
+
+<h2>Define the actual movement</h2>
+
+<p>Write down the minimum and maximum positions of the adjustable component. Include the size of the fastener, washer, knob, or sliding block that occupies the slot. The center of that hardware cannot usually travel to the extreme edge of the opening.</p>
+
+<p>Check surrounding collisions at both ends of travel. A slot may allow motion that the attached component cannot use because it strikes a wall or runs out of cable slack. Model or mock up the complete moving assembly before deciding how long the slot should be.</p>
+
+<h2>Support the clamping area</h2>
+
+<p>Provide a broad, reasonably consistent bearing surface for the intended hardware. A washer partly hanging over an edge or bridging a hollow region can apply force unevenly. Inspect the sliced structure beneath the contact area, especially when the outer surface hides sparse internal geometry.</p>
+
+<p>Keep enough material around the ends and sides for the intended modest use. Rounded slot ends can avoid abrupt corners, but they do not by themselves establish durability. The surrounding geometry, print orientation, and actual handling still need evaluation.</p>
+
+<h2>Distinguish sliding from locking</h2>
+
+<p>The fastener should move through the intended range when released and hold position when secured. If it binds while loose, identify whether the problem is slot width, rough surfaces, or misalignment with another guide. Do not depend on heavy tightening to force the component into the correct path.</p>
+
+<p>If two slots guide one piece, check their spacing together. Parallel slots can compete with each other when their positions do not match the mating hardware. A separate guide feature may make the motion more predictable while the slot provides adjustment and clamping.</p>
+
+<h2>Try a fictional photo backdrop stop</h2>
+
+<p>A maker builds a lightweight tabletop backdrop stand with a sliding stop that adjusts its angle. The first design provides a long slot, but the hand knob hits a nearby upright before reaching one end. The stated adjustment range therefore exists only in CAD.</p>
+
+<p>The maker moves the knob outward and prints a sample containing the slot, upright, and stop. The sample also reveals that the washer sits partly on a raised rib. Flattening the bearing region allows the stop to move freely when loose and seat consistently when secured. Both discoveries come from checking the complete mechanism.</p>
+
+<h2>Validate the travel and hold</h2>
+
+<ul>
+  <li>Measure the usable center-to-center travel of the hardware.</li>
+  <li>Move the component through its complete range while released.</li>
+  <li>Check nearby parts and cable paths at both extremes.</li>
+  <li>Secure it using the intended hand-operated method.</li>
+  <li>Observe whether the clamping area bends or marks excessively.</li>
+  <li>Release and reset the position several times.</li>
+</ul>
+
+<p>Record the hardware stack, including washers and spacers. A later substitution can change travel, bearing area, or access even if the thread size remains the same. Keep the result limited to the lightweight application actually tested rather than implying a general holding-force rating.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is slot length the same as adjustment travel?</h3>
+
+<p>No. The hardware occupies space within the slot, and surrounding parts may further limit movement. Measure the usable travel of the assembled component.</p>
+
+<h3>Can I omit the washer?</h3>
+
+<p>That depends on the intended hardware and bearing surface. Evaluate how force reaches the printed part and whether the surface deforms. Do not assume a small screw head distributes force adequately.</p>
+
+<h3>Why does my adjustable part move while tightening?</h3>
+
+<p>The clamping surfaces may be uneven, the hardware may drag the part sideways, or the guide may allow unwanted rotation. Observe the motion during tightening and correct its cause rather than repeatedly guessing the starting position.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

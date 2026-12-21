@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What should an app restore when users return? | MooreCode</title>
+<meta name="description" content="State restoration is the process of rebuilding useful task context when a person returns to an app." />
+<link rel="canonical" href="https://moorecode.com/blog/app-return-state-restoration.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What should an app restore when users return?" />
+<meta property="og:description" content="State restoration is the process of rebuilding useful task context when a person returns to an app." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/app-return-state-restoration.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/app-return-state-restoration.html#post",
+      "headline": "What should an app restore when users return?",
+      "description": "State restoration is the process of rebuilding useful task context when a person returns to an app.",
+      "url": "https://moorecode.com/blog/app-return-state-restoration.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/app-return-state-restoration.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/app-return-state-restoration.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every app reopen exactly where it closed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some apps benefit from a current overview after a long absence. Preserve unfinished work and provide a clear continuation route even when the default landing screen changes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an open keyboard return automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when immediate editing is still appropriate. Restoring the draft and selection may be enough. Automatically focusing an old field can obscure useful context or trigger an unexpected keyboard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is state restoration the same as synchronization?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Restoration concerns resuming the interface and unfinished task. Synchronization concerns reconciling data between places. They interact, but each needs its own explicit behavior and verification."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>What should an app restore when users return?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">State restoration is the process of rebuilding useful task context when a person returns to an app. Restore the current item, relevant navigation, useful scroll position, and recoverable drafts. Recheck information that may have changed while the app was away. Good restoration resumes a task without presenting outdated assumptions as current truth.</p>
+
+<h2>Separate work from temporary presentation</h2>
+
+<p>List the state on a typical screen and classify it. A paragraph being drafted represents work. A selected tab represents navigation. An open tooltip is temporary presentation. These states do not deserve identical persistence rules.</p>
+
+<p>Prioritize information that would cost effort to recreate. Preserve entered text and meaningful selections when practical. Avoid restoring transient alerts or menus that no longer make sense. Returning to an old confirmation dialog can be confusing when the affected item has changed or disappeared.</p>
+
+<h2>Define the return situations</h2>
+
+<p>Leaving the app for ten seconds differs from opening it the next morning. A process restart differs from switching away while the app remains active. Write expected behavior for both short interruptions and fresh launches rather than relying on one accidental lifecycle path.</p>
+
+<p>Consider the sensitivity of the content too. Resuming a private detail screen may be appropriate only after any required access check. Restoration should not bypass the app&#39;s established access boundaries or reveal information merely because it was visible earlier.</p>
+
+<h2>Build a small restoration contract</h2>
+
+<p>For each important workflow, specify the destination, saved work, refreshed information, and fallback. The contract can be short enough to review alongside the screen design.</p>
+
+<ul>
+  <li>Return to the item the user was actively editing when it still exists.</li>
+  <li>Recover unfinished input with a clear draft indication.</li>
+  <li>Restore filters when they remain meaningful for the collection.</li>
+  <li>Recheck availability and current values before consequential actions.</li>
+  <li>Provide a useful parent screen when the original destination is gone.</li>
+</ul>
+
+<p>Do not store navigation as an opaque stack without considering its meaning. A restored route may contain an item identifier that is no longer valid. The app should recognize that condition and explain it instead of repeatedly failing to open.</p>
+
+<h2>Follow a fictional field-notes session</h2>
+
+<p>A user opens a field note, scrolls to the observations section, and starts writing a paragraph. They switch to another app to check a reference, then return. The draft and editing position should remain. Sending them to the home screen would interrupt the work even if the draft survived somewhere else.</p>
+
+<p>The next day, they reopen the app after the note&#39;s collection has been renamed. The app can restore the note using its stable identity while displaying the new collection name. Restoring a stale title from yesterday would create unnecessary confusion.</p>
+
+<p>If the note has been removed, the app should explain that it is unavailable and offer the collection or recovered draft as appropriate. It should not silently create a replacement note with the old title unless that behavior was explicitly designed and explained.</p>
+
+<h2>Test interruptions at inconvenient moments</h2>
+
+<p>Interrupt the app while typing, while changing a filter, immediately after saving, and while a detail screen is opening. Reopen it and inspect the actual text and destination. A screen that merely looks similar can still have lost the last sentence.</p>
+
+<p>Test with a long collection, because restoring the wrong scroll position is harder to notice in a short sample. Repeat after changing the underlying content. Record which states intentionally reset so the test does not mistake a deliberate fresh start for a regression.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every app reopen exactly where it closed?</h3>
+
+<p>No. Some apps benefit from a current overview after a long absence. Preserve unfinished work and provide a clear continuation route even when the default landing screen changes.</p>
+
+<h3>Should an open keyboard return automatically?</h3>
+
+<p>Only when immediate editing is still appropriate. Restoring the draft and selection may be enough. Automatically focusing an old field can obscure useful context or trigger an unexpected keyboard.</p>
+
+<h3>Is state restoration the same as synchronization?</h3>
+
+<p>No. Restoration concerns resuming the interface and unfinished task. Synchronization concerns reconciling data between places. They interact, but each needs its own explicit behavior and verification.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

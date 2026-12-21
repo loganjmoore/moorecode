@@ -1,0 +1,279 @@
+@ diagnose-slow-list-query | How do you investigate a slow database-backed list? | Software engineering
+
+Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform. A query plan is a description of how the database intends to retrieve results. Use it alongside observed timings rather than assuming that every slow screen needs another index.
+
+## Separate the visible delay into stages
+
+Measure request handling, database execution, data transfer, and rendering separately where practical. A database query may finish quickly while the application spends time formatting thousands of records or making additional requests for each row. Optimizing the wrong stage can produce a complicated change with little visible benefit.
+
+Capture the active filters, sort order, page size, and approximate data volume. A query that is fast on a tiny development database may behave differently with years of records. Use representative fictional or appropriately handled test data, and avoid copying private production contents into casual debugging output.
+
+## Inspect the amount of work
+
+Check whether the query retrieves more columns or rows than the screen needs. Look for repeated per-row queries that could be replaced by a deliberate combined retrieval. Count the requests as well as measuring their individual duration, because many short queries can still create a long overall wait.
+
+Review the database's execution information using its established tools. Compare the filters and ordering with existing indexes. Indexes have maintenance and storage costs, so add one to support a demonstrated access pattern rather than applying them to every column that appears in a form.
+
+## Keep the experiment controlled
+
+- Save the slow query and its representative parameters.
+- Record baseline timings and returned row counts.
+- Check whether the test is using warm or cold caches.
+- Change one relevant factor at a time.
+- Compare results for common and unusually broad filters.
+- Confirm that the optimized query returns the same intended records.
+- Measure the complete screen again after the database change.
+
+Do not remove a permission filter or a required relationship simply because it makes the query faster. Performance work must preserve the application's data boundaries and the meaning of the result.
+
+## A fictional work-order list
+
+A team list displays twenty work orders, each with its assigned person's name. The main query is quick, but the application performs one additional lookup for every displayed row. A page therefore triggers many small database requests before it can render.
+
+The developer changes retrieval so the required names arrive with the page's work-order data. The test checks that unassigned orders still appear and that users see only permitted projects. The useful improvement is demonstrated by the complete page timing, not merely by reducing one query's duration.
+
+## Check behavior under realistic use
+
+Repeat the measurement with the largest supported page size and the filters users actually choose. Include empty results, ties in the sort order, and records with missing optional relationships. Compare repeated runs rather than treating one unusually fast result as the new normal.
+
+If the problem appears only under concurrent use, investigate contention and workload before changing the query further. A fast isolated query does not prove that the database can serve the application's peak workload. Keep the performance claim limited to the conditions actually measured.
+
+Write down the access pattern the change supports. That helps a future maintainer understand why an index or retrieval shape exists and recognize when a later feature changes the assumptions behind it.
+
+## Frequently asked questions
+
+### Should I add an index before measuring?
+
+Measure first when practical. An index can help a suitable access pattern, but it will not fix excess application requests, oversized responses, or slow rendering unrelated to database retrieval.
+
+### Is a smaller page size an acceptable fix?
+
+Sometimes, if it still supports the user's task. Treat it as a product and performance decision, and verify navigation rather than hiding necessary results without a usable continuation.
+
+### Can development timings prove production performance?
+
+Only within their tested conditions. Data size, concurrency, hardware, and caching can differ. Report those limits and verify the relevant environment before making broader claims.
+
+@ client-server-validation-boundary | Which validation belongs in the browser and which belongs on the server? | Software engineering
+
+Use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation. Input validation is a check that submitted data meets the operation's rules. The server must not rely on a browser having performed that check, because requests can arrive through other clients or older interfaces.
+
+## Separate helpful feedback from acceptance
+
+The interface can identify a missing field as soon as the user leaves it or submits the form. That reduces frustration and unnecessary requests. It can also explain units, examples, and allowed formats before the user makes a mistake.
+
+The trusted boundary must independently verify required fields, supported values, relationships, and authorization. A field that was valid when the screen loaded may no longer be valid when the request arrives. For example, a selectable project may have been archived or reassigned meanwhile.
+
+## Keep business rules authoritative
+
+Format validation asks whether a value has an acceptable shape. Business validation asks whether the requested action makes sense now. A date can be syntactically valid while falling outside the allowed scheduling window. A record identifier can be well formed while referring to a record the user cannot edit.
+
+Share pure validation logic when the architecture supports it, but do not let code reuse obscure responsibility. The server remains responsible for accepting the operation. If the browser and server use separate implementations, maintain representative examples that both must handle consistently.
+
+## Return errors the interface can use
+
+- Associate field errors with stable field identifiers.
+- Explain the correction in ordinary language.
+- Preserve the user's input after a rejected submission.
+- Distinguish a validation failure from a temporary service failure.
+- Avoid revealing private records through detailed rejection messages.
+- Provide a form-level explanation when several fields conflict.
+- Recheck state-dependent rules immediately before saving.
+
+Do not overload one generic "invalid request" message for every case. The user should know whether to correct a field, refresh stale information, or wait for a service to recover. The system can provide that guidance without exposing internal exception details.
+
+## Work through a fictional equipment reservation
+
+A reservation form requires an item and a return date. The browser checks that both are present and that the date has the expected format. The server also checks that the item exists, that the user may reserve it, and that it remains available for the requested interval.
+
+Another user reserves the item while the first form is open. The first user's submission is rejected with a clear availability message and their entered information remains on screen. The interface did its job, but only the server had current information at the acceptance boundary.
+
+## Test beyond the visible form
+
+Send a request with omitted fields, unsupported values, stale record references, and data that bypasses the normal controls. Test the server directly as well as through the interface. Then verify that the interface displays each expected error in a useful place and supports correction without starting over.
+
+Include normalization rules in the contract. Trimming surrounding whitespace may be helpful for some fields but inappropriate for others. Do not silently transform meaningful identifiers or free-form text simply because a general-purpose helper makes that easy.
+
+When requirements change, review both the acceptance rule and the explanatory copy. A form that still advertises an old limit can frustrate users even if the server correctly enforces the new one.
+
+## Frequently asked questions
+
+### Can browser validation be skipped entirely?
+
+The server still needs to validate, but useful browser feedback can reduce avoidable errors. Choose feedback that helps the user without pretending it replaces authoritative checks.
+
+### Should every field validate while typing?
+
+No. Some checks are distracting before the user has finished entering a value. Match the timing to the field and provide complete feedback at submission.
+
+### Is a disabled submit button enough?
+
+No. Explain what prevents submission and enforce the same rules at acceptance. A disabled control alone can leave users guessing about what they need to fix.
+
+@ environment-config-startup-checks | What configuration should an app check at startup? | Software engineering
+
+Check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload. Startup validation is a check of required settings, their formats, and incompatible combinations. It should fail clearly for missing essentials while allowing intentionally optional features to remain unavailable without bringing down unrelated functionality.
+
+## Classify settings by consequence
+
+Separate required settings, optional feature settings, and tuning values with documented defaults. A missing database destination is different from an absent optional analytics setting. Treating every empty value the same can either hide a serious problem or make a useful partial service impossible to start.
+
+Record units and accepted ranges. A timeout value without a unit is an invitation to confusion between milliseconds and seconds. A count that permits zero may mean "disabled" in one component and "no limit" in another. Define those meanings explicitly.
+
+## Validate combinations as well as values
+
+Each individual setting can look valid while the combination is wrong. A feature may require both an endpoint and a credential. A storage mode may be incompatible with a selected background worker. A production environment should not accidentally point to a development destination merely because its address is syntactically valid.
+
+Use an explicit environment identity and check it where consequential operations begin. Avoid printing credential contents while reporting a missing or invalid setting. Name the setting and the expected category of value so the operator can correct it through the appropriate configuration system.
+
+## Make startup failures actionable
+
+- List missing required setting names without exposing their values.
+- State the accepted format or range when validation fails.
+- Reject incompatible feature combinations with a clear explanation.
+- Document defaults and whether they are suitable for production.
+- Separate configuration validation from temporary dependency availability.
+- Keep optional capabilities visibly disabled when their setup is incomplete.
+- Test the configuration used by the actual release artifact.
+
+A temporary network outage should not always be treated as a malformed configuration. Decide whether the application should start in a degraded state or stop, based on the dependency's role. That decision belongs in the operating contract, not in an accidental retry loop during startup.
+
+## A fictional document service
+
+A small app can browse existing documents without its optional conversion worker. Its database configuration is required, while conversion requires an endpoint and a credential together. If only the endpoint is configured, startup reports an incomplete conversion setup and disables new conversion requests according to the documented policy.
+
+The interface then explains that conversion is unavailable instead of accepting work that cannot finish. Browsing remains usable. If the database destination is missing, the app refuses to claim readiness because its core record workflow cannot operate.
+
+## Test without leaking values
+
+Create tests for missing required settings, invalid numeric ranges, partial feature setup, and conflicting modes. Inspect the emitted error text to ensure it includes useful setting names but no secret values. Use clearly fictional credentials in fixtures.
+
+Verify that the deployment's readiness signal matches the application's actual state. A process listening on a port is not necessarily ready to accept work. Conversely, an optional integration being unavailable should not imply that every independent feature is broken when the product supports degraded operation.
+
+Keep a concise configuration reference beside the deployment instructions. Update it when settings are added or retired so a new maintainer can distinguish an obsolete variable from one whose absence will prevent startup.
+
+## Frequently asked questions
+
+### Should startup print the entire configuration?
+
+No. Report only safe diagnostic information. Configuration often contains credentials or private addresses that should not appear in ordinary logs or shared error screenshots.
+
+### Should every dependency be contacted during startup?
+
+Not necessarily. Validate settings separately from live availability, then define readiness checks appropriate to the dependency's role and the application's supported degraded behavior.
+
+### Are defaults always helpful?
+
+Defaults are useful when their meaning is safe and clear. A default that silently selects the wrong environment or removes an important limit can be worse than an explicit startup failure.
+
+@ deterministic-time-dependent-tests | How do you test code that depends on the current time? | Software engineering
+
+Test time-dependent code with an explicit, controllable clock and examples on both sides of important boundaries. A test clock is a replaceable source of the current time that lets a test choose when an operation occurs. Avoid making correctness depend on the actual day or on sleeping long enough for a timeout to happen.
+
+## Identify the kind of time involved
+
+Calendar time answers questions such as whether a deadline has passed. Elapsed time answers how long an operation took. Scheduling may involve both. Keep those meanings separate so a wall-clock adjustment does not accidentally change a duration calculation.
+
+Find every place the code obtains the current time. Passing a clock into the relevant component is often clearer than replacing global behavior throughout the process. Keep the production default straightforward while allowing tests to provide a fixed or advancing source.
+
+## Write boundary examples before code
+
+For an expiration rule, test just before the deadline, exactly at it, and just after it. Decide whether equality counts as expired. For a daily reset, specify the intended time zone and the meaning of a day. These are product rules, not merely implementation details.
+
+Use explicit dates and times in fixtures, with a note explaining why each matters. A date chosen only because it was "today" when the test was written can become confusing later. Descriptive scenario names make the boundary understandable without reading every timestamp.
+
+## Control timers deliberately
+
+- Advance the test clock instead of waiting in real time where supported.
+- Flush scheduled callbacks through the test framework's established tools.
+- Check that canceled timers do not perform their actions later.
+- Restore any replaced clock or timer state after each test.
+- Include repeated scheduling to detect duplicate callbacks.
+- Keep integration coverage for the real event-loop boundary.
+- Verify the saved outcome, not only that a callback was invoked.
+
+Fake timers can make tests fast, but they can also conceal integration mistakes if used without understanding the runtime. Use them at the narrow component boundary and retain a small real-behavior check where scheduling interacts with persistence or external work.
+
+## A fictional draft expiration rule
+
+An app discards an unsaved server draft after a documented inactivity interval. The test creates a draft at a fixed instant, advances to just before expiration, and verifies that the draft remains available. It then advances to the exact boundary and checks the agreed rule.
+
+Another test edits the draft midway through the interval. The expiration should now follow the most recent qualifying activity if that is the intended policy. This catches a common mistake where the original creation time is used even though the interface promises an inactivity-based interval.
+
+## Keep tests independent
+
+Do not let one test's advanced clock leak into another. Create fresh state or restore the clock consistently. Parallel test execution makes hidden global time state especially troublesome because tests can affect each other in ways that disappear when run individually.
+
+If a test still needs a real wait, use a bounded condition rather than an arbitrary long pause. Wait for the observable event with a timeout and a useful failure message. The test should fail because the promised behavior did not occur, not because one machine happened to be slower than another.
+
+Review time-based tests when changing recurrence, expiration, or retention rules. Updating only the displayed message can leave the actual saved timestamps governed by the old behavior.
+
+## Frequently asked questions
+
+### Is freezing the clock enough?
+
+It helps with current-time calculations, but scheduled callbacks may need separate timer control. Confirm what your test framework replaces and what continues to use real time.
+
+### Should tests use the local machine's time zone?
+
+Use an explicit zone when the rule depends on one. Otherwise the same test may behave differently across developer machines and build environments.
+
+### Can long sleeps make flaky tests reliable?
+
+They may hide timing problems while making the suite slower. Prefer a controlled clock or a wait for a meaningful condition with a clear timeout.
+
+@ investigate-flaky-test-failures | How do you investigate a test that only fails sometimes? | Software engineering
+
+Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome. A flaky test is a test whose result varies without an intended behavior change. Repeatedly rerunning until it passes hides the uncertainty rather than establishing that the application works.
+
+## Preserve the first useful failure
+
+Record the failing assertion, input, environment, timing, and any random seed. Keep a screenshot or trace when the test exercises an interface. Avoid collecting unrelated private data in the name of debugging. The goal is enough context to reproduce the failing boundary.
+
+Compare the failing run with a passing run of the same code. Look for differences in test order, concurrency, network availability, time zone, data state, and machine load. A failure that occurs only in the full suite often indicates shared state rather than a problem in the assertion itself.
+
+## Form one hypothesis at a time
+
+If you suspect stale data, run the test with an isolated data set. If you suspect timing, replace an arbitrary delay with a wait for the expected state. If you suspect randomness, fix and record the seed. Make each experiment capable of disproving its hypothesis.
+
+Avoid changing several waits, selectors, and assertions at once. A passing run after a broad rewrite provides little evidence about the original cause. Keep the failing example and explain which specific change makes its behavior deterministic.
+
+## Check common uncontrolled boundaries
+
+- Shared files, databases, ports, or user accounts between tests.
+- Current-time assumptions and local time zone differences.
+- Random data that occasionally violates hidden constraints.
+- Network services outside the test's control.
+- Interface checks performed before the relevant state is ready.
+- Cleanup that runs only when a test succeeds.
+- Order-dependent global configuration or cached objects.
+
+Treat application race conditions as application defects, not merely test problems. If two valid user actions can produce inconsistent results, making the test slower may reduce the failure rate while leaving the underlying bug intact.
+
+## A fictional save-button failure
+
+A browser test clicks Save and immediately checks a success message. It fails intermittently on slower runs. The developer first confirms that the application eventually persists the record and displays the message. The test then waits for the documented success state rather than a fixed short delay.
+
+A second check reopens the record to verify persistence. If the message appears before saving completes, that is a separate product defect. The improved test must not accept the message alone when the actual user promise is that the record has been saved.
+
+## Verify the repair under the failing conditions
+
+Run the focused scenario repeatedly enough to exercise the previously observed failure, then run it in the original suite order and concurrency mode. Repetition is supporting evidence after a causal fix, not a substitute for understanding why the test was unstable.
+
+If a test must be temporarily quarantined, record the reason, owner, and restoration condition. Keep the missing coverage visible. A permanently skipped test with no explanation turns an acknowledged uncertainty into forgotten risk.
+
+Summarize the cause in terms of the boundary that was uncontrolled. That explanation is more useful to future maintainers than a comment saying "increase timeout for CI" without describing what the test is actually waiting for.
+
+## Frequently asked questions
+
+### Is a test flaky if it reveals a real race?
+
+The test is intermittent, but the underlying problem may be a real application defect. Investigate the behavior before classifying the failure as harmless test infrastructure noise.
+
+### How many passing reruns prove a fix?
+
+There is no universal count. A clear causal correction plus verification under the original failing conditions is stronger evidence than many unexplained passing reruns.
+
+### Should retries be enabled for every test?
+
+Retries can collect diagnostic information, but they should not conceal the first failure. Report intermittent failures and address their cause rather than treating the final retry as clean success.

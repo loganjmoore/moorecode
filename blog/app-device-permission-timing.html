@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>When should an app ask for device permissions? | MooreCode</title>
+<meta name="description" content="The right permission moment is the point when a user starts an action that clearly needs device access." />
+<link rel="canonical" href="https://moorecode.com/blog/app-device-permission-timing.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="When should an app ask for device permissions?" />
+<meta property="og:description" content="The right permission moment is the point when a user starts an action that clearly needs device access." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/app-device-permission-timing.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/app-device-permission-timing.html#post",
+      "headline": "When should an app ask for device permissions?",
+      "description": "The right permission moment is the point when a user starts an action that clearly needs device access.",
+      "url": "https://moorecode.com/blog/app-device-permission-timing.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/app-device-permission-timing.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/app-device-permission-timing.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every permission have a custom explanation screen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Add an explanation when the need is unclear or the consequences deserve context. Avoid inserting an extra screen that merely repeats an already obvious action label."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it acceptable to ask again after refusal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revisit the topic when the user deliberately attempts the feature again. Explain the current state without nagging, and follow the supported platform behavior for changing access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the app cannot function without a permission?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Explain that dependency before asking, including what the app can and cannot do without access. Do not describe a mandatory dependency as optional just to make the request sound friendlier."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>When should an app ask for device permissions?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">The right permission moment is the point when a user starts an action that clearly needs device access. Explain the benefit in terms of that action and prepare a useful fallback for refusal. Permission requests work best as part of an understandable task, not as a collection of unexplained prompts immediately after installation.</p>
+
+<h2>Map each permission to a visible action</h2>
+
+<p>List every capability your app requests and the exact user action that requires it. &quot;Attach a picture&quot; provides context for photo access. &quot;Remind me tomorrow&quot; provides context for notification access. A generic welcome screen provides much less context for either request.</p>
+
+<p>Challenge permissions that lack a clear action. Sometimes an implementation asks for broad access because it was convenient during development, even though the user only needs to choose one item. Reconsider the experience before writing explanatory copy. An explanation cannot repair a request that is unnecessary for the intended task.</p>
+
+<h2>Explain the immediate consequence</h2>
+
+<p>Keep any explanation short and specific. Describe what becomes possible after allowing access and what remains available after declining. Avoid promises about privacy that are not supported by the implementation. &quot;Choose a photo to attach to this entry&quot; is more useful than a vague claim that access improves the experience.</p>
+
+<p>The app should not imitate a system dialog or pressure users with repeated warnings. Its explanation and the actual permission request should agree. If the app says access is optional, the next screen must provide a usable route without it.</p>
+
+<h2>Design refusal before approval</h2>
+
+<p>Treat refusal as an ordinary state in the product. Keep unrelated features working, preserve the user&#39;s current input, and explain the next available option. A person who declines camera access might still attach an existing file or save a text-only entry, depending on what the app actually supports.</p>
+
+<ul>
+  <li>Try the action with permission undecided.</li>
+  <li>Allow access and complete the original task.</li>
+  <li>Decline access and complete the available fallback.</li>
+  <li>Return later with access still unavailable.</li>
+  <li>Change access outside the app and revisit the feature.</li>
+</ul>
+
+<p>Do not repeatedly present a request that the system will no longer show. Explain how users can reconsider through their device settings when appropriate, using guidance verified for the platforms you support. Keep those platform-specific instructions separate from the general product explanation.</p>
+
+<h2>Rehearse a fictional receipt organizer</h2>
+
+<p>A receipt organizer opens directly to its empty library. It does not request camera access on launch. When a person chooses &quot;Photograph a receipt,&quot; the app explains that the camera is needed for that capture, then follows the platform&#39;s permission flow.</p>
+
+<p>If access is declined, the unfinished expense title remains. The person can save the entry without an image or use another supported attachment route. When they return to the capture action, the screen explains that camera access is currently unavailable instead of appearing broken.</p>
+
+<p>The developer tests the entire sequence with a fresh installation and with an existing refusal. Testing only the approved state misses the branch most likely to produce confusion or abandonment.</p>
+
+<h2>Keep permission state out of guesswork</h2>
+
+<p>Read the actual availability when entering the affected feature. Do not assume that an earlier approval remains valid forever, or that a failed operation always means refusal. A device capability may be unavailable for other reasons. Describe the condition the app can verify and provide a reasonable recovery action.</p>
+
+<p>Include permission transitions in release testing whenever the affected workflow changes. A new attachment screen can accidentally lose the text the user typed before a prompt, even when the permission handling itself is unchanged. Test the surrounding task, not just the dialog.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every permission have a custom explanation screen?</h3>
+
+<p>No. Add an explanation when the need is unclear or the consequences deserve context. Avoid inserting an extra screen that merely repeats an already obvious action label.</p>
+
+<h3>Is it acceptable to ask again after refusal?</h3>
+
+<p>Revisit the topic when the user deliberately attempts the feature again. Explain the current state without nagging, and follow the supported platform behavior for changing access.</p>
+
+<h3>What if the app cannot function without a permission?</h3>
+
+<p>Explain that dependency before asking, including what the app can and cannot do without access. Do not describe a mandatory dependency as optional just to make the request sound friendlier.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

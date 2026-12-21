@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How can you change a database without breaking an older app? | MooreCode</title>
+<meta name="description" content="Change a database in stages when old and new application versions may run at the same time." />
+<link rel="canonical" href="https://moorecode.com/blog/database-change-compatible-release.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How can you change a database without breaking an older app?" />
+<meta property="og:description" content="Change a database in stages when old and new application versions may run at the same time." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/database-change-compatible-release.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/database-change-compatible-release.html#post",
+      "headline": "How can you change a database without breaking an older app?",
+      "description": "Change a database in stages when old and new application versions may run at the same time.",
+      "url": "https://moorecode.com/blog/database-change-compatible-release.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/database-change-compatible-release.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/database-change-compatible-release.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can every schema change be reversed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Removing or transforming information can make exact reversal impossible without a suitable backup or preserved source values. Review data reversibility separately from reverting application code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a maintenance window simpler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can simplify coordination when all consumers can stop and the interruption is acceptable. It does not remove the need to test conversion correctness or preserve a recovery path."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should old fields stay forever?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Retire them after supported consumers have moved and verification is complete. Indefinite compatibility can increase confusion, so name an owner and an explicit removal condition."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How can you change a database without breaking an older app?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Change a database in stages when old and new application versions may run at the same time. Add compatible structures first, move reads and writes deliberately, verify the transition, and remove obsolete structures only after older consumers no longer need them. A deployment that succeeds technically can still break users whose installed app expects yesterday&#39;s data shape. A compatible migration is a staged data change that keeps supported consumers working during the transition.</p>
+
+<h2>Inventory the readers and writers</h2>
+
+<p>List every consumer of the affected data: the website, installed apps, scheduled tasks, exports, support tools, and scripts. For each, identify what it reads and what it writes. Do not assume the main web deployment is the only client because it is the easiest one to update.</p>
+
+<p>Write down the period during which versions may overlap. A background worker can keep running old code after a website release. An installed client may remain old much longer. Your migration plan must account for actual supported clients, not just the newest source tree.</p>
+
+<h2>Expand before you remove</h2>
+
+<p>Suppose you want to split one address field into separate address components. Add the new fields while preserving the old field. Decide how new records populate both representations during the transition and how old records will be converted. Do not discard ambiguous source text simply because a parser cannot confidently divide it.</p>
+
+<p>Backfill existing records in bounded groups with progress tracking. Make the conversion restartable and avoid assuming that a partially completed run can safely begin from scratch. Measure the affected records before and after each stage so missing data does not hide behind a successful command exit.</p>
+
+<h2>Plan the cutover explicitly</h2>
+
+<ul>
+  <li>Define which representation is authoritative during each stage.</li>
+  <li>Test old-client writes against the expanded schema.</li>
+  <li>Check new-client reads of records that have not been converted.</li>
+  <li>Record conversion failures for review instead of inventing values.</li>
+  <li>Switch reads only after the required data is ready.</li>
+  <li>Stop obsolete writes before removing their destination.</li>
+  <li>Keep a rollback plan that matches the current schema state.</li>
+</ul>
+
+<p>Avoid permanent dual writing without a clear ownership rule. If two fields can disagree, the team needs to know which value wins and how disagreement is detected. Otherwise the migration creates a lasting data consistency problem.</p>
+
+<h2>Work through a fictional address change</h2>
+
+<p>A small delivery app stores &quot;12 Oak Street, Unit 4&quot; in one field. The new dispatch view wants a separate unit field. During the transition, the original text remains available, while reviewed records also receive structured components. Records that cannot be separated reliably stay flagged for review.</p>
+
+<p>An older client then edits the original address. The system must either update the structured representation through an agreed conversion path or mark it stale. Quietly retaining the previous unit field would present a misleading combination of old and new information to dispatch staff.</p>
+
+<h2>Rehearse with representative data</h2>
+
+<p>Use a restored test copy or fictional fixtures that cover blank values, unusual punctuation, large records, and partially converted rows. Test the migration, the new application, and the supported older application against the same staged database. Include interruption and restart, not just a clean run from an empty database.</p>
+
+<p>Record the evidence needed to move between stages. Removing the old column should be a separate decision backed by consumer checks and a recovery plan. It should not happen automatically merely because the new interface looks correct.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Can every schema change be reversed?</h3>
+
+<p>No. Removing or transforming information can make exact reversal impossible without a suitable backup or preserved source values. Review data reversibility separately from reverting application code.</p>
+
+<h3>Is a maintenance window simpler?</h3>
+
+<p>It can simplify coordination when all consumers can stop and the interruption is acceptable. It does not remove the need to test conversion correctness or preserve a recovery path.</p>
+
+<h3>Should old fields stay forever?</h3>
+
+<p>Not necessarily. Retire them after supported consumers have moved and verification is complete. Indefinite compatibility can increase confusion, so name an owner and an explicit removal condition.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

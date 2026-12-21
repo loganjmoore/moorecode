@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you design selection and bulk actions on mobile? | MooreCode</title>
+<meta name="description" content="A bulk action is a single operation applied to an explicitly selected set of items." />
+<link rel="canonical" href="https://moorecode.com/blog/mobile-selection-bulk-actions.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you design selection and bulk actions on mobile?" />
+<meta property="og:description" content="A bulk action is a single operation applied to an explicitly selected set of items." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/mobile-selection-bulk-actions.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/mobile-selection-bulk-actions.html#post",
+      "headline": "How do you design selection and bulk actions on mobile?",
+      "description": "A bulk action is a single operation applied to an explicitly selected set of items.",
+      "url": "https://moorecode.com/blog/mobile-selection-bulk-actions.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/mobile-selection-bulk-actions.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/mobile-selection-bulk-actions.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should tapping a selected item open it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually selection mode should make tapping change selection, while ordinary browsing opens the item. If both actions are available, provide distinct controls so users can predict the result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should selection survive navigation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can when users need to inspect details before acting. Preserve a clear count and selection context, and avoid restoring an old selection days later without making it visible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a count enough to explain scope?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A count tells users how many items are selected, but they also need to understand which collection or filtered set those items came from."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you design selection and bulk actions on mobile?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A bulk action is a single operation applied to an explicitly selected set of items. Make selection mode visible, show the selected count, and state the action&#39;s scope before applying it. Users should be able to inspect and change the selection without confusing ordinary navigation with actions on many records.</p>
+
+<h2>Make entering and leaving selection obvious</h2>
+
+<p>Provide a visible way to enter selection mode when bulk operations matter. A hidden gesture can remain a shortcut, but it should not be the only discoverable entry. Once selection begins, change the screen enough to make the mode clear without obscuring the items being selected.</p>
+
+<p>Include an obvious way to leave selection without applying an action. Deselecting every item should not strand the user in an ambiguous state. Decide whether an empty selection returns to ordinary browsing or remains in selection mode, and make that behavior consistent.</p>
+
+<h2>Define what Select all means</h2>
+
+<p>Select all can mean all visible rows, all loaded rows, all filtered results, or the entire collection. Those scopes are not interchangeable. Label the action or provide context so the user can predict what will be affected.</p>
+
+<p>When filters change, decide whether hidden selected items remain selected. If they do, show their presence clearly. A count that includes invisible items without explanation can lead to accidental changes outside the current view. For a small app, clearing or reviewing selection on scope changes may be easier to understand.</p>
+
+<h2>Keep action labels specific</h2>
+
+<p>Show the selected count near the available actions. If an operation is unavailable for some selected items, explain the limitation before proceeding. Avoid silently applying it only to a subset unless the result makes that partial outcome unmistakable.</p>
+
+<ul>
+  <li>Distinguish tapping to open from tapping to select.</li>
+  <li>Show selection on every affected row.</li>
+  <li>Keep the total selected count visible.</li>
+  <li>Explain the scope of Select all and filtered selections.</li>
+  <li>Report complete, partial, or failed outcomes accurately.</li>
+</ul>
+
+<p>For destructive actions, include the count and consequence in any confirmation. For reversible organization changes, clear feedback and an appropriate recovery route may be more useful than repeated interruption.</p>
+
+<h2>Rehearse a fictional photo reference library</h2>
+
+<p>A reference app contains fifty images, with ten matching a &quot;Woodworking&quot; filter. The user enters selection mode and chooses Select all. The control explicitly selects the ten filtered images, and the action bar shows &quot;10 selected.&quot;</p>
+
+<p>They choose Move to collection and pick &quot;Workshop ideas.&quot; The completed message confirms that ten images moved. Returning to the original filtered view shows the expected result, and the destination contains all ten with their notes intact.</p>
+
+<p>The developer then tests changing the filter while selection is active. If selection persists, the interface explains that some selected images are outside the current results. If selection resets, it communicates that change rather than leaving a stale count in the action bar.</p>
+
+<h2>Test scale and interruption</h2>
+
+<p>Use one item, several items, and a selection larger than the visible screen. Scroll away from selected rows and back. Verify that visual state matches the actual set. Then navigate away, cancel an action, and return to confirm the chosen persistence behavior.</p>
+
+<p>Test partial failure using a controlled scenario where one item cannot be changed. The outcome should identify what succeeded and what still needs attention. A generic success toast is insufficient when only part of the intended selection was processed.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should tapping a selected item open it?</h3>
+
+<p>Usually selection mode should make tapping change selection, while ordinary browsing opens the item. If both actions are available, provide distinct controls so users can predict the result.</p>
+
+<h3>Should selection survive navigation?</h3>
+
+<p>It can when users need to inspect details before acting. Preserve a clear count and selection context, and avoid restoring an old selection days later without making it visible.</p>
+
+<h3>Is a count enough to explain scope?</h3>
+
+<p>No. A count tells users how many items are selected, but they also need to understand which collection or filtered set those items came from.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

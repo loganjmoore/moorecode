@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you design useful empty states in a small app? | MooreCode</title>
+<meta name="description" content="An empty state is a screen condition in which a collection has no visible items." />
+<link rel="canonical" href="https://moorecode.com/blog/useful-app-empty-states.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you design useful empty states in a small app?" />
+<meta property="og:description" content="An empty state is a screen condition in which a collection has no visible items." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/useful-app-empty-states.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/useful-app-empty-states.html#post",
+      "headline": "How do you design useful empty states in a small app?",
+      "description": "An empty state is a screen condition in which a collection has no visible items.",
+      "url": "https://moorecode.com/blog/useful-app-empty-states.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/useful-app-empty-states.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/useful-app-empty-states.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does an empty state need an illustration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A clear sentence and useful action often do more work. Add an illustration only when it helps explain the collection or supports the product's tone without distracting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every empty screen encourage creating content?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An empty completed-work list can be a successful outcome. Pushing users to add more work would misunderstand why they use the app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can loading and empty content use the same component?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can share layout code, but their meaning and wording must remain distinct. A loading placeholder should never assert that the collection contains no records before that is known."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you design useful empty states in a small app?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">An empty state is a screen condition in which a collection has no visible items. Explain why nothing is visible and offer the next relevant action. Distinguish a new account, a search with no matches, a cleared list, and a loading failure. Those situations may all display zero items, but users need different explanations and different ways forward.</p>
+
+<h2>Name the reason for the empty screen</h2>
+
+<p>Before designing an illustration, list the conditions that can produce an empty collection. No records may exist yet. Existing records may be hidden by filters. Access may be limited. The app may not have finished loading. These are different states and should not share one generic &quot;Nothing here&quot; message.</p>
+
+<p>Use the facts the app knows. If loading failed, say that items could not be loaded instead of claiming there are no items. If the current filter removes all matches, show that the filter is active. Incorrect emptiness can make users believe their work disappeared.</p>
+
+<h2>Match the action to the situation</h2>
+
+<p>A first-use screen can explain the purpose of the collection and offer a create action. An empty search should keep the query visible and offer a way to revise or clear it. A completed checklist might celebrate completion quietly without pushing the user to invent unnecessary work.</p>
+
+<p>Choose one primary action. Several equally prominent buttons make an empty screen harder to understand. Secondary help can remain available, but it should not compete with the step most likely to resolve the situation.</p>
+
+<ul>
+  <li>First use: explain what belongs here and how to add it.</li>
+  <li>No matches: show the query or filters and a reset option.</li>
+  <li>All work finished: confirm that the list is clear.</li>
+  <li>Unavailable content: describe the limitation and a recovery route.</li>
+  <li>Failed loading: offer a retry without implying deletion.</li>
+</ul>
+
+<h2>Preserve context around the message</h2>
+
+<p>Keep the page title, relevant navigation, and active controls visible. Replacing the whole screen with an illustration can hide the very filter the person needs to change. The empty message should sit inside the collection area rather than erase the surrounding task.</p>
+
+<p>If a user deletes the last item, avoid suddenly launching a full onboarding experience. They already understand the app. A simple &quot;No saved sketches&quot; message and the create action are enough. First-use education and ordinary zero-item states should be distinguishable.</p>
+
+<h2>Walk through a fictional recipe collection</h2>
+
+<p>A recipe app has twelve saved recipes. The user searches for &quot;lentil&quot; while a &quot;Dessert&quot; filter is active. A generic empty message could suggest that no lentil recipes exist. A better screen says that no recipes match the current search and filter, shows both controls, and offers to clear the dessert filter.</p>
+
+<p>On a brand-new account, the same collection area instead explains that saved recipes appear here and offers &quot;Add a recipe.&quot; It might show a brief example of the information needed, but it should not imply that the user has already saved something.</p>
+
+<p>After the user removes their final recipe, the screen returns to the ordinary empty collection state. It does not repeat a welcome tour or treat deletion as an error. The wording follows the user&#39;s actual situation.</p>
+
+<h2>Verify every route to zero</h2>
+
+<p>Test each condition explicitly. Start fresh, apply restrictive filters, delete the final item, lose access to a shared collection if the app supports one, and interrupt loading. Confirm that each screen makes an accurate claim and offers a working action.</p>
+
+<p>Read messages at larger text sizes and with assistive navigation. A decorative image should not become the only explanation. If the next action is a link or button, its label should describe the result without depending on nearby visual positioning.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does an empty state need an illustration?</h3>
+
+<p>No. A clear sentence and useful action often do more work. Add an illustration only when it helps explain the collection or supports the product&#39;s tone without distracting.</p>
+
+<h3>Should every empty screen encourage creating content?</h3>
+
+<p>No. An empty completed-work list can be a successful outcome. Pushing users to add more work would misunderstand why they use the app.</p>
+
+<h3>Can loading and empty content use the same component?</h3>
+
+<p>They can share layout code, but their meaning and wording must remain distinct. A loading placeholder should never assert that the collection contains no records before that is known.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

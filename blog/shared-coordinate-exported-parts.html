@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you keep separately exported parts in a shared coordinate system? | MooreCode</title>
+<meta name="description" content="Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files." />
+<link rel="canonical" href="https://moorecode.com/blog/shared-coordinate-exported-parts.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you keep separately exported parts in a shared coordinate system?" />
+<meta property="og:description" content="Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/shared-coordinate-exported-parts.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/shared-coordinate-exported-parts.html#post",
+      "headline": "How do you keep separately exported parts in a shared coordinate system?",
+      "description": "Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files.",
+      "url": "https://moorecode.com/blog/shared-coordinate-exported-parts.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/shared-coordinate-exported-parts.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/shared-coordinate-exported-parts.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does moving parts on the print bed damage the CAD assembly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not if manufacturing placement is kept separate from the editable design and reference export. Save the arrangement clearly so it is not mistaken for the original assembly coordinates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do correct parts overlap after import?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They may have been recentered individually, imported with different transforms, or interpreted in different units. Check those possibilities independently before modifying the actual geometry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I always export one combined file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A combined file can preserve context, while separate files can simplify downstream handling. Choose the workflow that the next tool supports and verify it with a fresh import rather than relying on the format name alone."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you keep separately exported parts in a shared coordinate system?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files. A coordinate system is the origin and axis directions used to describe position. If each file is independently recentered or rotated, their original assembly relationship may be lost even when every part remains correctly shaped.</p>
+
+<h2>Define the purpose of shared placement</h2>
+
+<p>Decide whether the exported files need to reassemble automatically, support a multibody workflow, or simply preserve a reference for review. Not every printing task requires assembly coordinates because parts may be intentionally rearranged on the bed. The important point is to distinguish manufacturing placement from design placement.</p>
+
+<p>Keep a clear record of the original assembled relationship. A combined reference file or an assembly drawing can help, provided it identifies the same revision as the separate parts. Do not rely on filenames alone to explain which face belongs upward or where one body sits relative to another.</p>
+
+<h2>Use common references in the model</h2>
+
+<p>Create bodies relative to a stable origin and shared axes when they belong to one assembly. If parts are created in separate documents, establish how each document maps to the assembly reference. Write down any intentional offset or rotation.</p>
+
+<p>Avoid using an arbitrary outer face as the only location reference when that face is expected to change. A later size adjustment can move the export origin unintentionally. Shared construction references are often easier to preserve than incidental geometry from an early revision.</p>
+
+<h2>Inspect export and import behavior</h2>
+
+<p>Applications can offer options that preserve placement, center each object, or apply transformations. Read the controls you are using and test their effect with a simple known assembly. Do not assume that two export formats or two applications interpret the workflow identically.</p>
+
+<p>After export, import all relevant parts into a fresh document or scene using the intended downstream method. Check their relative positions before arranging them for printing. This catches a lost transform at the file boundary instead of discovering it after the separate parts have been manually positioned by guesswork.</p>
+
+<h2>Check a fictional two-piece display frame</h2>
+
+<p>A maker models a frame and removable backplate together. The parts align in CAD, but separate exports are centered independently. When a collaborator imports them, the backplate overlaps the frame incorrectly and appears to have the wrong dimensions.</p>
+
+<p>The maker confirms that the shapes are correct and repeats the export while preserving the shared placement. A fresh combined import reproduces the assembly. For printing, the collaborator then deliberately moves the parts onto the bed, keeping that manufacturing arrangement separate from the assembly reference. The revised handoff removes ambiguity without changing either part&#39;s geometry.</p>
+
+<h2>Build a file-boundary check</h2>
+
+<ul>
+  <li>Confirm the assembly origin and axis directions.</li>
+  <li>Record any intentional transforms before export.</li>
+  <li>Export all parts from compatible revisions.</li>
+  <li>Import them together into a fresh environment.</li>
+  <li>Check position, orientation, scale, and handedness separately.</li>
+  <li>Save a reference view before rearranging parts for printing.</li>
+</ul>
+
+<p>Include a short note explaining whether the files preserve assembly placement or are already arranged for production. If the downstream tool discards transforms, provide another explicit way to reconstruct the relationship. A known limitation is easier to manage than an unexplained mismatch disguised as a fit problem.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does moving parts on the print bed damage the CAD assembly?</h3>
+
+<p>Not if manufacturing placement is kept separate from the editable design and reference export. Save the arrangement clearly so it is not mistaken for the original assembly coordinates.</p>
+
+<h3>Why do correct parts overlap after import?</h3>
+
+<p>They may have been recentered individually, imported with different transforms, or interpreted in different units. Check those possibilities independently before modifying the actual geometry.</p>
+
+<h3>Should I always export one combined file?</h3>
+
+<p>A combined file can preserve context, while separate files can simplify downstream handling. Choose the workflow that the next tool supports and verify it with a fresh import rather than relying on the format name alone.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

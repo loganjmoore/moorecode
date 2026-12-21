@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you know whether an app backup can actually restore? | MooreCode</title>
+<meta name="description" content="Verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data." />
+<link rel="canonical" href="https://moorecode.com/blog/verify-backup-by-restoring.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you know whether an app backup can actually restore?" />
+<meta property="og:description" content="Verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/verify-backup-by-restoring.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/verify-backup-by-restoring.html#post",
+      "headline": "How do you know whether an app backup can actually restore?",
+      "description": "Verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data.",
+      "url": "https://moorecode.com/blog/verify-backup-by-restoring.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/verify-backup-by-restoring.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/verify-backup-by-restoring.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is opening the backup file a sufficient test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It may establish that the file exists and can be read, but it does not prove that the application can use its contents or retrieve associated files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should production credentials be copied into the test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only use the minimum authorized configuration needed for a safe rehearsal. Prefer isolated services and disabled external effects. Do not casually duplicate production secrets into test environments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should restores be rehearsed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose a schedule based on recovery requirements and change frequency. Repeat the rehearsal after changes that could invalidate the instructions, even if the next calendar-based test is not yet due."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you know whether an app backup can actually restore?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data. A successful backup job proves that a process ran, not that the application can recover. Check the recovery time, the newest recoverable data, attached files, configuration requirements, and the consistency of related records. A restore rehearsal is a controlled recovery exercise using an actual backup.</p>
+
+<h2>Define what recovery means</h2>
+
+<p>Start with two practical questions: how much recent work could be lost, and how long could the service be unavailable? These targets determine whether the backup schedule and restore procedure are adequate. Give them explicit values for your own project rather than borrowing arbitrary targets from another app.</p>
+
+<p>List the components needed for a useful recovery. A database dump may omit uploaded images, generated documents, environment configuration, or account ownership information. Keep credentials in their established secure storage and document how an authorized operator obtains them without copying them into a general recovery guide.</p>
+
+<h2>Restore somewhere that cannot act on customers</h2>
+
+<p>Use an isolated destination with outbound messages, payments, and scheduled production work disabled. Confirm its identity before running destructive restore commands. A recovery rehearsal should not accidentally send old reminders or overwrite a working database.</p>
+
+<p>Choose a specific backup and record its timestamp, source, and restore start time. Follow the written procedure as if you were returning to the project after a long absence. Note missing instructions instead of relying on undocumented knowledge to make the test appear successful.</p>
+
+<h2>Check relationships and real tasks</h2>
+
+<ul>
+  <li>Compare counts for important record types with expected backup-time counts.</li>
+  <li>Open records with attachments and confirm the files can be retrieved.</li>
+  <li>Check parent-child relationships such as projects and their tasks.</li>
+  <li>Verify that settings required for the application to start are documented.</li>
+  <li>Sign in through a safe test account and complete a representative read workflow.</li>
+  <li>Make a reversible test edit and verify that the application can save changes.</li>
+  <li>Measure elapsed recovery time and record any manual repairs.</li>
+</ul>
+
+<p>Counts alone are not enough. A restored collection can have the expected number of records while its attachment references point to missing files. Select examples that exercise different relationships and older records, not only the newest simple item.</p>
+
+<h2>A fictional recovery rehearsal</h2>
+
+<p>Imagine a project tracker whose database restores in twelve minutes. The team initially marks the backup successful. Opening a project then reveals that its uploaded drawings are unavailable because those files lived in a separate storage location that was never included in the procedure.</p>
+
+<p>The useful result of the rehearsal is identifying that gap before an outage. Add the file recovery step, restore again, and open the same drawings. Record the full time until the representative project is usable. The twelve-minute database restore is only one component of that recovery time.</p>
+
+<h2>Keep the procedure usable</h2>
+
+<p>Store the recovery checklist where an authorized operator can reach it during a service outage. Avoid making the failed application itself the only place that holds its recovery instructions. Rehearse after meaningful changes to storage, deployment, or the data model, and track unresolved findings with owners.</p>
+
+<p>Keep rehearsal evidence concise: backup identity, restore destination, start and finish times, tested tasks, failures, and cleanup confirmation. Delete temporary restored data according to the project&#39;s handling rules once the test is complete.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is opening the backup file a sufficient test?</h3>
+
+<p>No. It may establish that the file exists and can be read, but it does not prove that the application can use its contents or retrieve associated files.</p>
+
+<h3>Should production credentials be copied into the test?</h3>
+
+<p>Only use the minimum authorized configuration needed for a safe rehearsal. Prefer isolated services and disabled external effects. Do not casually duplicate production secrets into test environments.</p>
+
+<h3>How often should restores be rehearsed?</h3>
+
+<p>Choose a schedule based on recovery requirements and change frequency. Repeat the rehearsal after changes that could invalidate the instructions, even if the next calendar-based test is not yet due.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

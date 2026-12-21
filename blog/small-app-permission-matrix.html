@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you define permissions for a small team app? | MooreCode</title>
+<meta name="description" content="Define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application&#39;s trusted boundary." />
+<link rel="canonical" href="https://moorecode.com/blog/small-app-permission-matrix.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you define permissions for a small team app?" />
+<meta property="og:description" content="Define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application&#39;s trusted boundary." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/small-app-permission-matrix.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/small-app-permission-matrix.html#post",
+      "headline": "How do you define permissions for a small team app?",
+      "description": "Define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application's trusted boundary.",
+      "url": "https://moorecode.com/blog/small-app-permission-matrix.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/small-app-permission-matrix.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/small-app-permission-matrix.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a small app need a permissions document?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A compact matrix is often enough. Its value is removing ambiguity before implementation and giving tests concrete expected outcomes, not creating a large administrative manual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should owners bypass every rule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if that is the intended policy. Some actions may require additional conditions regardless of role. Avoid letting a broad owner shortcut accidentally cross organization boundaries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if users need temporary access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Define the scope, expiration, and revocation behavior explicitly. Test what happens to open sessions and queued work after access ends, and provide an understandable administrative record."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you define permissions for a small team app?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application&#39;s trusted boundary. A role name such as &quot;manager&quot; is not a complete permission specification. Write examples for viewing, editing, exporting, assigning, and deleting so the interface and server agree on what each user can do. A permission matrix is a compact map of roles, actions, and access conditions.</p>
+
+<h2>Separate role from record scope</h2>
+
+<p>Two people with the same role may have access to different projects or organizations. Represent both the allowed action and the relevant scope. &quot;Can edit tasks&quot; is incomplete if the actual rule is &quot;can edit tasks in assigned projects.&quot;</p>
+
+<p>Begin with the roles the workflow actually needs. Too many finely divided roles create administrative work and make behavior difficult to explain. Too few roles may grant broad access simply because the app cannot express a narrower responsibility. Use realistic tasks to find the appropriate distinction.</p>
+
+<h2>Build the matrix from verbs</h2>
+
+<p>Create rows for actions such as view, create, edit, assign, approve, export, and delete. Create columns for roles. In each cell, include any scope condition rather than writing only yes or no. Note whether a user can act on their own records, team records, or all records in an organization.</p>
+
+<p>Also consider transitions. A person might be allowed to edit a draft but not an approved record. The permission depends on both identity and current state. Put that rule in the same policy model instead of scattering special cases across individual screens.</p>
+
+<h2>Verify the trusted boundary</h2>
+
+<ul>
+  <li>Check authorization whenever protected data is read or changed.</li>
+  <li>Test direct requests even when the interface hides an action.</li>
+  <li>Verify access to exports and attachments, not only detail pages.</li>
+  <li>Recheck permissions when a user&#39;s role or assignment changes.</li>
+  <li>Keep organization boundaries explicit in queries and operations.</li>
+  <li>Give denied actions useful messages without revealing private details.</li>
+  <li>Record important administrative permission changes appropriately.</li>
+</ul>
+
+<p>Hiding a button improves the experience but does not enforce access. The application must reject an unauthorized operation even if someone sends the same request outside the ordinary screen. Use established framework authorization facilities where they fit the project.</p>
+
+<h2>A fictional workshop team</h2>
+
+<p>A workshop coordinator can assign jobs, while a technician can update progress only on assigned jobs. Both can view the instructions for those jobs. Only the owner can export the full customer list. These are separate decisions even though all three users belong to one small business.</p>
+
+<p>Now reassign a job while the technician has its edit screen open. When the technician saves, the system should evaluate current authorization and explain any change. Trusting the permission check from the moment the page loaded would allow a stale screen to bypass the new assignment.</p>
+
+<h2>Test the matrix with paired records</h2>
+
+<p>Create two fictional organizations, two projects, and users with each role. For every protected action, test an allowed record and a similarly shaped disallowed record. This makes it harder for a test to pass merely because the application recognizes the role name while ignoring record ownership.</p>
+
+<p>Include bulk actions, search results, counts, and background exports. A screen can correctly deny a detail page while still exposing a private title through search or an attachment URL. Keep the matrix as a maintained contract when new features add new actions.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does a small app need a permissions document?</h3>
+
+<p>A compact matrix is often enough. Its value is removing ambiguity before implementation and giving tests concrete expected outcomes, not creating a large administrative manual.</p>
+
+<h3>Should owners bypass every rule?</h3>
+
+<p>Only if that is the intended policy. Some actions may require additional conditions regardless of role. Avoid letting a broad owner shortcut accidentally cross organization boundaries.</p>
+
+<h3>What if users need temporary access?</h3>
+
+<p>Define the scope, expiration, and revocation behavior explicitly. Test what happens to open sessions and queued work after access ends, and provide an understandable administrative record.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

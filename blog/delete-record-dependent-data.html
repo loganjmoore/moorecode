@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What should happen to related data when a record is deleted? | MooreCode</title>
+<meta name="description" content="Decide what happens to related data before allowing a record to be deleted." />
+<link rel="canonical" href="https://moorecode.com/blog/delete-record-dependent-data.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What should happen to related data when a record is deleted?" />
+<meta property="og:description" content="Decide what happens to related data before allowing a record to be deleted." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/delete-record-dependent-data.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/delete-record-dependent-data.html#post",
+      "headline": "What should happen to related data when a record is deleted?",
+      "description": "Decide what happens to related data before allowing a record to be deleted.",
+      "url": "https://moorecode.com/blog/delete-record-dependent-data.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/delete-record-dependent-data.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/delete-record-dependent-data.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is cascading deletion always appropriate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is useful for dependencies that truly belong exclusively to the parent. Shared resources and meaningful historical records need a different policy based on their purpose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is soft deletion the safest default?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can support recovery, but it also creates hidden-state and retention complexity. Choose it deliberately and verify that searches, exports, and cleanup processes handle it consistently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a failed cleanup restore the main record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That depends on the operation's design. Either restore a consistent state or retain an explicit pending-deletion state with a repair path. Do not silently leave the application between those two outcomes."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>What should happen to related data when a record is deleted?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Decide what happens to related data before allowing a record to be deleted. Some dependent records should disappear with their parent, some should remain as historical evidence, and others should block deletion until they are reassigned. Treat deletion as a domain operation with an explicit outcome, not simply a database command attached to a trash icon. A deletion policy is a definition of what disappears, survives, or must be resolved when an item is removed.</p>
+
+<h2>Map the relationships first</h2>
+
+<p>List the records, files, scheduled work, and references connected to the item. A project may own tasks and attachments while also appearing in reports. Deleting the project row does not necessarily remove uploaded files or cancel a queued reminder. Follow the entire chain that matters to users.</p>
+
+<p>Classify each relationship by meaning. A temporary draft attachment may have no purpose without its draft. A completed activity record may need to remain understandable after the original project is gone. A reusable contact might belong to several projects and should not disappear when one project is deleted.</p>
+
+<h2>Choose a policy for each dependency</h2>
+
+<p>Use removal when the dependent item has no independent value and the product&#39;s handling rules allow it. Use preservation when history must remain readable. Use reassignment when work can continue under a different owner. Use a blocking message when deleting now would leave an invalid business state.</p>
+
+<p>Soft deletion is an option, but it introduces its own obligations. Every relevant query must respect the deleted state, uniqueness rules may need review, and storage cleanup remains unresolved. Do not describe a hidden record as permanently erased if the system still retains its contents.</p>
+
+<h2>Make the consequence reviewable</h2>
+
+<ul>
+  <li>Name the record being deleted in the confirmation.</li>
+  <li>Count the dependent items affected when that is practical.</li>
+  <li>Distinguish permanent removal from archival or hiding.</li>
+  <li>Explain any items that will be preserved or reassigned.</li>
+  <li>Cancel or reconcile queued work that references the record.</li>
+  <li>Verify access rules before carrying out the operation.</li>
+  <li>Provide recovery only when the system actually supports it.</li>
+</ul>
+
+<p>Avoid presenting an optimistic success state before the required cleanup is complete. If some cleanup is asynchronous, show the appropriate pending state and track failures. A partially deleted record needs a repair path rather than disappearing from every operational view.</p>
+
+<h2>Work through a fictional project deletion</h2>
+
+<p>A workshop app contains a canceled project with three draft tasks, two uploaded sketches, and one completed inspection record. The team decides that draft tasks and project-only sketches can be removed, while the inspection record remains with a readable project label and an indication that the project was deleted.</p>
+
+<p>A queued reminder still references one draft task. The deletion process must cancel that reminder or make its worker recognize the missing task without sending a confusing message. The outcome is broader than deleting the project and task rows successfully.</p>
+
+<h2>Test interruption and recovery</h2>
+
+<p>Create a representative record with several dependency types. Interrupt deletion after the first cleanup step, then repeat the request. The operation should converge on the intended final state without deleting unrelated shared records or producing repeated external effects.</p>
+
+<p>Inspect both visible and stored results. Check search, exports, history views, direct links, attachments, and background queues. Keep a small checklist of expected surviving data so a test cannot pass merely because the main detail page returns &quot;not found.&quot;</p>
+
+<p>If deletion requirements change, review older retained records too. A new policy does not automatically clean up previous soft-deleted items. Plan any historical cleanup separately, with a clear scope and evidence that shared data remains intact.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is cascading deletion always appropriate?</h3>
+
+<p>No. It is useful for dependencies that truly belong exclusively to the parent. Shared resources and meaningful historical records need a different policy based on their purpose.</p>
+
+<h3>Is soft deletion the safest default?</h3>
+
+<p>It can support recovery, but it also creates hidden-state and retention complexity. Choose it deliberately and verify that searches, exports, and cleanup processes handle it consistently.</p>
+
+<h3>Should a failed cleanup restore the main record?</h3>
+
+<p>That depends on the operation&#39;s design. Either restore a consistent state or retain an explicit pending-deletion state with a repair path. Do not silently leave the application between those two outcomes.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

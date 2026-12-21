@@ -1,0 +1,269 @@
+@ stable-pagination-changing-list | How do you paginate a list that changes while people browse? | Software engineering
+
+Paginate a changing list with a stable ordering and an explicit rule for where the next page begins. Include a unique tie-breaker when several records share the same sort value. Decide whether users should see a live collection or a fixed snapshot, because those experiences require different promises about missing, repeated, and newly added results. Pagination is a way of dividing a collection into smaller, navigable result sets.
+
+## Start with the browsing promise
+
+An activity feed and a downloadable report do not need identical behavior. A feed can reasonably show new entries after refresh. A report may need a stable view of everything that matched when generation began. Write down which experience the feature provides before choosing a pagination technique.
+
+Sorting by a date alone is often incomplete. Two records can have the same timestamp. Add a unique record identifier as a secondary order so repeated requests have a deterministic result. Use the same complete ordering when selecting records and when calculating where the following page starts.
+
+## Understand position and continuation
+
+Position-based pagination asks for records after a certain number of earlier results. If records are inserted or removed before that position, the boundaries can shift. It can still be appropriate for small, mostly stable collections where direct page numbers matter and occasional movement is acceptable.
+
+A continuation cursor describes the boundary in the ordering, such as the last returned date and identifier. It avoids relying only on the number of earlier records. However, it does not automatically create a snapshot. If a record's sort value changes, it may still move across the browsing boundary.
+
+## Keep filters attached to the sequence
+
+Treat a changed filter or sort choice as a new browsing sequence. Do not reuse a continuation from "open requests" after the user switches to "all requests." Preserve the active query with the continuation or validate that the continuation belongs to the same query.
+
+Check permissions on every request. A cursor is a navigation mechanism, not permission to read a record. If access changes between pages, the result must still respect the current access rules. Avoid exposing private data in a human-readable continuation value.
+
+## Test a fictional request list
+
+Suppose the first page contains ten requests ordered by newest creation time, then identifier. While the operator reads them, another person creates two requests. With a position offset, the second page may begin with records already seen because the new requests displaced the old positions.
+
+With a boundary based on the last displayed creation time and identifier, the next request asks for older records beyond that boundary. The two new requests can appear when the operator refreshes the first page. Tell the user when new results are available rather than unexpectedly moving the row they are about to select.
+
+## Verification checklist
+
+- Create multiple records with exactly the same visible date.
+- Insert a new record between the first and second page requests.
+- Delete a record from the first page before loading the next one.
+- Change a filter and confirm the continuation resets.
+- Change a record's sort field and inspect the documented behavior.
+- Verify the empty final page and the end-of-results message.
+- Repeat with permissions that hide some matching records.
+
+For an export that must include every matching record exactly once, use a separately defined export strategy. Do not assume that scrolling through a live interface and collecting pages produces a consistent historical report.
+
+## Frequently asked questions
+
+### Are page numbers always a bad idea?
+
+No. They are useful when users need direct navigation and the collection is sufficiently stable. Their limitations matter most when records are frequently inserted, deleted, or reordered during browsing.
+
+### Does a cursor guarantee a consistent snapshot?
+
+No. It defines a continuation boundary. Snapshot consistency requires additional decisions about which records and field values belong to the browsing session.
+
+### What should happen when a cursor is invalid?
+
+Return a clear recovery path, usually restarting the list with the current filters. Avoid an unexplained empty page that looks like a valid search result.
+
+@ schedule-time-zone-data-model | How should an app store a recurring event's time zone? | Software engineering
+
+Store a recurring event's intended local time and named time zone when the event is meant to follow a local clock. A single converted timestamp does not fully describe future repetitions. Distinguish the recurrence rule from each occurrence's actual instant, and specify how the app handles local times that are skipped or repeated during clock changes. A recurring local schedule is a rule tied to a calendar and a place, rather than one fixed offset.
+
+## Ask what the time means
+
+"Every Tuesday at nine in the morning in Chicago" differs from "every 168 hours." The first follows a local calendar and clock. The second describes an elapsed interval. Neither interpretation is universally correct, so ask which promise the user is making when they create the schedule.
+
+Also distinguish the event's time zone from the viewer's current time zone. A traveler might want to see an appointment in their current local time while the appointment itself remains anchored to its original location. Changing display preferences should not silently reschedule the event.
+
+## Keep the schedule ingredients separate
+
+Store the recurrence pattern, local time, intended time zone, start boundary, and any end condition. Record exceptions such as a canceled occurrence or a one-time moved appointment without changing the entire recurring series unless the user chooses that action.
+
+Use established date and time facilities for conversion and recurrence calculations. Avoid implementing time zone rules as a fixed number of hours added to a timestamp. Offsets can vary, and a location's rules are distinct from its offset at one particular moment.
+
+## Define ambiguous-time behavior
+
+- Decide whether a nonexistent local time is skipped or moved.
+- Decide which occurrence is chosen when a local time appears twice.
+- Explain the consequence when the user edits the series time zone.
+- Keep "this occurrence" separate from "this and future occurrences."
+- Recalculate upcoming instances through the supported date library.
+- Preserve past occurrence records when they represent completed work.
+- Show the event time zone in details where confusion is likely.
+
+These choices should be part of the schedule contract, not accidental library defaults. The interface does not need a long technical explanation, but it should make consequential changes reviewable before saving.
+
+## Work through a fictional weekly meeting
+
+A small team schedules a weekly review for 9:00 a.m. in its office's time zone. A teammate visits another region and opens the app. The meeting should still belong to the office schedule, while the teammate can see its equivalent local time.
+
+If the teammate changes their device time zone, the schedule itself should not move. If an administrator deliberately relocates the recurring meeting, the app should preview which future occurrences will change. A confirmation can name the effective date and preserve completed meetings in the history.
+
+## Build tests around boundaries
+
+Test dates before and after a clock change, an event near midnight, a month boundary, and an exception to one occurrence. Include a user changing device time zones between creation and viewing. Verify both the displayed local time and the underlying occurrence instant.
+
+Use a controllable clock in tests rather than depending on the date the suite happens to run. Save representative expected outcomes with an explanation of the scheduling rule. If a date library or time zone data changes, review those expectations deliberately instead of automatically accepting every new output.
+
+## Frequently asked questions
+
+### Should every time be stored as a universal timestamp?
+
+An actual occurrence can be represented as an instant, but a future recurring local schedule needs more context. Preserve the rule and named time zone that express the user's intent.
+
+### Is the device's time zone enough?
+
+Only when the feature explicitly follows the device. A workplace appointment, remote class, or venue event may belong to a different location regardless of where the viewer travels.
+
+### Can the app hide all time zone details?
+
+It can simplify the main display, but provide enough context to resolve ambiguity. Show the schedule's zone when creating, editing, or comparing events across locations.
+
+@ consistent-money-rounding-code | Where should an app round calculated amounts? | Software engineering
+
+Round calculated amounts at explicitly defined boundaries and use the same rules in previews, saved records, exports, and recalculations. Decide whether rounding applies to each line or only to a total before writing the formula. This is an implementation contract for consistent arithmetic, not a recommendation about accounting or tax treatment.
+
+## Define the amount before choosing a type
+
+An amount needs a unit and a scale. A whole-number representation of minor currency units can suit fixed-scale stored totals, while intermediate calculations may require additional precision. Do not treat every currency or every measured rate as though it necessarily uses the same number of decimal places.
+
+Use an established decimal representation or an appropriate integer strategy for the required calculation. Formatting a binary floating-point result to two visible decimals does not by itself define how the saved value was computed. Separate numeric calculation from the string shown in the interface.
+
+## Write the rounding policy in examples
+
+Specify the rounding mode, precision, order of operations, and treatment of negative adjustments. Include values exactly halfway between representable results. A policy described only as "round normally" leaves room for different implementations to produce different answers.
+
+Choose whether discounts, adjustments, and other components are calculated per line or across the total according to the actual product requirements. Preserve the inputs and policy version needed to explain a saved result. Do not silently recompute historical records under a new rule unless that behavior is deliberately required.
+
+## Use a small hypothetical calculation
+
+Imagine three fictional items, each with an unrounded calculated amount of 0.335 units. Rounding each item to 0.34 and adding yields 1.02. Adding first yields 1.005 before the final rounding decision. The difference comes from the rounding boundary, even before considering the chosen tie rule.
+
+Neither approach should be selected merely because it produces the preferred total in one example. The application needs a consistent rule agreed for its actual workflow. Show the line calculations and totals in test fixtures so a reviewer can see where rounding occurred.
+
+## Check every representation
+
+- Use the same calculation policy in the preview and saved result.
+- Test zero, small fractions, large values, and negative adjustments.
+- Include halfway cases that expose the selected rounding mode.
+- Check that line totals reconcile according to the documented rule.
+- Export numeric values without losing their units or scale.
+- Reopen a saved record and compare it with its original calculation.
+- Confirm that displayed formatting does not change the underlying value.
+
+When the interface accepts a percentage, specify whether the stored input is a percentage value or a fractional multiplier. Confusing 5 with 0.05 creates a much larger error than a rounding discrepancy. Name variables and fields so the interpretation is visible to the next maintainer.
+
+## Keep corrections explainable
+
+If a rounding defect is discovered, identify affected records and preserve the original evidence before making corrections. Decide whether the system should create an explicit adjustment, regenerate a draft, or require review. The right action depends on the record's meaning and the business process.
+
+Avoid fixing only the display. A screen that shows the expected amount while an export retains the old value creates two competing versions of the result. Verify the whole path from input through calculation, persistence, reopening, and export.
+
+## Frequently asked questions
+
+### Is storing cents always sufficient?
+
+It can be appropriate for some fixed-scale totals, but intermediate rates and currencies with other scales need deliberate handling. Start with the application's units and precision requirements.
+
+### Can the browser and server calculate independently?
+
+They can, but they must share the same documented policy and representative test cases. Treat the server's accepted result as authoritative when the application persists it there.
+
+### Should old totals change after a formula update?
+
+Not automatically. Decide how historical records are governed, retain the policy that produced them, and make any correction process explicit and reviewable.
+
+@ csv-import-preview-validation | What should a CSV import preview show before saving? | Software engineering
+
+A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed. Let the user review those consequences before writing data. Showing the first few rows without explaining validation and update behavior is not enough to make an import safe to approve. An import preview is a review of proposed data changes before the application applies them.
+
+## Identify the meaning of each column
+
+Ask for explicit mappings when column names are ambiguous. "Name" might mean a person, company, or project. Preserve source row numbers in the preview so an error can be found in the original file. Distinguish an empty value from a missing column when those cases have different effects.
+
+Make parsing assumptions visible. Dates, decimal separators, leading zeros, and multiline cells can change meaning if interpreted incorrectly. An account code such as 0012 may be text even though it contains only digits. Avoid guessing conversions that cannot be reversed confidently.
+
+## Separate validation from writing
+
+Parse and validate the entire supported file before showing a final approval summary. If only a sample is inspected, label it as a sample and do not imply the rest passed. Put file size and row limits near the upload action so users understand the supported workload.
+
+Decide whether the import is all-or-nothing or allows partial success. Either model can work, but the preview and result must tell the same story. For partial imports, provide a useful rejected-row report and make retry behavior clear so accepted rows are not accidentally duplicated.
+
+## Explain matching and overwriting
+
+- Name the field or combination used to match existing records.
+- Distinguish new records from updates in the summary.
+- Show whether blank source cells erase existing values.
+- Identify repeated keys within the uploaded file.
+- Highlight records whose matching key is missing or ambiguous.
+- Preserve the original file or an audit reference as appropriate.
+- Offer a cancellation path before any approved changes are applied.
+
+Do not use a person's display name as a unique key unless the workflow actually guarantees uniqueness. Two people can share a name. A preview that matches the wrong record confidently is more dangerous than one that asks for clarification.
+
+## Walk through a fictional contact import
+
+A team uploads a file with 120 contacts. The preview identifies 90 new entries, 20 proposed updates, and 10 rows needing correction. One source column called "Code" contains leading zeros, so the user maps it to a text identifier rather than a numeric field.
+
+Before approval, the team reviews whether empty phone cells should leave existing phone numbers untouched. After import, the result reports exactly which rows were saved. The ten rejected rows can be corrected and resubmitted without repeating the 110 successful operations.
+
+## Verify the preview against the outcome
+
+Test quoted commas, embedded line breaks, blank rows, repeated identifiers, unusual characters, and a file with headers only. Change existing data between preview and confirmation to test stale previews. The system should revalidate or detect the conflict rather than applying an outdated assumption without notice.
+
+Compare the approval summary with persisted records after completion. If the operation stops halfway through, the result must identify what happened and how to continue. A spinner disappearing should never be the only evidence that a large import finished.
+
+## Frequently asked questions
+
+### Should imports accept every spreadsheet format?
+
+Only support formats the application can parse and validate reliably. A clearly documented CSV contract is more useful than broad format claims with inconsistent handling.
+
+### Can invalid rows simply be skipped?
+
+Yes, if partial success is intentional and every skipped row is reported with a reason. Silent skipping makes it difficult to trust the resulting collection.
+
+### Is a preview necessary for small files?
+
+It is especially valuable when an import updates existing records. Even a two-row file can cause significant damage if its columns or overwrite rules are misunderstood.
+
+@ audit-log-useful-change-history | What belongs in an app's useful change history? | Software engineering
+
+A useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected. It should help an authorized person explain the current state without exposing unnecessary private data. Design it around business events rather than copying every technical log message into a screen called an audit trail. Change history is a record of meaningful state transitions in the application.
+
+## Start with questions an operator must answer
+
+Examples include who reassigned a request, why a due date moved, and whether an export was generated. These questions determine which events matter. A log full of page loads may be much less useful than a single clear record of an approval reversal.
+
+Distinguish a user action from automated work. If a scheduled process changes a record, identify the process and, where relevant, the user action that originally authorized it. Do not attribute every background change to the last person who happened to view the record.
+
+## Define a compact event contract
+
+Include an event identity, affected record identity, event type, actor reference, recorded time, and a concise description of the change. For important field edits, preserve old and new values when appropriate. For sensitive fields, record that a change occurred without retaining the secret itself.
+
+Use stable references even when display names change. An operator can rename a project, but its historical events still need to point to the same project. Decide how the interface represents a deleted actor or an archived record rather than letting the history become a collection of broken links.
+
+## Keep history and debug logs distinct
+
+Debug logs explain execution details such as a failed network request. Change history explains user-relevant state transitions. They can share an operation identifier for investigation, but they serve different readers and may require different access and retention policies.
+
+Avoid storing entire request bodies simply because they are easy to serialize. That can collect personal information, tokens, or irrelevant data. Choose the minimum fields that answer the operational question and review those choices when the feature changes.
+
+## A fictional deadline dispute
+
+In a project tracker, a task moves from Friday to Monday. A useful history entry identifies the task, the authorized editor, the old date, the new date, and the time of the change. If the workflow allows an explanation, it can include "Waiting for the replacement part."
+
+An entry that says only "record updated" cannot resolve the question. An entry that stores every unrelated field on the task adds noise and unnecessary exposure. The useful middle ground captures the meaningful transition and its context.
+
+## Review checklist
+
+- Confirm that important actions create exactly one understandable event.
+- Verify that failed actions are not presented as completed changes.
+- Restrict history access consistently with the affected records.
+- Check how renames, archival, and deletion affect old entries.
+- Keep sensitive values out of event details and exports.
+- Connect automated events to their job or operation identity.
+- Document retention and any limitations in historical coverage.
+
+Test an edit that fails after validation, an automated action, and a repeated request. The history should describe actual persisted outcomes. If recording an important event fails, decide whether the main operation must fail too or whether a reconciliation path is required.
+
+## Frequently asked questions
+
+### Is change history the same as undo?
+
+No. A history can explain a previous state without providing a safe way to restore it. Undo needs separate rules for dependent changes and actions that cannot be reversed.
+
+### Should every field change be recorded?
+
+Record changes that matter to the application's operational questions and obligations. Avoid collecting sensitive or noisy details without a clear need and an appropriate handling policy.
+
+### Can users edit historical entries?
+
+Ordinary history should not quietly rewrite itself. If corrections are needed, use a visible correction process that preserves what was originally recorded and explains the adjustment.

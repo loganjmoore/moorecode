@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you review a dependency upgrade in a small project? | MooreCode</title>
+<meta name="description" content="Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary." />
+<link rel="canonical" href="https://moorecode.com/blog/small-project-dependency-upgrade.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you review a dependency upgrade in a small project?" />
+<meta property="og:description" content="Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/small-project-dependency-upgrade.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/small-project-dependency-upgrade.html#post",
+      "headline": "How do you review a dependency upgrade in a small project?",
+      "description": "Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary.",
+      "url": "https://moorecode.com/blog/small-project-dependency-upgrade.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/small-project-dependency-upgrade.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/small-project-dependency-upgrade.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should all dependencies be upgraded together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when they form a compatible group or the project's tooling requires it. Smaller coherent changes usually make diagnosis and review easier than an unexplained mass update."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a lockfile change suspicious?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by itself. Lockfiles record resolved dependency state. Review unexpected changes, but preserve legitimate resolution updates required by the intended upgrade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can passing unit tests replace a build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Tests and builds exercise different boundaries. Run the relevant packaging or compilation step as well as tests that demonstrate the affected user behavior."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you review a dependency upgrade in a small project?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary. A successful installation is only the first check. Keep the upgrade narrow enough that a failure can be connected to a specific change and reversed if necessary. A dependency upgrade is a change to software that your project relies on to build or run.</p>
+
+<h2>Find the actual usage surface</h2>
+
+<p>Search for imports, configuration, wrappers, build plugins, and generated output related to the dependency. Some packages affect runtime behavior directly, while others change compilation or development tooling. The appropriate verification depends on that role.</p>
+
+<p>Record the current and intended versions using the project&#39;s normal dependency files. Inspect the lockfile diff for unexpected changes. A small direct upgrade can alter transitive dependencies, so do not judge the scope only by the single line changed in the manifest.</p>
+
+<h2>Read changes with a question in mind</h2>
+
+<p>Focus on breaking changes, default changes, removed interfaces, and behavior the application actually uses. An extensive release note does not mean every item affects the project. Conversely, a short note about a changed default can matter even when the source code still compiles.</p>
+
+<p>Use the dependency&#39;s authoritative release notes and documentation when performing the real upgrade. This guide does not prescribe a current version or claim that any particular release is compatible. Record the sources and version-specific decisions in the upgrade review so they remain inspectable.</p>
+
+<h2>Keep the change reviewable</h2>
+
+<ul>
+  <li>Start from a known working baseline with clean relevant tests.</li>
+  <li>Upgrade one coherent dependency group at a time.</li>
+  <li>Avoid unrelated formatting or refactoring in the same patch.</li>
+  <li>Inspect manifest and lockfile changes together.</li>
+  <li>Run the package&#39;s affected build or runtime path.</li>
+  <li>Test at least one meaningful user outcome across the boundary.</li>
+  <li>Preserve a straightforward way to restore the prior dependency state.</li>
+</ul>
+
+<p>Related packages sometimes need coordinated versions. Treat that as one coherent group and explain why the changes belong together. Do not split an inseparable upgrade merely to make the file count look smaller.</p>
+
+<h2>Work through a fictional date-library update</h2>
+
+<p>An app uses a date library to format due dates and generate recurring reminders. A compilation check can verify that the imports still exist, but it cannot establish that recurrence behavior remains correct. The reviewer runs examples around month boundaries, time zones, and the application&#39;s documented recurrence rules.</p>
+
+<p>The upgrade also changes a transitive package in the lockfile. The reviewer checks whether that change is expected from the dependency graph rather than deleting it blindly. The final evidence includes the build result and the specific scheduling scenarios that passed.</p>
+
+<h2>Investigate failures at the boundary</h2>
+
+<p>If a test fails, reduce the problem to a representative input and output. Determine whether the application relied on unsupported behavior, whether the dependency changed intentionally, or whether the upgrade introduced a defect. Avoid immediately weakening the test to accept the new result.</p>
+
+<p>If the correct behavior changes intentionally, update the product expectation and test together with an explanation. If the application needs a compatibility adjustment, keep it close to the integration boundary so the rest of the code does not accumulate version-specific branches.</p>
+
+<p>After merging an authorized upgrade in a real workflow, verify the deployed or packaged result through the project&#39;s normal release checks. Local success does not prove that a different build environment resolves or executes the same dependency tree.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should all dependencies be upgraded together?</h3>
+
+<p>Only when they form a compatible group or the project&#39;s tooling requires it. Smaller coherent changes usually make diagnosis and review easier than an unexplained mass update.</p>
+
+<h3>Is a lockfile change suspicious?</h3>
+
+<p>Not by itself. Lockfiles record resolved dependency state. Review unexpected changes, but preserve legitimate resolution updates required by the intended upgrade.</p>
+
+<h3>Can passing unit tests replace a build?</h3>
+
+<p>No. Tests and builds exercise different boundaries. Run the relevant packaging or compilation step as well as tests that demonstrate the affected user behavior.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

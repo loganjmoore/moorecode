@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What should I check before offering a CSV download on a website? | MooreCode</title>
+<meta name="description" content="A useful CSV download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage." />
+<link rel="canonical" href="https://moorecode.com/blog/publish-useful-csv-downloads.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What should I check before offering a CSV download on a website?" />
+<meta property="og:description" content="A useful CSV download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/publish-useful-csv-downloads.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/publish-useful-csv-downloads.html#post",
+      "headline": "What should I check before offering a CSV download on a website?",
+      "description": "A useful CSV download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage.",
+      "url": "https://moorecode.com/blog/publish-useful-csv-downloads.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/publish-useful-csv-downloads.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/publish-useful-csv-downloads.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is CSV the same as a formatted spreadsheet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CSV represents rows and fields as text and does not preserve workbook styling, multiple sheets, or formulas as spreadsheet features. Choose the format according to what readers actually need to carry away."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I put instructions in the first few CSV rows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That can interfere with tools expecting the first row to contain headers. Prefer nearby documentation or a clearly documented format unless the intended consumer explicitly supports introductory rows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I verify only the copy in the repository?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Also test the file reached by the published link or built preview. A stale asset, incorrect path, or unexpected response can mean visitors receive something different from the source you inspected."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>What should I check before offering a CSV download on a website?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A useful CSV download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage. Before publishing one, verify the delimiter, encoding, headers, and actual download behavior, then open the file in the tools readers are likely to use. A successful download alone does not prove the data remains understandable.</p>
+
+<h2>Define what the file represents</h2>
+
+<p>State whether the download is an empty template, fictional example, or real published dataset. Readers should not have to guess whether sample rows are instructions or actual records. Put that distinction beside the download link and in any accompanying documentation.</p>
+
+<p>Choose a descriptive filename that remains meaningful after it leaves the website. Include a version or date when it helps identify the data&#39;s scope. Avoid names such as export-final.csv that tell readers nothing about the contents once several files accumulate in a downloads folder.</p>
+
+<h2>Make the column contract explicit</h2>
+
+<p>Use one header row with stable, understandable names. Define units in the header or accompanying notes, and distinguish blank values from zero when that matters. Keep one kind of value per column rather than mixing notes, totals, and measurements in the same field.</p>
+
+<p>Consider identifiers that look like numbers. A spreadsheet may remove leading zeros or reinterpret long digit strings. Dates can also be interpreted differently across tools. Document the intended format and test representative values, rather than assuming every reader&#39;s spreadsheet settings match yours.</p>
+
+<h2>Serialize and inspect the file</h2>
+
+<p>Use a proper CSV writer or the project&#39;s existing export path so commas, quotation marks, and line breaks inside fields are represented correctly. Manually joining values with commas is fragile. A single descriptive field containing punctuation can shift columns if escaping is missing.</p>
+
+<p>Check the text encoding and line endings against the intended workflow. Open the result as plain text and through a CSV-aware application. These views answer different questions: the first exposes actual separators and escapes, while the second reveals how a common consumer interprets them.</p>
+
+<h2>Use a publication checklist</h2>
+
+<ul>
+  <li>Confirm that the link downloads the intended current file.</li>
+  <li>Count headers and fields across representative rows.</li>
+  <li>Test commas, quotation marks, blank values, and non-ASCII text.</li>
+  <li>Check leading-zero identifiers and date interpretation.</li>
+  <li>Remove private or unintended demonstration data.</li>
+  <li>Provide concise column definitions near the download.</li>
+</ul>
+
+<p>If the file is a blank template, include examples in the article rather than leaving ambiguous fake records that a reader might accidentally retain. If examples belong inside the download, label the file clearly as an example and explain which rows should be replaced.</p>
+
+<h2>Work through a fictional materials worksheet</h2>
+
+<p>A maker publishes a CSV worksheet with item, quantity, unit, and note columns. One note contains a comma, and one item code begins with zero. A plain-text review finds that the comma was not quoted, while a spreadsheet review shows the code losing its leading zero.</p>
+
+<p>The publisher regenerates the file with correct CSV serialization and explains how the identifier column should be treated on import. They also add units to the quantity documentation and rename the download to describe its purpose. The final check follows the public link and opens that exact downloaded copy.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is CSV the same as a formatted spreadsheet?</h3>
+
+<p>No. CSV represents rows and fields as text and does not preserve workbook styling, multiple sheets, or formulas as spreadsheet features. Choose the format according to what readers actually need to carry away.</p>
+
+<h3>Should I put instructions in the first few CSV rows?</h3>
+
+<p>That can interfere with tools expecting the first row to contain headers. Prefer nearby documentation or a clearly documented format unless the intended consumer explicitly supports introductory rows.</p>
+
+<h3>Can I verify only the copy in the repository?</h3>
+
+<p>No. Also test the file reached by the published link or built preview. A stale asset, incorrect path, or unexpected response can mean visitors receive something different from the source you inspected.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

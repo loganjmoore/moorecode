@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I validate an RSS feed before publishing new articles? | MooreCode</title>
+<meta name="description" content="Validate an RSS feed by checking its XML structure, item identities, public links, dates, and rendered content against the article inventory." />
+<link rel="canonical" href="https://moorecode.com/blog/validate-rss-feed-before-publishing.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I validate an RSS feed before publishing new articles?" />
+<meta property="og:description" content="Validate an RSS feed by checking its XML structure, item identities, public links, dates, and rendered content against the article inventory." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/validate-rss-feed-before-publishing.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/validate-rss-feed-before-publishing.html#post",
+      "headline": "How do I validate an RSS feed before publishing new articles?",
+      "description": "Validate an RSS feed by checking its XML structure, item identities, public links, dates, and rendered content against the article inventory.",
+      "url": "https://moorecode.com/blog/validate-rss-feed-before-publishing.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/validate-rss-feed-before-publishing.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/validate-rss-feed-before-publishing.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is valid XML enough to call a feed correct?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. XML validity does not prove that URLs, titles, dates, or identifiers are correct. Treat structural parsing and editorial consistency as separate checks, then verify both before publication."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an article's identifier change when its title changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually it should remain stable because the article is still the same item. Follow the repository's existing identifier convention and avoid making routine edits appear as unrelated new entries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Must a feed contain full articles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A feed can publish summaries or full content according to the site's policy. Whatever it provides should be readable, accurately labeled, and linked to the correct public article."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I validate an RSS feed before publishing new articles?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Validate an RSS feed by checking its XML structure, item identities, public links, dates, and rendered content against the article inventory. A file that parses is only the first checkpoint. The feed must also describe the correct pages without duplicating old entries or pointing readers at local preview addresses. An RSS feed is a structured publication stream whose items need dependable identities as well as valid markup.</p>
+
+<h2>Begin with the publisher&#39;s source of truth</h2>
+
+<p>Identify how the feed is produced. Some sites generate it from article metadata; others maintain a checked-in XML file. Find the command or editing rule that owns the output before making changes. Editing generated XML directly can appear to work until the next build replaces it.</p>
+
+<p>Create a small expected list for the publishing batch: title, public URL, publication date, and stable identifier. Compare the feed against that list. This makes missing entries visible and keeps feed validation tied to actual publication rather than to the presence of an XML file alone.</p>
+
+<h2>Check syntax and escaping</h2>
+
+<p>Run the feed through an XML parser. Titles and descriptions containing ampersands or angle brackets need valid representation in XML. If the description contains markup, verify that the chosen encoding method produces the intended content rather than broken tags or visible escape sequences.</p>
+
+<p>Do not repair parsing errors by deleting useful punctuation from article titles. Correct the serialization layer. A feed generator should handle ordinary editorial text reliably. Include a test title with punctuation in a local fixture if the same error has happened more than once.</p>
+
+<h2>Verify item identity and chronology</h2>
+
+<p>An item&#39;s stable identifier should continue to identify that item when its wording is corrected. Replacing identifiers on every build can make readers interpret old articles as new. Conversely, reusing one identifier for several articles can cause distinct entries to collapse together.</p>
+
+<p>Check date formats, time zones, and ordering against the site&#39;s existing convention. Publication and modification are different events. A correction should not automatically look like a newly published article unless that is an intentional editorial decision. Keep the feed&#39;s behavior consistent with the dates shown on the page.</p>
+
+<h2>Follow every new public link</h2>
+
+<ul>
+  <li>Confirm each new item points to the expected article path.</li>
+  <li>Reject localhost addresses and temporary preview domains.</li>
+  <li>Check that item titles match the intended article titles.</li>
+  <li>Confirm that identifiers are unique within the feed.</li>
+  <li>Parse every date and inspect the resulting chronological order.</li>
+  <li>Open descriptions in a feed-reading preview to check readability.</li>
+</ul>
+
+<p>A link can resolve successfully while landing on the wrong page. Verify a page-specific heading or canonical as well as availability. If the site limits feed length, distinguish deliberate retention policy from accidentally omitted new items. A finite feed does not have to contain the entire archive.</p>
+
+<h2>Walk through a fictional publishing batch</h2>
+
+<p>A maintainer adds four articles and regenerates the feed. The XML parser succeeds, but the comparison finds only three new URLs. One article was missing a publication flag in the source metadata. Another entry&#39;s description contains a relative image reference that points somewhere different when opened in a reader.</p>
+
+<p>The maintainer fixes the metadata and converts feed content references according to the project&#39;s established public-URL rule. After regeneration, all four expected items appear once. An existing article keeps its original identifier even though its description was corrected. The final review checks the delivered feed, not just the local source file.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is valid XML enough to call a feed correct?</h3>
+
+<p>No. XML validity does not prove that URLs, titles, dates, or identifiers are correct. Treat structural parsing and editorial consistency as separate checks, then verify both before publication.</p>
+
+<h3>Should an article&#39;s identifier change when its title changes?</h3>
+
+<p>Usually it should remain stable because the article is still the same item. Follow the repository&#39;s existing identifier convention and avoid making routine edits appear as unrelated new entries.</p>
+
+<h3>Must a feed contain full articles?</h3>
+
+<p>No. A feed can publish summaries or full content according to the site&#39;s policy. Whatever it provides should be readable, accurately labeled, and linked to the correct public article.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

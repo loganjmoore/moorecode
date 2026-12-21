@@ -1,0 +1,1317 @@
+@ choose-relative-website-links | Should a static website use relative or root-relative links? | Web and practical tech
+
+Use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths. Neither style is universally safer. The right choice depends on where the published files will live and whether your preview reproduces that location. Choose one intentional convention, then test links from nested pages rather than only from the homepage. A root-relative link is a path resolved from the website origin rather than the current document directory.
+
+## Understand what the browser resolves
+
+A document-relative link starts from the current page's directory. From a page inside a guides folder, a sibling filename points into that folder. A path beginning with a slash starts from the origin's root instead. A full URL includes an origin and therefore selects a particular website rather than inheriting the current one.
+
+This distinction matters when a preview runs under a project subdirectory. A root-relative stylesheet can escape that subdirectory and request a file that does not exist. Conversely, a document-relative navigation link copied from the homepage into a nested article may accidentally point inside the article folder.
+
+## Write down the publishing shape
+
+Before changing link syntax, record whether the site is published at the domain root, inside a subdirectory, or in both configurations. Include assets, downloadable files, navigation, and article links. Decide whether local previews must support the same configuration or whether a build step supplies a different base path.
+
+Keep canonical URLs separate from ordinary navigation decisions. Canonicals identify the preferred public URL and generally need the published origin. A local preview should not become the canonical destination merely because navigation works there. Likewise, an external reference should remain a full URL when it intentionally leaves the site.
+
+## Test four representative locations
+
+- Open the homepage and follow a navigation link.
+- Open a deeply nested page directly, without visiting the homepage first.
+- Load a stylesheet, an image, and a downloadable file from that page.
+- Repeat under the actual deployment base path, including any subdirectory.
+- Follow a same-page fragment and a fragment on a different article.
+
+Inspect the final requested address when something fails. The literal link text is only part of the evidence. Browser resolution, redirects, and a base element can change where the request goes. An unexpected base element can affect many otherwise correct relative links at once.
+
+## Work through a fictional documentation folder
+
+Imagine a small documentation site with a homepage, a guides folder, and an images folder. Its guide uses a sibling reference to another guide and a parent-directory reference to the shared images. This package can move beneath a new project directory without rewriting every internal link.
+
+Now imagine the same team adds a root-relative logo link. That single reference works on the public root deployment but fails when the package is previewed under a project path. The repair is not to replace every slash mechanically. The team first decides whether subdirectory portability is a requirement, then makes its shared template follow that decision.
+
+## Prevent mixed conventions from spreading
+
+Put link rules beside the publishing instructions. Include an example for a nested article, an asset, an external page, and a canonical. A small link checker should resolve links against each source page or served URL, not simply search the repository for the raw path string.
+
+When moving a page, examine its outgoing links as well as links pointing to it. A move changes the starting directory for document-relative paths. Reusing a shared navigation component or generator reduces the number of places that need manual correction, but generated output still needs inspection.
+
+## Frequently asked questions
+
+### Are full URLs better for every internal link?
+
+They remove ambiguity about the origin, but they can send preview visitors to production unexpectedly. They also make domain changes more involved. Use them when the destination genuinely requires a particular public origin.
+
+### Why does a link work when clicked but fail when pasted?
+
+The clicked destination and the pasted address may differ because of path resolution or redirects. Compare their complete addresses, including trailing slashes, rather than assuming they represent the same request.
+
+### Can a link checker prove the convention is correct?
+
+It can catch many missing destinations, but it must model the deployment path correctly. Combine automated checking with direct visits to representative nested pages in a production-like preview.
+
+@ diagnose-static-site-404 | Why does a static page work locally but return 404 after deployment? | Web and practical tech
+
+A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule. Compare the exact public URL with the build output before editing page content. Local development servers sometimes hide missing extensions, filename case differences, or fallback behavior that the production host does not provide. A 404 response is a signal that the requested resource was not found at that address.
+
+## Capture the failing request precisely
+
+Copy the full address and record whether the failure happens after clicking a link, reloading, or opening the address directly. Include the path's letter case, extension, and trailing slash. A homepage that loads successfully does not establish that a nested page has been published.
+
+Check the response status rather than judging only the appearance. A custom error page may look like a normal site page while returning 404. The reverse is also possible: a missing path can return a friendly page with a success status. Both the body and the response metadata matter when diagnosing routing.
+
+## Follow the file through the build
+
+Locate the source, identify the command that publishes it, and inspect the resulting output directory. If the source exists but the output does not, investigate ignored files, copy rules, content manifests, and generation failures. Editing the hosting configuration cannot publish a file that the build omitted.
+
+If the output contains the file, compare its path character by character with the request. A filename ending in .html does not automatically guarantee that the extensionless path works. Directory indexes and clean URL handling depend on the site's actual publishing rules. Test the established pattern instead of assuming a framework convention.
+
+## Separate three common failure classes
+
+- Missing output: the page never reached the directory being deployed.
+- Wrong address: the file exists, but navigation requests another path.
+- Routing mismatch: the host interprets extensions or trailing slashes differently from the preview.
+- Case mismatch: the requested letters differ from the stored filename.
+- Stale deployment: the inspected source is newer than the version currently served.
+
+Identify which class applies before changing several things. A broad rewrite rule can conceal a missing article by returning the homepage. That makes the error less obvious without delivering the promised content. Verify the article heading and canonical after any routing repair.
+
+## Trace a hypothetical nested article
+
+A fictional site publishes a guide as guides/tool-care.html. Its homepage accidentally links to guide/tool-care.html. The local server falls back to the homepage for unknown routes, so a casual click appears to work. On the production host, the same request correctly returns 404.
+
+The fix is the incorrect directory name in the link. Adding a catch-all response would obscure the actual defect. The maintainer then checks the navigation source, generated index, sitemap, and any related article references for the same typo. Finally, a direct request confirms the expected heading at the corrected address.
+
+## Verify the repaired route independently
+
+Rebuild from the intended source and serve the output directory with routing behavior close to production. Open the page directly, refresh it, and follow a link from another page. Confirm that its assets load from that location and that the URL does not unexpectedly redirect elsewhere.
+
+Preserve a short regression check for the failed path. Assert both the expected response and a page-specific marker, such as its title. Checking only that a server returns something can allow a fallback page to masquerade as success. Also request one deliberately nonexistent address to understand how missing pages behave.
+
+## Frequently asked questions
+
+### Does a successful build mean every page is published?
+
+No. A build may succeed while omitting an unregistered source file. Compare the expected URL inventory with actual output and the deployed artifact rather than relying on the command's exit status alone.
+
+### Should every old URL redirect to the homepage?
+
+Usually that loses the visitor's intended destination. Redirect a moved page to its relevant replacement when one exists. Let genuinely missing content communicate that fact clearly instead of implying the original article is present.
+
+### Why can filename case matter only after deployment?
+
+Filesystems and servers can treat case differently. A local environment may accept a mismatch that production rejects. Keep filenames and references consistent and test them against the built file inventory.
+
+@ diagnose-stale-css-static-website | Why is my website still showing old CSS after I publish changes? | Web and practical tech
+
+Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited. Inspect the requested stylesheet and its response before repeatedly clearing caches. A hard refresh is a useful diagnostic step, but it does not explain why returning visitors might continue receiving stale assets. A stale stylesheet is a previously served version that no longer matches the intended published design.
+
+## Confirm which file the page requests
+
+Open the browser's network tools and reload the affected page. Find the stylesheet request, inspect its complete URL, and search the response for a distinctive rule from your change. If that rule is absent, the problem is delivery or selection. If it is present, investigate the cascade, selector specificity, or an overriding rule instead.
+
+A page can request more than one stylesheet. Shared navigation, page-specific styles, and inline rules may interact. Record which rule actually supplies the visible property in the computed-style view. This avoids treating a perfectly current file as stale merely because another declaration wins.
+
+## Compare source, output, and served response
+
+Check the source file you changed, the file in the build output, and the stylesheet returned by the deployed URL. These are separate stages. A build script might copy a different directory, or an HTML page might still reference an obsolete asset name after a rename.
+
+Also verify the deployment identity. If a preview and production site use similar addresses, it is easy to inspect one while editing the other. Write down the origin and the expected build version before clearing anything. A cache purge cannot correct publication to the wrong destination.
+
+## Inspect caching one layer at a time
+
+- Reload with browser caching disabled in developer tools.
+- Check whether a service worker is serving the request, if the site has one.
+- Compare the response body from the expected asset URL with the built file.
+- Inspect cache-related response headers without assuming they explain every intermediary.
+- Check whether HTML still references an earlier asset version.
+
+Browser storage, intermediary caches, and deployment systems can all retain content. Change one layer at a time and record the result. Clearing every layer immediately may hide the cause and leave the same publishing defect waiting for the next release.
+
+## Use asset versions deliberately
+
+Content-based asset filenames let changed files receive new addresses while unchanged files remain reusable. The HTML must be published with the matching new references. This approach works best when the build owns both the filename and the reference, so editors cannot accidentally update one without the other.
+
+For a simple site using stable asset names, choose caching rules that permit timely revalidation. Do not add arbitrary changing query strings to every request as a substitute for understanding the cache policy. The goal is predictable freshness with useful caching, not forcing every visitor to download everything repeatedly.
+
+## Follow a fictional header-color change
+
+A maintainer changes a header color from blue to green. The output stylesheet contains green, but the public page requests an older filename that still contains blue. Disabling the browser cache does not help because the browser is correctly fetching the old address named by the HTML.
+
+The repair updates the page's generated asset reference and republishes the matching files together. The maintainer verifies a direct page load and a return visit from an already open tab. If the new rule had been present all along, the next step would instead be inspecting which competing selector controlled the header.
+
+## Frequently asked questions
+
+### Should I tell every visitor to hard refresh?
+
+That can help a particular visitor recover, but it is not a durable publishing strategy. Investigate asset references and caching behavior so normal navigation eventually receives the intended version without special instructions.
+
+### Can an old page reference a new stylesheet incorrectly?
+
+Yes. Independently published HTML and assets can become mismatched. Keep compatible assets available during transitions or publish the site as a coherent artifact so pages and their dependencies agree.
+
+### Is every styling problem a cache problem?
+
+No. If the expected rule appears in the served response, inspect the cascade, media conditions, and selected elements. A fresh stylesheet can still contain a rule that never applies to the current page.
+
+@ size-images-for-static-articles | How should I size images for a fast, readable blog article? | Web and practical tech
+
+Size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes. Preserve intrinsic dimensions so the browser can reserve space before loading. The smallest file is not always the best result: a diagram that becomes unreadable has failed even if it downloads quickly. An image variant is a derivative prepared for a particular range of display sizes.
+
+## Start with the image's job
+
+Decide whether the image explains a step, shows a physical detail, or provides atmosphere. An explanatory screenshot needs legible interface text. A close-up of a printed joint needs visible edges. A decorative banner may tolerate more compression because readers do not need to inspect tiny features.
+
+Crop unnecessary margins before resizing. A full desktop screenshot reduced into a narrow article column often leaves the important dialog too small to read. A focused crop can preserve useful detail at a lower overall resolution. Keep an original outside the published asset set so future crops do not depend on an already degraded copy.
+
+## Match variants to the layout
+
+Measure the article's rendered image width at narrow and wide viewports. Prepare variants that cover those realistic slots instead of publishing an enormous original everywhere. A responsive source selection should describe both the available files and the layout's expected display width accurately.
+
+Check the selected resource in the browser rather than assuming the largest or smallest file will be chosen. Device pixel density and viewport size affect selection. Avoid making a claim that a particular file size is universally correct; photos, interface captures, and line drawings compress differently and have different readability needs.
+
+## Reserve the correct shape
+
+Include dimensions or an equivalent aspect-ratio reservation that matches the image. This helps keep paragraphs and links from jumping when the file arrives. If different crops are served at different breakpoints, ensure the reserved shape changes consistently with the selected crop.
+
+Use layout styles that keep the image within its container while preserving its intended proportions. Stretching a small image to fill a huge slot can blur meaningful detail. Constraining width without controlling overflow can cause a narrow page to scroll sideways, particularly with screenshots or diagrams.
+
+## Review a practical image checklist
+
+- Remove unrelated browser chrome or empty margins when they distract from the lesson.
+- Confirm text and labels remain readable at the actual displayed size.
+- Inspect the image at narrow and wide viewport widths.
+- Compare the delivered resource with the original to spot damaging compression.
+- Preserve aspect ratio and reserve loading space.
+- Give meaningful images appropriate alternative text and nearby explanation.
+
+Consider loading behavior in context. Images far below the opening content can often wait until they approach the viewport. The main image readers immediately need should not be delayed merely because every image shares a blanket setting. Measure the actual page behavior after applying the rule.
+
+## Work through a fictional setup guide
+
+A fictional guide includes a screenshot of a settings panel inside a large desktop capture. At article width, the setting names are unreadable. The author crops to the panel, removes unrelated notifications, and exports two appropriately sized versions. The caption explains which setting changed and why.
+
+The author then opens the article on a narrow viewport and discovers that one label is still too small. Instead of raising compression quality alone, the author adds the exact label in the surrounding instructions. Readers can now follow the step without zooming the image or relying on its pixels for essential text.
+
+## Frequently asked questions
+
+### Should every article image have the same width?
+
+No. Consistent alignment helps, but a small detail image and a wide comparison diagram serve different jobs. Choose a deliberate layout while keeping essential information readable in the available space.
+
+### Is a high-resolution original always necessary?
+
+Keep one when available for editing and future reuse. The public page can serve smaller derivatives. Repeatedly resizing an already compressed copy tends to make later improvements harder.
+
+### Can image compression replace responsive sizing?
+
+No. Compression reduces bytes within an image, while responsive sizing avoids delivering unnecessary dimensions. Use both thoughtfully and inspect the final result for lost detail, artifacts, and layout problems.
+
+@ validate-rss-feed-before-publishing | How do I validate an RSS feed before publishing new articles? | Web and practical tech
+
+Validate an RSS feed by checking its XML structure, item identities, public links, dates, and rendered content against the article inventory. A file that parses is only the first checkpoint. The feed must also describe the correct pages without duplicating old entries or pointing readers at local preview addresses. An RSS feed is a structured publication stream whose items need dependable identities as well as valid markup.
+
+## Begin with the publisher's source of truth
+
+Identify how the feed is produced. Some sites generate it from article metadata; others maintain a checked-in XML file. Find the command or editing rule that owns the output before making changes. Editing generated XML directly can appear to work until the next build replaces it.
+
+Create a small expected list for the publishing batch: title, public URL, publication date, and stable identifier. Compare the feed against that list. This makes missing entries visible and keeps feed validation tied to actual publication rather than to the presence of an XML file alone.
+
+## Check syntax and escaping
+
+Run the feed through an XML parser. Titles and descriptions containing ampersands or angle brackets need valid representation in XML. If the description contains markup, verify that the chosen encoding method produces the intended content rather than broken tags or visible escape sequences.
+
+Do not repair parsing errors by deleting useful punctuation from article titles. Correct the serialization layer. A feed generator should handle ordinary editorial text reliably. Include a test title with punctuation in a local fixture if the same error has happened more than once.
+
+## Verify item identity and chronology
+
+An item's stable identifier should continue to identify that item when its wording is corrected. Replacing identifiers on every build can make readers interpret old articles as new. Conversely, reusing one identifier for several articles can cause distinct entries to collapse together.
+
+Check date formats, time zones, and ordering against the site's existing convention. Publication and modification are different events. A correction should not automatically look like a newly published article unless that is an intentional editorial decision. Keep the feed's behavior consistent with the dates shown on the page.
+
+## Follow every new public link
+
+- Confirm each new item points to the expected article path.
+- Reject localhost addresses and temporary preview domains.
+- Check that item titles match the intended article titles.
+- Confirm that identifiers are unique within the feed.
+- Parse every date and inspect the resulting chronological order.
+- Open descriptions in a feed-reading preview to check readability.
+
+A link can resolve successfully while landing on the wrong page. Verify a page-specific heading or canonical as well as availability. If the site limits feed length, distinguish deliberate retention policy from accidentally omitted new items. A finite feed does not have to contain the entire archive.
+
+## Walk through a fictional publishing batch
+
+A maintainer adds four articles and regenerates the feed. The XML parser succeeds, but the comparison finds only three new URLs. One article was missing a publication flag in the source metadata. Another entry's description contains a relative image reference that points somewhere different when opened in a reader.
+
+The maintainer fixes the metadata and converts feed content references according to the project's established public-URL rule. After regeneration, all four expected items appear once. An existing article keeps its original identifier even though its description was corrected. The final review checks the delivered feed, not just the local source file.
+
+## Frequently asked questions
+
+### Is valid XML enough to call a feed correct?
+
+No. XML validity does not prove that URLs, titles, dates, or identifiers are correct. Treat structural parsing and editorial consistency as separate checks, then verify both before publication.
+
+### Should an article's identifier change when its title changes?
+
+Usually it should remain stable because the article is still the same item. Follow the repository's existing identifier convention and avoid making routine edits appear as unrelated new entries.
+
+### Must a feed contain full articles?
+
+No. A feed can publish summaries or full content according to the site's policy. Whatever it provides should be readable, accurately labeled, and linked to the correct public article.
+@ keep-heading-anchor-links-stable | How do I keep heading links from breaking when I edit an article? | Web and practical tech
+
+Keep heading links stable by treating published fragment identifiers as part of the page's public address. A heading's visible wording can improve without changing the identifier people have bookmarked. Use unique, deliberate IDs, preserve important old fragments when practical, and test direct links after reorganizing a long article. A fragment identifier is the section-targeting part of a URL after the hash symbol.
+
+## Separate the heading from its identifier
+
+A fragment is the part of an address after the hash symbol. Browsers use it to locate a matching target within the document. Many publishing systems derive that identifier from the heading text, which is convenient until an editor rewrites the heading and unintentionally changes the destination.
+
+Check how your repository generates IDs before editing. Some systems support explicit identifiers, while others require a template or source change. Do not assume that punctuation removal, capitalization, or duplicate headings behave the same way across generators. Inspect the final HTML to learn the actual rule.
+
+## Choose identifiers for durability
+
+Prefer a short description of the section's enduring subject over its current marketing wording. A section about measuring a part can keep a measurement-related identifier even if the heading becomes a more specific question. Avoid including a temporary sequence number unless the number itself is meaningful.
+
+Every identifier must be unique within its document. Repeated headings such as Overview or Common questions can produce surprising suffixes in automatic systems. If a newly inserted section changes those suffixes, older links may silently land on the wrong section instead of failing visibly.
+
+## Audit incoming and outgoing fragments
+
+- List the article's existing section identifiers before restructuring it.
+- Search local pages for links containing those fragments.
+- Compare table-of-contents destinations with the final rendered IDs.
+- Open important fragments directly in a fresh tab.
+- Confirm the section remains visible beneath any fixed page header.
+- Check keyboard navigation around the destination when it is interactive.
+
+Repository searches cannot reveal every bookmark or external link. Preserve established identifiers when doing so is inexpensive, even if no local reference remains. An old fragment can sometimes be retained as a nearby compatibility target. Keep the markup understandable and avoid adding many unexplained empty targets indefinitely.
+
+## Handle section removal honestly
+
+If a section disappears because its advice is outdated, decide whether a short replacement note belongs at the old destination. Sending readers to an unrelated section preserves a technical target but loses the original meaning. A clear explanation is often more useful than a silent jump to vaguely similar text.
+
+Ordinary server redirects do not generally receive the fragment because it is handled by the browser. Do not assume a hosting redirect can individually map every old heading identifier. When moving an entire article, test how the final page handles fragments and preserve relevant targets in its content where appropriate.
+
+## Work through a fictional guide revision
+
+A guide's section titled First setup has a published fragment that several support pages reference. The author improves the heading to How should the work area be arranged? Automatically regenerating the identifier would break those direct links even though the section still answers the same question.
+
+The author keeps the established identifier and updates the visible heading. Later, the guide splits equipment storage into a new section with its own explicit ID. The table of contents is rebuilt from the final headings, and both old and new deep links are opened directly to confirm their destinations.
+
+## Frequently asked questions
+
+### Should heading IDs match every word in the heading?
+
+No. They need to identify the section clearly and remain stable. Exact text matching is a generator convenience, not a requirement for readers to understand or use a heading link.
+
+### Can two sections share an identifier?
+
+They should not. Duplicate IDs make fragment navigation ambiguous and can affect other document relationships. Check uniqueness after combining articles, inserting reusable blocks, or copying an FAQ section.
+
+### Why does a section jump behind the navigation bar?
+
+A fixed header can cover the target after scrolling. Adjust the page's fragment-scroll spacing and verify the result at different viewport sizes instead of adding arbitrary blank paragraphs above headings.
+
+@ create-print-styles-for-guides | How do I make a web guide print cleanly on paper? | Web and practical tech
+
+Make a web guide print cleanly by preserving its instructions, headings, and meaningful images while removing controls that have no use on paper. Add print-specific layout rules, then inspect the browser's print preview across several page lengths. A readable screen layout does not guarantee useful page breaks, visible text, or complete tables when printed. A print stylesheet is a set of presentation rules applied when the browser prepares paper or PDF output.
+
+## Decide what the printed guide must accomplish
+
+Identify whether readers will use the printout as a checklist, a reference, or a worksheet. A checklist needs room to mark items. A reference needs recognizable headings and useful source information. A worksheet may need deliberate blank areas rather than a compact copy of the screen.
+
+Keep essential context, including units, warnings attached to relevant steps, and explanations of illustrations. Navigation menus, cookie controls, and floating feedback buttons usually add clutter on paper. Do not hide an entire sidebar if it contains instructions that the main article assumes readers have seen.
+
+## Remove screen-only layout constraints
+
+Fixed heights and scrolling containers are common causes of clipped printouts. Let article content expand naturally for print. Review sticky headers, positioned elements, and wide grids, because they may overlap text or leave large unused spaces when translated into pages.
+
+Use readable contrast without depending on background colors being printed. Many print settings omit backgrounds. A pale label on a colored box may therefore disappear. Convert important distinctions into text labels or borders where appropriate, and check that links remain recognizable even without their screen color.
+
+## Control breaks without fighting the browser
+
+Keep headings with the following paragraph when possible. Avoid splitting small figures from their captions. For long tables, make the header relationship clear and inspect whether header rows repeat in the printing environment you support. Some content is simply too large to fit together on one sheet.
+
+Applying a no-break rule to every section can create nearly blank pages. Use it selectively for compact units such as a short checklist item or small diagram. Let long sections flow. If a wide table cannot remain legible in the normal layout, consider a separate printable summary or a documented landscape option.
+
+## Review a practical print checklist
+
+- Preview a short article and a long article.
+- Check the first and last lines of every printed page.
+- Verify images and captions stay understandable together.
+- Confirm no text relies on a background fill for visibility.
+- Look for clipped tables, code samples, and long addresses.
+- Include enough page identity to recognize the guide later.
+
+For important external references, decide whether printed addresses are useful. Automatically printing every navigation URL can overwhelm the document. A short references section may serve paper readers better than dozens of repeated addresses scattered through the text.
+
+## Try a fictional workshop checklist
+
+A workshop guide looks tidy online because its equipment list sits in a scrollable panel. In print preview, only the first few items appear. The author removes the panel's height limit for print and hides the floating navigation. The complete list now occupies two pages instead of being silently truncated.
+
+The next preview reveals a heading alone at the bottom of page one. A targeted break rule keeps it with the first instruction. The author also adds the guide title and revision date near the opening so an old workshop printout can be compared with the current page later.
+
+## Frequently asked questions
+
+### Is saving as PDF the same as testing a printer?
+
+It is a useful first check for layout and page breaks. Printer margins and settings can still differ, so test physical output when the printed guide is an important part of the intended workflow.
+
+### Should every hyperlink become a printed URL?
+
+No. Preserve useful references, but avoid expanding repeated navigation links into clutter. Consider the reader's next action on paper and choose a consistent, readable reference format.
+
+### Can I simply hide all images for print?
+
+Only if the instructions remain complete without them. Diagrams, measurement examples, and annotated screenshots may carry essential information. Remove decorative imagery selectively and keep explanations that readers need.
+
+@ preview-static-site-over-http | Why should I preview a static website over HTTP instead of opening HTML files? | Web and practical tech
+
+Preview a static website over HTTP because it exercises URL resolution and browser behavior more like a hosted site. Opening HTML directly from disk is useful for a quick look, but it can conceal routing mistakes or create file-origin restrictions that do not represent deployment. Serve the built output locally and test the same paths visitors will use. An HTTP preview is a locally served version of the site that the browser accesses through ordinary web requests.
+
+## Know what a file preview leaves out
+
+A file opened from disk uses a file URL rather than a website origin. Root-relative navigation may point somewhere unintended, and requests made by scripts can behave differently. The address bar also does not reveal whether a host will serve directory indexes, redirects, or missing pages as expected.
+
+This does not mean every local server reproduces production automatically. Development servers sometimes provide generous fallback behavior or rewrite paths. Choose a preview command that serves the actual publish directory, then understand which hosting rules still require separate verification.
+
+## Find the repository's supported preview
+
+Read the project scripts and publishing notes before installing a new tool. Use the existing preview command when one is available. Build first if the site generates pages, copies assets, or transforms metadata. Serving source files can bypass exactly the steps most likely to omit a new page.
+
+Record the output directory and local address. Make sure the server is not accidentally exposing a broader parent directory. Keep the preview bound appropriately for your development environment, especially if source folders contain files that do not belong in the published site.
+
+## Test navigation as several entry paths
+
+- Start from the homepage and navigate to an article.
+- Paste a nested article URL into a new tab.
+- Refresh that nested page.
+- Open an image and a downloadable asset from its actual article location.
+- Request one nonexistent path and inspect the response.
+- Try the deployment base path if the site lives under a subdirectory.
+
+These paths catch different defects. Homepage navigation can work while direct loads fail. A page can load while its relative stylesheet breaks. A catch-all response can make nonexistent URLs appear healthy unless you inspect the returned heading and status.
+
+## Inspect the generated artifact
+
+Treat the publish directory as a deliverable. Confirm that newly added pages, sitemap entries, and feed updates are present there. If a script cleans the directory before building, verify that required static files are copied back. A file sitting in the repository is not proof that it ships.
+
+Avoid editing the output as a permanent repair. If a generated page has an error, trace it to its source or generator and rebuild. Otherwise, the next preview can reintroduce the defect. Keep the distinction between authoring files and published artifacts clear in project instructions.
+
+## Follow a fictional image failure
+
+A developer opens a new article directly from disk and sees the text but no shared stylesheet. They assume the page is broken and begin rewriting its asset paths. Before changing anything, they run the project's HTTP preview and discover that the root-relative paths work exactly as designed at the site root.
+
+The same preview then reveals a genuine issue: the build omitted the new article from the output directory. The direct file view could not expose that omission. Registering the article in the build source fixes the publication problem, and a direct HTTP visit confirms both content and styling.
+
+## Frequently asked questions
+
+### Is opening an HTML file ever useful?
+
+Yes, for a quick isolated markup check. It should not be the final evidence for navigation, generated output, fetch behavior, or hosting compatibility because those depend on a served environment.
+
+### Does a local HTTP preview prove deployment will work?
+
+No. It reduces avoidable differences but may not reproduce redirects, caching, headers, or clean URL rules. Compare the preview's behavior with the actual hosting configuration before claiming parity.
+
+### Should I preview source files or the build directory?
+
+Use the build directory for publication checks. Source previews can speed editing, but the final review should inspect the files and paths that the deployment process will actually publish.
+
+@ progressively-enhance-article-tools | How do I add JavaScript to an article without making the article depend on it? | Web and practical tech
+
+Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready. This makes an article more resilient to loading failures and simpler to understand. Interactive behavior should improve the reading task without replacing the basic information readers came to find. Progressive enhancement is a method of building optional behavior on top of an already useful document.
+
+## Define the page's noninteractive value
+
+Write down what a visitor should still learn if JavaScript never executes. For a calculator article, that might include the formula, input definitions, and a worked example. For a sortable comparison table, it includes the complete table in a sensible default order. For a copy button, it includes selectable text.
+
+The fallback does not need to reproduce every convenience. It needs to preserve the core answer honestly. If a function genuinely requires a server or script, explain that dependency near the control instead of leaving an apparently working button that does nothing.
+
+## Start with native document structure
+
+Use real links for navigation and buttons for actions. Keep headings in a meaningful hierarchy. Put labels next to inputs and make initial table or list order useful. Native elements give the browser a clear starting point and reduce how much behavior your script must invent.
+
+Enhance only after locating the intended elements and attaching the required behavior. A script error elsewhere on the page should not erase the article. Avoid hiding all content until a large initialization routine completes. Readers should be able to begin reading while optional functionality becomes available.
+
+## Make readiness visible
+
+If a control cannot work before initialization, reveal or enable it when ready. Avoid presenting a successful-looking interface before its event handlers exist. Show an understandable failure message if a requested operation cannot complete, while retaining the underlying information and the reader's input where feasible.
+
+Keep enhancement state local. A failed copy action should not disable the table of contents. A failed chart should leave the accompanying data summary available. This containment makes failures easier to test and prevents one optional feature from breaking an otherwise useful guide.
+
+## Test the reading task under failures
+
+- Disable JavaScript and read the article from start to finish.
+- Delay the script and try the visible controls before it loads.
+- Block an optional dependency and inspect the remaining page.
+- Navigate with a keyboard through links and interactive controls.
+- Confirm that errors preserve useful content and entered values.
+- Check that successful actions provide feedback without moving focus unexpectedly.
+
+These tests should follow the reader's task, not merely count console errors. An error-free page can still depend on an empty placeholder for its main answer. A page with a failed optional enhancement can remain fully useful if its foundation is sound.
+
+## Work through a fictional cost example
+
+A fictional article explains how to total material and labor inputs. Its HTML includes definitions, a sample calculation, and an editable form. JavaScript adds live recalculation and a copy-summary button. Without scripting, readers can still understand the method and work through the example manually.
+
+The developer tests a failed clipboard action and keeps the result text selectable with clear feedback. They also test a missing script and find that the copy button remains misleadingly visible. Moving its activation into the ready state fixes that mismatch without making the article itself conditional on JavaScript.
+
+## Frequently asked questions
+
+### Does progressive enhancement prohibit rich interaction?
+
+No. It asks for a useful foundation and honest dependencies. Complex visual tools can still provide a summary, data explanation, or alternative workflow when the interactive layer is unavailable.
+
+### Must every feature work without JavaScript?
+
+No. Some features inherently depend on it. Preserve the article's core answer and explain unavailable functions clearly rather than pretending every interaction has an equivalent static implementation.
+
+### Is a no-script message enough?
+
+Usually it is only part of the solution. Readers need useful content, not just a statement that scripting is required. Test whether the page still answers its main question before adding more fallback messaging.
+
+@ keep-canonical-urls-consistent | How do I keep canonical URLs consistent on a static website? | Web and practical tech
+
+Keep canonical URLs consistent by defining one preferred public address for each page and generating metadata from that same decision. Match the production origin, path, and trailing-slash convention used by the published site. A canonical should identify the intended article, not a preview address, a generic homepage, or a different page that happens to share a template. A canonical URL is the preferred public address declared for a page.
+
+## Establish the public address convention
+
+Inspect existing routes and hosting behavior. Determine whether published articles use file extensions, directory indexes, or another established pattern. Record the preferred scheme, host, and path style. Do not invent a cleaner-looking URL unless the site actually serves or redirects it as intended.
+
+Decide where the public origin is configured. A shared configuration value reduces copy-and-paste mistakes, but it must distinguish production metadata from local preview navigation. Building on a developer's machine should not accidentally turn localhost into the canonical host.
+
+## Generate related metadata from one identity
+
+Page canonicals, social-sharing URLs, sitemap locations, and feed links should refer to the same intended public page. They serve different purposes, but inconsistent addresses create unnecessary ambiguity. A content manifest can hold the canonical path while generators add the public origin in a controlled way.
+
+Inspect the rendered HTML for exactly the expected canonical. Shared templates and page-specific additions can accidentally produce two. A duplicated canonical tag is not improved by making both look plausible. Remove the source of duplication and keep one authoritative output path.
+
+## Validate destination and meaning
+
+- Resolve the canonical and confirm it reaches the intended page.
+- Compare its path with the sitemap entry and article index link.
+- Check that the page title and heading match the intended article.
+- Reject preview hosts, local ports, and accidental query parameters.
+- Verify that separate articles do not inherit the same canonical.
+- Inspect redirects so the declared address matches the preferred final destination.
+
+Canonical metadata is a signal, not a substitute for routing. If an obsolete path should move, implement the appropriate redirect through the site's publishing system. If two pages answer different questions, they generally need distinct identities rather than being collapsed because they share a layout.
+
+## Keep query parameters in perspective
+
+Some parameters change only tracking, while others materially change content. Decide what the page represents before stripping every query string mechanically. For ordinary static articles, the preferred URL often excludes tracking parameters, but a general rule should follow actual page behavior rather than assumptions.
+
+Fragments identify locations within a page and usually do not represent separate article identities. Keep section links useful without treating every heading destination as its own page canonical. A checker can compare normalized article URLs while still checking fragment targets separately.
+
+## Review a fictional copied article
+
+An author copies a previous HTML article to create a new guide. They update the title, heading, and body but leave the old canonical unchanged. Both pages load, and ordinary browsing looks fine. A metadata inventory catches two distinct article paths declaring the same preferred URL.
+
+The author fixes the source field, regenerates the sitemap and feed, and compares all three outputs. They then move the canonical construction into the existing article metadata workflow so the next new page cannot silently inherit a previous article's address from copied markup.
+
+## Frequently asked questions
+
+### Should every article point its canonical to the homepage?
+
+No. That would fail to identify each article's own content. Use the article's preferred public URL unless there is a deliberate, justified relationship with another equivalent page.
+
+### Does a canonical automatically redirect visitors?
+
+No. Visitors can still reach the current URL. Redirects and canonical metadata are different mechanisms, so test actual navigation separately from inspecting metadata.
+
+### Can a local preview use production canonicals?
+
+Yes, when that matches the project's publishing design. Keep previews from being treated as public production pages through the appropriate preview controls, and verify that production output never retains a temporary preview origin.
+@ maintain-links-when-moving-articles | How do I move an article without leaving broken internal links? | Web and practical tech
+
+An article move is a change to a published address as well as a file location. Preserve the old route when appropriate, update references to the preferred new address, and verify both incoming and outgoing links. Moving the file alone leaves navigation, metadata, feeds, and section links vulnerable to inconsistent destinations.
+
+## Inventory references before the move
+
+Search the repository for the full URL, relative path, filename, and important fragment identifiers. Shared indexes may build references from metadata rather than containing the complete address literally. Check the article catalog, navigation data, sitemap generator, feed source, and any related-content lists.
+
+Keep a short move record containing the old address, new address, reason, and expected redirect behavior. This is particularly useful when several articles move together. It also helps distinguish a deliberate replacement from an accidental deletion when someone later reviews a broken-link report.
+
+## Decide whether the public address must change
+
+Sometimes a source file can move while its public URL stays stable. A generator may support a path field independent of source location. If the task is simply organizing the repository, retaining the published address can avoid unnecessary redirects and updates to external references.
+
+If the public address must change, use the hosting system's established redirect mechanism. The old address should lead to the relevant replacement, not automatically to the homepage. Check for existing redirects so the new rule does not create a chain or a loop.
+
+## Update outgoing links too
+
+Document-relative links are resolved from the article's location. Moving a page into another folder can change where its image, stylesheet, download, or sibling article references point. Review the moved page itself, even if every incoming link has been updated successfully.
+
+Fragments need separate attention. If the move also reorganizes headings, a reader's old deep link may arrive at the correct page but miss the intended section. Preserve durable section identifiers when the content still exists, and verify the behavior of old addresses containing fragments.
+
+## Use a controlled move checklist
+
+- Record old and new public URLs before editing.
+- Move the authoritative source and update its route metadata.
+- Update navigation, related links, sitemap, feed, and canonical sources.
+- Add the intended redirect if the public address changes.
+- Rebuild and check the moved page's own assets and links.
+- Open the old address, the new address, and an important old fragment.
+
+Use an internal-link checker against the built artifact, not only the source tree. Generated paths can differ from source paths. Also inspect the link labels: a technically valid destination can still be misleading if it points to a broader article that no longer answers the promised question.
+
+## Follow a fictional guide reorganization
+
+A small site moves a maintenance article from a general blog folder into a guides section. The team updates its index card but overlooks a related link in an older article. They also leave a relative image reference pointing to the previous folder's asset location.
+
+The build inventory catches the missing image, while the link scan identifies the older reference. The team fixes both sources and adds a single redirect from the old article path. A direct visit confirms the new canonical and heading. A request to the old path reaches that same article without an extra intermediate redirect.
+
+## Frequently asked questions
+
+### Should internal links keep using the old redirected address?
+
+Update them to the preferred new address when practical. Redirects preserve older external references and bookmarks, but current internal navigation should express the site's current structure clearly.
+
+### Can a repository search find every incoming link?
+
+No. It finds local references but not private bookmarks or all external websites. That is one reason to preserve useful old public addresses through an intentional redirect policy.
+
+### Is deleting the old file enough if the sitemap changes?
+
+No. A sitemap does not repair navigation or bookmarks. Check routing, links, metadata, and the moved page's own dependencies as separate parts of the migration.
+
+@ prevent-filename-case-deployment-errors | Why do image and page filenames break after moving from Mac to a server? | Web and practical tech
+
+A filename case mismatch is a difference between the letters in a reference and the letters stored in the actual filename. Some local environments tolerate that difference while other servers do not. Keep paths exact, use a consistent naming convention, and verify case-sensitive matches against the published file inventory before deployment.
+
+## Compare spelling before changing configuration
+
+When an image disappears, inspect the requested URL and the output filename. Compare uppercase letters, extensions, spaces, and punctuation. A reference to Setup-Photo.png is not necessarily the same path as setup-photo.png. The difference can be easy to miss when a local file browser displays both names similarly.
+
+Confirm that the asset is actually included in the build. Missing output and case mismatch can produce the same visible symptom. Fix the specific discrepancy rather than adding a general fallback that returns unrelated content for every missing asset.
+
+## Choose a portable naming rule
+
+Lowercase words separated consistently by hyphens are often easy to type and review for public assets. The exact convention matters less than applying it predictably. Avoid names that differ only by case, because they can be difficult to manage across filesystems and collaborative workflows.
+
+Keep extensions consistent with the actual file format. Renaming a file's extension does not convert its contents. If an image needs conversion, use the appropriate export process and inspect the result. A naming cleanup should not silently change media quality or format assumptions.
+
+## Rename deliberately in version control
+
+Case-only renames can behave unexpectedly in a working tree that treats case-insensitive names as equivalent. Use the repository's normal version-control workflow and inspect the recorded change. If necessary, move through a distinct temporary filename so the final case change is represented explicitly.
+
+Do not combine a broad naming cleanup with unrelated content edits unless the task calls for it. A small rename is easier to verify when the diff clearly shows the old path, new path, and updated references. Preserve any user changes already present in those files.
+
+## Check the complete path
+
+- Compare every directory component as well as the final filename.
+- Search source files for the old spelling before renaming.
+- Update generated asset manifests through their source.
+- Confirm no two published paths differ only by case.
+- Rebuild and verify references against the output inventory.
+- Open the affected page through the site's HTTP preview.
+
+Directory names are easy to overlook. An image may have the correct lowercase filename while its reference points into Images instead of images. A checker that compares normalized lowercase paths alone can hide this defect, so retain exact-path checks as well as collision detection.
+
+## Work through a fictional screenshot repair
+
+A developer adds a screenshot named SettingsPanel.png but writes a page reference to settingspanel.png. The image appears on their local setup, so they assume it is ready. A build check compares the URL with the exact output path and reports the mismatch before publication.
+
+The developer renames the asset to settings-panel.png, updates the article, and checks for any other references. The version-control diff confirms one deliberate rename and the link change. A fresh preview loads the image from the final path, and the team adds the naming convention to its asset notes.
+
+## Frequently asked questions
+
+### Should I lowercase every URL automatically?
+
+No. Existing public addresses may intentionally contain uppercase characters, and external URLs can be case-sensitive. Apply a deliberate convention to owned files and preserve or redirect published addresses appropriately.
+
+### Does a local successful image load prove the spelling is correct?
+
+No. The local filesystem or server may tolerate differences. Compare the reference with the exact published filename and use a check that does not erase case distinctions.
+
+### Why did version control miss my capitalization change?
+
+The working environment may treat the old and new names as equivalent. Inspect the recorded rename and use a distinct intermediate filename when needed, following the repository's normal workflow.
+
+@ find-text-encoding-damage | How do I catch broken characters before publishing an article? | Web and practical tech
+
+Text encoding damage is a mismatch between how text bytes are written and how they are interpreted. Catch it by checking source encoding, generated output, and the rendered page after moving content between tools. Strange accented characters, replacement symbols, or visible escape sequences often signal a broken conversion rather than an editorial typo.
+
+## Establish one text encoding convention
+
+Use the repository's existing encoding convention consistently across source files, generation scripts, and published responses. For a modern static site this is commonly UTF-8, but verify the actual project setup. A page's encoding declaration should agree with the bytes that were written.
+
+Do not fix a misdecoded file by repeatedly saving it through different editors. Each conversion can make the original text harder to recover. Keep an untouched copy or use version history, identify where the mismatch began, and repair the source through a known encoding path.
+
+## Recognize several different symptoms
+
+A replacement character can indicate bytes that could not be interpreted. A sequence of odd letters in place of an apostrophe may mean text was decoded using the wrong character set. Literal backslash sequences can instead mean a serialization layer wrote escapes as text. These are different problems with different repairs.
+
+HTML entities also deserve care. An ampersand displayed correctly in one output may become a visible entity string if escaped twice. Conversely, failing to escape content can change how markup is interpreted. Inspect the source, generated HTML, and visible page together before choosing the fix.
+
+## Check every publishing surface
+
+- Read the article title and opening paragraph in the generated HTML.
+- Inspect punctuation, accented names, units, and copied symbols.
+- Compare the sitemap and feed when titles or descriptions appear there.
+- Search for known replacement characters and suspicious repeated sequences.
+- Confirm that browser text selection copies the intended characters.
+- Review snippets produced by the site's metadata generator.
+
+Automated searches are useful but cannot label every unusual character as wrong. Legitimate names, mathematical notation, and non-English words may be intentional. Treat the scan as a review queue. A blanket replacement can damage correct content while hiding the original conversion defect.
+
+## Keep formatting transformations narrow
+
+If editorial rules require plain punctuation, perform those substitutions explicitly and separately from encoding repair. Replacing a typographic dash with a hyphen is an editorial transformation. Recovering a damaged dash from incorrectly decoded bytes is an encoding repair. Mixing them makes the diff harder to review.
+
+Test transformations on a small sample containing ordinary punctuation, an ampersand, a non-ASCII name, and a line break. Confirm that the output remains valid text and that unrelated content stays unchanged. Keep the transformation reproducible so a future build does not reintroduce the damage.
+
+## Follow a fictional imported draft
+
+An author pastes a draft from a document editor into a content file. The local source looks normal, but the generated feed shows strange sequences around quotation marks. The page HTML is correct, which narrows the problem to the feed-generation path rather than the original article.
+
+The maintainer finds that the feed writer uses a different encoding assumption. They correct that writer, regenerate the feed, and compare a punctuation-rich sample. Existing titles remain intact, and the corrected feed now displays the same wording as the article without manual per-title substitutions.
+
+## Frequently asked questions
+
+### Should I remove all non-ASCII characters?
+
+No. That can alter names and useful notation unnecessarily. Follow the site's editorial rules while ensuring the chosen encoding correctly preserves legitimate characters throughout the publishing process.
+
+### Can a browser hide an encoding problem?
+
+It may interpret a file differently from another consumer. Check feeds, downloadable text, and generated metadata as well as the visible page, especially when several tools write the same content.
+
+### Is a strange character always an encoding issue?
+
+No. It could be a font problem, a literal escape sequence, or a simple typo. Compare the underlying text with the rendered result before changing the file's encoding.
+
+@ keep-tutorial-screenshots-current | How do I maintain tutorial screenshots when an interface changes? | Web and practical tech
+
+A screenshot review is a check that each image still supports the instruction beside it. Update screenshots when they change the reader's ability to locate a control or understand a result, not merely because a small visual detail moved. Keep editable originals, record the workflow shown, and verify the tutorial from the reader's starting point after replacing images.
+
+## Identify what each image proves
+
+For every screenshot, write a brief purpose: locate a setting, confirm a saved result, compare two states, or illustrate an error. An image without a clear teaching role may be unnecessary. Purpose makes maintenance decisions easier because you can assess whether an interface change affects the lesson.
+
+Do not let screenshots carry the only copy of essential instructions. Name the control and explain the action in text. Readers using assistive technology, small screens, or printed guides should still understand the step even if they cannot inspect every pixel.
+
+## Capture a coherent example
+
+Use a deliberate fictional example or approved demonstration data. Keep names, values, and sequence consistent across the tutorial so readers can follow the same item from creation to completion. Remove unrelated notifications and private details before capture, and inspect the exported image at full size.
+
+Avoid editing a screenshot to imply behavior that the interface did not actually show. Annotations can highlight a real control, but they should remain visually distinguishable from the interface. If the workflow cannot be reproduced, record that limitation and fix the instructions before presenting an invented result.
+
+## Store enough context for the next update
+
+- Keep the original capture separate from compressed publishing derivatives.
+- Record the page or screen and the demonstrated task.
+- Note the relevant viewport or device orientation.
+- Preserve annotation sources when practical.
+- Identify which article and step use the image.
+- Include a review trigger when interface wording or workflow order changes.
+
+A filename such as final-new.png does not explain what needs recapturing. A descriptive name tied to the task is easier to maintain. Avoid embedding a date in every public asset name unless the repository's existing versioning approach benefits from it.
+
+## Review instructions and images together
+
+When replacing a screenshot, read the paragraph before and after it. A new label may require text changes, alternative text updates, and a revised caption. Check whether a crop still shows enough context for readers to locate the control without showing an entire distracting screen.
+
+Compare the tutorial against a clean starting state. An experienced author may skip setup because their own account already has data or permissions. The screenshot can look correct while the documented path remains impossible for a new reader. Rehearse the whole sequence rather than validating isolated images.
+
+## Work through a fictional settings guide
+
+A fictional guide tells readers to open Display and select Compact view. The interface moves that control into Reading preferences. The old screenshot is still attractive, but it now sends readers to the wrong section. The author recaptures the actual new route and updates both the instruction and caption.
+
+During review, the author discovers that the new screen includes an unrelated account name. They repeat the capture with demonstration data rather than applying a careless blur over multiple images. The final preview checks legibility at article width and confirms that the text alone still describes the complete action.
+
+## Frequently asked questions
+
+### Must every cosmetic interface change trigger new screenshots?
+
+No. Prioritize changes that affect recognition, navigation, or the meaning of the result. A small color adjustment may not matter, while a renamed control can make an otherwise accurate image misleading.
+
+### Should I crop screenshots tightly?
+
+Crop distractions, but retain enough context to locate the relevant control. The right crop depends on whether the image teaches navigation, shows a detail, or confirms an outcome.
+
+### Can annotations replace explanatory text?
+
+They can reinforce it, but essential instructions should remain in the article. Text is easier to search, translate, select, and use without relying on the image's visual detail.
+
+@ publish-useful-csv-downloads | What should I check before offering a CSV download on a website? | Web and practical tech
+
+A useful CSV download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage. Before publishing one, verify the delimiter, encoding, headers, and actual download behavior, then open the file in the tools readers are likely to use. A successful download alone does not prove the data remains understandable.
+
+## Define what the file represents
+
+State whether the download is an empty template, fictional example, or real published dataset. Readers should not have to guess whether sample rows are instructions or actual records. Put that distinction beside the download link and in any accompanying documentation.
+
+Choose a descriptive filename that remains meaningful after it leaves the website. Include a version or date when it helps identify the data's scope. Avoid names such as export-final.csv that tell readers nothing about the contents once several files accumulate in a downloads folder.
+
+## Make the column contract explicit
+
+Use one header row with stable, understandable names. Define units in the header or accompanying notes, and distinguish blank values from zero when that matters. Keep one kind of value per column rather than mixing notes, totals, and measurements in the same field.
+
+Consider identifiers that look like numbers. A spreadsheet may remove leading zeros or reinterpret long digit strings. Dates can also be interpreted differently across tools. Document the intended format and test representative values, rather than assuming every reader's spreadsheet settings match yours.
+
+## Serialize and inspect the file
+
+Use a proper CSV writer or the project's existing export path so commas, quotation marks, and line breaks inside fields are represented correctly. Manually joining values with commas is fragile. A single descriptive field containing punctuation can shift columns if escaping is missing.
+
+Check the text encoding and line endings against the intended workflow. Open the result as plain text and through a CSV-aware application. These views answer different questions: the first exposes actual separators and escapes, while the second reveals how a common consumer interprets them.
+
+## Use a publication checklist
+
+- Confirm that the link downloads the intended current file.
+- Count headers and fields across representative rows.
+- Test commas, quotation marks, blank values, and non-ASCII text.
+- Check leading-zero identifiers and date interpretation.
+- Remove private or unintended demonstration data.
+- Provide concise column definitions near the download.
+
+If the file is a blank template, include examples in the article rather than leaving ambiguous fake records that a reader might accidentally retain. If examples belong inside the download, label the file clearly as an example and explain which rows should be replaced.
+
+## Work through a fictional materials worksheet
+
+A maker publishes a CSV worksheet with item, quantity, unit, and note columns. One note contains a comma, and one item code begins with zero. A plain-text review finds that the comma was not quoted, while a spreadsheet review shows the code losing its leading zero.
+
+The publisher regenerates the file with correct CSV serialization and explains how the identifier column should be treated on import. They also add units to the quantity documentation and rename the download to describe its purpose. The final check follows the public link and opens that exact downloaded copy.
+
+## Frequently asked questions
+
+### Is CSV the same as a formatted spreadsheet?
+
+No. CSV represents rows and fields as text and does not preserve workbook styling, multiple sheets, or formulas as spreadsheet features. Choose the format according to what readers actually need to carry away.
+
+### Should I put instructions in the first few CSV rows?
+
+That can interfere with tools expecting the first row to contain headers. Prefer nearby documentation or a clearly documented format unless the intended consumer explicitly supports introductory rows.
+
+### Can I verify only the copy in the repository?
+
+No. Also test the file reached by the published link or built preview. A stale asset, incorrect path, or unexpected response can mean visitors receive something different from the source you inspected.
+@ make-article-data-tables-readable | How do I make an article table readable on small screens and with assistive technology? | Web and practical tech
+
+A data table is a structured relationship between rows, columns, and their headings. Make it readable by preserving those relationships in the markup, limiting unnecessary columns, and testing how the table behaves at narrow widths. Do not solve overflow by shrinking every word until the content fits but becomes difficult to read.
+
+## Decide whether the information needs a table
+
+Use a table when readers need to compare values along consistent dimensions. A list may be clearer for a few unrelated recommendations. If each row requires several paragraphs to explain, the table may be trying to summarize content that deserves separate sections.
+
+Write a short caption or introduction that tells readers what comparison they are seeing. Define units and abbreviations before they become obstacles. A table of measurements without a shared unit forces readers to infer meaning that should be explicit in the content.
+
+## Preserve header relationships
+
+Use actual table markup for tabular data, with appropriate header cells and clear associations. A visually bold first row is not the same as a programmatically identified header. Simple tables with one header row and meaningful row labels are easier to maintain than complex merged arrangements.
+
+If a table needs several levels of headers, verify the relationships carefully and consider whether splitting it into smaller tables would make the comparison clearer. Do not simplify by discarding information the reader needs to interpret a value. The goal is less cognitive effort without losing meaning.
+
+## Design the narrow layout intentionally
+
+A contained horizontal scrolling area can preserve a genuine table when its columns cannot fit. Make the availability of additional columns apparent and avoid causing the entire page to overflow sideways. Keep surrounding instructions and headings within the normal reading width.
+
+Another option is presenting each record as a labeled block on small screens, but every value still needs its label. Test the resulting reading order and document structure rather than relying only on how the blocks look. Do not duplicate two full copies of the table in a way that exposes both to readers unnecessarily.
+
+## Check practical readability
+
+- Read the table at the smallest supported viewport.
+- Increase text size and look for clipped values or overlapping labels.
+- Confirm column and row headings identify every value clearly.
+- Navigate any scrolling container with the available input methods.
+- Inspect the table without color as the only distinguishing signal.
+- Compare the caption and units with the surrounding explanation.
+
+Alignment can help readers scan. Numeric values with shared units often benefit from consistent alignment, while prose needs enough width to avoid tall, fragmented cells. Avoid decorative stripes or icons that compete with the actual comparison.
+
+## Work through a fictional material inventory
+
+A fictional article compares four storage bins using width, depth, height, and intended contents. On a phone-sized viewport, the five columns overflow the entire page. The author first removes an unnecessary notes column and moves its explanation into the paragraph below.
+
+The remaining table still needs more width than the viewport, so it gets a contained scrolling region. The author verifies that its caption explains the dimensions and that headers remain associated with values. A text-size check reveals one fixed-height row clipping a long item name, which is corrected before publication.
+
+## Frequently asked questions
+
+### Should every table turn into cards on a phone?
+
+No. Cards can make individual records readable but weaken side-by-side comparison. Choose the pattern based on the reading task and preserve labels, order, and access to all values.
+
+### Is a screenshot of a table acceptable?
+
+It is a poor substitute when readers need to search, select, resize, or interpret structured data. Prefer actual table content and use images only when the visual artifact itself is part of the explanation.
+
+### Can color alone indicate the best value?
+
+No. Add a text label or another understandable cue. Also explain the criterion for calling a value best, since different readers may prioritize different dimensions of the comparison.
+
+@ write-alt-text-for-technical-images | How do I write useful alt text for technical screenshots and diagrams? | Web and practical tech
+
+Alternative text is a text replacement for an image's role in its surrounding content. Write it by asking what a reader would miss if the image were unavailable. Describe the relevant information or action, not every visible pixel, and put lengthy technical explanations in the article itself where all readers can use them.
+
+## Start with purpose, not appearance
+
+An image of a settings screen might help readers locate a control. A diagram might explain the relationship between parts. A photo might document a gap after a fit test. Those purposes require different descriptions even when the images have similar shapes or colors.
+
+Read the sentence immediately before the image. If it already states the essential result, the alternative text can focus on the remaining useful detail without repeating an entire paragraph. If the image contains the only explanation of a process, move that explanation into the visible article rather than trying to compress everything into one attribute.
+
+## Distinguish informative and decorative images
+
+Decorative images add atmosphere without conveying information needed to understand the page. They generally should not interrupt the reading experience with unnecessary descriptions. Informative images need a meaningful replacement that reflects their contribution to the article.
+
+The same asset can be decorative in one context and informative in another. A generic printer photo beside an introduction may add little, while a close-up of that printer's cable routing could be central to a tutorial. Make the decision where the image is used, not only when it enters an asset library.
+
+## Handle screenshots and diagrams carefully
+
+For a screenshot, name the relevant control, state, or result. Avoid transcribing every menu item unless that complete list is the point. If readers must enter exact text, provide it as selectable text in the instructions rather than leaving it only inside the image.
+
+For a complex diagram, give a concise identifying alternative and a nearby explanation of the relationships or sequence. A diagram with multiple paths may need a structured list or data table. The text equivalent should support the same understanding without requiring readers to imagine every visual placement.
+
+## Review with a short checklist
+
+- Identify the image's purpose within this specific article.
+- Describe the information needed to continue the task.
+- Avoid redundant phrases such as image of when they add no meaning.
+- Keep essential labels and instructions in visible text.
+- Check that decorative images do not add distracting narration.
+- Read the surrounding paragraph with the alternative text substituted for the image.
+
+Be precise about visible evidence. A photo showing a printed part does not prove its strength or safety. Describe the visible feature relevant to the lesson instead of making an unsupported conclusion. Alternative text should follow the same factual standards as the rest of the article.
+
+## Work through a fictional fit-check photo
+
+A guide shows a printed organizer sitting in a drawer with a visible gap along one side. Unhelpful alternative text says only organizer photo. An overlong version describes every utensil and color. The useful version identifies the organizer and the side gap that the paragraph discusses.
+
+The article itself explains how that gap relates to the next measurement, including the unit and intended adjustment. Readers do not have to infer a numeric measurement from pixels. The caption adds context without merely repeating the alternative text word for word.
+
+## Frequently asked questions
+
+### Should alt text include keywords for search engines?
+
+Use accurate words that describe the image's purpose naturally. Adding unrelated keywords makes the text less useful and does not improve the reader's understanding of the image.
+
+### Is a caption a replacement for alternative text?
+
+Not automatically. A caption provides visible context, while alternative text replaces the image's role. Review them together so they complement each other and avoid unnecessary repetition.
+
+### How long should alternative text be?
+
+Use the length needed for the image's essential role, usually concise. When the explanation becomes lengthy, place a fuller description in the article and use the alternative text to identify the image and its relationship to that explanation.
+
+@ build-useful-article-table-of-contents | When does a long article need a table of contents, and how should it work? | Web and practical tech
+
+A table of contents is a navigation aid that links the article's main sections in reading order. Add one when readers are likely to jump to a particular task or return to a reference section. It should reveal the article's structure without becoming a second, more complicated article at the top of the page.
+
+## Let the reader's task set the threshold
+
+Word count alone is not a complete rule. A compact troubleshooting guide with several independent branches may benefit from section navigation. A longer narrative with one continuous argument may not need a large contents block. Consider whether headings answer separate questions that readers might seek directly.
+
+Place the direct opening answer before navigation when possible. Readers arriving with a specific question should receive an immediate useful response rather than a large list of links before any explanation. The contents block can then help them choose the level of detail they need.
+
+## Keep labels aligned with headings
+
+Use the article's actual section headings or concise equivalents that preserve their meaning. A link labeled Setup should not land on a broad theory section. If heading wording changes, update the contents source through the same workflow so labels and destinations remain consistent.
+
+Include the main levels that help navigation, usually without listing every tiny subsection. An overly detailed hierarchy makes a short article look difficult and forces readers to scan more structure than content. For large reference documents, grouping can help, but the grouping should reflect the page's real organization.
+
+## Make the links dependable
+
+Each destination needs a unique, stable identifier. Test direct fragment links as well as clicks from the contents block. Fixed headers should not cover the target heading. The jump should leave readers oriented with the destination title visible, not halfway through a paragraph.
+
+Use normal links so navigation works before optional scripts load. A JavaScript highlight indicating the current section can be a useful enhancement, but it should not be required to reach that section. Keep focus behavior predictable and avoid animated movement that makes the page difficult to follow.
+
+## Check the contents block as a reader
+
+- Scan the labels without reading the article and predict its organization.
+- Follow every destination and confirm the correct heading appears.
+- Open one copied fragment in a new tab.
+- Test narrow screens and increased text size.
+- Navigate links with a keyboard.
+- Verify that optional active-section styling does not obscure the text.
+
+A sticky contents panel can be helpful on a wide screen but consume too much space on a narrow one. Let the layout adapt without hiding essential navigation behind a control that fails to initialize. Simple in-flow links are often a reliable foundation.
+
+## Work through a fictional troubleshooting article
+
+A guide covers missing files, broken image paths, and stale styles. Readers usually arrive with one symptom, so the author adds three clear section links after the opening answer. An initial draft also lists every FAQ and minor checklist, making the contents block nearly as long as the first section.
+
+The author removes the unnecessary detail and retains the main diagnostic branches plus the FAQ section. After a heading rewrite, an automated check catches a stale fragment. The corrected contents block now gives readers a useful map without duplicating the article's entire outline.
+
+## Frequently asked questions
+
+### Should every blog post include a table of contents?
+
+No. Use it when section navigation helps the reading task. A short answer with only a few paragraphs may be clearer without an additional navigation block.
+
+### Can the contents labels differ from the headings?
+
+They can be shorter, but the connection should be obvious. Matching labels are easier to maintain, especially when the contents list is generated automatically from the final headings.
+
+### Does a sticky contents panel need JavaScript?
+
+Not necessarily. Basic positioning can often be handled by layout styles. Add scripting only for behavior that improves the experience, and preserve ordinary fragment navigation when that enhancement is unavailable.
+
+@ maintain-article-dates-correction-notes | When should an article show an updated date or a correction note? | Web and practical tech
+
+An updated date is a record of a meaningful revision, while a correction note explains a substantive error or change that readers need to understand. Keep original publication dates distinct from later edits. Do not make an old article look newly researched merely because a build regenerated its files or a minor formatting adjustment occurred.
+
+## Define the editorial events
+
+Publication marks when the article first became available. Revision marks a change to its content. Review can indicate that someone checked the advice without changing it, if the site has a clear policy for displaying that event. These are different activities and should not be represented by one automatically refreshed date.
+
+Choose a practical rule for meaningful updates. Correcting a measurement, replacing a broken workflow, or adding a substantial section may justify an updated date. Fixing a typo usually does not require a prominent announcement. Apply the policy consistently so readers can interpret dates with confidence.
+
+## Explain changes that affect decisions
+
+A correction note is useful when earlier wording could have led readers to a different action or understanding. State what was wrong, what is now correct, and when it changed. Keep the note proportionate and close enough to the affected material that returning readers can find it.
+
+Do not quietly replace a significant conclusion while leaving an old worked example that supports the previous version. Review related sections, FAQs, tables, captions, and downloadable files. A correction is complete only when the article's supporting material agrees with its revised answer.
+
+## Keep metadata and visible dates aligned
+
+The page, feed, sitemap metadata, and structured data may all carry dates. Follow the repository's established semantics for each field. A build timestamp is not automatically an editorial modification date. Rebuilding unchanged pages should not imply that their advice received a fresh review.
+
+Store dates in the authoritative content source rather than manually patching every output. If the site generates several formats, add a check that compares their relevant fields. Be clear about time zones when exact timestamps are used, especially for feeds that order entries chronologically.
+
+## Use an update checklist
+
+- Classify the change as publication, review, revision, or correction.
+- Preserve the original publication date.
+- Update the revision field only when the editorial policy calls for it.
+- Explain material errors in a concise correction note.
+- Check examples, downloads, and related references for the same issue.
+- Regenerate and inspect all date-bearing outputs.
+
+Avoid promising that an updated date means every external fact was rechecked unless that review actually happened. A narrow correction may affect only one section. A clear note can describe the scope more honestly than a date alone.
+
+## Work through a fictional worksheet correction
+
+A fictional article's example accidentally labels centimeters as millimeters. The calculation is internally consistent, but the unit label could mislead readers using the worksheet. The author corrects the label, reviews the downloadable file, and adds a short note explaining the unit correction.
+
+The article retains its original publication date and receives a revision date according to the site's policy. Its feed identifier stays stable because it remains the same article. A later punctuation fix does not reset the prominent date again, preserving the meaning of the documented substantive revision.
+
+## Frequently asked questions
+
+### Should every deployment update every article date?
+
+No. Deployment is a technical event, not evidence of editorial review. Preserve content dates unless the article itself changed in a way that meets the site's stated policy.
+
+### Is an updated date enough for a major correction?
+
+Often it is not. Readers may need to know what changed and whether earlier advice was wrong. Add a concise explanation when the difference affects decisions or previously shared information.
+
+### Should corrected articles become new feed items?
+
+That depends on the publication policy, but routine corrections should not accidentally create duplicate identities. Keep identifiers stable and distinguish a revised article from an intentionally new publication.
+
+@ distinguish-source-and-generated-files | Should I edit a generated HTML file or the source that creates it? | Web and practical tech
+
+A generated file is an output produced from another source, so lasting edits usually belong in that source or its generator. First identify which files are authoritative and which are rebuilt. Editing generated HTML directly can fix today's preview while guaranteeing that the next build silently restores the problem.
+
+## Trace the file's ownership
+
+Read the repository's build scripts, contributor notes, and file headers. A folder name alone is not proof: some static sites author HTML directly, while others generate it from Markdown, templates, or structured data. Follow the actual command that writes the file you want to change.
+
+Look for copy steps as well as transformations. A file may appear generated simply because it is copied unchanged into a distribution folder. In that case the authoritative source is the copied original. Record the relationship so future contributors do not have to rediscover it.
+
+## Separate content from shared presentation
+
+An article typo belongs in its content source. A repeated navigation defect belongs in the shared template or component. A wrong canonical across many pages may originate in configuration or metadata generation. Fixing each output independently creates more places for the same error to return.
+
+Do not assume every repeated string comes from a shared template. Some older repositories maintain complete HTML pages manually. Follow their current pattern unless the task includes a broader refactor. A focused content addition should not accidentally replace the site's publishing architecture.
+
+## Make a small diagnostic change
+
+When ownership is unclear, inspect a build in a clean or controlled output directory. Observe which files change and compare them with the inputs. Avoid overwriting unrelated working-tree edits while testing. A disposable output location can help reveal generation behavior without disturbing authored files.
+
+If the project checks generated files into version control, determine whether contributors are expected to regenerate and include them. Checked-in output can be intentional. The important distinction is that the source remains authoritative and the committed output matches it, rather than becoming an independently edited copy.
+
+## Follow a source-first checklist
+
+- Identify the file writer or copy command.
+- Locate the content, template, or configuration that owns the change.
+- Make the smallest appropriate source edit.
+- Run the documented generation command.
+- Inspect the resulting output and diff.
+- Rebuild once more if needed to confirm the output is reproducible.
+
+Unexpectedly broad changes deserve investigation. A generator might reorder content, update timestamps, or use an environment-dependent value. Do not accept a huge diff merely because the intended sentence appears somewhere inside it. Understand and narrow unrelated output changes before review.
+
+## Work through a fictional canonical repair
+
+A maintainer notices that one generated article has the wrong canonical URL. They initially patch the HTML in the distribution folder. The preview looks correct until the next build restores the old address. Tracing the writer reveals an incorrect path in the article metadata.
+
+The maintainer corrects that field, regenerates the page, and checks its sitemap and feed references too. The next build produces the same correct output. A short publishing note identifies the metadata file as authoritative, preventing another contributor from repeating the temporary output-only repair.
+
+## Frequently asked questions
+
+### Is editing HTML always editing generated output?
+
+No. Many static sites use HTML as their source format. Determine the repository's actual workflow before choosing where to edit; file extensions alone do not reveal ownership.
+
+### Should generated files always be ignored by version control?
+
+No. Some projects deliberately track them for hosting or review. Follow the existing policy and ensure generated files agree with their source rather than treating them as a second authoring location.
+
+### What if a generator has a bug?
+
+Fix the generator or its inputs, then regenerate representative outputs and run relevant checks. A temporary manual patch should be explicitly documented if unavoidable, because the next generation step may overwrite it.
+@ package-project-zip-for-handoff | How do I package a small web project as a ZIP someone else can use? | Web and practical tech
+
+A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output. Build the package from an explicit inclusion list, inspect its contents, and test it after extraction into a fresh folder. A ZIP that opens successfully can still be missing the files needed to run or maintain the project.
+
+## Define the recipient's task
+
+Decide whether the recipient needs to view a finished static site, edit the source, or reproduce the build. Those tasks require different contents. A finished-site package may need only published files and viewing instructions. A source handoff needs configuration, dependency declarations, and the commands that produce the output.
+
+State the scope in a short readme. Identify the project, the included version or snapshot, the intended entry point, and any external services that are not part of the archive. Do not imply that a static snapshot includes server behavior or private service configuration that the recipient cannot access.
+
+## Include deliberately rather than archiving everything
+
+Start from a clean staging folder or an explicit packaging command. Include source files, necessary assets, project metadata, and documentation according to the handoff purpose. Avoid blindly archiving the entire working directory, which can contain temporary captures, caches, local credentials, or unrelated personal files.
+
+Inspect hidden files intentionally. Some are required configuration; others are local machine state. A rule that excludes all hidden files can break a project, while including all of them can expose information that does not belong in the handoff. Make the decision from file purpose, not appearance.
+
+## Keep paths and names portable
+
+Use a single clearly named top-level folder so extraction does not scatter files into the recipient's current directory. Check filename case and avoid relying on absolute paths from your machine. An instruction pointing to your personal home directory is not a reproducible setup step.
+
+If the project requires installed dependencies, include the appropriate declarations and lockfile rather than assuming a copied dependency folder is portable. Follow the repository's documented workflow. Do not remove build inputs merely because the current generated output happens to work without them.
+
+## Verify the archive as a fresh recipient
+
+- List the archive contents before sharing.
+- Extract it into a new folder outside the original project.
+- Follow only the included instructions.
+- Run the stated build or preview command where applicable.
+- Open a nested page and a representative asset.
+- Confirm that no step silently depends on files outside the extracted folder.
+
+Record any prerequisite that the test reveals. If a particular runtime or tool is required, describe the project's supported requirement rather than guessing a version. Keep instructions concise but executable by someone who did not participate in creating the package.
+
+## Work through a fictional static-site handoff
+
+A developer packages a small documentation site for a collaborator. The first archive contains the source pages but omits a shared image folder because it sat outside the selected directory. The site looked correct in the original workspace, where that folder remained available.
+
+Fresh extraction exposes the missing images immediately. The developer adjusts the package boundary, includes the required assets, and adds an HTTP preview instruction. They then inspect the archive for local environment files and repeat the clean extraction test. The delivered package now matches its stated purpose and can be reviewed independently.
+
+## Frequently asked questions
+
+### Should I include the version-control history?
+
+Only when it is part of the agreed handoff. A source snapshot and a full repository serve different needs. Explain which one the archive contains so the recipient does not assume history is available.
+
+### Is the build output enough for future editing?
+
+Not necessarily. Generated files may omit templates, source content, and configuration needed for maintenance. Include authoritative sources when editing or rebuilding is part of the recipient's task.
+
+### Why test in another folder if the original project works?
+
+A fresh location reveals hidden dependencies on local paths, omitted assets, and existing caches. It checks the archive itself rather than the richer workspace from which it was created.
+
+@ preview-batch-file-renames | How do I batch rename project files without breaking references? | Web and practical tech
+
+A safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification. Generate the proposed mapping before changing files. Check collisions, case-only differences, and public URL effects so a naming cleanup does not silently overwrite files or break the website that uses them.
+
+## Define the transformation precisely
+
+Write down what should change: a prefix, numbering format, capitalization convention, or a mistaken word. Limit the operation to the intended directory and file types. Broad rules such as replace every occurrence can affect source code, published URLs, and unrelated filenames in ways that are hard to undo.
+
+Keep content changes separate unless they are explicitly required. Renaming a screenshot does not mean changing its pixels. Renaming an article source may or may not change its public route. Understand the repository's publishing behavior before treating every path as an internal organizational detail.
+
+## Produce a dry-run mapping
+
+List old and new paths side by side. Reject mappings where two originals produce the same destination, a destination already exists unexpectedly, or the transformation produces an empty or invalid filename. Check names that differ only by case, especially when collaborators use different filesystems.
+
+Review a sample from the beginning, middle, and end of the set, then scan the complete mapping for exceptions. Numbered names can sort unexpectedly when padding changes. Files containing spaces or punctuation deserve deliberate handling rather than a shell loop that splits paths at whitespace.
+
+## Locate dependent references
+
+Search article content, stylesheets, scripts, manifests, and build configuration for the old paths. Some references are assembled from data fields, so literal search alone may not find them. Use the existing build and link-checking workflow to catch generated references after the rename.
+
+Published page addresses need an explicit decision. If a rename changes a public URL, preserve the old address through the site's normal redirect policy where appropriate. Avoid turning a cosmetic source cleanup into an undocumented content migration.
+
+## Apply and verify in a controlled sequence
+
+- Save or review the current working-tree state before editing.
+- Approve the exact old-to-new mapping.
+- Perform the rename without overwriting unrelated destinations.
+- Update authoritative references and regenerate outputs.
+- Inspect the version-control diff for unexpected deletions or content changes.
+- Run link and asset checks against the built site.
+
+Keep the mapping until verification is complete. It is useful for reversing the operation if a hidden assumption fails. Do not immediately delete intermediate evidence or combine the rename with a broad reformat, because that makes the final diff harder to understand.
+
+## Work through a fictional screenshot cleanup
+
+A guide folder contains screenshots named step1.png through step12.png. The maintainer wants descriptive names tied to each action. A dry run reveals that two files would both become open-settings.png because they show similar screens at different stages.
+
+The maintainer gives the two actions distinct names, updates the article references, and checks the built pages. One stylesheet still refers to a renamed background image outside the article content. The asset checker finds it, the source reference is corrected, and the final diff contains only the intended renames and path updates.
+
+## Frequently asked questions
+
+### Can I just rename files in a file manager?
+
+For a few files, that may be fine if you also update references and inspect the result. Large batches benefit from an explicit mapping because collisions and unintended scope are harder to notice manually.
+
+### Should a rename also change an article's title?
+
+Only if the editorial task calls for it. A filename, public URL, and visible title are related but distinct. Avoid changing all three automatically when the goal is repository organization.
+
+### What is the most useful final check?
+
+Inspect the diff and run the site's link and asset verification against generated output. Then open representative affected pages so a valid path does not conceal a mismatched or misleading image.
+
+@ clean-up-duplicate-project-files | How do I clean up duplicate project files without losing the original? | Web and practical tech
+
+A duplicate-file cleanup is a decision about which copies are redundant and which serve different roles. Compare contents, references, and provenance before deleting anything. Similar names do not prove duplication, and identical bytes do not prove that one path is unused. Start with a review inventory and preserve a recoverable copy until the project works without the removed files.
+
+## Classify what looks duplicated
+
+Separate exact copies from alternate versions, exported derivatives, and generated output. A full-resolution image and its compressed web version are not redundant if they support different tasks. A source template and generated HTML may contain similar text while both belong in the established workflow.
+
+Record each candidate's path, size, modification context, and apparent purpose. Modification times can help investigation but are not reliable proof of authorship or freshness. Copying or extracting files can change timestamps without changing the underlying content.
+
+## Compare contents and ownership
+
+Use an appropriate comparison tool for the file type. Text diffs can reveal a small correction hidden behind similar filenames. Image inspection can distinguish a crop from a lower-quality copy. Exact-content comparison can group identical files, but deciding which path to keep still requires understanding references.
+
+Look for original editing formats when media is involved. An editable diagram source may be much larger than its published image and still be the important master. Deleting it because the exported image looks the same removes future editing capability rather than harmless clutter.
+
+## Trace references before removal
+
+- Search source files and configuration for each candidate path.
+- Check generated manifests and publishing scripts.
+- Identify public downloads or links that depend on the path.
+- Determine whether the file is an authoritative source or a derivative.
+- Record the chosen retained copy and why it is authoritative.
+- Plan how references will change if a path is removed.
+
+An unreferenced file can still be a deliberate source asset or archived input. Conversely, a referenced duplicate may be removable after its consumers point to the retained copy. Keep the cleanup scoped to a clear purpose instead of trying to maximize the number of deleted files.
+
+## Stage the cleanup for recovery
+
+Use version control or a deliberate backup appropriate to the project. Move uncertain candidates into a review location outside the published output rather than immediately destroying them. Make sure the review location itself does not accidentally ship as part of the website.
+
+After updating references, rebuild from the normal source and check affected pages or workflows. If generated output recreates the file, investigate the generator before repeatedly deleting it. A successful build is useful evidence, but inspect representative images and downloads to confirm the correct retained version is being used.
+
+## Work through a fictional asset folder
+
+A developer finds diagram.png, diagram-copy.png, and diagram-final.png. Two are identical exports, while the third includes corrected labels. A separate editable source file produces the corrected version. The developer identifies that source as the master and retains one published export with a descriptive name.
+
+The old article still references the uncorrected export. Updating that reference is part of the cleanup, not an optional finishing step. After rebuilding, the developer opens the article and verifies the corrected labels. The redundant exports remain recoverable until review confirms that no other pages need them.
+
+## Frequently asked questions
+
+### Does the newest timestamp identify the best copy?
+
+No. Timestamps can change during copying or extraction. Compare actual contents and the documented editing workflow before declaring one file authoritative.
+
+### Are identical files always safe to consolidate?
+
+They may serve separate path contracts, public links, or packaging requirements. Consolidate only after checking references and preserving any public behavior the project still needs.
+
+### Should I remove all generated files to reduce clutter?
+
+Follow the repository's policy. Some generated files are intentionally tracked or deployed. Cleanup should remove unnecessary duplication without breaking the build or erasing authoritative editing sources.
+
+@ write-page-descriptions-from-article-content | How do I write accurate page descriptions for technical articles? | Web and practical tech
+
+A page description is a concise summary of the article's answer and practical scope. Write it after the article is complete, using claims the page actually supports. Explain what readers will learn or do without inventing outcomes, stuffing keywords, or promising a feature that appears only in a different product page.
+
+## Extract the central answer first
+
+Read the title, opening paragraph, and final checklist. Identify the specific question the article resolves and the main action it recommends. If those parts disagree, fix the article before writing metadata. A description should summarize a coherent page rather than disguise a scattered draft.
+
+Choose concrete nouns and verbs. A description about checking image paths is more useful when it names filename case, build output, or nested-page references than when it promises expert insights and powerful solutions. Keep the language understandable outside the site's surrounding navigation.
+
+## Represent the article's boundaries
+
+If the page provides a planning checklist, say so. Do not imply that it includes a downloadable tool, hands-on product test, or guaranteed result unless those things are actually present. When an example is hypothetical, the description should not turn it into a customer success claim.
+
+Avoid time-sensitive wording that the article does not maintain. Calling a guide the latest or definitive creates an ongoing claim that may become inaccurate. A precise description of the actual workflow generally ages better than an unsupported superlative.
+
+## Keep descriptions distinct across related pages
+
+Two articles can share a broad topic while answering different questions. One might diagnose a missing image; another might explain responsive image sizing. Their descriptions should expose that distinction rather than repeating the same generic statement about improving a website.
+
+Review descriptions as a collection. If several sound interchangeable, either the metadata is too vague or the articles themselves overlap. Resolve the underlying issue before publication. Unique wording alone does not make two pages meaningfully distinct if they answer the same question with the same advice.
+
+## Use a source-based review checklist
+
+- Confirm that every promise is fulfilled in the article.
+- Include the specific task or problem, not only the broad category.
+- Remove unsupported statistics, guarantees, and comparative claims.
+- Check that the description differs meaningfully from nearby articles.
+- Read it as a standalone sentence outside the site.
+- Inspect the generated metadata for escaping and accidental duplication.
+
+Search systems may display other text from the page instead of the supplied description. That makes the opening answer and headings important too. Do not put crucial context only in metadata while leaving the visible article vague or inconsistent.
+
+## Work through a fictional troubleshooting description
+
+A draft description says, Learn everything about perfect static websites. The article actually explains why a deployed page returns 404 despite working locally. The author replaces the vague promise with a summary of checking exact paths, build output, and hosting behavior.
+
+The revised description now attracts the reader who has that specific problem and accurately sets expectations. During review, the author notices that a copied social description still describes an older caching article. Updating both metadata sources prevents different previews from presenting contradictory summaries of the same page.
+
+## Frequently asked questions
+
+### Should I repeat the title word for word?
+
+Usually the description can add useful scope or explain the next step. Repeating the exact title consumes space without helping readers understand how the article answers the question.
+
+### Can I promise better search rankings?
+
+Do not make an unsupported outcome claim. Describe the concrete publishing or writing practice the page teaches and distinguish that from results the article cannot guarantee.
+
+### Will search results always show my description?
+
+No. A search system may choose other page text. Keep the visible answer clear and accurate, and treat the description as a useful summary rather than control over every external preview.
+
+@ test-web-font-fallback-readability | How do I check whether a website stays readable when its web font fails? | Web and practical tech
+
+A font fallback is the typeface the browser uses when a preferred font is unavailable or still loading. Test it by blocking the web font and reviewing real page content at several widths. The site should remain readable, with working controls and understandable headings, even when its preferred typography never arrives.
+
+## Inspect the font stack and loading path
+
+Find the styles that declare the preferred font and its fallbacks. Check whether headings, body text, buttons, and code use different stacks. A fallback chosen for paragraphs may not suit a technical sample where character distinction matters. Make each choice intentional rather than relying on an accidental browser default.
+
+Confirm where the font file is requested and whether the built output includes it when locally hosted. A missing file, wrong path, or blocked external request can all trigger fallback behavior. Test the delivered page rather than assuming the font works because the stylesheet contains a valid-looking declaration.
+
+## Review layout with the fallback active
+
+Different fonts have different character widths, line heights, and weight distributions. A heading that fits on two lines in the preferred font may wrap to three in the fallback. Buttons can grow, cards can change height, and tightly constrained labels can clip.
+
+Let content drive height where practical. Fixed-height text containers are especially vulnerable. Check navigation labels, form controls, long article titles, and small captions instead of reviewing only a short sample paragraph. The longest real content often reveals the problem first.
+
+## Check loading transitions as well as failure
+
+Throttle or delay the font request and observe what readers see before it completes. Text should not remain unusably invisible while an optional appearance asset loads. When the preferred font appears, inspect whether the layout shifts enough to move a link or interrupt reading.
+
+Use the project's existing font-loading approach and adjust it based on observed behavior. Avoid adding a complex loading script merely to solve a small typographic mismatch. A better fallback choice and flexible layout may address the actual problem with less machinery.
+
+## Use a practical reading checklist
+
+- Block font requests and reload a representative article.
+- Check long headings, buttons, and navigation labels.
+- Increase text size and inspect wrapping and clipping.
+- Read code-like characters where confusion could affect instructions.
+- Test the transition from fallback to preferred font on a delayed request.
+- Verify that icons or essential labels do not disappear with a font file.
+
+Icon fonts deserve particular care because their fallback may show meaningless symbols or empty boxes. Essential actions need understandable text or another reliable representation. A control that becomes an unlabeled square when a font fails is more than a cosmetic defect.
+
+## Work through a fictional guide layout
+
+A guide uses a narrow display font for headings and a fixed-height title area. When that font is blocked, the fallback heading wraps onto an extra line and overlaps the publication date. The body text remains readable, so a quick paragraph-only review would have missed the issue.
+
+The developer removes the unnecessary height constraint and chooses a fallback with more compatible proportions. They then delay the font request and verify that the title transition remains usable. A second test finds an icon-only print control, which receives a visible label so its purpose survives font failure too.
+
+## Frequently asked questions
+
+### Is font failure rare enough to ignore?
+
+No particular failure rate is needed to justify a readable fallback. Network delays, blocked requests, and missing assets can occur, and flexible typography also helps with different devices and user settings.
+
+### Should I use the same fallback for every element?
+
+Not necessarily. Body text, headings, and code have different jobs. Keep the choices simple, but verify that each stack supports the content's actual reading needs.
+
+### Does a successful font download prove the page is readable?
+
+No. You still need to inspect contrast, wrapping, text size, and layout. A loaded font can look attractive while making long headings, dense tables, or small controls difficult to use.

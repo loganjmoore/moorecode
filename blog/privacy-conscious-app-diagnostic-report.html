@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What belongs in a privacy-conscious app diagnostic report? | MooreCode</title>
+<meta name="description" content="An app diagnostic report is a focused record of the technical conditions surrounding a problem." />
+<link rel="canonical" href="https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What belongs in a privacy-conscious app diagnostic report?" />
+<meta property="og:description" content="An app diagnostic report is a focused record of the technical conditions surrounding a problem." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html#post",
+      "headline": "What belongs in a privacy-conscious app diagnostic report?",
+      "description": "An app diagnostic report is a focused record of the technical conditions surrounding a problem.",
+      "url": "https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should diagnostic reports include the user's email address?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if it is necessary for the support workflow and clearly disclosed. Often the surrounding support conversation already supplies a reply route, so duplicating the address inside logs adds little value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are anonymized identifiers always safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Repeated identifiers can still connect activity across reports. Include them only for a defined diagnostic purpose, and avoid treating removal of a name as complete privacy protection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a user-written description replace diagnostics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes. A clear sequence and screenshot may explain a simple interface defect. Technical reports are most useful when they answer a specific question that ordinary description cannot resolve."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>What belongs in a privacy-conscious app diagnostic report?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">An app diagnostic report is a focused record of the technical conditions surrounding a problem. Include the app version, relevant device conditions, event timing, and sanitized failure details. Exclude private content unless it is necessary, clearly explained, and deliberately shared. The report should help investigate a failure without becoming an indiscriminate copy of the user&#39;s activity.</p>
+
+<h2>Start with the question support must answer</h2>
+
+<p>Decide which failures the report should help distinguish. A rendering problem may require screen dimensions and appearance settings. A failed attachment may require file type and approximate size. Neither automatically requires the full document, contact list, or contents of unrelated records.</p>
+
+<p>Write a purpose beside every field in the report. If a field has no plausible role in diagnosis, leave it out. This exercise reduces noise for the developer as well as unnecessary exposure for the user. Smaller reports are easier to inspect and less likely to hide the relevant event.</p>
+
+<h2>Separate technical context from user content</h2>
+
+<p>Useful context often includes app version, operating environment, feature state, error category, and the sequence of relevant actions. User-entered titles, notes, addresses, and attachments deserve separate treatment. They may be sensitive even when they look harmless in a developer&#39;s test account.</p>
+
+<p>Avoid placing credentials, access tokens, or complete request payloads into support output. Redaction should happen before the report is assembled for sharing, and the result should be inspected. A field renamed &quot;safe data&quot; does not prove its contents are safe.</p>
+
+<h2>Make sharing understandable</h2>
+
+<p>Let people see what they are about to share, where it will go, and whether attachments are included. Explain the report in ordinary language rather than asking users to consent to an undefined &quot;debug bundle.&quot; If the report is saved locally, make that destination clear too.</p>
+
+<ul>
+  <li>Identify the app build and relevant environment.</li>
+  <li>Include a short time window around the reported failure.</li>
+  <li>Replace sensitive identifiers where full values are unnecessary.</li>
+  <li>Keep optional screenshots and files separate from technical details.</li>
+  <li>Provide a readable preview before deliberate sharing.</li>
+</ul>
+
+<p>Do not assume that a screenshot is harmless. It may show names, messages, financial details, or nearby notifications. Offer guidance to crop or conceal unrelated information, and request only what materially helps explain the issue.</p>
+
+<h2>Investigate a fictional attachment failure</h2>
+
+<p>A journal app sometimes fails to attach an image. Its diagnostic report includes the app version, image format, approximate size, available-storage category, and the recorded error category. It does not include the journal entry&#39;s text or the image itself by default.</p>
+
+<p>Those details reveal that the failure occurs with one unsupported format in an older build. The developer can reproduce the condition with a synthetic file. No personal photo is needed to diagnose it.</p>
+
+<p>If the problem remains unresolved and an example file would help, support can explain that need separately. The user can choose a nonprivate example or decline. Expanding the investigation deliberately is better than collecting every attachment from the start.</p>
+
+<h2>Test the report as a product feature</h2>
+
+<p>Create test records containing obvious fake secrets and distinctive personal-looking text. Trigger the relevant failure, generate the report, and search the resulting file for those values. Verify that redaction works in both ordinary and error paths.</p>
+
+<p>Also test report size, readability, and cancellation. A user should be able to back out before sharing. Document how reports are handled after receipt and keep that explanation consistent with the actual process. Diagnostic convenience should not quietly create an unmanaged archive of customer content.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should diagnostic reports include the user&#39;s email address?</h3>
+
+<p>Only if it is necessary for the support workflow and clearly disclosed. Often the surrounding support conversation already supplies a reply route, so duplicating the address inside logs adds little value.</p>
+
+<h3>Are anonymized identifiers always safe?</h3>
+
+<p>No. Repeated identifiers can still connect activity across reports. Include them only for a defined diagnostic purpose, and avoid treating removal of a name as complete privacy protection.</p>
+
+<h3>Can a user-written description replace diagnostics?</h3>
+
+<p>Sometimes. A clear sequence and screenshot may explain a simple interface defect. Technical reports are most useful when they answer a specific question that ordinary description cannot resolve.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

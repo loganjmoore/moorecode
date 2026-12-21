@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What configuration should an app check at startup? | MooreCode</title>
+<meta name="description" content="Check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload." />
+<link rel="canonical" href="https://moorecode.com/blog/environment-config-startup-checks.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What configuration should an app check at startup?" />
+<meta property="og:description" content="Check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/environment-config-startup-checks.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/environment-config-startup-checks.html#post",
+      "headline": "What configuration should an app check at startup?",
+      "description": "Check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload.",
+      "url": "https://moorecode.com/blog/environment-config-startup-checks.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/environment-config-startup-checks.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/environment-config-startup-checks.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should startup print the entire configuration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Report only safe diagnostic information. Configuration often contains credentials or private addresses that should not appear in ordinary logs or shared error screenshots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every dependency be contacted during startup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Validate settings separately from live availability, then define readiness checks appropriate to the dependency's role and the application's supported degraded behavior."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are defaults always helpful?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Defaults are useful when their meaning is safe and clear. A default that silently selects the wrong environment or removes an important limit can be worse than an explicit startup failure."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>What configuration should an app check at startup?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload. Startup validation is a check of required settings, their formats, and incompatible combinations. It should fail clearly for missing essentials while allowing intentionally optional features to remain unavailable without bringing down unrelated functionality.</p>
+
+<h2>Classify settings by consequence</h2>
+
+<p>Separate required settings, optional feature settings, and tuning values with documented defaults. A missing database destination is different from an absent optional analytics setting. Treating every empty value the same can either hide a serious problem or make a useful partial service impossible to start.</p>
+
+<p>Record units and accepted ranges. A timeout value without a unit is an invitation to confusion between milliseconds and seconds. A count that permits zero may mean &quot;disabled&quot; in one component and &quot;no limit&quot; in another. Define those meanings explicitly.</p>
+
+<h2>Validate combinations as well as values</h2>
+
+<p>Each individual setting can look valid while the combination is wrong. A feature may require both an endpoint and a credential. A storage mode may be incompatible with a selected background worker. A production environment should not accidentally point to a development destination merely because its address is syntactically valid.</p>
+
+<p>Use an explicit environment identity and check it where consequential operations begin. Avoid printing credential contents while reporting a missing or invalid setting. Name the setting and the expected category of value so the operator can correct it through the appropriate configuration system.</p>
+
+<h2>Make startup failures actionable</h2>
+
+<ul>
+  <li>List missing required setting names without exposing their values.</li>
+  <li>State the accepted format or range when validation fails.</li>
+  <li>Reject incompatible feature combinations with a clear explanation.</li>
+  <li>Document defaults and whether they are suitable for production.</li>
+  <li>Separate configuration validation from temporary dependency availability.</li>
+  <li>Keep optional capabilities visibly disabled when their setup is incomplete.</li>
+  <li>Test the configuration used by the actual release artifact.</li>
+</ul>
+
+<p>A temporary network outage should not always be treated as a malformed configuration. Decide whether the application should start in a degraded state or stop, based on the dependency&#39;s role. That decision belongs in the operating contract, not in an accidental retry loop during startup.</p>
+
+<h2>A fictional document service</h2>
+
+<p>A small app can browse existing documents without its optional conversion worker. Its database configuration is required, while conversion requires an endpoint and a credential together. If only the endpoint is configured, startup reports an incomplete conversion setup and disables new conversion requests according to the documented policy.</p>
+
+<p>The interface then explains that conversion is unavailable instead of accepting work that cannot finish. Browsing remains usable. If the database destination is missing, the app refuses to claim readiness because its core record workflow cannot operate.</p>
+
+<h2>Test without leaking values</h2>
+
+<p>Create tests for missing required settings, invalid numeric ranges, partial feature setup, and conflicting modes. Inspect the emitted error text to ensure it includes useful setting names but no secret values. Use clearly fictional credentials in fixtures.</p>
+
+<p>Verify that the deployment&#39;s readiness signal matches the application&#39;s actual state. A process listening on a port is not necessarily ready to accept work. Conversely, an optional integration being unavailable should not imply that every independent feature is broken when the product supports degraded operation.</p>
+
+<p>Keep a concise configuration reference beside the deployment instructions. Update it when settings are added or retired so a new maintainer can distinguish an obsolete variable from one whose absence will prevent startup.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should startup print the entire configuration?</h3>
+
+<p>No. Report only safe diagnostic information. Configuration often contains credentials or private addresses that should not appear in ordinary logs or shared error screenshots.</p>
+
+<h3>Should every dependency be contacted during startup?</h3>
+
+<p>Not necessarily. Validate settings separately from live availability, then define readiness checks appropriate to the dependency&#39;s role and the application&#39;s supported degraded behavior.</p>
+
+<h3>Are defaults always helpful?</h3>
+
+<p>Defaults are useful when their meaning is safe and clear. A default that silently selects the wrong environment or removes an important limit can be worse than an explicit startup failure.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

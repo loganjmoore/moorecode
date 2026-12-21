@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I catch broken characters before publishing an article? | MooreCode</title>
+<meta name="description" content="Text encoding damage is a mismatch between how text bytes are written and how they are interpreted." />
+<link rel="canonical" href="https://moorecode.com/blog/find-text-encoding-damage.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I catch broken characters before publishing an article?" />
+<meta property="og:description" content="Text encoding damage is a mismatch between how text bytes are written and how they are interpreted." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/find-text-encoding-damage.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/find-text-encoding-damage.html#post",
+      "headline": "How do I catch broken characters before publishing an article?",
+      "description": "Text encoding damage is a mismatch between how text bytes are written and how they are interpreted.",
+      "url": "https://moorecode.com/blog/find-text-encoding-damage.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/find-text-encoding-damage.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/find-text-encoding-damage.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I remove all non-ASCII characters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. That can alter names and useful notation unnecessarily. Follow the site's editorial rules while ensuring the chosen encoding correctly preserves legitimate characters throughout the publishing process."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a browser hide an encoding problem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It may interpret a file differently from another consumer. Check feeds, downloadable text, and generated metadata as well as the visible page, especially when several tools write the same content."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a strange character always an encoding issue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It could be a font problem, a literal escape sequence, or a simple typo. Compare the underlying text with the rendered result before changing the file's encoding."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I catch broken characters before publishing an article?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Text encoding damage is a mismatch between how text bytes are written and how they are interpreted. Catch it by checking source encoding, generated output, and the rendered page after moving content between tools. Strange accented characters, replacement symbols, or visible escape sequences often signal a broken conversion rather than an editorial typo.</p>
+
+<h2>Establish one text encoding convention</h2>
+
+<p>Use the repository&#39;s existing encoding convention consistently across source files, generation scripts, and published responses. For a modern static site this is commonly UTF-8, but verify the actual project setup. A page&#39;s encoding declaration should agree with the bytes that were written.</p>
+
+<p>Do not fix a misdecoded file by repeatedly saving it through different editors. Each conversion can make the original text harder to recover. Keep an untouched copy or use version history, identify where the mismatch began, and repair the source through a known encoding path.</p>
+
+<h2>Recognize several different symptoms</h2>
+
+<p>A replacement character can indicate bytes that could not be interpreted. A sequence of odd letters in place of an apostrophe may mean text was decoded using the wrong character set. Literal backslash sequences can instead mean a serialization layer wrote escapes as text. These are different problems with different repairs.</p>
+
+<p>HTML entities also deserve care. An ampersand displayed correctly in one output may become a visible entity string if escaped twice. Conversely, failing to escape content can change how markup is interpreted. Inspect the source, generated HTML, and visible page together before choosing the fix.</p>
+
+<h2>Check every publishing surface</h2>
+
+<ul>
+  <li>Read the article title and opening paragraph in the generated HTML.</li>
+  <li>Inspect punctuation, accented names, units, and copied symbols.</li>
+  <li>Compare the sitemap and feed when titles or descriptions appear there.</li>
+  <li>Search for known replacement characters and suspicious repeated sequences.</li>
+  <li>Confirm that browser text selection copies the intended characters.</li>
+  <li>Review snippets produced by the site&#39;s metadata generator.</li>
+</ul>
+
+<p>Automated searches are useful but cannot label every unusual character as wrong. Legitimate names, mathematical notation, and non-English words may be intentional. Treat the scan as a review queue. A blanket replacement can damage correct content while hiding the original conversion defect.</p>
+
+<h2>Keep formatting transformations narrow</h2>
+
+<p>If editorial rules require plain punctuation, perform those substitutions explicitly and separately from encoding repair. Replacing a typographic dash with a hyphen is an editorial transformation. Recovering a damaged dash from incorrectly decoded bytes is an encoding repair. Mixing them makes the diff harder to review.</p>
+
+<p>Test transformations on a small sample containing ordinary punctuation, an ampersand, a non-ASCII name, and a line break. Confirm that the output remains valid text and that unrelated content stays unchanged. Keep the transformation reproducible so a future build does not reintroduce the damage.</p>
+
+<h2>Follow a fictional imported draft</h2>
+
+<p>An author pastes a draft from a document editor into a content file. The local source looks normal, but the generated feed shows strange sequences around quotation marks. The page HTML is correct, which narrows the problem to the feed-generation path rather than the original article.</p>
+
+<p>The maintainer finds that the feed writer uses a different encoding assumption. They correct that writer, regenerate the feed, and compare a punctuation-rich sample. Existing titles remain intact, and the corrected feed now displays the same wording as the article without manual per-title substitutions.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should I remove all non-ASCII characters?</h3>
+
+<p>No. That can alter names and useful notation unnecessarily. Follow the site&#39;s editorial rules while ensuring the chosen encoding correctly preserves legitimate characters throughout the publishing process.</p>
+
+<h3>Can a browser hide an encoding problem?</h3>
+
+<p>It may interpret a file differently from another consumer. Check feeds, downloadable text, and generated metadata as well as the visible page, especially when several tools write the same content.</p>
+
+<h3>Is a strange character always an encoding issue?</h3>
+
+<p>No. It could be a font problem, a literal escape sequence, or a simple typo. Compare the underlying text with the rendered result before changing the file&#39;s encoding.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

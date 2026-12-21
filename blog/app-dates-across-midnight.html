@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should an app handle dates across midnight? | MooreCode</title>
+<meta name="description" content="A date boundary is the point where an app&#39;s idea of the current day changes." />
+<link rel="canonical" href="https://moorecode.com/blog/app-dates-across-midnight.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should an app handle dates across midnight?" />
+<meta property="og:description" content="A date boundary is the point where an app&#39;s idea of the current day changes." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/app-dates-across-midnight.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/app-dates-across-midnight.html#post",
+      "headline": "How should an app handle dates across midnight?",
+      "description": "A date boundary is the point where an app's idea of the current day changes.",
+      "url": "https://moorecode.com/blog/app-dates-across-midnight.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/app-dates-across-midnight.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/app-dates-across-midnight.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should all activities split at midnight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Splitting may suit some reporting tasks but confuse others. Choose according to how users interpret the activity, and preserve enough detail to explain the resulting totals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Today clearer than an explicit date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, but not always. Relative labels are convenient for immediate context. Pair them with an explicit date when users review older work, share information, or need an unambiguous reference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a correct timestamp guarantee correct date behavior?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Grouping, labels, filters, and ongoing-session rules can still be wrong. Test the user-visible outcome at the boundary rather than checking storage values alone."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How should an app handle dates across midnight?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A date boundary is the point where an app&#39;s idea of the current day changes. Handle it by distinguishing calendar dates from exact times, defining what happens to ongoing activities, and refreshing labels when the day changes. &quot;Today&quot; should remain meaningful even when a user leaves the app open overnight.</p>
+
+<h2>Decide what kind of time each field represents</h2>
+
+<p>A birthday, a journal day, and a timed reminder have different meanings. A calendar date can stand on its own. An appointment refers to a particular time context. Treating all of them as interchangeable timestamps can move an item to an unexpected day when the context changes.</p>
+
+<p>Write the intended meaning beside each date-bearing feature. A daily reflection might belong to the day selected by the user, even if they finish writing after midnight. A running timer should measure elapsed activity rather than restart simply because the calendar changed.</p>
+
+<h2>Define ongoing-work behavior</h2>
+
+<p>Choose what happens when a session crosses midnight. It may remain associated with its starting date, split across days, or ask the user which day it belongs to. The appropriate choice depends on the purpose of the record, so make it consistent and explainable.</p>
+
+<p>Avoid changing a draft&#39;s date silently while someone is editing. If the app refreshes a Today view at midnight, preserve the in-progress work and make any date transition visible. A new day should not erase the context of an unfinished task.</p>
+
+<h2>Refresh relative labels deliberately</h2>
+
+<p>Labels such as Today, Yesterday, and Tomorrow need reevaluation when the relevant day changes or the app returns after an absence. A screen rendered yesterday can become misleading even though its underlying date values remain correct.</p>
+
+<ul>
+  <li>Distinguish a selected date from the current date.</li>
+  <li>Reevaluate relative labels on return to the app.</li>
+  <li>Keep long-running sessions associated according to a documented rule.</li>
+  <li>Show an explicit date when a relative word could be ambiguous.</li>
+  <li>Test date filters before and after the boundary.</li>
+</ul>
+
+<p>When users can travel or change their time context, decide which values should follow them and which should retain their original meaning. Explain the policy through the workflow rather than forcing users to understand internal time representations.</p>
+
+<h2>Follow a fictional reading journal</h2>
+
+<p>A reader starts a session at 11:45 PM and finishes at 12:20 AM. The journal associates sessions with their start date and shows both start and end times in the detail view. The elapsed duration remains thirty-five minutes, and the session does not disappear when the current-day list refreshes.</p>
+
+<p>The reader then writes a reflection intended for the previous day. The editor displays the selected date explicitly. Midnight passing does not quietly move the reflection to the new day.</p>
+
+<p>The developer tests opening the session before midnight, leaving the app open, and returning after midnight. The heading updates appropriately while the active session remains accessible. This catches stale relative labels that a fresh-launch-only test would miss.</p>
+
+<h2>Build a boundary-focused test set</h2>
+
+<p>Use records immediately before and after midnight, plus an activity that spans it. Test a month boundary and a year boundary, where formatting and grouping can reveal additional assumptions. Include manual date selection rather than only automatic timestamps.</p>
+
+<p>Verify the displayed group, sort order, saved date, and detail view together. A record can look correct in detail while appearing under the wrong day in a summary. Document the expected behavior so future changes to date formatting do not accidentally change the product&#39;s meaning of a day.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should all activities split at midnight?</h3>
+
+<p>No. Splitting may suit some reporting tasks but confuse others. Choose according to how users interpret the activity, and preserve enough detail to explain the resulting totals.</p>
+
+<h3>Is Today clearer than an explicit date?</h3>
+
+<p>Often, but not always. Relative labels are convenient for immediate context. Pair them with an explicit date when users review older work, share information, or need an unambiguous reference.</p>
+
+<h3>Does a correct timestamp guarantee correct date behavior?</h3>
+
+<p>No. Grouping, labels, filters, and ongoing-session rules can still be wrong. Test the user-visible outcome at the boundary rather than checking storage values alone.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

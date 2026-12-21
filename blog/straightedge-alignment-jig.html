@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you make an alignment jig that registers against a straightedge? | MooreCode</title>
+<meta name="description" content="Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement." />
+<link rel="canonical" href="https://moorecode.com/blog/straightedge-alignment-jig.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you make an alignment jig that registers against a straightedge?" />
+<meta property="og:description" content="Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/straightedge-alignment-jig.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/straightedge-alignment-jig.html#post",
+      "headline": "How do you make an alignment jig that registers against a straightedge?",
+      "description": "Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement.",
+      "url": "https://moorecode.com/blog/straightedge-alignment-jig.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/straightedge-alignment-jig.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/straightedge-alignment-jig.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a longer reference face guarantee better alignment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A longer face may bridge irregularities, but it can also rock on high spots. Deliberate, inspectable contact points often make the source of variation easier to identify."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the edge of a printed board as my straightedge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only after checking it against the accuracy the task needs. The name of the object does not establish straightness. Verify the actual edge and how it is held."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my jig consistent only when one person uses it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The design may depend on a particular pressure or placement habit. Observe different users and add physical guidance where practical. A useful jig should reduce sensitivity to handling rather than conceal it."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you make an alignment jig that registers against a straightedge?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement. A registration face is the surface that establishes the jig&#39;s position. It should be easy to inspect and should not depend on decorative edges or flexible projections.</p>
+
+<h2>Choose a trustworthy reference</h2>
+
+<p>Identify which edge in the workflow is actually straight and accessible. The outside of a workpiece may contain bumps, rounded corners, or finish buildup. A separate straightedge can provide a more consistent reference, but only if it is placed and held in a repeatable way.</p>
+
+<p>Define what the jig must align. It might position a label, hold a lightweight strip during assembly, or establish spacing between craft components. Write the relationship in plain language, such as &quot;the strip&#39;s edge remains parallel to the straightedge.&quot; That statement guides the geometry better than a vague goal of making things accurate.</p>
+
+<h2>Avoid unnecessary contact</h2>
+
+<p>A long printed face can look stable while contacting only at two accidental high spots. Deliberate contact pads can make seating easier to understand. Keep them far enough apart to resist unwanted rotation, while leaving relief where debris would otherwise lift the jig.</p>
+
+<p>Do not create a three-sided trap around a reference that varies in width. A jig intended to register against one edge generally needs that edge to establish position, not a tight channel that grips every surrounding surface. Extra constraints can introduce rocking or binding rather than improving alignment.</p>
+
+<h2>Support the working feature</h2>
+
+<p>The feature that touches the workpiece should connect solidly to the reference region. A long thin arm may move under ordinary hand pressure. Check it in the intended holding position because the same jig can behave differently when pressed at its center or squeezed near one end.</p>
+
+<p>Inspect the printed reference pads for first-layer expansion, seams, and loose material. If cleanup is part of the workflow, specify which surfaces may be cleaned. Avoid hand trimming that makes the relationship between the reference and working feature unpredictable.</p>
+
+<h2>Test a fictional spacing tool</h2>
+
+<p>Imagine a maker assembling a decorative panel with several narrow strips. A printed jig rests against a straightedge and establishes a repeated gap. The initial design has a long contact face and a thin projecting arm.</p>
+
+<p>Repeated trials show the gap changes when the maker presses harder. A revised design uses two defined reference pads and a shorter, supported working projection. The maker checks several placements on scrap and measures the resulting gaps from an independent reference. The test connects the jig&#39;s usefulness to actual placement, not just its appearance in CAD.</p>
+
+<h2>Verify repeatability before batching</h2>
+
+<ul>
+  <li>Clean the reference edge and the jig&#39;s contact pads.</li>
+  <li>Place the jig without forcing it into an unusual position.</li>
+  <li>Apply the ordinary hand pressure expected during use.</li>
+  <li>Make a trial placement and remove the jig.</li>
+  <li>Repeat from a fresh starting position several times.</li>
+  <li>Compare the resulting locations and inspect any outlier.</li>
+</ul>
+
+<p>If results vary, watch the entire placement process. The source may be the straightedge moving, the jig flexing, or the workpiece slipping after the jig is removed. Changing the jig dimensions will not fix every part of that sequence. Record the approved setup so another person can reproduce it.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does a longer reference face guarantee better alignment?</h3>
+
+<p>No. A longer face may bridge irregularities, but it can also rock on high spots. Deliberate, inspectable contact points often make the source of variation easier to identify.</p>
+
+<h3>Can I use the edge of a printed board as my straightedge?</h3>
+
+<p>Only after checking it against the accuracy the task needs. The name of the object does not establish straightness. Verify the actual edge and how it is held.</p>
+
+<h3>Why is my jig consistent only when one person uses it?</h3>
+
+<p>The design may depend on a particular pressure or placement habit. Observe different users and add physical guidance where practical. A useful jig should reduce sensitivity to handling rather than conceal it.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

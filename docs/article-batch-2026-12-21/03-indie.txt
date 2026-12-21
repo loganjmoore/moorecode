@@ -1,0 +1,1398 @@
+@ app-first-launch-sample-data | How should an indie app use sample data on first launch? | Indie app building
+
+Sample data is a fictional example that demonstrates one useful outcome before users create their own records. Clearly label it and let people remove it without affecting their own work. A first launch should explain what the app can help someone do. It should not leave users wondering whether fictional appointments, totals, or messages belong to a real account.
+
+## Choose the task the example should teach
+
+Start with a single question: what should a new person understand after exploring the sample? In a packing app, that might be how a trip contains several lists. In a sketch organizer, it might be how a collection groups drawings. Populate enough information to show that relationship, then stop.
+
+Avoid filling every screen just because a full dashboard looks attractive. A crowded example can suggest that the user must configure dozens of things before receiving any value. The smallest coherent scenario usually teaches the structure more clearly than a collection of unrelated showcase records.
+
+## Make the fictional boundary visible
+
+Give the demonstration a name such as "Sample weekend trip." Include a persistent label in its detail view, because people may arrive there through search or navigation without seeing the welcome message. Do not rely entirely on a one-time explanation.
+
+Keep sample records out of totals that users might interpret as their actual activity. If an example is editable, explain whether edits remain in the demonstration or convert it into personal work. A user should not need to inspect implementation details to understand what saving means.
+
+Be especially careful with outgoing actions. Sample contacts should never be plausible real recipients, and demonstration workflows should not send messages or create real bookings. Show the result inside the example when a realistic action cannot safely be performed.
+
+## Provide a clean route to real work
+
+Offer both "Explore sample" and a clear way to create a real item. Do not require people to delete fictional records individually before starting. Include a single remove-sample action with wording that explains its scope.
+
+- Keep the sample separate from user-created content.
+- Let users skip it without losing access to basic guidance.
+- Explain whether the sample can be restored later.
+- Preserve personal additions when removing the sample.
+- Test what happens after restarting the app midway through exploration.
+
+If users can duplicate an example into their workspace, make that a deliberate action. The copied title should invite editing, and fictional dates or participants should be easy to replace. Copying should not quietly enable notifications associated with the sample schedule.
+
+## Walk through a fictional gardening journal
+
+Imagine a new gardening journal with a sample called "Example balcony planter." It contains two observations and one photo illustration. Opening an observation demonstrates the date, plant name, and note structure. A banner explains that this is fictional content.
+
+The user creates a real entry for a basil plant. Later, they remove the sample from the welcome area. The basil entry remains. That simple sequence is the central acceptance test: the demonstration teaches the model without becoming mixed with personal work.
+
+If the user edits the fictional plant name, the app retains the sample label. Alternatively, it can offer "Make this my planter" and explain that the example will become a regular record. Either approach can work, but the transition must be visible and consistent.
+
+## Check comprehension instead of decoration
+
+Ask a new tester to identify which records are theirs, create one real item, and remove the example. Watch whether they hesitate before deleting it. Ask what they expect to happen before they tap, rather than explaining the intended behavior afterward.
+
+Also inspect a fresh launch with no sample, a partially explored sample, and a restored example. These states often reveal assumptions hidden by a polished first screenshot. Success means the person understands the app's structure and can start independently.
+
+## Frequently asked questions
+
+### Should sample data appear automatically?
+
+It can, when the example is unmistakably labeled and easy to dismiss. An optional preview is better when fictional content could be confused with sensitive or consequential records.
+
+### Can sample data double as a tutorial?
+
+Yes. Let users perform a small meaningful action in the example. Keep instructions nearby and avoid making the sample depend on a long sequence of mandatory pop-ups.
+
+### Should removing the sample require confirmation?
+
+Use a lightweight confirmation if sample edits will be lost. If removal is easily reversible, an Undo action can be clearer than an alarming deletion dialog.
+
+@ app-device-permission-timing | When should an app ask for device permissions? | Indie app building
+
+The right permission moment is the point when a user starts an action that clearly needs device access. Explain the benefit in terms of that action and prepare a useful fallback for refusal. Permission requests work best as part of an understandable task, not as a collection of unexplained prompts immediately after installation.
+
+## Map each permission to a visible action
+
+
+List every capability your app requests and the exact user action that requires it. "Attach a picture" provides context for photo access. "Remind me tomorrow" provides context for notification access. A generic welcome screen provides much less context for either request.
+
+Challenge permissions that lack a clear action. Sometimes an implementation asks for broad access because it was convenient during development, even though the user only needs to choose one item. Reconsider the experience before writing explanatory copy. An explanation cannot repair a request that is unnecessary for the intended task.
+
+## Explain the immediate consequence
+
+Keep any explanation short and specific. Describe what becomes possible after allowing access and what remains available after declining. Avoid promises about privacy that are not supported by the implementation. "Choose a photo to attach to this entry" is more useful than a vague claim that access improves the experience.
+
+The app should not imitate a system dialog or pressure users with repeated warnings. Its explanation and the actual permission request should agree. If the app says access is optional, the next screen must provide a usable route without it.
+
+## Design refusal before approval
+
+Treat refusal as an ordinary state in the product. Keep unrelated features working, preserve the user's current input, and explain the next available option. A person who declines camera access might still attach an existing file or save a text-only entry, depending on what the app actually supports.
+
+- Try the action with permission undecided.
+- Allow access and complete the original task.
+- Decline access and complete the available fallback.
+- Return later with access still unavailable.
+- Change access outside the app and revisit the feature.
+
+Do not repeatedly present a request that the system will no longer show. Explain how users can reconsider through their device settings when appropriate, using guidance verified for the platforms you support. Keep those platform-specific instructions separate from the general product explanation.
+
+## Rehearse a fictional receipt organizer
+
+A receipt organizer opens directly to its empty library. It does not request camera access on launch. When a person chooses "Photograph a receipt," the app explains that the camera is needed for that capture, then follows the platform's permission flow.
+
+If access is declined, the unfinished expense title remains. The person can save the entry without an image or use another supported attachment route. When they return to the capture action, the screen explains that camera access is currently unavailable instead of appearing broken.
+
+The developer tests the entire sequence with a fresh installation and with an existing refusal. Testing only the approved state misses the branch most likely to produce confusion or abandonment.
+
+## Keep permission state out of guesswork
+
+Read the actual availability when entering the affected feature. Do not assume that an earlier approval remains valid forever, or that a failed operation always means refusal. A device capability may be unavailable for other reasons. Describe the condition the app can verify and provide a reasonable recovery action.
+
+Include permission transitions in release testing whenever the affected workflow changes. A new attachment screen can accidentally lose the text the user typed before a prompt, even when the permission handling itself is unchanged. Test the surrounding task, not just the dialog.
+
+## Frequently asked questions
+
+### Should every permission have a custom explanation screen?
+
+No. Add an explanation when the need is unclear or the consequences deserve context. Avoid inserting an extra screen that merely repeats an already obvious action label.
+
+### Is it acceptable to ask again after refusal?
+
+Revisit the topic when the user deliberately attempts the feature again. Explain the current state without nagging, and follow the supported platform behavior for changing access.
+
+### What if the app cannot function without a permission?
+
+Explain that dependency before asking, including what the app can and cannot do without access. Do not describe a mandatory dependency as optional just to make the request sound friendlier.
+
+@ useful-app-empty-states | How do you design useful empty states in a small app? | Indie app building
+
+An empty state is a screen condition in which a collection has no visible items. Explain why nothing is visible and offer the next relevant action. Distinguish a new account, a search with no matches, a cleared list, and a loading failure. Those situations may all display zero items, but users need different explanations and different ways forward.
+
+## Name the reason for the empty screen
+
+Before designing an illustration, list the conditions that can produce an empty collection. No records may exist yet. Existing records may be hidden by filters. Access may be limited. The app may not have finished loading. These are different states and should not share one generic "Nothing here" message.
+
+Use the facts the app knows. If loading failed, say that items could not be loaded instead of claiming there are no items. If the current filter removes all matches, show that the filter is active. Incorrect emptiness can make users believe their work disappeared.
+
+## Match the action to the situation
+
+A first-use screen can explain the purpose of the collection and offer a create action. An empty search should keep the query visible and offer a way to revise or clear it. A completed checklist might celebrate completion quietly without pushing the user to invent unnecessary work.
+
+Choose one primary action. Several equally prominent buttons make an empty screen harder to understand. Secondary help can remain available, but it should not compete with the step most likely to resolve the situation.
+
+- First use: explain what belongs here and how to add it.
+- No matches: show the query or filters and a reset option.
+- All work finished: confirm that the list is clear.
+- Unavailable content: describe the limitation and a recovery route.
+- Failed loading: offer a retry without implying deletion.
+
+## Preserve context around the message
+
+Keep the page title, relevant navigation, and active controls visible. Replacing the whole screen with an illustration can hide the very filter the person needs to change. The empty message should sit inside the collection area rather than erase the surrounding task.
+
+If a user deletes the last item, avoid suddenly launching a full onboarding experience. They already understand the app. A simple "No saved sketches" message and the create action are enough. First-use education and ordinary zero-item states should be distinguishable.
+
+## Walk through a fictional recipe collection
+
+A recipe app has twelve saved recipes. The user searches for "lentil" while a "Dessert" filter is active. A generic empty message could suggest that no lentil recipes exist. A better screen says that no recipes match the current search and filter, shows both controls, and offers to clear the dessert filter.
+
+On a brand-new account, the same collection area instead explains that saved recipes appear here and offers "Add a recipe." It might show a brief example of the information needed, but it should not imply that the user has already saved something.
+
+After the user removes their final recipe, the screen returns to the ordinary empty collection state. It does not repeat a welcome tour or treat deletion as an error. The wording follows the user's actual situation.
+
+## Verify every route to zero
+
+Test each condition explicitly. Start fresh, apply restrictive filters, delete the final item, lose access to a shared collection if the app supports one, and interrupt loading. Confirm that each screen makes an accurate claim and offers a working action.
+
+Read messages at larger text sizes and with assistive navigation. A decorative image should not become the only explanation. If the next action is a link or button, its label should describe the result without depending on nearby visual positioning.
+
+## Frequently asked questions
+
+### Does an empty state need an illustration?
+
+No. A clear sentence and useful action often do more work. Add an illustration only when it helps explain the collection or supports the product's tone without distracting.
+
+### Should every empty screen encourage creating content?
+
+No. An empty completed-work list can be a successful outcome. Pushing users to add more work would misunderstand why they use the app.
+
+### Can loading and empty content use the same component?
+
+They can share layout code, but their meaning and wording must remain distinct. A loading placeholder should never assert that the collection contains no records before that is known.
+
+@ undo-versus-confirmation-dialog | When should an app offer Undo instead of a confirmation dialog? | Indie app building
+
+Undo is a recovery action that restores the meaningful effects of a previous operation. Offer it when the operation is readily reversible and restoration meets the user's reasonable expectations. Use confirmation before actions with consequences that cannot reliably be reversed. The decision depends on the operation's effects, not simply on whether a button happens to be labeled Delete.
+
+## Define what reversal actually restores
+
+Write down everything the action changes. Removing a local draft might affect only one item. Sending an invitation may affect another person immediately. Reversing a screen update is not the same as reversing all consequences of the underlying action.
+
+For Undo, specify the restored content, its location, any related settings, and what happens to changes made afterward. If restoring an item loses its attachments or returns it to an unexpected collection, the reversal is incomplete from the user's perspective even if a record reappears.
+
+## Reserve interruption for meaningful risk
+
+Frequent confirmation dialogs train people to dismiss them without reading. A reversible archive action usually does not need the same interruption as permanently destroying a collection. Evaluate the cost of an accidental action and the clarity of recovery.
+
+When confirmation is appropriate, identify the object and consequence. "Permanently delete Weekend sketches and its 8 drawings?" is more informative than "Are you sure?" Keep the cancel choice clear and avoid emotional language that pressures the decision.
+
+## Make Undo available where attention remains
+
+Present the Undo control near the result of the action and keep it accessible long enough to notice and operate. Do not require a precise gesture or rely solely on a disappearing visual toast. Consider whether a recent-actions area or recoverable archive better fits the task.
+
+- State what changed in plain language.
+- Give the reversal a clear label.
+- Define how long recovery remains available.
+- Support repeated actions without confusing which one will be reversed.
+- Verify the restored item after navigating away and back.
+
+If only the latest action can be undone, make that relationship understandable. Several rapid deletions followed by one ambiguous Undo button can restore the wrong item from the user's point of view. Grouped actions may need a grouped reversal.
+
+## Work through a fictional reading list
+
+In a reading-list app, swiping a saved article moves it to an archive. The screen says "Archived Mountain trail notes" and offers Undo. Reversal returns the item to its previous position and preserves its reading status. Because recovery is straightforward, a confirmation before every archive would add unnecessary friction.
+
+Permanent removal from the archive is different. The app explains what will be lost and asks for confirmation. If there is no dependable way to restore notes attached to the article, it should not show an Undo promise after deletion.
+
+Now imagine selecting five articles and archiving them together. The message should name the count and Undo should restore all five. Reversing only the final item would violate the apparent scope of the action.
+
+## Test timing and competing changes
+
+Try Undo immediately, after scrolling, after switching screens, and after another edit. Specify what should happen if the original position no longer exists. Restoring an item into a reasonable visible location with an explanation may be safer than silently failing.
+
+Also test failure. If reversal cannot complete, preserve the opportunity to retry and explain the current state accurately. Do not dismiss the recovery control before the app knows the reversal succeeded. A comforting message is not a substitute for restored content.
+
+## Frequently asked questions
+
+### Is Undo always better than confirmation?
+
+No. Undo is useful only when it can reverse the meaningful effects. Actions involving external recipients, irreversible changes, or substantial consequences may need a deliberate confirmation before execution.
+
+### Should an archive action be described as deletion?
+
+Usually not. Call it Archive when the item remains available in an archive. Accurate labels help people predict where content goes and how to retrieve it.
+
+### Can confirmation and Undo be combined?
+
+Yes, when the action deserves deliberate consent and also supports recovery. Explain both honestly, and avoid adding two layers to low-risk actions merely because both controls are available.
+
+@ app-return-state-restoration | What should an app restore when users return? | Indie app building
+
+State restoration is the process of rebuilding useful task context when a person returns to an app. Restore the current item, relevant navigation, useful scroll position, and recoverable drafts. Recheck information that may have changed while the app was away. Good restoration resumes a task without presenting outdated assumptions as current truth.
+
+## Separate work from temporary presentation
+
+List the state on a typical screen and classify it. A paragraph being drafted represents work. A selected tab represents navigation. An open tooltip is temporary presentation. These states do not deserve identical persistence rules.
+
+Prioritize information that would cost effort to recreate. Preserve entered text and meaningful selections when practical. Avoid restoring transient alerts or menus that no longer make sense. Returning to an old confirmation dialog can be confusing when the affected item has changed or disappeared.
+
+## Define the return situations
+
+Leaving the app for ten seconds differs from opening it the next morning. A process restart differs from switching away while the app remains active. Write expected behavior for both short interruptions and fresh launches rather than relying on one accidental lifecycle path.
+
+Consider the sensitivity of the content too. Resuming a private detail screen may be appropriate only after any required access check. Restoration should not bypass the app's established access boundaries or reveal information merely because it was visible earlier.
+
+## Build a small restoration contract
+
+For each important workflow, specify the destination, saved work, refreshed information, and fallback. The contract can be short enough to review alongside the screen design.
+
+- Return to the item the user was actively editing when it still exists.
+- Recover unfinished input with a clear draft indication.
+- Restore filters when they remain meaningful for the collection.
+- Recheck availability and current values before consequential actions.
+- Provide a useful parent screen when the original destination is gone.
+
+Do not store navigation as an opaque stack without considering its meaning. A restored route may contain an item identifier that is no longer valid. The app should recognize that condition and explain it instead of repeatedly failing to open.
+
+## Follow a fictional field-notes session
+
+A user opens a field note, scrolls to the observations section, and starts writing a paragraph. They switch to another app to check a reference, then return. The draft and editing position should remain. Sending them to the home screen would interrupt the work even if the draft survived somewhere else.
+
+The next day, they reopen the app after the note's collection has been renamed. The app can restore the note using its stable identity while displaying the new collection name. Restoring a stale title from yesterday would create unnecessary confusion.
+
+If the note has been removed, the app should explain that it is unavailable and offer the collection or recovered draft as appropriate. It should not silently create a replacement note with the old title unless that behavior was explicitly designed and explained.
+
+## Test interruptions at inconvenient moments
+
+Interrupt the app while typing, while changing a filter, immediately after saving, and while a detail screen is opening. Reopen it and inspect the actual text and destination. A screen that merely looks similar can still have lost the last sentence.
+
+Test with a long collection, because restoring the wrong scroll position is harder to notice in a short sample. Repeat after changing the underlying content. Record which states intentionally reset so the test does not mistake a deliberate fresh start for a regression.
+
+## Frequently asked questions
+
+### Should every app reopen exactly where it closed?
+
+No. Some apps benefit from a current overview after a long absence. Preserve unfinished work and provide a clear continuation route even when the default landing screen changes.
+
+### Should an open keyboard return automatically?
+
+Only when immediate editing is still appropriate. Restoring the draft and selection may be enough. Automatically focusing an old field can obscure useful context or trigger an unexpected keyboard.
+
+### Is state restoration the same as synchronization?
+
+No. Restoration concerns resuming the interface and unfinished task. Synchronization concerns reconciling data between places. They interact, but each needs its own explicit behavior and verification.
+@ reduce-app-notification-fatigue | How do you reduce notification fatigue in a reminder app? | Indie app building
+
+Notification fatigue is a loss of attention caused by excessive or unhelpful alerts. Reduce it by tying each reminder to an explicit user intention, giving people control over timing, and stopping alerts when they no longer help. A useful reminder arrives when a person can act and clearly identifies the decision or task awaiting them.
+
+## Separate reminders from announcements
+
+Inventory the messages the app can send. User-requested reminders, important changes to existing work, product announcements, and promotional messages have different purposes. Combining them under one vague switch prevents people from keeping useful alerts while disabling distractions.
+
+For each category, write the reason it exists and what action the recipient can take. If no useful action or awareness follows, reconsider whether a notification is needed at all. An in-app update may communicate the information without interrupting someone's day.
+
+## Start with a manageable default
+
+Let users choose reminders as part of setting up the relevant task. Show the actual schedule in understandable language. "Every weekday at 8:30 AM" is clearer than an unexplained recurrence code or a collection of unlabeled toggles.
+
+Avoid silently enabling several alerts for one event. If a task gets a morning reminder, a due-time reminder, and repeated overdue messages, explain that sequence before saving. The combined experience matters more than whether each individual alert seems reasonable.
+
+## Give users control at the point of friction
+
+Make it easy to change the reminder that just interrupted them. A useful destination opens the relevant item and exposes its schedule. Generic navigation to a crowded home screen creates work before the user can resolve the interruption.
+
+- Offer a clear way to disable one reminder without deleting the task.
+- Make snoozing meaningfully different from marking work complete.
+- Show when the next reminder is expected.
+- Stop reminders for completed or removed items.
+- Explain whether a paused routine resumes automatically.
+
+Respect the user's language around postponement. A person who chooses "Tomorrow" expects a recognizable next-day time, not an unexplained interval that happens to cross midnight. State the resulting time before or immediately after the choice.
+
+## Examine a fictional practice tracker
+
+A music practice app lets a user schedule practice on Monday, Wednesday, and Friday evenings. The user completes Monday's session early. Monday's reminder should no longer ask them to do the same session, unless they deliberately requested a separate preparation alert.
+
+On Wednesday, they pause the routine for a week. The app shows the pause end date and the next planned reminder. It does not continue sending overdue nudges for every missed session during the pause. When the routine resumes, it should not unload a backlog of irrelevant alerts.
+
+The developer tests the schedule using a written sequence of actions and expected messages. That sequence exposes contradictions that are easy to miss when testing one notification in isolation.
+
+## Measure whether alerts remain useful
+
+Gather feedback about unwanted timing, duplicate alerts, and reminders that arrive after completion. Do not judge quality solely by whether users open a notification. A person may act without opening the app, or open it only to disable an irritating alert.
+
+During testing, review an entire simulated week. Include changes in routine, completion before the scheduled time, snoozing, pausing, and returning after an absence. Verify the schedule shown in the interface against what is actually planned. An accurate schedule preview gives users a chance to catch mistakes before interruptions occur.
+
+## Frequently asked questions
+
+### Should overdue tasks generate repeated notifications?
+
+Only when that behavior is explicitly useful and understandable to the user. Offer a clear limit or cadence, and provide a simple way to stop the sequence without hiding the task.
+
+### Is a daily digest always better?
+
+No. A digest can suit low-urgency updates, while a time-specific task may need its own reminder. Match delivery to the user's decision rather than applying one pattern everywhere.
+
+### What should happen when notifications are unavailable?
+
+Keep the task and its schedule understandable inside the app. Explain the current limitation near reminder settings, and avoid claiming that a reminder will arrive when the app cannot establish that capability.
+
+@ prepare-app-text-localization | How do you prepare interface text for localization? | Indie app building
+
+Localization readiness is a foundation for adapting an interface to different languages and conventions. Build it by writing complete messages, giving translators context, and designing layouts that tolerate different lengths and reading patterns. Preparation starts before the first language is added and depends on how sentences, numbers, controls, and visual space are organized throughout the app.
+
+## Inventory text by meaning
+
+Collect visible labels, error messages, empty states, notifications, onboarding instructions, and accessibility descriptions. Include text that appears only after failure. Those messages often matter most when a person is already confused.
+
+Give each message a stable identity based on its purpose. Two buttons that both say "Open" may need different translations when one opens a file and another changes a store's status. Shared English spelling does not prove shared meaning, so avoid merging messages solely to reduce the string count.
+
+## Write complete thoughts
+
+Do not build sentences by joining fragments such as a count, a noun, and a suffix. Word order and grammatical agreement vary. Provide a complete message with named values and enough context to determine how those values behave.
+
+Handle counts deliberately. Zero items, one item, and several items may need different wording. The same applies to units, dates, and quantities. Keep formatting responsibilities clear so a translator is not forced to infer whether a value already includes its unit or punctuation.
+
+## Supply context that prevents guessing
+
+A good translation note explains where the text appears, who sees it, and what action it describes. Include whether a label is a noun or a verb when ambiguity is possible. Mention important length constraints, but avoid imposing arbitrary limits merely because the initial English design was cramped.
+
+- Describe the screen and task for each ambiguous message.
+- Identify inserted values and provide realistic examples.
+- Explain any product terms that should remain consistent.
+- Include neighboring labels when they change the meaning.
+- Review error messages alongside the action that caused them.
+
+Screenshots can help, but they should complement written context. A screenshot of "Done" does not explain whether the button saves work, closes a sheet, or marks an item complete.
+
+## Try a fictional collection manager
+
+An app displays "3 items selected" above a bulk-action bar. Instead of assembling the sentence from three independent text fragments, the developer treats it as one count-aware message. A note explains that the number represents currently selected records, not the collection's total size.
+
+The action labeled "Move" receives a separate note explaining that it relocates records into another collection. This prevents confusion with physical movement or a navigation command. The destination picker includes enough room for longer collection names and translated labels.
+
+The team then tests deliberately expanded text. A button that looked balanced in English wraps into two lines without clipping or covering the selection count. The exercise reveals layout assumptions before real translations arrive.
+
+## Review the whole interaction
+
+Check forms, dialogs, navigation titles, and notification previews with long strings and large text. Ensure that critical actions remain available when labels grow. Avoid putting essential information only inside images that cannot adapt with the text.
+
+Plan a language review with someone who understands both the language and the task. A grammatically correct translation can still use the wrong product term. Record terminology decisions so subsequent screens remain consistent, and retest when the underlying English meaning changes.
+
+## Frequently asked questions
+
+### Is localization only translation?
+
+No. It also includes how dates, numbers, units, names, and layouts fit the intended audience. Translation is one part of making the complete interaction understandable and usable.
+
+### Can machine translation finish the job?
+
+It can assist a draft, but ambiguous labels and consequential messages need review in context. Do not treat fluent wording as evidence that the intended action is correctly described.
+
+### Should English text be shortened before translation?
+
+Remove unnecessary wording, but keep the meaning clear. Excessively compressed labels can create ambiguity. Flexible layouts and useful context are usually better than forcing every message into a tiny space.
+
+@ software-keyboard-app-testing | How do you test an app with the software keyboard open? | Indie app building
+
+Keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space. Complete real input tasks on every important form, including the lowest field, validation errors, and the final action. Verify that the active field remains visible, users can move between inputs, and dismissing the keyboard does not discard work or leave the layout broken.
+
+## Begin with a complete task
+
+A screenshot of the first field is not enough. Choose a realistic form and enter information from beginning to end. Use long names, several lines of notes, and fields near the bottom of the screen. The keyboard changes the available space throughout that journey.
+
+Record the device size, orientation, text size, and input method used. These conditions help reproduce a problem without implying that one successful device proves every supported layout. Include the smallest layout your app intentionally supports.
+
+## Inspect focus and movement
+
+Focus should follow a sensible sequence. When a user advances from one field to another, the destination should become visible without an abrupt jump that loses context. Labels and error messages should remain associated with the correct input.
+
+Check what the keyboard's action key does. A key that suggests advancing should not unexpectedly submit an incomplete form. A submission action should use the same validation and saving behavior as the visible button, so users do not encounter two conflicting paths.
+
+## Exercise the awkward cases
+
+The most revealing tests involve changes while editing. Trigger an error, expand a section, rotate the device if supported, and switch between short and multiline fields. Inspect both the focused field and the controls needed to finish.
+
+- Reach the bottom field without dismissing the keyboard first.
+- Correct an error whose explanation appears below the input.
+- Paste a long value and move the insertion point.
+- Open a picker from an adjacent field and return to typing.
+- Dismiss and reopen the keyboard without losing the draft.
+
+Test scrolling inside multiline input separately from scrolling the form. Nested scrolling can make it difficult to reach either the end of the note or the form's final button. Users should not need an undocumented gesture to escape the field.
+
+## Rehearse a fictional event form
+
+A small event-planning app asks for a title, location, date, and notes. On a compact phone, the notes field sits near the bottom. When focused, the keyboard covers the Save button and the final lines of the note.
+
+The developer adjusts the layout so the form responds to the available area and the focused content can scroll into view. They then retest with a six-line note and a validation message for the missing title. The test succeeds only when the person can return to the title, correct it, and save without losing the note.
+
+Next, they use the keyboard action to finish. It should not create a second save path with different behavior. The same record should result whether the user taps the screen button or uses an available keyboard action.
+
+## Include input methods beyond typing letters
+
+Try dictation, pasted text, composition where relevant to supported languages, and an external keyboard if the app supports that usage. These methods can introduce text in larger chunks or change focus differently from ordinary tapping.
+
+Watch for content moving beneath sticky toolbars, buttons obscured by suggestions, and screens retaining an empty gap after dismissal. Review the final saved values as well as the layout. A visually successful form can still trim, reorder, or omit input unexpectedly.
+
+## Frequently asked questions
+
+### Should tapping outside a field dismiss the keyboard?
+
+It can, but the behavior should not conflict with other controls or discard input. Make sure users can still select text, scroll, and interact with nearby content predictably.
+
+### Is simulator testing sufficient?
+
+It is useful for quick coverage, but verify important input workflows on a real supported device too. Keyboard behavior, touch interaction, and available space can expose issues missed by a desktop-driven test.
+
+### Should Save remain visible at all times?
+
+Not necessarily, but it must remain easy to reach. The user should be able to finish without guessing how to dismiss the keyboard or losing their place in the form.
+
+@ solo-developer-beta-feedback-triage | How should a solo developer triage beta feedback? | Indie app building
+
+Beta feedback triage is the process of turning tester reports into clear investigation and release decisions. Separate observed failures from suggestions, group reports by the underlying problem, and prioritize blocked tasks before cosmetic preferences. Keep a small record of evidence, impact, and the next decision so the resulting release plan can be verified.
+
+## Capture the problem before proposing a fix
+
+Record what the tester was trying to do, what happened, and what they expected. A request for a larger button may actually describe an obscured action, a confusing label, or a touch target problem. Accept the experience report without assuming that the proposed solution is the only answer.
+
+Preserve the app version and relevant conditions. Reports from an old build can remain useful, but they should not be mixed with current failures without checking. If evidence is incomplete, mark the uncertainty and identify the smallest follow-up needed to reproduce the issue.
+
+## Group reports around the same failure
+
+Several comments may describe one underlying problem in different language. "My entry vanished," "Save did nothing," and "The list did not update" might share a cause, or they might be separate defects. Compare the sequence and resulting state before merging them.
+
+Keep the original reports linked to the grouped issue so important differences remain available. Do not erase a minority case merely because most testers experienced a simpler version. A rare data-loss path may deserve more attention than a frequently mentioned visual preference.
+
+## Use a practical priority order
+
+Assess consequence, reach, reproducibility, and the existence of a workaround. Avoid turning prioritization into a complicated score that hides judgment. A short explanation of why an issue blocks release is more useful than an unexplained number.
+
+- Investigate lost work and incorrect consequential outcomes first.
+- Fix broken primary tasks before adding optional features.
+- Address confusing behavior that repeatedly sends users down the wrong path.
+- Schedule cosmetic inconsistencies according to their actual effect.
+- Keep speculative feature ideas separate from required repairs.
+
+When you defer an issue, record the reason and the condition that would change the decision. That prevents the same discussion from restarting whenever another similar comment arrives.
+
+## Sort a fictional beta session
+
+Five testers try a small habit journal. Two report that the history screen looks sparse. One reports losing a note after switching apps. Another asks for twelve color themes. The fifth cannot find yesterday's entry because a date filter remains active.
+
+The lost note becomes the first investigation because it threatens user work. The hidden date filter becomes a usability repair with a clear reproduction path. The sparse screen feedback prompts a review of its empty and populated states. Additional themes remain a feature idea until there is stronger evidence of value.
+
+After fixing the note issue, the developer repeats the exact interruption sequence and asks the affected tester to try the new build. Closing the issue requires evidence that the work survives, not merely a successful compilation.
+
+## Close the feedback loop clearly
+
+Use statuses that distinguish investigating, planned, fixed awaiting verification, and verified. A code change is not the same as a resolved user problem. Keep a concise release checklist of the specific journeys that must pass before sharing the next build.
+
+Tell testers what changed in terms they recognize. Avoid promising dates for ideas that have not been selected. A brief acknowledgment and honest status preserve trust better than marking every request as planned. Review recurring themes after each beta round to refine the product's next questions.
+
+## Frequently asked questions
+
+### Should the most requested feature always come first?
+
+No. Frequency is one signal. Consequence and the importance of the affected task matter too. A single credible report of lost work can outweigh many requests for customization.
+
+### What if a bug cannot be reproduced?
+
+Keep the report open with its evidence and uncertainty. Seek a smaller reproduction sequence or relevant diagnostic detail, and avoid calling it fixed solely because it did not happen on your device.
+
+### Should every tester receive a personal reply?
+
+Reply where clarification or resolution needs a conversation. A concise shared update can cover repeated themes, while sensitive or account-specific reports should remain in an appropriate private support channel.
+
+@ actionable-app-release-notes | How do you write app release notes users can act on? | Indie app building
+
+A release note is a user-facing explanation of what changed in a particular app version. Describe what now works differently, who benefits, and whether any action is needed. Lead with the most useful change and describe fixes in the language of the task. Avoid vague claims such as "many improvements" when a concrete explanation is available.
+
+## Start from verified behavior
+
+Review the actual release contents and validation evidence before drafting. A merged change may not be included in the build being distributed. A feature behind a restricted rollout may not be available to everyone reading the notes. Match every statement to the audience and version receiving it.
+
+Separate visible improvements from internal maintenance. Internal work can matter, but users usually need to understand its effect rather than the name of a refactor. If there is no observable benefit worth describing, a short maintenance statement is better than an inflated promise.
+
+## Describe the before and after
+
+A useful fix note identifies a recognizable trigger and outcome. "Notes now keep their text when you return from another app" is more informative than "Fixed state handling." It lets affected users know that retrying their workflow may be worthwhile.
+
+Keep explanations proportionate. A minor spacing correction does not need a paragraph, while a changed navigation path may need a sentence explaining where the action moved. Avoid implying that every historical issue is resolved when the release fixes one specific condition.
+
+## Highlight required action separately
+
+If users must review a setting, complete a transition, or learn a changed workflow, make that visible. Do not bury important instructions among cosmetic updates. Explain the reason and provide the actual path using labels present in the shipped interface.
+
+- State which users are affected by the change.
+- Identify the action they need to take, if any.
+- Explain what happens if they take no action.
+- Mention known limitations that change how the feature should be used.
+- Link to relevant in-app or published guidance only when it exists.
+
+Do not invent support material to make a note look complete. If the workflow requires substantial explanation, prepare and verify that guidance before referring users to it.
+
+## Draft notes for a fictional sketch app
+
+Suppose a sketch organizer adds collection sorting and fixes a problem where renaming a collection hid its current selection. The notes can say that collections may now be sorted by name or recent activity, then identify where the sorting control appears.
+
+The fix note explains that selected drawings remain selected after renaming their collection. That statement is narrow enough to test and useful to someone who encountered the problem. It does not claim that all selection behavior has been redesigned.
+
+If sorting defaults remain unchanged for existing users, the note should not suggest that everyone's library will rearrange itself. Read the text while following the actual update path to catch mismatches between a fresh installation and an upgraded one.
+
+## Keep a durable change history
+
+Preserve version labels and publication dates wherever the project maintains its release history. Support conversations often depend on identifying when behavior changed. A durable record also helps avoid repeating the same generic wording every release.
+
+Before publishing, have someone unfamiliar with the implementation read the notes and locate the changed behavior. Remove jargon they cannot connect to a task. Check that promised actions are available and that examples use fictional information. The final text should set accurate expectations without becoming a miniature engineering report.
+
+## Frequently asked questions
+
+### How long should release notes be?
+
+Long enough to explain meaningful changes and necessary actions. A small maintenance release may need only a few sentences. A workflow change may require more detail or a link to verified guidance.
+
+### Should known issues appear in release notes?
+
+Include limitations that materially affect safe or successful use of the release. State the affected condition and any verified workaround without burying the issue under promotional language.
+
+### Can release notes mention performance improvements?
+
+Yes, when the claim is supported by testing and scoped accurately. Describe the affected operation, and avoid unverified percentages or broad claims that the entire app is faster.
+@ privacy-conscious-app-diagnostic-report | What belongs in a privacy-conscious app diagnostic report? | Indie app building
+
+An app diagnostic report is a focused record of the technical conditions surrounding a problem. Include the app version, relevant device conditions, event timing, and sanitized failure details. Exclude private content unless it is necessary, clearly explained, and deliberately shared. The report should help investigate a failure without becoming an indiscriminate copy of the user's activity.
+
+## Start with the question support must answer
+
+Decide which failures the report should help distinguish. A rendering problem may require screen dimensions and appearance settings. A failed attachment may require file type and approximate size. Neither automatically requires the full document, contact list, or contents of unrelated records.
+
+Write a purpose beside every field in the report. If a field has no plausible role in diagnosis, leave it out. This exercise reduces noise for the developer as well as unnecessary exposure for the user. Smaller reports are easier to inspect and less likely to hide the relevant event.
+
+## Separate technical context from user content
+
+Useful context often includes app version, operating environment, feature state, error category, and the sequence of relevant actions. User-entered titles, notes, addresses, and attachments deserve separate treatment. They may be sensitive even when they look harmless in a developer's test account.
+
+Avoid placing credentials, access tokens, or complete request payloads into support output. Redaction should happen before the report is assembled for sharing, and the result should be inspected. A field renamed "safe data" does not prove its contents are safe.
+
+## Make sharing understandable
+
+Let people see what they are about to share, where it will go, and whether attachments are included. Explain the report in ordinary language rather than asking users to consent to an undefined "debug bundle." If the report is saved locally, make that destination clear too.
+
+- Identify the app build and relevant environment.
+- Include a short time window around the reported failure.
+- Replace sensitive identifiers where full values are unnecessary.
+- Keep optional screenshots and files separate from technical details.
+- Provide a readable preview before deliberate sharing.
+
+Do not assume that a screenshot is harmless. It may show names, messages, financial details, or nearby notifications. Offer guidance to crop or conceal unrelated information, and request only what materially helps explain the issue.
+
+## Investigate a fictional attachment failure
+
+A journal app sometimes fails to attach an image. Its diagnostic report includes the app version, image format, approximate size, available-storage category, and the recorded error category. It does not include the journal entry's text or the image itself by default.
+
+Those details reveal that the failure occurs with one unsupported format in an older build. The developer can reproduce the condition with a synthetic file. No personal photo is needed to diagnose it.
+
+If the problem remains unresolved and an example file would help, support can explain that need separately. The user can choose a nonprivate example or decline. Expanding the investigation deliberately is better than collecting every attachment from the start.
+
+## Test the report as a product feature
+
+Create test records containing obvious fake secrets and distinctive personal-looking text. Trigger the relevant failure, generate the report, and search the resulting file for those values. Verify that redaction works in both ordinary and error paths.
+
+Also test report size, readability, and cancellation. A user should be able to back out before sharing. Document how reports are handled after receipt and keep that explanation consistent with the actual process. Diagnostic convenience should not quietly create an unmanaged archive of customer content.
+
+## Frequently asked questions
+
+### Should diagnostic reports include the user's email address?
+
+Only if it is necessary for the support workflow and clearly disclosed. Often the surrounding support conversation already supplies a reply route, so duplicating the address inside logs adds little value.
+
+### Are anonymized identifiers always safe?
+
+No. Repeated identifiers can still connect activity across reports. Include them only for a defined diagnostic purpose, and avoid treating removal of a name as complete privacy protection.
+
+### Can a user-written description replace diagnostics?
+
+Sometimes. A clear sequence and screenshot may explain a simple interface defect. Technical reports are most useful when they answer a specific question that ordinary description cannot resolve.
+
+@ understandable-app-search-filters | How do you design search with filters that users can understand? | Indie app building
+
+Search filtering is the process of narrowing a collection using explicit conditions. Make the query, active filters, and resulting scope visible together so users understand why an item appears or disappears. Provide a simple reset path, preserve useful context when opening a result, and distinguish no matches from a failure to search.
+
+## Define the search scope in plain language
+
+Decide which fields and collections are searched. A person may expect a search box above a folder to search that folder, while the implementation searches the whole library. Label the scope when it is not obvious, and let users change it deliberately if the app supports multiple scopes.
+
+Explain important exclusions through the interface. If archived records are omitted, make that behavior discoverable near the filters or results. Users should not have to remember an invisible rule whenever an older item fails to appear.
+
+## Show conditions where they can be changed
+
+Keep active filters visible as understandable labels rather than burying them behind an unlabeled icon. A count of active filters can help, but it does not explain their meaning by itself. For a small app, a short row of current conditions is often enough.
+
+Make removing one filter different from clearing the entire query. People often want to broaden a search gradually. A single reset button that erases all their work can make exploration frustrating, especially when the query was carefully entered.
+
+## Define combination behavior
+
+Write down what multiple selections mean. Selecting two categories might mean either category, while selecting a category and a date range usually means both conditions apply. The interface should help users predict the result instead of exposing implementation terminology.
+
+- Label the collection being searched.
+- Keep the entered query visible after results load.
+- Show active conditions and a way to remove each one.
+- State the result count only when it is known.
+- Preserve search context when returning from a detail page.
+
+Avoid showing a confident zero while an updated query is still being processed. If results are pending, communicate that state. Otherwise, people may repeatedly change a valid query because the app briefly suggests nothing exists.
+
+## Follow a fictional workshop inventory
+
+A maker searches for "clamp" in a workshop inventory while "Loaned out" is selected. Two results appear. The screen shows both the query and the loan filter, making it clear that other clamps may exist in storage.
+
+The user removes only the loan filter and sees all matching clamps. They open one result, inspect its shelf location, and return. The query and scroll position remain, so they can compare the next result without starting over.
+
+Now they add a category that excludes every clamp. The empty state says that no items match the current conditions and offers to clear that category. It does not claim the inventory itself is empty or suggest creating a duplicate clamp record.
+
+## Test names that do not behave nicely
+
+Use long titles, punctuation, repeated names, and partial matches in test data. Decide whether matching is case-sensitive and how leading or trailing spaces are treated. The exact policy can vary, but it should be consistent enough to explain and test.
+
+Try several filters, clear them one at a time, navigate away, and reopen search. Verify the visible controls against the actual results after each step. A stale filter label is as misleading as an incorrect result because it breaks the user's understanding of the search scope.
+
+## Frequently asked questions
+
+### Should filters survive an app restart?
+
+They can when that supports an ongoing task, but restored filters must remain visible. Hidden persistence is especially confusing when users return days later and forget what they selected.
+
+### Is a result count necessary?
+
+It can help explain scope, especially with filters. Avoid presenting estimates as exact counts, and do not delay useful results solely to calculate a number the user does not need.
+
+### Should search include archived items automatically?
+
+Choose according to the product's meaning of archive. Whatever the default, make it clear and provide a deliberate way to include or exclude archived content when that capability is supported.
+
+@ app-long-running-task-cancellation | How should an app handle long-running tasks and cancellation? | Indie app building
+
+Task cancellation is a request to stop ongoing work and leave the app in a defined state. Offer it when stopping is meaningful, explain what will be preserved or discarded, and distinguish stopping the work from merely closing its progress screen. Users should know whether the task continues after they leave.
+
+## Define the operation's stages
+
+Break the task into meaningful stages, such as preparing files, processing them, and saving results. Identify where cancellation can take effect safely. Some operations can stop immediately; others need to finish a small unit before stopping without leaving confusing partial output.
+
+Describe that behavior in the product contract. Avoid showing an instant "Canceled" message if the app is still completing consequential work. A brief "Stopping" state is more honest when cancellation has been requested but not yet completed.
+
+## Explain what remains after stopping
+
+Decide whether completed portions remain available. For a batch export, users may want files already produced. For a single composite document, a partial result may be misleading. State the policy in terms of the output, not technical cleanup operations.
+
+Keep dismissal and cancellation distinct. A Close button can reasonably hide a progress panel while work continues, but only if that behavior is clear. If closing actually stops the operation, label it accordingly. Ambiguity here can waste time or create duplicate attempts.
+
+## Provide a stable place to check progress
+
+If users can continue using the app, leave an accessible indication of the running task. They should be able to return to its status without starting it again. Prevent competing actions only where they would conflict with the work in progress.
+
+- Identify the task and its current stage.
+- Explain whether leaving the screen keeps it running.
+- Offer cancellation only when it has a defined effect.
+- Confirm when the task has actually stopped.
+- Show completed output or a clear route to retry.
+
+Do not erase the original inputs when cancellation occurs unless that is an explicit, understandable choice. Keeping selections and settings makes a later retry less frustrating and helps users correct the reason they stopped.
+
+## Rehearse a fictional photo contact sheet
+
+A photo utility is building a contact sheet from forty selected images. During preparation, the user notices the wrong album was selected. Cancel stops the operation, removes the incomplete sheet, and preserves the selection screen so the user can choose a different album.
+
+Near the final save stage, cancellation may need a short stopping interval. The interface explains that it is finishing the current step, then confirms that no completed sheet was saved. If a result was already saved, the app should report that fact instead of falsely claiming cancellation prevented it.
+
+The developer tests both moments because timing changes the outcome. A cancellation button that works during preparation may behave incorrectly when pressed at the exact transition to saving.
+
+## Verify interruptions and repeated actions
+
+Cancel early, halfway through, and just before completion. Tap cancellation twice, leave the screen, and return. Confirm that the app does not create duplicate tasks, lose the input selection, or show a completed result as still running.
+
+Also test an ordinary failure during stopping. The message should distinguish an unsuccessful operation from a successful cancellation. Keep enough task context to explain the outcome, and avoid making users infer it from an empty destination folder or a vanished progress bar.
+
+## Frequently asked questions
+
+### Does every long task need cancellation?
+
+No. Some short or indivisible operations cannot stop meaningfully. Explain that limitation before the action when it matters, and keep the interface responsive while the operation finishes.
+
+### Should cancellation always delete partial output?
+
+No. Choose based on whether partial output is useful and understandable. If retained results could be mistaken for complete work, label them clearly or avoid exposing them as finished output.
+
+### Is closing the app a cancellation strategy?
+
+It should not be the intended control. Define what happens when the app is interrupted, but provide an explicit in-app action when users reasonably need to stop a running task.
+
+@ large-text-app-layout-testing | How do you test large text without breaking app layouts? | Indie app building
+
+Large-text testing is a task-based check that increased text size preserves readable content and usable controls. Test complete screens and workflows, not just isolated labels. Let layouts grow, wrap, and scroll where necessary, and prioritize essential information over preserving the exact proportions of a default-size screenshot.
+
+## Identify the screens most likely to fail
+
+Start with dense toolbars, forms, cards with fixed heights, dialogs, and rows containing both text and several actions. These arrangements often assume that a label fits on one line. Long names and translated text can expose the same underlying limitation.
+
+Choose realistic content rather than short placeholders. A collection named "Notes" will not reveal the behavior of "Spring community garden planning." Include errors and helper text, because these often appear only after the layout is already crowded.
+
+## Decide what should adapt
+
+A row can become a vertical stack. Secondary details can move below the title. A dialog can scroll while its primary action remains reachable. These are intentional layout decisions, not failures to preserve the original design.
+
+Avoid shrinking text to force it back into a fixed box. That defeats the person's chosen reading size. Similarly, truncating every important label may keep the screen tidy while making the task impossible to understand. Decide which text can be shortened and which must remain fully available.
+
+## Build a practical test pass
+
+Run through the primary workflow at several supported sizes, including a large setting. Combine it with a compact screen and long content. Check that controls remain distinguishable and that reading order still matches the task.
+
+- Open navigation and identify each destination.
+- Complete a form with helper text and an error message.
+- Read a long item title and its secondary details.
+- Operate a dialog without clipped or unreachable actions.
+- Scroll to the end of a collection and use its final control.
+
+Inspect touch targets separately from typography. Larger letters do not automatically make a small control easier to activate. Conversely, increasing a target should not overlap neighboring controls or intercept scrolling unexpectedly.
+
+## Walk through a fictional reading timer
+
+A reading timer shows a book title, elapsed time, and Pause and Finish buttons in one horizontal strip. At a larger text size, the title pushes Finish off the screen. Reducing the title size would preserve the strip but ignore the user's preference.
+
+The developer moves the title to its own line and places the timer above a full-width action row. The screen becomes taller, but every element remains understandable. A long title can wrap while the controls keep their labels.
+
+The test continues through Finish, where a summary dialog includes a note field. That dialog also needs room to grow and a reliable route to save. Fixing the timer screen alone would leave the same user blocked one step later.
+
+## Verify meaning after the layout changes
+
+Check that labels still appear near the values they explain. When columns collapse into a stack, a number can become detached from its unit or heading. Preserve those relationships in both visual layout and assistive reading order.
+
+Capture the problematic state before repair and repeat the same content afterward. Record the size, orientation, and screen used. This creates a reproducible check for future changes. A successful result is a completed task with readable information, not merely a screenshot without overlapping rectangles.
+
+## Frequently asked questions
+
+### Must every screen fit without scrolling?
+
+No. Scrolling is often the correct response to larger text. The important requirement is that content and actions remain discoverable, reachable, and logically ordered.
+
+### Is truncation ever acceptable?
+
+Yes, for secondary previews when the full content is available through a clear action. Avoid truncating essential action labels, critical warnings, or the only identifier distinguishing similar items.
+
+### Should large text have a separate design?
+
+It may need a different arrangement, but it should remain the same coherent product. Define responsive behavior in shared components so every screen does not invent its own workaround.
+
+@ optional-drag-and-drop-controls | How do you make drag-and-drop optional in an app? | Indie app building
+
+A drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture. Offer actions such as Move to, Move up, or Choose position, and preserve the same result and feedback across interaction methods. Dragging can remain convenient without becoming the only route through the task.
+
+## Identify what the gesture means
+
+Dragging can reorder an item, move it into a folder, attach it to another object, or copy it elsewhere. Define the intended operation before choosing an alternative. A generic Move button will not explain whether the original remains or disappears.
+
+Separate reorder from relocation when both exist. Reordering changes position within a collection. Relocation changes the collection itself. Users need clear labels because the consequences differ, even when the visual gesture looks similar.
+
+## Put the alternative near the item
+
+An item menu can expose "Move to collection" or "Change position." For a short ordered list, explicit up and down controls may be sufficient. For a long list, choosing a destination or position can be less tedious than tapping an arrow repeatedly.
+
+Make the controls discoverable without requiring a hover state or a long press that is never explained. The exact presentation depends on available space, but the user should be able to learn that the operation exists through visible interface structure.
+
+## Keep results consistent
+
+The alternative should obey the same placement rules as dragging. If certain destinations are unavailable, explain why rather than silently ignoring the selection. After moving an item, keep it visible or provide an understandable way to find its new location.
+
+- Name whether the action moves, copies, or reorders.
+- Show the current location before choosing a new one.
+- Make invalid destinations understandable.
+- Confirm the completed move with the destination name.
+- Offer recovery when the operation is readily reversible.
+
+Preserve focus or selection after the change where practical. A keyboard user who moves an item should not unexpectedly lose their place at the top of the screen. A touch user should receive equally clear feedback about the new position.
+
+## Work through a fictional trip itinerary
+
+A trip-planning app lets users drag activities into the day's order. One person finds the gesture difficult on a small screen. The app also provides "Change order" in each activity's menu, followed by a list of positions described by neighboring activities.
+
+The user moves "Lunch" before "Museum visit." The itinerary updates and keeps Lunch selected. A brief message identifies the new relationship. This communicates the result more clearly than a bare position number when the list may change later.
+
+Moving Lunch to another day uses a separate "Move to day" action. That distinction prevents the reorder control from becoming a complicated picker with several unrelated meanings. Both routes preserve the activity's notes and other associated information.
+
+## Test without using the gesture
+
+Complete the full organization task using only the alternative controls. Include the first and last positions, repeated moves, long lists, and a destination that becomes unavailable. Confirm the final order by reading the list rather than trusting the animation.
+
+Then compare the result with drag-and-drop. If one method duplicates an item while another moves it, the experience is inconsistent. Shared operation logic can help, but rendered testing is still necessary to verify labels, focus, and feedback. The alternative should feel like a supported workflow, not an emergency workaround.
+
+## Frequently asked questions
+
+### Should drag-and-drop be removed entirely?
+
+Not necessarily. It can be efficient for many users. Keep it when useful, while providing a reliable alternative that reaches the same result without depending on gesture precision.
+
+### Are up and down arrows enough?
+
+They can work for short lists. Long lists often need a direct destination or position choice so moving an item does not require dozens of repeated actions.
+
+### Should moves always have confirmation dialogs?
+
+Usually a clear result and easy recovery are enough for reversible organization changes. Use confirmation when moving content has additional consequences that users need to understand before proceeding.
+@ explain-app-unsaved-changes | How should an app explain unsaved changes? | Indie app building
+
+An unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits. Show it only when meaningful changes would actually be lost, name the available choices clearly, and preserve the draft until the user deliberately decides. The message should resolve uncertainty about saving rather than introduce another ambiguous step.
+
+## Choose a consistent saving model
+
+Decide whether a workflow saves automatically, uses an explicit Save action, or keeps a draft until completion. Explain that model through visible behavior. Mixing models without clear signals makes users unsure whether leaving a screen is safe.
+
+Automatic saving still needs status feedback when completion is uncertain. Explicit saving needs a clear difference between Save and Cancel. A draft workflow needs to distinguish unfinished work from a completed record. The warning should follow the chosen model instead of compensating for an unclear one.
+
+## Detect meaningful edits
+
+Opening a form and closing it without changes should not trigger a loss warning. Neither should focusing a field or moving the cursor. Compare meaningful content and settings, accounting for normal formatting that the app applies consistently.
+
+Be careful with changes that are not visible in the first field. Added attachments, reordered items, and altered toggles can represent substantial work. A warning mechanism that checks only text fields may protect the easiest case while losing other edits silently.
+
+## Label the choices by their outcome
+
+Use labels such as "Save changes," "Discard changes," and "Keep editing" when those are the actual options. A dialog with Yes and No forces people to reread the question to infer what each button does. Avoid calling a destructive discard action simply "Leave."
+
+- Explain which draft or item contains unsaved work.
+- Keep the safest continuation route easy to identify.
+- Preserve entered content if saving fails.
+- Apply the same rule to back navigation and close controls.
+- Avoid warning again after a confirmed successful save.
+
+If a form cannot be saved because required information is missing, offer a truthful alternative. Saving a draft may be possible if designed. Otherwise, return to editing and identify the missing information without erasing the existing work.
+
+## Follow a fictional equipment checklist
+
+A user edits an equipment checklist, adds two items, and then taps Back. The app offers Save changes, Discard changes, and Keep editing. Choosing Keep editing returns to the same position with both additions intact.
+
+Choosing Save changes completes the save before leaving. If saving cannot finish, the checklist stays open with an explanation and the draft preserved. The app does not navigate away and later announce failure after the content has disappeared from view.
+
+The developer also tests a form opened and closed without edits. No warning appears. Finally, they change one checkbox, restore it to its original value, and leave. Whether that counts as a change should follow the final meaningful state rather than the mere fact that a control was touched.
+
+## Test every exit route
+
+Try the navigation back action, a close button, switching tabs, opening another record, and any supported gesture that dismisses the screen. The protection should not depend on one particular button. Also test interruption and relaunch according to the app's draft-restoration policy.
+
+Review the exact text at larger sizes and with a long item name. A warning that clips the action labels can make the risky choice hard to distinguish. Verify the stored record after each path so the test proves both the message and its consequence.
+
+## Frequently asked questions
+
+### Should automatic-save apps show unsaved warnings?
+
+Only when work remains unconfirmed and leaving would put it at risk. Prefer accurate saving status and draft preservation when those mechanisms can resolve the issue without repeated interruption.
+
+### Is closing a screen the same as discarding?
+
+Not inherently. Define the behavior clearly. Many users expect drafts to survive navigation, so a screen that discards work on close needs an explicit warning before loss occurs.
+
+### Should a discard action require a second confirmation?
+
+Usually not when the first dialog already names the loss clearly. Repeated confirmations add confusion. Improve the original choices or provide recovery where possible instead of stacking dialogs.
+
+@ trustworthy-app-progress-indicators | How do you design a trustworthy progress indicator? | Indie app building
+
+A progress indicator is a statement about ongoing work, so it should show only what the app can actually determine. Use a measured percentage when the total is known, stage descriptions when it is not, and a clear completion state when the result is ready. Avoid fabricated precision that makes uncertain work appear predictable.
+
+## Decide what can be measured
+
+Countable work, such as processing a known set of files, can support a numeric indicator. Open-ended discovery or waiting for an unknown response may not. A percentage based on elapsed time alone can reach nearly complete while substantial work remains.
+
+Define the unit behind the indicator. "12 of 20 images processed" is understandable when each image is a meaningful unit, even if processing times differ. If the final assembly step is substantial, include it as a separate stage rather than allowing the count to imply that the entire task is finished.
+
+## Describe stages in user language
+
+Stage labels can explain what the app is doing without exposing internal machinery. "Preparing images," "Creating the document," and "Saving the file" describe observable outcomes. Technical labels that only developers understand add detail without increasing clarity.
+
+Keep stages stable enough to follow. Rapidly cycling messages can look busy while conveying little. When the app is waiting, say so honestly and provide a relevant action if the wait becomes unusual. Do not promise a completion time unless the estimate is supported and appropriately qualified.
+
+## Connect completion to a usable result
+
+The operation is complete when the result is available for the user's next step, not merely when one internal phase ends. A progress bar that reaches 100 percent and then waits indefinitely teaches users to distrust it.
+
+- Name the task being performed.
+- Show a real count, stage, or indeterminate state as appropriate.
+- Keep cancellation behavior distinct from hiding the indicator.
+- Explain failures without presenting incomplete output as finished.
+- Offer a clear way to open or use the completed result.
+
+If a task has multiple outputs, distinguish partial completion from total completion. Some files may be ready while others failed. Present that mixed result explicitly rather than using one green success message that hides the exceptions.
+
+## Review a fictional booklet export
+
+A maker app exports a booklet containing ten project photos. It first prepares the photos, then assembles the pages, then saves the file. The preparation count reaches ten, but the overall indicator continues with "Creating booklet" instead of claiming that everything is done.
+
+After saving, the app shows "Booklet ready" and an Open action. If one photo could not be included, the result screen identifies the omission and lets the user decide whether to use the partial booklet or correct the source and retry.
+
+The developer tests with one unusually large image. The count pauses while that image processes, but the message remains accurate. A smooth fake animation would look more active while offering less useful information about the actual work.
+
+## Check slow and failed paths
+
+Test the operation with small, large, and problematic inputs. Interrupt the task at different stages and verify that the indicator reflects the final state. An error should not leave a completed-looking bar behind it.
+
+Ask a tester what they think is happening and what they expect next. If they interpret a stage count as a total percentage, revise the label. Trust comes from consistent correspondence between the indicator and the result, not from visual motion alone.
+
+## Frequently asked questions
+
+### Is an indeterminate spinner acceptable?
+
+Yes, when the amount of remaining work is unknown. Pair it with a useful task description, and avoid leaving users without a recovery path if the operation stops making progress.
+
+### Should progress always move smoothly?
+
+No. Real work may advance unevenly. Smooth presentation can help readability, but it should not disguise a stalled operation or invent a misleading estimate of completion.
+
+### Can progress move backward?
+
+Sometimes new work is discovered, but unexplained backward movement is confusing. Prefer stage-based messaging or explain the revised total when the underlying task genuinely changes.
+
+@ organize-small-app-settings | How do you organize app settings without creating a junk drawer? | Indie app building
+
+An app settings screen is a place for persistent preferences that shape future behavior. Group settings by the user's goal, use labels that explain their effect, and keep one-time actions near the task they belong to. A smaller, coherent settings screen is easier to understand than an alphabetical list of everything that lacked another home.
+
+## Decide what belongs in settings
+
+A preference usually changes ongoing behavior, such as appearance, default sorting, or reminder timing. Creating a new project, exporting a particular record, or editing a current item is usually a task action. Putting those actions in settings makes them harder to find when needed.
+
+Some account and support actions may live near preferences for convenience, but distinguish them visually and conceptually. A destructive account action should not appear as an ordinary toggle beside a harmless display choice.
+
+## Group by understandable purpose
+
+Use categories people can predict, such as Appearance, Reminders, and Data, when those categories match the actual product. Avoid vague headings like Advanced unless the contents share a meaningful purpose. "Advanced" often becomes a hiding place for unrelated controls.
+
+Keep the hierarchy shallow in a small app. A separate screen for every toggle adds navigation without helping comprehension. Create a subgroup when it has enough related choices or explanation to justify the extra step.
+
+## Explain scope and consequence
+
+Tell users whether a preference affects the current device, the whole account, or only new items. A default duration may apply to future timers while existing timers remain unchanged. Without that explanation, people may assume the control failed.
+
+- Name the behavior in the setting label.
+- Use supporting text for consequences that are not obvious.
+- Show the current value before opening a picker.
+- Explain dependencies between related settings.
+- Avoid storing a change silently if the interface still implies it needs saving.
+
+Choose consistent save behavior. Immediate changes can work well for simple preferences, while a multi-field configuration may need explicit saving. Do not switch between these patterns without visible cues. If a change cannot take effect, show the actual state rather than leaving a misleading toggle position.
+
+## Organize a fictional interval timer
+
+An interval timer has appearance choices, a default session length, sound feedback, and an action to export one session summary. Appearance and sound belong in settings. The export action belongs with the completed session because its target is specific.
+
+The default session length includes a note that it applies to new sessions. An existing custom session retains its chosen duration. The current default is visible in the settings row, so users can verify the change without reopening a picker.
+
+The developer removes an "Advanced" section that previously mixed sound volume, deleting history, and a help link. Sound joins feedback preferences, history removal receives a clearly separated data action, and help remains a recognizable support destination.
+
+## Test findability with tasks
+
+Ask a tester to change a preference using a natural request, such as "Make future sessions start at fifteen minutes." Observe where they look before giving hints. A settings architecture is successful when users can predict the destination from the task.
+
+Then verify the effect outside settings. Create a new session, inspect an existing one, and restart the app. Confirm that the stored preference and visible behavior agree. A well-organized screen still fails if its controls do not produce the described result.
+
+## Frequently asked questions
+
+### Should settings include a search box?
+
+Only when the number and complexity of preferences justify it. For a small app, clearer grouping and fewer unnecessary controls may solve the problem more directly than adding search.
+
+### Is every preference worth exposing?
+
+No. Some implementation choices should remain sensible defaults. Expose a preference when users have a meaningful reason to choose differently and can understand the tradeoff.
+
+### Where should reset actions appear?
+
+Place them near the preferences or data they affect, with a clear description of scope. Resetting appearance and deleting all content should never share an ambiguous generic Reset button.
+
+@ app-dates-across-midnight | How should an app handle dates across midnight? | Indie app building
+
+A date boundary is the point where an app's idea of the current day changes. Handle it by distinguishing calendar dates from exact times, defining what happens to ongoing activities, and refreshing labels when the day changes. "Today" should remain meaningful even when a user leaves the app open overnight.
+
+## Decide what kind of time each field represents
+
+A birthday, a journal day, and a timed reminder have different meanings. A calendar date can stand on its own. An appointment refers to a particular time context. Treating all of them as interchangeable timestamps can move an item to an unexpected day when the context changes.
+
+Write the intended meaning beside each date-bearing feature. A daily reflection might belong to the day selected by the user, even if they finish writing after midnight. A running timer should measure elapsed activity rather than restart simply because the calendar changed.
+
+## Define ongoing-work behavior
+
+Choose what happens when a session crosses midnight. It may remain associated with its starting date, split across days, or ask the user which day it belongs to. The appropriate choice depends on the purpose of the record, so make it consistent and explainable.
+
+Avoid changing a draft's date silently while someone is editing. If the app refreshes a Today view at midnight, preserve the in-progress work and make any date transition visible. A new day should not erase the context of an unfinished task.
+
+## Refresh relative labels deliberately
+
+Labels such as Today, Yesterday, and Tomorrow need reevaluation when the relevant day changes or the app returns after an absence. A screen rendered yesterday can become misleading even though its underlying date values remain correct.
+
+- Distinguish a selected date from the current date.
+- Reevaluate relative labels on return to the app.
+- Keep long-running sessions associated according to a documented rule.
+- Show an explicit date when a relative word could be ambiguous.
+- Test date filters before and after the boundary.
+
+When users can travel or change their time context, decide which values should follow them and which should retain their original meaning. Explain the policy through the workflow rather than forcing users to understand internal time representations.
+
+## Follow a fictional reading journal
+
+A reader starts a session at 11:45 PM and finishes at 12:20 AM. The journal associates sessions with their start date and shows both start and end times in the detail view. The elapsed duration remains thirty-five minutes, and the session does not disappear when the current-day list refreshes.
+
+The reader then writes a reflection intended for the previous day. The editor displays the selected date explicitly. Midnight passing does not quietly move the reflection to the new day.
+
+The developer tests opening the session before midnight, leaving the app open, and returning after midnight. The heading updates appropriately while the active session remains accessible. This catches stale relative labels that a fresh-launch-only test would miss.
+
+## Build a boundary-focused test set
+
+Use records immediately before and after midnight, plus an activity that spans it. Test a month boundary and a year boundary, where formatting and grouping can reveal additional assumptions. Include manual date selection rather than only automatic timestamps.
+
+Verify the displayed group, sort order, saved date, and detail view together. A record can look correct in detail while appearing under the wrong day in a summary. Document the expected behavior so future changes to date formatting do not accidentally change the product's meaning of a day.
+
+## Frequently asked questions
+
+### Should all activities split at midnight?
+
+No. Splitting may suit some reporting tasks but confuse others. Choose according to how users interpret the activity, and preserve enough detail to explain the resulting totals.
+
+### Is Today clearer than an explicit date?
+
+Often, but not always. Relative labels are convenient for immediate context. Pair them with an explicit date when users review older work, share information, or need an unambiguous reference.
+
+### Does a correct timestamp guarantee correct date behavior?
+
+No. Grouping, labels, filters, and ongoing-session rules can still be wrong. Test the user-visible outcome at the boundary rather than checking storage values alone.
+
+@ small-app-dark-appearance | How do you plan a small app's dark appearance? | Indie app building
+
+A dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface. Plan it around readable hierarchy and recognizable states rather than simply inverting colors. Verify the app's real tasks in both appearances, including errors, disabled controls, illustrations, and user-provided content.
+
+## Define roles before choosing colors
+
+Name the visual roles the app needs: main background, raised surface, primary text, secondary text, borders, accent, warning, and selection. Assign values to those roles for each appearance. This is easier to maintain than scattering literal colors through individual screens.
+
+Keep meaning consistent. A selected row should remain distinguishable, and a warning should not resemble a decorative accent. Dark appearance may require different relationships between surfaces, not merely darker versions of the same values.
+
+## Check hierarchy without relying on shadows
+
+Subtle shadows that separate cards on a light background may become difficult to perceive on a dark one. Use appropriate surface differences, borders, spacing, or other deliberate cues where separation matters. Avoid adding bright outlines everywhere as a blanket repair.
+
+Review disabled states carefully. Making text faint can communicate inactivity, but it can also make explanations unreadable. A disabled control may still need a legible label and a nearby reason describing how it becomes available.
+
+## Inventory content that does not recolor itself
+
+Icons, logos, charts, screenshots, and user images may need separate treatment. A dark icon exported with a transparent background can disappear. A white rectangular image may be appropriate content, but it should not be mistaken for an unstyled panel.
+
+- Inspect text on every surface role.
+- Check selected, pressed, disabled, and error states.
+- Review icons and illustrations against both backgrounds.
+- Make chart categories distinguishable beyond color alone.
+- Test transitions while a screen or dialog remains open.
+
+Do not recolor user content indiscriminately. A photograph or drawing usually needs faithful presentation. Adapt its surrounding frame and controls while preserving the content's meaning and appearance unless the product explicitly provides an editing effect.
+
+## Review a fictional recipe notebook
+
+A recipe notebook uses a pale card for ingredients in its light appearance. In the dark appearance, the card becomes a subtly raised surface, while headings and amounts remain clearly distinguishable. Checked ingredients use both a state indicator and text treatment, so completion is not communicated by color alone.
+
+The app's empty-state illustration originally contains dark outlines that vanish on the new background. The developer supplies an appropriate variant or adjusts the illustration's container. They also inspect a bright recipe photo to ensure the surrounding controls remain readable without altering the photo.
+
+Finally, they open an error dialog over the recipe. The dialog, its buttons, and the dimmed background must form a coherent hierarchy. Testing only the main screen would miss this layered state.
+
+## Verify tasks in realistic conditions
+
+Walk through creation, editing, selection, errors, and settings in both appearances. Include larger text and a range of display brightness settings without claiming that one environment represents every user. Look for glare, indistinct boundaries, and status colors that become confusing.
+
+Record exceptions where content requires special handling. Keep those exceptions narrow and intentional so later screens can use the shared roles. The result should feel like the same product in a different appearance, with the same actions and information hierarchy still easy to understand.
+
+## Frequently asked questions
+
+### Should dark appearance use pure black everywhere?
+
+Not necessarily. Choose surfaces according to readability and hierarchy. Several carefully related dark values can distinguish layers more clearly than one uniform background.
+
+### Can the app follow the device's appearance choice?
+
+It can when supported by the implementation. If an app-level override exists, label the choices clearly and explain which option follows the device so users understand future changes.
+
+### Is checking the home screen enough?
+
+No. Forms, dialogs, selected rows, errors, and images often contain independent styling. A complete task pass reveals failures that a polished landing screenshot cannot establish.
+@ app-link-missing-content | What should happen when an app opens a link to missing content? | Indie app building
+
+A missing-content destination is a recovery screen for a link whose intended item cannot be shown. Explain the condition the app can verify, preserve a useful route into the app, and avoid pretending that an unavailable item never existed. Distinguish missing content from loading failure and restricted access when those differences can be established safely.
+
+## Treat the link as a user intention
+
+Someone opening a link expects a particular item, not merely the app's home screen. If that item is unavailable, silently redirecting to the home screen leaves the original intention unresolved. A short explanation should acknowledge what happened before offering another destination.
+
+Use whatever context is safe and reliable. A link may identify an item without containing a trustworthy title. Do not display arbitrary link text as if it were verified app content. When a title cannot be established, a general reference to "this item" is clearer than an invented description.
+
+## Separate the possible conditions
+
+The item might have been removed, the link might be invalid, loading might have failed, or the user might need an appropriate account. These conditions call for different next steps. Retry is useful for a temporary loading problem but frustrating for permanently removed content.
+
+Avoid revealing restricted information through the error message. If the app cannot safely distinguish a missing item from one the current user cannot access, use wording that reflects that limitation. Product clarity must work within the actual access model.
+
+## Offer a relevant recovery route
+
+Provide a way to return to the containing collection when it is known and accessible. Otherwise, offer a recognizable home or search destination. If signing in is appropriate, preserve the original destination so successful sign-in can resume the attempt.
+
+- Explain why the requested content cannot currently be shown.
+- Offer retry only when another attempt could help.
+- Keep a clear route to usable app content.
+- Preserve the original destination through required setup.
+- Avoid trapping the user in repeated redirects.
+
+If the link opens while another task is in progress, protect that work. A failed destination should not erase an unsaved draft merely because the app attempted to navigate elsewhere. Define how external navigation interacts with editing before implementing the error screen.
+
+## Follow a fictional shared collection
+
+A craft-planning app supports links to project cards. A user saves a link to a card, then the card is removed later. Opening the saved link shows that the project is unavailable and offers the collection if the user still has access to it.
+
+On another attempt, the app cannot load the card because the connection fails. This time the screen says it could not load the project and offers Retry. It does not claim that the card was deleted, because the app has no evidence for that conclusion.
+
+The developer tests both links from a closed app and from an active editing screen. In the second case, the existing draft remains recoverable. The recovery experience respects both the linked task and the work already underway.
+
+## Test links after the world changes
+
+Create test links, then rename, move, remove, or restrict the destination according to the app's supported behavior. Open them from different entry points and account states. Verify that the final screen matches the actual condition.
+
+Check repeated attempts too. A broken link should not create a navigation loop or continually reopen an unavailable screen after the user chooses Home. Keep the destination handling small enough to reason about, and document which cases intentionally share a general unavailable message.
+
+## Frequently asked questions
+
+### Should an invalid link open the home screen immediately?
+
+Usually it should first explain that the requested destination could not be opened. An immediate redirect hides the failure and leaves users wondering whether they tapped the wrong link.
+
+### Can the app restore deleted content from a link?
+
+Only if a real recovery feature exists and the user is authorized to use it. Do not imply that every missing destination can be restored merely because its identifier remains in a link.
+
+### Should old links survive item renaming?
+
+Ideally, when the app's link design supports stable item identity. Test that behavior explicitly rather than assuming a title-based path will continue working after changes.
+
+@ test-first-run-app-tutorial | How do you test a first-run tutorial with new users? | Indie app building
+
+A first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task. Observe the person using the tutorial, then ask them to repeat the task independently. Completion of a slide sequence is not evidence that the underlying workflow was learned.
+
+## Pick one learning outcome
+
+Define the specific behavior the tutorial should teach. "Create and find a first collection" is testable. "Understand the app" is too broad. Limit the session to a meaningful first success rather than trying to introduce every feature.
+
+Write the task in user language without borrowing interface labels that reveal the answer. Asking someone to "tap Add Collection" tests reading and compliance. Asking them to organize two sketches into a group tests whether the interface and tutorial communicate the model.
+
+## Recruit genuinely unfamiliar testers
+
+People who watched development may already know the terminology and hidden assumptions. Choose testers who have not been coached through the app. They do not need to represent every future audience for the session to reveal obvious confusion, but record who they are and what context they bring.
+
+Use a fresh app state. Old records, saved permissions, or dismissed prompts can remove the very conditions the tutorial must handle. Reset only the test environment, and verify that the screen sequence matches a real first launch.
+
+## Observe without taking over
+
+Explain that the app is being tested, not the person. Ask them to describe what they expect before important actions, then let them proceed. Avoid correcting every hesitation. The hesitation is useful evidence about where the experience needs improvement.
+
+- Note where the tester pauses or rereads instructions.
+- Record words they interpret differently from your intent.
+- Watch whether they notice the primary action.
+- Ask them to recover from a small, realistic mistake.
+- Have them repeat the task after the tutorial is gone.
+
+If they become completely blocked, provide the smallest hint needed to continue and mark that assistance in the notes. A task completed with repeated coaching should not be reported as an independent success.
+
+## Try a fictional sketch organizer
+
+A tutorial explains that drawings belong to collections. The tester creates a collection during the guided steps, then reaches the main screen. The evaluator asks them to add a second drawing to the same collection without instructions.
+
+The tester creates a second collection instead. This suggests that the tutorial taught button presses without clearly teaching the relationship between collections and drawings. Adding another explanatory slide may not solve it. The create controls and labels may need to make the distinction clearer in ordinary use.
+
+After revising the experience, the developer tests with a new person. Reusing only the original tester would introduce learning from the previous session. The new session checks whether the product improved rather than whether the first tester remembered the explanation.
+
+## Turn observations into narrow changes
+
+Separate misunderstandings about the concept from problems with wording, navigation, or interaction. Fix the smallest cause supported by the observation. A missed button may need better placement, while a misunderstood object model may require changing the workflow itself.
+
+Keep a short record of the task, independent completion, hints required, and unresolved questions. Compare later sessions using the same outcome without treating a tiny sample as a broad statistical claim. The goal is practical evidence that the first-use experience is becoming more understandable.
+
+## Frequently asked questions
+
+### Should the tutorial be mandatory?
+
+Only when skipping it would prevent necessary understanding or setup. Many apps benefit from a skippable introduction and contextual guidance that remains available during real work.
+
+### Can existing users test onboarding?
+
+They can find obvious errors, but their familiarity limits what they reveal about first-time understanding. Include people who have not already learned the app's terminology and navigation.
+
+### Is a high tutorial completion rate enough?
+
+No. People may finish the tutorial and still be unable to perform the task. Check independent action afterward and whether they can find the result they created.
+
+@ mobile-selection-bulk-actions | How do you design selection and bulk actions on mobile? | Indie app building
+
+A bulk action is a single operation applied to an explicitly selected set of items. Make selection mode visible, show the selected count, and state the action's scope before applying it. Users should be able to inspect and change the selection without confusing ordinary navigation with actions on many records.
+
+## Make entering and leaving selection obvious
+
+Provide a visible way to enter selection mode when bulk operations matter. A hidden gesture can remain a shortcut, but it should not be the only discoverable entry. Once selection begins, change the screen enough to make the mode clear without obscuring the items being selected.
+
+Include an obvious way to leave selection without applying an action. Deselecting every item should not strand the user in an ambiguous state. Decide whether an empty selection returns to ordinary browsing or remains in selection mode, and make that behavior consistent.
+
+## Define what Select all means
+
+Select all can mean all visible rows, all loaded rows, all filtered results, or the entire collection. Those scopes are not interchangeable. Label the action or provide context so the user can predict what will be affected.
+
+When filters change, decide whether hidden selected items remain selected. If they do, show their presence clearly. A count that includes invisible items without explanation can lead to accidental changes outside the current view. For a small app, clearing or reviewing selection on scope changes may be easier to understand.
+
+## Keep action labels specific
+
+Show the selected count near the available actions. If an operation is unavailable for some selected items, explain the limitation before proceeding. Avoid silently applying it only to a subset unless the result makes that partial outcome unmistakable.
+
+- Distinguish tapping to open from tapping to select.
+- Show selection on every affected row.
+- Keep the total selected count visible.
+- Explain the scope of Select all and filtered selections.
+- Report complete, partial, or failed outcomes accurately.
+
+For destructive actions, include the count and consequence in any confirmation. For reversible organization changes, clear feedback and an appropriate recovery route may be more useful than repeated interruption.
+
+## Rehearse a fictional photo reference library
+
+A reference app contains fifty images, with ten matching a "Woodworking" filter. The user enters selection mode and chooses Select all. The control explicitly selects the ten filtered images, and the action bar shows "10 selected."
+
+They choose Move to collection and pick "Workshop ideas." The completed message confirms that ten images moved. Returning to the original filtered view shows the expected result, and the destination contains all ten with their notes intact.
+
+The developer then tests changing the filter while selection is active. If selection persists, the interface explains that some selected images are outside the current results. If selection resets, it communicates that change rather than leaving a stale count in the action bar.
+
+## Test scale and interruption
+
+Use one item, several items, and a selection larger than the visible screen. Scroll away from selected rows and back. Verify that visual state matches the actual set. Then navigate away, cancel an action, and return to confirm the chosen persistence behavior.
+
+Test partial failure using a controlled scenario where one item cannot be changed. The outcome should identify what succeeded and what still needs attention. A generic success toast is insufficient when only part of the intended selection was processed.
+
+## Frequently asked questions
+
+### Should tapping a selected item open it?
+
+Usually selection mode should make tapping change selection, while ordinary browsing opens the item. If both actions are available, provide distinct controls so users can predict the result.
+
+### Should selection survive navigation?
+
+It can when users need to inspect details before acting. Preserve a clear count and selection context, and avoid restoring an old selection days later without making it visible.
+
+### Is a count enough to explain scope?
+
+No. A count tells users how many items are selected, but they also need to understand which collection or filtered set those items came from.
+
+@ app-archived-items-design | How should an app show archived items? | Indie app building
+
+An archive is a retained collection of items removed from ordinary active views. Explain that distinction from deletion, provide a discoverable archive destination, and define how archived items behave in search, reminders, and totals. Archiving should reduce everyday clutter without making users uncertain about whether their work still exists.
+
+## Define the purpose of archiving
+
+Decide why users would archive an item. They might finish a project, pause a collection, or retain a record for reference. Those purposes influence whether archived items remain editable and whether they continue contributing to summaries.
+
+Avoid using Archive as a softer label for permanent deletion. If content is discarded, the interface must say so. Likewise, do not imply that archived content is a backup or a separate protected copy unless that is actually true. Archive describes a product state, not a guarantee against every kind of loss.
+
+## Make the destination easy to find
+
+Place the archive where users reasonably look for older work, such as a collection filter or a clearly named navigation destination. It should not require remembering a special gesture. After archiving, tell the user where the item went.
+
+Keep the archived state visible in detail views. A person may arrive from search or a saved link without passing through the archive screen. A label prevents confusion when an older item lacks the active controls or reminders they expect.
+
+## Specify related behavior
+
+Archiving often interacts with more than list visibility. Decide whether reminders stop, whether the item appears in search by default, and whether summary totals include it. These choices should follow the meaning of the product and be explained where they matter.
+
+- State that archived content is retained.
+- Provide an accessible archive view.
+- Explain how to restore an item to active use.
+- Define search and reporting treatment explicitly.
+- Keep permanent deletion separate and clearly labeled.
+
+When restoring, consider what happens to old schedules or settings. Automatically restarting a stale reminder may surprise the user. A restoration step can show the relevant settings for review rather than silently reviving every behavior associated with the item.
+
+## Follow a fictional project notebook
+
+A maker finishes a bookshelf project and archives its notebook. The project disappears from the active list but remains in the archive with its measurements and photos. Search includes active projects by default and offers a clearly labeled option to include archived ones.
+
+Months later, the maker starts a matching shelf. They find the archived notebook and restore it. The app shows that its old reminder schedule is inactive and lets them choose whether to establish a new one. Restoring reference material does not unexpectedly generate overdue alerts.
+
+The developer verifies that restoring preserves the notebook's identity and associated content. Creating an accidental duplicate would complicate later searches and make it unclear which notebook contains the final measurements.
+
+## Test the entire lifecycle
+
+Create an item, add meaningful content, archive it, find it again, restore it, and archive it a second time. Check related summaries and search results after each transition. An archive button that hides a row is only the first part of the workflow.
+
+Include an item with attachments and one with scheduled behavior if those features exist. Test the archive destination when it is empty and when it contains many similarly named records. Users need enough context to distinguish old items without restoring each one merely to inspect it.
+
+## Frequently asked questions
+
+### Is archive the same as a trash folder?
+
+No. An archive generally retains useful inactive content. A trash area often represents pending deletion. Use distinct labels and explain any retention or removal rules your app actually implements.
+
+### Should archived items be editable?
+
+That depends on the purpose. Reference records may remain editable, while finalized records may require restoration first. Make the rule visible and consistent rather than disabling controls without explanation.
+
+### Should archiving affect totals?
+
+Only according to the meaning of each total. An active-project count should change, while a historical activity summary may not. Label the scope so users can interpret the numbers correctly.
+
+@ app-sounds-haptics-feedback | How do you choose sounds and haptics for app feedback? | Indie app building
+
+Sensory feedback is a sound or tactile cue that reinforces an interface event. Use it selectively for meaningful actions, keep essential information available visually and accessibly, and respect the user's feedback preferences. A cue should help someone understand what happened without becoming a repeated interruption or the only evidence of success.
+
+## Give each cue a clear job
+
+List the events that might deserve feedback: completing a task, reaching a timer endpoint, making an invalid selection, or confirming a deliberate control action. Then ask whether the cue adds useful information beyond what the screen already communicates.
+
+Not every tap needs sound or vibration. Frequent low-value cues become noise, especially in workflows involving many small actions. Reserve stronger feedback for events whose meaning is clear, and avoid using the same cue for success and failure.
+
+## Keep meaning consistent
+
+Create a small vocabulary of feedback rather than choosing effects screen by screen. A completion cue should mean that the action actually completed, not merely that the user pressed the button. If saving later fails, an earlier celebratory sound may have conveyed a false result.
+
+Pair cues with visible state changes or readable messages. Some users will not hear sound, feel vibration, or want either enabled. The task must remain understandable without them. Feedback can reinforce information but should not carry an essential distinction alone.
+
+## Respect context and user control
+
+Provide controls when sound or tactile feedback is a meaningful part of the product. Label the options by their effect, and make previews deliberate. Opening settings should not unexpectedly play every available sound.
+
+- Distinguish routine interaction feedback from timed alerts.
+- Keep essential outcomes visible when cues are disabled.
+- Avoid repeating feedback for the same completed event.
+- Test rapid actions for overwhelming cue sequences.
+- Preserve the user's chosen settings across normal app use.
+
+Consider quiet environments and situations where users interact with one hand or cannot watch the screen continuously. The appropriate cue depends on the task, but the app should not assume that more intensity always improves usability.
+
+## Tune a fictional focus timer
+
+A focus timer offers an optional sound at the end of a session and subtle tactile feedback when starting or pausing. The end sound occurs once when the session completes. Reopening the completed screen does not play it again.
+
+The screen also displays "Session complete" and the recorded duration, so disabling sound does not hide the outcome. If the user pauses and resumes several times while adjusting their setup, the feedback remains restrained rather than producing a noisy sequence of confirmations.
+
+The developer tests with sound disabled, tactile feedback disabled, and both disabled. They also finish a session while another screen is open. The resulting message and cue should describe the same event without duplication or disagreement about whether the session ended.
+
+## Test real interaction sequences
+
+Evaluate cues during a complete task rather than in isolation. An effect that sounds pleasant once may become irritating after twenty list selections. Ask testers what each cue means before explaining your intention. If the interpretation differs, simplify the vocabulary or change the pairing.
+
+Check failure and cancellation paths too. Canceling a task should not produce the same celebratory cue as completing it. Verify that feedback follows confirmed state changes and that repeated rendering or navigation does not replay old events. This keeps the sensory layer tied to the actual product behavior.
+
+## Frequently asked questions
+
+### Should sound be enabled by default?
+
+Choose based on the app's purpose and the user's expectations. Make the preference easy to understand and change. Avoid surprising audio in workflows where silence is a reasonable expectation.
+
+### Can haptics replace a confirmation message?
+
+They can reinforce a simple action, but important outcomes still need an understandable non-tactile representation. Users may not perceive the cue or may have disabled it.
+
+### How many different cues should an app use?
+
+Use only as many as users can meaningfully distinguish. A small, consistent set tied to clear events is easier to learn than a different effect for every control.

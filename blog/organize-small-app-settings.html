@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you organize app settings without creating a junk drawer? | MooreCode</title>
+<meta name="description" content="An app settings screen is a place for persistent preferences that shape future behavior." />
+<link rel="canonical" href="https://moorecode.com/blog/organize-small-app-settings.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you organize app settings without creating a junk drawer?" />
+<meta property="og:description" content="An app settings screen is a place for persistent preferences that shape future behavior." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/organize-small-app-settings.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/organize-small-app-settings.html#post",
+      "headline": "How do you organize app settings without creating a junk drawer?",
+      "description": "An app settings screen is a place for persistent preferences that shape future behavior.",
+      "url": "https://moorecode.com/blog/organize-small-app-settings.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/organize-small-app-settings.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/organize-small-app-settings.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should settings include a search box?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when the number and complexity of preferences justify it. For a small app, clearer grouping and fewer unnecessary controls may solve the problem more directly than adding search."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is every preference worth exposing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some implementation choices should remain sensible defaults. Expose a preference when users have a meaningful reason to choose differently and can understand the tradeoff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should reset actions appear?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Place them near the preferences or data they affect, with a clear description of scope. Resetting appearance and deleting all content should never share an ambiguous generic Reset button."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you organize app settings without creating a junk drawer?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">An app settings screen is a place for persistent preferences that shape future behavior. Group settings by the user&#39;s goal, use labels that explain their effect, and keep one-time actions near the task they belong to. A smaller, coherent settings screen is easier to understand than an alphabetical list of everything that lacked another home.</p>
+
+<h2>Decide what belongs in settings</h2>
+
+<p>A preference usually changes ongoing behavior, such as appearance, default sorting, or reminder timing. Creating a new project, exporting a particular record, or editing a current item is usually a task action. Putting those actions in settings makes them harder to find when needed.</p>
+
+<p>Some account and support actions may live near preferences for convenience, but distinguish them visually and conceptually. A destructive account action should not appear as an ordinary toggle beside a harmless display choice.</p>
+
+<h2>Group by understandable purpose</h2>
+
+<p>Use categories people can predict, such as Appearance, Reminders, and Data, when those categories match the actual product. Avoid vague headings like Advanced unless the contents share a meaningful purpose. &quot;Advanced&quot; often becomes a hiding place for unrelated controls.</p>
+
+<p>Keep the hierarchy shallow in a small app. A separate screen for every toggle adds navigation without helping comprehension. Create a subgroup when it has enough related choices or explanation to justify the extra step.</p>
+
+<h2>Explain scope and consequence</h2>
+
+<p>Tell users whether a preference affects the current device, the whole account, or only new items. A default duration may apply to future timers while existing timers remain unchanged. Without that explanation, people may assume the control failed.</p>
+
+<ul>
+  <li>Name the behavior in the setting label.</li>
+  <li>Use supporting text for consequences that are not obvious.</li>
+  <li>Show the current value before opening a picker.</li>
+  <li>Explain dependencies between related settings.</li>
+  <li>Avoid storing a change silently if the interface still implies it needs saving.</li>
+</ul>
+
+<p>Choose consistent save behavior. Immediate changes can work well for simple preferences, while a multi-field configuration may need explicit saving. Do not switch between these patterns without visible cues. If a change cannot take effect, show the actual state rather than leaving a misleading toggle position.</p>
+
+<h2>Organize a fictional interval timer</h2>
+
+<p>An interval timer has appearance choices, a default session length, sound feedback, and an action to export one session summary. Appearance and sound belong in settings. The export action belongs with the completed session because its target is specific.</p>
+
+<p>The default session length includes a note that it applies to new sessions. An existing custom session retains its chosen duration. The current default is visible in the settings row, so users can verify the change without reopening a picker.</p>
+
+<p>The developer removes an &quot;Advanced&quot; section that previously mixed sound volume, deleting history, and a help link. Sound joins feedback preferences, history removal receives a clearly separated data action, and help remains a recognizable support destination.</p>
+
+<h2>Test findability with tasks</h2>
+
+<p>Ask a tester to change a preference using a natural request, such as &quot;Make future sessions start at fifteen minutes.&quot; Observe where they look before giving hints. A settings architecture is successful when users can predict the destination from the task.</p>
+
+<p>Then verify the effect outside settings. Create a new session, inspect an existing one, and restart the app. Confirm that the stored preference and visible behavior agree. A well-organized screen still fails if its controls do not produce the described result.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should settings include a search box?</h3>
+
+<p>Only when the number and complexity of preferences justify it. For a small app, clearer grouping and fewer unnecessary controls may solve the problem more directly than adding search.</p>
+
+<h3>Is every preference worth exposing?</h3>
+
+<p>No. Some implementation choices should remain sensible defaults. Expose a preference when users have a meaningful reason to choose differently and can understand the tradeoff.</p>
+
+<h3>Where should reset actions appear?</h3>
+
+<p>Place them near the preferences or data they affect, with a clear description of scope. Resetting appearance and deleting all content should never share an ambiguous generic Reset button.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

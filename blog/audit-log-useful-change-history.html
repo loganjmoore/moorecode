@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What belongs in an app&#39;s useful change history? | MooreCode</title>
+<meta name="description" content="A useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected." />
+<link rel="canonical" href="https://moorecode.com/blog/audit-log-useful-change-history.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What belongs in an app&#39;s useful change history?" />
+<meta property="og:description" content="A useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/audit-log-useful-change-history.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/audit-log-useful-change-history.html#post",
+      "headline": "What belongs in an app's useful change history?",
+      "description": "A useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected.",
+      "url": "https://moorecode.com/blog/audit-log-useful-change-history.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/audit-log-useful-change-history.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/audit-log-useful-change-history.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is change history the same as undo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A history can explain a previous state without providing a safe way to restore it. Undo needs separate rules for dependent changes and actions that cannot be reversed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every field change be recorded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Record changes that matter to the application's operational questions and obligations. Avoid collecting sensitive or noisy details without a clear need and an appropriate handling policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can users edit historical entries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ordinary history should not quietly rewrite itself. If corrections are needed, use a visible correction process that preserves what was originally recorded and explains the adjustment."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>What belongs in an app&#39;s useful change history?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected. It should help an authorized person explain the current state without exposing unnecessary private data. Design it around business events rather than copying every technical log message into a screen called an audit trail. Change history is a record of meaningful state transitions in the application.</p>
+
+<h2>Start with questions an operator must answer</h2>
+
+<p>Examples include who reassigned a request, why a due date moved, and whether an export was generated. These questions determine which events matter. A log full of page loads may be much less useful than a single clear record of an approval reversal.</p>
+
+<p>Distinguish a user action from automated work. If a scheduled process changes a record, identify the process and, where relevant, the user action that originally authorized it. Do not attribute every background change to the last person who happened to view the record.</p>
+
+<h2>Define a compact event contract</h2>
+
+<p>Include an event identity, affected record identity, event type, actor reference, recorded time, and a concise description of the change. For important field edits, preserve old and new values when appropriate. For sensitive fields, record that a change occurred without retaining the secret itself.</p>
+
+<p>Use stable references even when display names change. An operator can rename a project, but its historical events still need to point to the same project. Decide how the interface represents a deleted actor or an archived record rather than letting the history become a collection of broken links.</p>
+
+<h2>Keep history and debug logs distinct</h2>
+
+<p>Debug logs explain execution details such as a failed network request. Change history explains user-relevant state transitions. They can share an operation identifier for investigation, but they serve different readers and may require different access and retention policies.</p>
+
+<p>Avoid storing entire request bodies simply because they are easy to serialize. That can collect personal information, tokens, or irrelevant data. Choose the minimum fields that answer the operational question and review those choices when the feature changes.</p>
+
+<h2>A fictional deadline dispute</h2>
+
+<p>In a project tracker, a task moves from Friday to Monday. A useful history entry identifies the task, the authorized editor, the old date, the new date, and the time of the change. If the workflow allows an explanation, it can include &quot;Waiting for the replacement part.&quot;</p>
+
+<p>An entry that says only &quot;record updated&quot; cannot resolve the question. An entry that stores every unrelated field on the task adds noise and unnecessary exposure. The useful middle ground captures the meaningful transition and its context.</p>
+
+<h2>Review checklist</h2>
+
+<ul>
+  <li>Confirm that important actions create exactly one understandable event.</li>
+  <li>Verify that failed actions are not presented as completed changes.</li>
+  <li>Restrict history access consistently with the affected records.</li>
+  <li>Check how renames, archival, and deletion affect old entries.</li>
+  <li>Keep sensitive values out of event details and exports.</li>
+  <li>Connect automated events to their job or operation identity.</li>
+  <li>Document retention and any limitations in historical coverage.</li>
+</ul>
+
+<p>Test an edit that fails after validation, an automated action, and a repeated request. The history should describe actual persisted outcomes. If recording an important event fails, decide whether the main operation must fail too or whether a reconciliation path is required.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is change history the same as undo?</h3>
+
+<p>No. A history can explain a previous state without providing a safe way to restore it. Undo needs separate rules for dependent changes and actions that cannot be reversed.</p>
+
+<h3>Should every field change be recorded?</h3>
+
+<p>Record changes that matter to the application&#39;s operational questions and obligations. Avoid collecting sensitive or noisy details without a clear need and an appropriate handling policy.</p>
+
+<h3>Can users edit historical entries?</h3>
+
+<p>Ordinary history should not quietly rewrite itself. If corrections are needed, use a visible correction process that preserves what was originally recorded and explains the adjustment.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you investigate a test that only fails sometimes? | MooreCode</title>
+<meta name="description" content="Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome." />
+<link rel="canonical" href="https://moorecode.com/blog/investigate-flaky-test-failures.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you investigate a test that only fails sometimes?" />
+<meta property="og:description" content="Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/investigate-flaky-test-failures.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/investigate-flaky-test-failures.html#post",
+      "headline": "How do you investigate a test that only fails sometimes?",
+      "description": "Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome.",
+      "url": "https://moorecode.com/blog/investigate-flaky-test-failures.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/investigate-flaky-test-failures.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/investigate-flaky-test-failures.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a test flaky if it reveals a real race?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The test is intermittent, but the underlying problem may be a real application defect. Investigate the behavior before classifying the failure as harmless test infrastructure noise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many passing reruns prove a fix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no universal count. A clear causal correction plus verification under the original failing conditions is stronger evidence than many unexplained passing reruns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should retries be enabled for every test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Retries can collect diagnostic information, but they should not conceal the first failure. Report intermittent failures and address their cause rather than treating the final retry as clean success."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you investigate a test that only fails sometimes?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome. A flaky test is a test whose result varies without an intended behavior change. Repeatedly rerunning until it passes hides the uncertainty rather than establishing that the application works.</p>
+
+<h2>Preserve the first useful failure</h2>
+
+<p>Record the failing assertion, input, environment, timing, and any random seed. Keep a screenshot or trace when the test exercises an interface. Avoid collecting unrelated private data in the name of debugging. The goal is enough context to reproduce the failing boundary.</p>
+
+<p>Compare the failing run with a passing run of the same code. Look for differences in test order, concurrency, network availability, time zone, data state, and machine load. A failure that occurs only in the full suite often indicates shared state rather than a problem in the assertion itself.</p>
+
+<h2>Form one hypothesis at a time</h2>
+
+<p>If you suspect stale data, run the test with an isolated data set. If you suspect timing, replace an arbitrary delay with a wait for the expected state. If you suspect randomness, fix and record the seed. Make each experiment capable of disproving its hypothesis.</p>
+
+<p>Avoid changing several waits, selectors, and assertions at once. A passing run after a broad rewrite provides little evidence about the original cause. Keep the failing example and explain which specific change makes its behavior deterministic.</p>
+
+<h2>Check common uncontrolled boundaries</h2>
+
+<ul>
+  <li>Shared files, databases, ports, or user accounts between tests.</li>
+  <li>Current-time assumptions and local time zone differences.</li>
+  <li>Random data that occasionally violates hidden constraints.</li>
+  <li>Network services outside the test&#39;s control.</li>
+  <li>Interface checks performed before the relevant state is ready.</li>
+  <li>Cleanup that runs only when a test succeeds.</li>
+  <li>Order-dependent global configuration or cached objects.</li>
+</ul>
+
+<p>Treat application race conditions as application defects, not merely test problems. If two valid user actions can produce inconsistent results, making the test slower may reduce the failure rate while leaving the underlying bug intact.</p>
+
+<h2>A fictional save-button failure</h2>
+
+<p>A browser test clicks Save and immediately checks a success message. It fails intermittently on slower runs. The developer first confirms that the application eventually persists the record and displays the message. The test then waits for the documented success state rather than a fixed short delay.</p>
+
+<p>A second check reopens the record to verify persistence. If the message appears before saving completes, that is a separate product defect. The improved test must not accept the message alone when the actual user promise is that the record has been saved.</p>
+
+<h2>Verify the repair under the failing conditions</h2>
+
+<p>Run the focused scenario repeatedly enough to exercise the previously observed failure, then run it in the original suite order and concurrency mode. Repetition is supporting evidence after a causal fix, not a substitute for understanding why the test was unstable.</p>
+
+<p>If a test must be temporarily quarantined, record the reason, owner, and restoration condition. Keep the missing coverage visible. A permanently skipped test with no explanation turns an acknowledged uncertainty into forgotten risk.</p>
+
+<p>Summarize the cause in terms of the boundary that was uncontrolled. That explanation is more useful to future maintainers than a comment saying &quot;increase timeout for CI&quot; without describing what the test is actually waiting for.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is a test flaky if it reveals a real race?</h3>
+
+<p>The test is intermittent, but the underlying problem may be a real application defect. Investigate the behavior before classifying the failure as harmless test infrastructure noise.</p>
+
+<h3>How many passing reruns prove a fix?</h3>
+
+<p>There is no universal count. A clear causal correction plus verification under the original failing conditions is stronger evidence than many unexplained passing reruns.</p>
+
+<h3>Should retries be enabled for every test?</h3>
+
+<p>Retries can collect diagnostic information, but they should not conceal the first failure. Report intermittent failures and address their cause rather than treating the final retry as clean success.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

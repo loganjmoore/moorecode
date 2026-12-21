@@ -1,0 +1,2261 @@
+{
+  "published": "2026-12-21",
+  "baselineCommit": "b5fb82cf4874162c63b3e760783233c8d7bbf8ea",
+  "existingBlogCount": 70,
+  "existingInventory": [
+    {
+      "path": "blog/3d-print-estimate-vs-actual-job-review.html",
+      "title": "How to compare a 3D print estimate with actual job costs",
+      "headings": [
+        "Save the estimate before starting",
+        "Record actuals by category",
+        "Explain the difference before changing defaults",
+        "Keep allowance and observed failure separate",
+        "Make one useful adjustment",
+        "Frequently asked questions"
+      ],
+      "words": 795
+    },
+    {
+      "path": "blog/3d-printer-rapid-prototyping-in-house-or-outsource.html",
+      "title": "3D Printer Rapid Prototyping: In-House or Outsource?",
+      "headings": [
+        "Choose a prototype route from the test goal",
+        "When to outsource vs. print in-house",
+        "What makes in-house 3D printing the faster choice?",
+        "What failure should force a prototype outside?",
+        "How does one bracket failure trigger the handoff?",
+        "What should you send to an outside 3D-printing service?",
+        "How do cost and speed affect the print-or-outsource decision?",
+        "Worked example: from FDM fit check to outsourced functional part",
+        "What do people ask about 3D printer rapid prototyping?"
+      ],
+      "words": 2266
+    },
+    {
+      "path": "blog/3d-printer-utilization-machine-hour-allowance.html",
+      "title": "How printer utilization changes a machine-hour cost allowance",
+      "headings": [
+        "Define what the allowance includes",
+        "Estimate productive hours realistically",
+        "Use a fictional sensitivity example",
+        "Keep elapsed time distinct",
+        "Review the allowance periodically",
+        "Frequently asked questions"
+      ],
+      "words": 789
+    },
+    {
+      "path": "blog/3d-printing-filament-pla-petg-tpu.html",
+      "title": "PLA 3D printing: settings, uses, and PLA vs PETG",
+      "headings": [
+        "What is PLA filament?",
+        "Should you choose PLA, PETG, or TPU?",
+        "Which 3D printing materials fit a desktop or home printer?",
+        "Why is PLA 3D printing the best place to start?",
+        "When is printing PETG worth the extra setup?",
+        "When does TPU 3D printing filament make sense?",
+        "How much can one spool actually print?",
+        "Which 3D printing accessories belong in a basic setup?",
+        "Painting and finishing printed parts",
+        "Frequently asked questions"
+      ],
+      "words": 2259
+    },
+    {
+      "path": "blog/3d-printing-materials-after-pla-clamp-fails.html",
+      "title": "3D Printing Materials: Types, Properties, and Uses",
+      "headings": [
+        "3D printing material types compared",
+        "How do common filament materials differ?",
+        "Is PETG stronger than PLA?",
+        "Worked example: why did the PLA clamp fail the 65°C requirement?",
+        "When should you choose TPU 3D printing filament?",
+        "How should you test a material swap?",
+        "When should you choose resin, powder, or metal?",
+        "What do people ask about PLA, PETG, and TPU?"
+      ],
+      "words": 2068
+    },
+    {
+      "path": "blog/3d-printing-metal-processes-compared.html",
+      "title": "What is metal 3D printing?",
+      "headings": [
+        "What is 3D printing metal?",
+        "Metal 3D printing methods: quick answer",
+        "What is 3D printing in manufacturing?",
+        "How do the main metal 3D printing processes compare?",
+        "When is laser powder bed fusion the right choice?",
+        "When does metal binder jetting make sense?",
+        "Can an FDM printer produce a metal part?",
+        "What is directed energy deposition best at?",
+        "How should a metal printing process be selected?",
+        "Frequently asked questions"
+      ],
+      "words": 1969
+    },
+    {
+      "path": "blog/3d-printing-prototype-four-stage-test-plan.html",
+      "title": "3D printing prototype test plan and checklist",
+      "headings": [
+        "Prototype test plan: quick answer",
+        "Do you need a test plan, cost estimate, or printing service?",
+        "Build your prototype test plan",
+        "What drives prototype print cost?",
+        "How do you turn a 3D scan into a printable prototype?",
+        "What are the four stages of a 3D-printed prototype?",
+        "How should a visual prototype be printed?",
+        "How do you test form and fit?",
+        "What makes a prototype functional?",
+        "What is a pilot prototype supposed to prove?",
+        "What is the best material for a 3D-printed prototype?",
+        "How do you turn a prototype question into a test plan?",
+        "Frequently asked questions"
+      ],
+      "words": 2776
+    },
+    {
+      "path": "blog/3d-printing-queue-promised-delivery-date.html",
+      "title": "How to plan a 3D printing queue before promising a delivery date",
+      "headings": [
+        "List dependencies before arranging jobs",
+        "Build a queue card for each job",
+        "Distinguish parallel work from sequential work",
+        "Define contingency decisions",
+        "Review promised and actual completion",
+        "Frequently asked questions"
+      ],
+      "words": 791
+    },
+    {
+      "path": "blog/3d-printing-rates-small-job-pricing.html",
+      "title": "3D Printing Price Calculator for Small-Job Rates",
+      "headings": [
+        "Quick estimate",
+        "What belongs in a 3D printing rate?",
+        "How does the MooreCode calculator turn inputs into cost?",
+        "What does the two-part worked example cost?",
+        "What machine rate should you use?",
+        "Should you use markup or target gross margin?",
+        "How should you quote a small 3D printing job?",
+        "What do people ask about 3D printing rates?"
+      ],
+      "words": 1834
+    },
+    {
+      "path": "blog/3d-printmaking-checklist-mirrored-art-inked-proof.html",
+      "title": "3D Printmaking Checklist: Mirrored Art to Inked Proof",
+      "headings": [
+        "What should be on a 3D printmaking checklist?",
+        "How should artwork be prepared for a relief plate?",
+        "How thick should a 3D-printed printmaking plate be?",
+        "How should the plate be sliced and printed?",
+        "How do you ink and proof a 3D-printed plate?",
+        "How should each proof be evaluated?",
+        "Frequently asked questions"
+      ],
+      "words": 1568
+    },
+    {
+      "path": "blog/3d-scanning-to-printing-repair-scale-slice.html",
+      "title": "3D Scanning to Printing: Repair, Scale, Slice",
+      "headings": [
+        "What is the best way to turn a 3D scan into a print?",
+        "What does the scan-to-print workflow look like?",
+        "What should a 3D scanner for 3D printing capture?",
+        "How do you repair a scanned mesh without erasing detail?",
+        "How do you scale a 3D scan accurately?",
+        "Which file should you export for printing?",
+        "How do you prove the scanned object is printable?",
+        "How much time belongs in the first scan test?",
+        "What do people ask about 3D scanning and printing?"
+      ],
+      "words": 1886
+    },
+    {
+      "path": "blog/acceptance-criteria-internal-business-tool.html",
+      "title": "Acceptance criteria template for an internal business tool",
+      "headings": [
+        "Use a compact scenario format",
+        "Cover more than the happy path",
+        "Distinguish defects from changes",
+        "Plan the review session",
+        "Frequently asked questions"
+      ],
+      "words": 801
+    },
+    {
+      "path": "blog/app-evaluation-checklist-personal-access-needs.html",
+      "title": "An app evaluation checklist for your everyday access needs",
+      "headings": [
+        "Identify your essential interaction needs",
+        "Test a complete task",
+        "Distinguish documented behavior from assumptions",
+        "Use a small comparison record",
+        "Give actionable feedback",
+        "Frequently asked questions"
+      ],
+      "words": 788
+    },
+    {
+      "path": "blog/app-export-checklist-before-switching-tools.html",
+      "title": "App export checklist: what to verify before switching tools",
+      "headings": [
+        "Define the destination task",
+        "Test a representative sample",
+        "Distinguish export from integration",
+        "Apply the check to MooreCode products carefully",
+        "Preserve context with the file",
+        "Frequently asked questions"
+      ],
+      "words": 791
+    },
+    {
+      "path": "blog/batch-3d-printing-labor-per-job-vs-per-part.html",
+      "title": "Batch 3D printing costs: separate per-job labor from per-part inputs",
+      "headings": [
+        "Sort the work before entering numbers",
+        "Use a batch worksheet",
+        "Work through a fictional labor example",
+        "Apply the calculator's actual model",
+        "Review the estimate after production",
+        "Frequently asked questions"
+      ],
+      "words": 797
+    },
+    {
+      "path": "blog/best-3d-printing-websites-files-2026.html",
+      "title": "Best 3D Printing Websites for Files: 2026 Maker Guide",
+      "headings": [
+        "Which 3D printing website is best for each use case?",
+        "Why is Printables a good first stop for free STL files?",
+        "When is MakerWorld the better download site?",
+        "What is Thingiverse still useful for?",
+        "Where should miniature makers browse?",
+        "When does Thangs make search easier?",
+        "How can a model page be checked before downloading?",
+        "What does a commercial STL license need to permit?",
+        "Frequently asked questions"
+      ],
+      "words": 1800
+    },
+    {
+      "path": "blog/best-first-software-project-small-service-team.html",
+      "title": "What is the best first software project for a small service team?",
+      "headings": [
+        "Look for repeated friction with a clear endpoint",
+        "Score candidates with practical questions",
+        "Choose a complete but narrow slice",
+        "Agree what would count as improvement",
+        "Match the project to available help",
+        "Frequently asked questions"
+      ],
+      "words": 828
+    },
+    {
+      "path": "blog/budget-3d-print-prototype-revisions.html",
+      "title": "How to budget for several 3D-printed prototype revisions",
+      "headings": [
+        "Give each revision a question",
+        "Separate reusable and repeated work",
+        "Build a scenario range",
+        "Use the calculator per revision",
+        "Set the next decision before printing",
+        "Frequently asked questions"
+      ],
+      "words": 796
+    },
+    {
+      "path": "blog/can-a-3d-printer-print-another-3d-printer-checklist.html",
+      "title": "Can a 3D Printer Print Another 3D Printer? A Checklist",
+      "headings": [
+        "What should a 3D printable 3D printer checklist include?",
+        "What can a 3D printer actually print for another printer?",
+        "How do you lock the design release before printing?",
+        "How should you validate the printed parts?",
+        "What does a small source-backed parts batch look like?",
+        "How do you check hardware, wiring, and firmware?",
+        "How do you commission the finished printer?",
+        "What do people ask about 3D printable 3D printers?"
+      ],
+      "words": 1527
+    },
+    {
+      "path": "blog/caregivers-consistent-video-approval-workflow.html",
+      "title": "How can caregivers keep video approvals consistent?",
+      "headings": [
+        "Write a short household agreement",
+        "Create a lightweight review handoff",
+        "Separate content approval from device setup",
+        "Where PARE belongs in the process",
+        "Review the agreement after real use",
+        "Frequently asked questions"
+      ],
+      "words": 776
+    },
+    {
+      "path": "blog/common-build-mistakes-3d-printed-3d-printer.html",
+      "title": "Common Build Mistakes in a 3D-Printed 3D Printer",
+      "headings": [
+        "Which 3D-printed printer mistakes should you check first?",
+        "Why is mixing printer-part revisions a mistake?",
+        "Why does the wrong polymer fail inside a printer?",
+        "How can print orientation weaken a machine part?",
+        "Why should you measure holes and bores before assembly?",
+        "How does overtightening damage printed printer parts?",
+        "What does a failure allowance add to the job estimate?",
+        "Why are trapped hardware and missing spares planning mistakes?",
+        "How should you diagnose a failed printed printer part?",
+        "What do people ask about 3D-printed printer mistakes?"
+      ],
+      "words": 1683
+    },
+    {
+      "path": "blog/compare-software-consulting-proposals.html",
+      "title": "How to compare software consulting proposals with different scopes",
+      "headings": [
+        "Build a comparison sheet around outcomes",
+        "Ask the same clarification questions",
+        "Examine the acceptance process",
+        "Evaluate continuity and communication",
+        "Make the choice explicit",
+        "Frequently asked questions"
+      ],
+      "words": 793
+    },
+    {
+      "path": "blog/custom-3d-printed-organizer-measurement-checklist.html",
+      "title": "Custom 3D-printed organizer checklist: measure before printing the full set",
+      "headings": [
+        "Measure the space as it is used",
+        "Build a measurement worksheet",
+        "Test a small representative section",
+        "Choose material from the actual use",
+        "Review the complete installation",
+        "Frequently asked questions"
+      ],
+      "words": 807
+    },
+    {
+      "path": "blog/custom-business-calculator-requirements.html",
+      "title": "How to brief a developer on a custom business calculator",
+      "headings": [
+        "Define the decision before the formula",
+        "Specify the calculation contract",
+        "Use MooreCode's calculator as a concrete reference",
+        "Plan errors and explanation together",
+        "Scope the implementation and review",
+        "Frequently asked questions"
+      ],
+      "words": 784
+    },
+    {
+      "path": "blog/custom-software-vs-spreadsheet-handoff-problems.html",
+      "title": "Custom software vs a spreadsheet: when do handoffs justify a change?",
+      "headings": [
+        "Separate calculation problems from coordination problems",
+        "Gather a short evidence log",
+        "Try the smallest process repair first",
+        "Define a reversible pilot",
+        "Frequently asked questions"
+      ],
+      "words": 799
+    },
+    {
+      "path": "blog/customer-portal-vs-email-service-updates.html",
+      "title": "Customer portal vs email: when do service updates need a portal?",
+      "headings": [
+        "Count the repeated questions",
+        "Compare the workflow costs",
+        "Test a simpler alternative first",
+        "Define access and stale-data behavior",
+        "Discuss a bounded first release",
+        "Frequently asked questions"
+      ],
+      "words": 814
+    },
+    {
+      "path": "blog/data-migration-checklist-small-business-app.html",
+      "title": "Data migration checklist for a small business app replacement",
+      "headings": [
+        "Explain what each field means",
+        "Build a representative sample",
+        "Reconcile meaning as well as totals",
+        "Plan the cutover window",
+        "Include migration in the project scope",
+        "Frequently asked questions"
+      ],
+      "words": 818
+    },
+    {
+      "path": "blog/define-mvp-one-complete-workflow.html",
+      "title": "How to define an MVP around one complete customer workflow",
+      "headings": [
+        "Write the result in ordinary language",
+        "Draw the smallest complete path",
+        "Defer features by naming the alternative",
+        "Define the learning and acceptance checks",
+        "Frequently asked questions"
+      ],
+      "words": 805
+    },
+    {
+      "path": "blog/delivery-driver-trip-record-review-workflow.html",
+      "title": "A delivery driver's end-of-shift trip record review checklist",
+      "headings": [
+        "Decide what the review is for",
+        "Review the shift in a consistent order",
+        "Understand NoTipper's documented role",
+        "Investigate anomalies without inventing data",
+        "Make export review part of the routine",
+        "Frequently asked questions"
+      ],
+      "words": 796
+    },
+    {
+      "path": "blog/desktop-3d-printing-setup-safe-workspace.html",
+      "title": "What is desktop 3D printing?",
+      "headings": [
+        "Desktop 3D printing setup: quick checklist",
+        "Desktop 3D printer categories compared",
+        "What does desktop 3D printing cost?",
+        "What is the best desktop 3D printing setup?",
+        "Should a beginner choose an FDM or resin workspace?",
+        "How should a 3D printer be ventilated?",
+        "What makes a resin workspace different?",
+        "Which beginner tools earn space on the desk?",
+        "How should filament and resin be stored?",
+        "How do you commission the workspace before a long print?",
+        "Frequently asked questions"
+      ],
+      "words": 2337
+    },
+    {
+      "path": "blog/development-preview-vs-production-app-evaluation.html",
+      "title": "Development preview vs production app: how to set evaluation expectations",
+      "headings": [
+        "Define the purpose of the evaluation",
+        "Separate three kinds of information",
+        "Use MooreCode's preview labels accurately",
+        "Test with low-stakes examples",
+        "Decide what the preview established",
+        "Frequently asked questions"
+      ],
+      "words": 806
+    },
+    {
+      "path": "blog/drifta-daily-routine-too-many-tasks.html",
+      "title": "How to build a manageable daily routine when your task list is too long",
+      "headings": [
+        "Separate commitments from possibilities",
+        "Build a small routine around existing moments",
+        "Use a fictional day to test the method",
+        "Review friction before changing tools",
+        "Frequently asked questions"
+      ],
+      "words": 786
+    },
+    {
+      "path": "blog/evaluate-arithmetic-game-short-practice-rounds.html",
+      "title": "How to evaluate an arithmetic game for short practice rounds",
+      "headings": [
+        "Match the task to the player's current practice",
+        "Use a simple observation checklist",
+        "What MathSteps actually documents",
+        "Interpret an example round carefully",
+        "Decide whether the format fits",
+        "Frequently asked questions"
+      ],
+      "words": 795
+    },
+    {
+      "path": "blog/fixed-scope-vs-time-based-software-project.html",
+      "title": "Fixed scope vs time-based software work: how to compare agreements",
+      "headings": [
+        "Locate the uncertainty",
+        "Compare the controls each arrangement needs",
+        "Use examples to clarify changes",
+        "Consider a staged arrangement",
+        "Ask about MooreCode project terms directly",
+        "Frequently asked questions"
+      ],
+      "words": 802
+    },
+    {
+      "path": "blog/focused-app-vs-all-in-one-business-suite.html",
+      "title": "Focused app vs all-in-one suite: which reduces work for a solo operator?",
+      "headings": [
+        "Map the task boundaries",
+        "Compare both options with the same questions",
+        "Test the handoff between tools",
+        "Use MooreCode's portfolio as a starting point",
+        "Revisit the choice when the workflow changes",
+        "Frequently asked questions"
+      ],
+      "words": 797
+    },
+    {
+      "path": "blog/free-blackjack-basic-strategy-trainer-iphone.html",
+      "title": "Free blackjack basic strategy trainer for iPhone compared",
+      "headings": [
+        "Which free iPhone blackjack trainers have no ads?",
+        "How do the five apps compare on price, ads, and rules?",
+        "Why do rule settings matter for basic strategy?",
+        "Is a free trainer worth it if it has ads?",
+        "What should I check before I drill a trainer?",
+        "Who builds Blackjack Now?",
+        "Frequently asked questions"
+      ],
+      "words": 1376
+    },
+    {
+      "path": "blog/fused-deposition-modelling-mistakes-to-fix.html",
+      "title": "7 Fused Deposition Modelling Mistakes to Fix",
+      "headings": [
+        "Which FDM printing symptom should be checked first?",
+        "Mistake 1: Why does tuning fail on a dirty first layer?",
+        "Mistake 2: Why is the wrong slicer profile so costly?",
+        "Mistake 3: Why does changing five settings hide the cause?",
+        "Mistake 4: How can speed exceed the hot end's flow?",
+        "Mistake 5: Why do strong-looking FDM parts snap?",
+        "Mistake 6: Why do supports create a worse surface?",
+        "Mistake 7: Why does printer placement matter?",
+        "What order should an FDM mistake be fixed in?",
+        "Frequently asked questions"
+      ],
+      "words": 1651
+    },
+    {
+      "path": "blog/high-speed-3d-printer-numbers-compared.html",
+      "title": "High-Speed 3D Printers: Compare the Numbers That Matter",
+      "headings": [
+        "Which numbers matter in a high-speed 3D printer comparison?",
+        "Why does maximum speed overstate real print performance?",
+        "How do acceleration and model geometry change print time?",
+        "How does volumetric flow cap a high-speed printer?",
+        "What should a fair high-speed printer test hold constant?",
+        "How should energy be included in a speed comparison?",
+        "When is a resin printer the faster choice?",
+        "How do you choose a high-speed 3D printer?",
+        "What do people ask about high-speed 3D printers?"
+      ],
+      "words": 1634
+    },
+    {
+      "path": "blog/index.html",
+      "title": "Software, consulting, and 3D printing guides",
+      "headings": [
+        "3D printing filament types at a glance",
+        "Start with the 3D printing guide that matches your job",
+        "3D printing guides",
+        "Software and product notes",
+        "Consulting decisions",
+        "Business workflows",
+        "Solo developer vs agency: which fits a small business software project?",
+        "Custom software vs a spreadsheet: when do handoffs justify a change?",
+        "Off-the-shelf vs custom software: test workflow fit before buying",
+        "Software discovery vs a full build: what should you buy first?",
+        "How to compare software consulting proposals with different scopes",
+        "How to define an MVP around one complete customer workflow",
+        "Acceptance criteria template for an internal business tool",
+        "Software project handover checklist for a business owner",
+        "How to budget for software maintenance beyond launch",
+        "How to prioritize internal automation by measurable time savings",
+        "Website vs web app: what does a service business actually need?",
+        "Native iOS app vs mobile web: choosing a first release",
+        "Replace or improve a legacy internal tool? A decision checklist",
+        "Data migration checklist for a small business app replacement",
+        "Fixed scope vs time-based software work: how to compare agreements",
+        "What should a service business intake tool collect?",
+        "How to scope approval workflow software for a small team",
+        "Customer portal vs email: when do service updates need a portal?",
+        "What metrics belong in an internal dashboard before you build it?",
+        "How to brief a developer on a custom business calculator",
+        "What is the best first software project for a small service team?",
+        "How should a small landlord evaluate property management software?",
+        "How to organize an invoice workflow before choosing an app",
+        "How to pilot new business software without disrupting daily work",
+        "A software demo script for small business buyers",
+        "How to build a manageable daily routine when your task list is too long",
+        "Task list vs calendar: where should daily work go?",
+        "A weekly task reset checklist for recurring routines",
+        "How to plan a parent-curated video library for children",
+        "How can caregivers keep video approvals consistent?",
+        "A voice dictation editing workflow for short drafts on iPhone",
+        "On-device dictation vs the receiving app: where does your text go?",
+        "Mobile AI client vs hosted assistant: what does MyButter provide?",
+        "How to evaluate a tilt-controlled iPhone game before committing time",
+        "How to evaluate an arithmetic game for short practice rounds",
+        "A delivery driver's end-of-shift trip record review checklist",
+        "App export checklist: what to verify before switching tools",
+        "Focused app vs all-in-one suite: which reduces work for a solo operator?",
+        "An app evaluation checklist for your everyday access needs",
+        "Development preview vs production app: how to set evaluation expectations",
+        "Batch 3D printing costs: separate per-job labor from per-part inputs",
+        "How to compare a 3D print estimate with actual job costs",
+        "How printer utilization changes a machine-hour cost allowance",
+        "How to evaluate a minimum charge for a tiny 3D print order",
+        "How to budget for several 3D-printed prototype revisions",
+        "How to plan a 3D printing queue before promising a delivery date",
+        "What to save for a repeat 3D print order",
+        "Custom 3D-printed organizer checklist: measure before printing the full set",
+        "How to proof a batch of personalized 3D-printed labels",
+        "How to include support removal and finishing labor in a 3D print quote",
+        "Can a 3D Printer Print Another 3D Printer? A Checklist",
+        "Common Build Mistakes in a 3D-Printed 3D Printer",
+        "High-Speed 3D Printers: Compare the Numbers That Matter",
+        "Small 3D Printing Setup: Measure the Workbench First",
+        "3D Printer Rapid Prototyping: In-House or Outsource?",
+        "3D Printing Materials: Types, Properties & Uses",
+        "3D Printing Rates: Price a Small Job Step by Step",
+        "3D Scanning to Printing: Repair, Scale, Slice",
+        "Best 3D Printing Websites for Files: 2026 Maker Guide",
+        "What Is Desktop 3D Printing? Types, Materials, Uses",
+        "3D Printing a Prototype: Four Stages, One Test Plan",
+        "3D Printmaking Checklist: Mirrored Art to Inked Proof",
+        "7 Fused Deposition Modelling Mistakes to Fix",
+        "What Is Metal 3D Printing? Processes, Materials & Uses",
+        "PLA 3D Printing: Settings, Uses, PLA vs PETG",
+        "FDM vs. SLA vs. SLS 3D Printing: How They Work",
+        "When Resin 3D Printing Beats FDM",
+        "Free blackjack basic strategy trainer for iPhone compared",
+        "Billing & invoicing software pricing for service businesses",
+        "Mileage tracker for delivery drivers: what the IRS lets you deduct"
+      ],
+      "words": 3711
+    },
+    {
+      "path": "blog/internal-dashboard-metrics-before-build.html",
+      "title": "What metrics belong in an internal dashboard before you build it?",
+      "headings": [
+        "Name the decision and its cadence",
+        "Create a metric definition card",
+        "Compare the dashboard with source records",
+        "Plan empty and stale states",
+        "Keep the first dashboard small",
+        "Frequently asked questions"
+      ],
+      "words": 786
+    },
+    {
+      "path": "blog/legacy-tool-replace-or-improve.html",
+      "title": "Replace or improve a legacy internal tool? A decision checklist",
+      "headings": [
+        "Inventory what works before listing complaints",
+        "Separate fixable friction from structural barriers",
+        "Compare two concrete plans",
+        "Keep migration reversible",
+        "Frequently asked questions"
+      ],
+      "words": 778
+    },
+    {
+      "path": "blog/mileage-tracker-delivery-drivers-tax-deduction.html",
+      "title": "Mileage tracker for delivery drivers: what the IRS lets you deduct",
+      "headings": [
+        "Which delivery miles count as business miles?",
+        "What is the 2026 IRS mileage rate for drivers?",
+        "Does the drive from home to my first order count?",
+        "Which trips should a delivery driver log?",
+        "What does a mileage log need to show?",
+        "What does a logged mile save a delivery driver?",
+        "How does a mileage tracker fit in?",
+        "Frequently asked questions"
+      ],
+      "words": 1355
+    },
+    {
+      "path": "blog/minimum-charge-small-3d-print-order.html",
+      "title": "How to evaluate a minimum charge for a tiny 3D print order",
+      "headings": [
+        "Identify work that happens even for one part",
+        "Build a small-order checklist",
+        "Use a fictional preparation example",
+        "Compare alternative offers",
+        "Explain the scope clearly",
+        "Frequently asked questions"
+      ],
+      "words": 797
+    },
+    {
+      "path": "blog/mobile-ai-client-vs-hosted-assistant-mybutter.html",
+      "title": "Mobile AI client vs hosted assistant: what does MyButter provide?",
+      "headings": [
+        "Separate interface from service",
+        "Write a responsibility checklist",
+        "Compare with a hosted assistant arrangement",
+        "Evaluate a preview realistically",
+        "Frequently asked questions"
+      ],
+      "words": 844
+    },
+    {
+      "path": "blog/native-ios-vs-mobile-web-first-release.html",
+      "title": "Native iOS app vs mobile web: choosing a first release",
+      "headings": [
+        "Start with how people arrive",
+        "Test the core device interaction",
+        "Compare ongoing delivery work",
+        "Avoid building both before learning",
+        "Frequently asked questions"
+      ],
+      "words": 800
+    },
+    {
+      "path": "blog/off-the-shelf-vs-custom-software-workflow-fit.html",
+      "title": "Off-the-shelf vs custom software: test workflow fit before buying",
+      "headings": [
+        "Write the workflow before the feature list",
+        "Run the same trial in each option",
+        "Compare total responsibility",
+        "Consider a narrow hybrid",
+        "Frequently asked questions"
+      ],
+      "words": 765
+    },
+    {
+      "path": "blog/on-device-dictation-vs-destination-app-privacy.html",
+      "title": "On-device dictation vs the receiving app: where does your text go?",
+      "headings": [
+        "Follow the text through the workflow",
+        "Check these boundaries before a sensitive draft",
+        "Understand setup traffic separately",
+        "Plan removal with the destination in mind",
+        "Use the published support route",
+        "Frequently asked questions"
+      ],
+      "words": 809
+    },
+    {
+      "path": "blog/paid-discovery-vs-full-software-build.html",
+      "title": "Software discovery vs a full build: what should you buy first?",
+      "headings": [
+        "Identify the uncertainty that blocks commitment",
+        "Specify concrete discovery outputs",
+        "Keep research separate from production readiness",
+        "Set a decision gate",
+        "Frequently asked questions"
+      ],
+      "words": 765
+    },
+    {
+      "path": "blog/parent-curated-video-library-checklist.html",
+      "title": "How to plan a parent-curated video library for children",
+      "headings": [
+        "Define what approval means in your household",
+        "Use a repeatable approval checklist",
+        "Keep the initial collection small",
+        "Verify the product before relying on assumptions",
+        "Maintain the library as preferences change",
+        "Frequently asked questions"
+      ],
+      "words": 803
+    },
+    {
+      "path": "blog/personalized-3d-printed-label-batch-proof.html",
+      "title": "How to proof a batch of personalized 3D-printed labels",
+      "headings": [
+        "Establish one authoritative text list",
+        "Use a proof checklist",
+        "Choose a representative physical sample",
+        "Separate approval from production quality",
+        "Pack against the approved list",
+        "Frequently asked questions"
+      ],
+      "words": 797
+    },
+    {
+      "path": "blog/prioritize-internal-automation-time-savings.html",
+      "title": "How to prioritize internal automation by measurable time savings",
+      "headings": [
+        "Measure one complete task",
+        "Screen candidates before estimating return",
+        "Use an explicit planning calculation",
+        "Pilot with visible human review",
+        "Bring the workflow to a consulting discussion",
+        "Frequently asked questions"
+      ],
+      "words": 811
+    },
+    {
+      "path": "blog/repeat-3d-print-order-production-record.html",
+      "title": "What to save for a repeat 3D print order",
+      "headings": [
+        "Identify the approved result",
+        "Maintain a production record",
+        "Check what changed before repeating",
+        "Reuse cost evidence carefully",
+        "Keep the next operator in mind",
+        "Frequently asked questions"
+      ],
+      "words": 770
+    },
+    {
+      "path": "blog/service-business-intake-tool-requirements.html",
+      "title": "What should a service business intake tool collect?",
+      "headings": [
+        "Work backward from the staff decision",
+        "Create a field justification sheet",
+        "Design the handoff after submission",
+        "Test incomplete and repeated requests",
+        "Scope a custom tool carefully",
+        "Frequently asked questions"
+      ],
+      "words": 800
+    },
+    {
+      "path": "blog/service-business-invoice-workflow-before-app.html",
+      "title": "How to organize an invoice workflow before choosing an app",
+      "headings": [
+        "Define the trigger for preparing an invoice",
+        "Build a preparation checklist",
+        "Test the handoff, not only the document design",
+        "Evaluate WaffleInvoice against the workflow",
+        "Keep a record-retention plan",
+        "Frequently asked questions"
+      ],
+      "words": 809
+    },
+    {
+      "path": "blog/simple-invoicing-app-pricing-service-businesses.html",
+      "title": "Billing & Invoicing Software Pricing for Service Businesses (2026)",
+      "headings": [
+        "Typical billing software price ranges",
+        "What does invoicing software pricing look like per month?",
+        "Which invoicing apps have a free plan?",
+        "How much does sending 60 invoices a month cost?",
+        "Need something custom?",
+        "What does Billdu pricing look like?",
+        "Is Jobber a simple invoicing app?",
+        "What affects billing software pricing?",
+        "Frequently asked questions"
+      ],
+      "words": 1997
+    },
+    {
+      "path": "blog/small-3d-printing-setup-measure-workbench-first.html",
+      "title": "Small 3D Printing Setup: Measure the Workbench First",
+      "headings": [
+        "What belongs in a small 3D printing setup?",
+        "How do you measure a 3D printer setup before moving equipment?",
+        "Where should ventilation go in a small 3D printing workspace?",
+        "How should tools and surfaces be arranged?",
+        "What does a measured workbench layout look like?",
+        "Which first-pass 3D printer setup mistakes should you fix?",
+        "How do you commission the 3D printer setup?",
+        "What do people ask about a small 3D printing setup?"
+      ],
+      "words": 1805
+    },
+    {
+      "path": "blog/small-team-approval-workflow-software.html",
+      "title": "How to scope approval workflow software for a small team",
+      "headings": [
+        "Define the object being approved",
+        "Assign transitions to people and rules",
+        "Preserve the meaning of a decision",
+        "Pilot the exception paths",
+        "Frame the first delivery",
+        "Frequently asked questions"
+      ],
+      "words": 791
+    },
+    {
+      "path": "blog/software-for-small-landlord-workflow-selection.html",
+      "title": "How should a small landlord evaluate property management software?",
+      "headings": [
+        "List the jobs your current system performs",
+        "Run a realistic workflow trial",
+        "Evaluate the work around the software",
+        "Where LoxaPM fits in the shortlist",
+        "Plan a controlled switch",
+        "Frequently asked questions"
+      ],
+      "words": 793
+    },
+    {
+      "path": "blog/software-maintenance-budget-beyond-launch.html",
+      "title": "How to budget for software maintenance beyond launch",
+      "headings": [
+        "Inventory recurring services first",
+        "Separate four categories of work",
+        "Estimate from a realistic operating scenario",
+        "Preserve room for planned improvements",
+        "Discuss terms for the specific project",
+        "Frequently asked questions"
+      ],
+      "words": 791
+    },
+    {
+      "path": "blog/software-pilot-without-disrupting-operations.html",
+      "title": "How to pilot new business software without disrupting daily work",
+      "headings": [
+        "Choose participants for learning",
+        "Write the operating rules",
+        "Separate functional checks from adoption feedback",
+        "Define stopping and expansion criteria",
+        "Make the next decision explicit",
+        "Frequently asked questions"
+      ],
+      "words": 807
+    },
+    {
+      "path": "blog/software-project-handover-checklist-owner.html",
+      "title": "Software project handover checklist for a business owner",
+      "headings": [
+        "Start ownership discussions before launch",
+        "Request an operational inventory",
+        "Rehearse a real maintenance task",
+        "Separate warranty, support, and enhancement work",
+        "Keep the inventory current",
+        "Frequently asked questions"
+      ],
+      "words": 786
+    },
+    {
+      "path": "blog/software-vendor-demo-script-small-business.html",
+      "title": "A software demo script for small business buyers",
+      "headings": [
+        "Prepare a scenario with a decision",
+        "Use a consistent demonstration sequence",
+        "Ask about operating work",
+        "Keep a comparison record",
+        "Apply the script to custom work too",
+        "Frequently asked questions"
+      ],
+      "words": 822
+    },
+    {
+      "path": "blog/solo-developer-vs-agency-small-business-software.html",
+      "title": "Solo developer vs agency: which fits a small business software project?",
+      "headings": [
+        "Start with the work that must happen together",
+        "Compare the actual delivery arrangement",
+        "Use a scenario instead of a generic interview",
+        "Where MooreCode fits",
+        "Frequently asked questions"
+      ],
+      "words": 805
+    },
+    {
+      "path": "blog/support-removal-finishing-labor-3d-print-quote.html",
+      "title": "How to include support removal and finishing labor in a 3D print quote",
+      "headings": [
+        "Define the finish in observable terms",
+        "Map the post-print work",
+        "Time a representative sample",
+        "Enter costs without duplication",
+        "Review finish changes as scope changes",
+        "Frequently asked questions"
+      ],
+      "words": 817
+    },
+    {
+      "path": "blog/task-list-vs-calendar-daily-planning.html",
+      "title": "Task list vs calendar: where should daily work go?",
+      "headings": [
+        "Identify what has a real time boundary",
+        "Avoid maintaining two contradictory plans",
+        "Use Drifta within its documented scope",
+        "Try a simple planning example",
+        "Review the system after ordinary use",
+        "Frequently asked questions"
+      ],
+      "words": 800
+    },
+    {
+      "path": "blog/tilt-controlled-game-evaluation-iphone.html",
+      "title": "How to evaluate a tilt-controlled iPhone game before committing time",
+      "headings": [
+        "Start with the interaction, not the screenshots",
+        "Use a short evaluation checklist",
+        "Separate learning from poor fit",
+        "Check the actual product destination",
+        "Record useful feedback",
+        "Frequently asked questions"
+      ],
+      "words": 798
+    },
+    {
+      "path": "blog/voice-dictation-editing-workflow-short-drafts.html",
+      "title": "A voice dictation editing workflow for short drafts on iPhone",
+      "headings": [
+        "Plan the sentence before recording",
+        "Use a capture-and-review sequence",
+        "Review meaning before punctuation",
+        "Keep recovery separate from revision",
+        "End the session deliberately",
+        "Frequently asked questions"
+      ],
+      "words": 799
+    },
+    {
+      "path": "blog/website-vs-web-app-service-business.html",
+      "title": "Website vs web app: what does a service business actually need?",
+      "headings": [
+        "Describe what the visitor must accomplish",
+        "Compare the responsibilities",
+        "Choose a small first improvement",
+        "Define success by the next action",
+        "Frequently asked questions"
+      ],
+      "words": 807
+    },
+    {
+      "path": "blog/weekly-task-reset-recurring-routines.html",
+      "title": "A weekly task reset checklist for recurring routines",
+      "headings": [
+        "Start with unfinished work",
+        "Inspect recurring routines",
+        "Connect projects to next actions",
+        "Keep the review lightweight",
+        "Evaluate the effect on the following week",
+        "Frequently asked questions"
+      ],
+      "words": 789
+    },
+    {
+      "path": "blog/what-is-fdm-3d-printing.html",
+      "title": "What Is FDM 3D Printing?",
+      "headings": [
+        "FDM vs SLA vs SLS",
+        "How does FDM 3D printing work?",
+        "What is FDM 3D printing used for?",
+        "What is FDM not suitable for?",
+        "What is SLA 3D printing?",
+        "What is SLS 3D printing?",
+        "How much finer can SLA detail be than FDM detail?",
+        "How should you choose a 3D printing process?",
+        "Frequently asked questions",
+        "Next steps"
+      ],
+      "words": 1908
+    },
+    {
+      "path": "blog/when-resin-3d-printing-beats-fdm.html",
+      "title": "When Resin 3D Printing Beats FDM",
+      "headings": [
+        "What is resin 3D printing?",
+        "When should you choose resin instead of FDM?",
+        "When is resin 3D printing appropriate for dental work?",
+        "How should a 3D-printed jewelry master be planned?",
+        "When does FDM beat resin?",
+        "What safety steps do resin users underestimate?",
+        "What post-processing does a resin print require?",
+        "How much time comes after a resin print finishes?",
+        "How do you choose between resin and FDM?",
+        "Frequently asked questions"
+      ],
+      "words": 2335
+    },
+    {
+      "path": "guides/3d-printing-accessories.html",
+      "title": "3D printing accessories",
+      "headings": [
+        "Browse 3D printing accessories by job",
+        "Buy now, diagnose first, or skip",
+        "A fictional first PLA fit-check",
+        "Which nozzle belongs in a starter kit?",
+        "When are a filament dryer and dry box useful?",
+        "What should stay out of a generic tool bundle?",
+        "Build the kit from the job backward",
+        "3D printing accessories FAQ"
+      ],
+      "words": 1290
+    },
+    {
+      "path": "guides/3d-printing-at-home.html",
+      "title": "How to start 3D printing at home",
+      "headings": [
+        "What does a home 3D printing setup require?",
+        "Eight useful first projects for home 3D printing",
+        "Set up the workspace before the first print",
+        "Start with a material the printer supports",
+        "Run one controlled first test",
+        "Buy tools only when the workflow needs them",
+        "Know what a home print does not prove"
+      ],
+      "words": 817
+    },
+    {
+      "path": "guides/3d-printing-for-dentists.html",
+      "title": "3D printing in dentistry: applications, materials, and workflow",
+      "headings": [
+        "Materials and use cases",
+        "What is 3D printing in dentistry?",
+        "Dental 3D printing applications at a glance",
+        "Dental 3D printer options compared",
+        "Start with the intended dental application",
+        "What should a dental practice decide before buying a printer?",
+        "Dental 3D printer buying worksheet",
+        "Choose materials by the complete workflow",
+        "Dental 3D printing workflow",
+        "Common applications and their boundaries",
+        "Dental 3D printing questions"
+      ],
+      "words": 1528
+    },
+    {
+      "path": "guides/3d-printing-jewelry.html",
+      "title": "What is 3D printing for jewelry?",
+      "headings": [
+        "Process at a glance",
+        "Resin, filament, and casting compared",
+        "3D-printed jewelry in seven steps",
+        "3D-printed jewelry design review worksheet",
+        "Design from the final surface backward",
+        "Which resin should you use for castable jewelry?",
+        "Example jewelry projects",
+        "Finish without hiding a process problem",
+        "Related 3D-printing guides"
+      ],
+      "words": 986
+    },
+    {
+      "path": "guides/3d-printing-manufacturing.html",
+      "title": "What is 3D printing in manufacturing?",
+      "headings": [
+        "Where 3D printing fits in a manufacturing workflow",
+        "3D printing versus traditional manufacturing",
+        "Part-screening brief: print, outsource, or use another process",
+        "How the manufacturing workflow works",
+        "Key 3D printing technologies",
+        "Materials are process-specific",
+        "Where additive manufacturing fits best"
+      ],
+      "words": 1130
+    },
+    {
+      "path": "guides/carbon-3d-printing.html",
+      "title": "What is carbon 3D printing?",
+      "headings": [
+        "Which carbon 3D printing process fits the job?",
+        "What carbon-fiber-filled filament changes",
+        "What continuous reinforcement changes",
+        "How Carbon DLS differs",
+        "Typical application decisions",
+        "How to choose the right meaning and process"
+      ],
+      "words": 733
+    },
+    {
+      "path": "guides/painting-3d-prints.html",
+      "title": "How to paint 3D prints",
+      "headings": [
+        "Paint a 3D print in eight steps",
+        "How should PLA, PETG, and resin prints be prepared for paint?",
+        "Tools and materials",
+        "Paint methods compared",
+        "Prepare FDM and resin prints differently",
+        "Primer reveals problems; it does not erase them",
+        "Finish for the real use"
+      ],
+      "words": 726
+    },
+    {
+      "path": "guides/start-a-3d-printing-business.html",
+      "title": "How to start a 3D printing business step by step",
+      "headings": [
+        "Seven 3D printing business ideas to evaluate first",
+        "How do you choose one customer and one finished result?",
+        "What equipment does a 3D printing business need?",
+        "Which costs should a 3D printing business record?",
+        "How should a 3D printing business set pricing?",
+        "Can a 3D printing business be profitable, and how do you find break-even?",
+        "What proof should you build before advertising?",
+        "How do you find the first customers for a 3D printing business?",
+        "What are common 3D printing business failure points?",
+        "How do completed jobs improve the workflow?"
+      ],
+      "words": 879
+    },
+    {
+      "path": "help/check-project-availability/index.html",
+      "title": "Check an app’s availability and find its support route",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 397
+    },
+    {
+      "path": "help/choose-prototype-production-route/index.html",
+      "title": "Decide whether to print a prototype or outsource it",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 369
+    },
+    {
+      "path": "help/compare-3d-printing-processes/index.html",
+      "title": "Use the guides to compare FDM, resin, and SLS",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 395
+    },
+    {
+      "path": "help/connect-mybutter-server/index.html",
+      "title": "Connect MyButter to your own Butter server",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 360
+    },
+    {
+      "path": "help/dictate-with-nibchime/index.html",
+      "title": "Dictate a phrase and end a Nibchime session",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 377
+    },
+    {
+      "path": "help/estimate-3d-printing-cost/index.html",
+      "title": "Use the 3D printing calculator for a planning estimate",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 386
+    },
+    {
+      "path": "help/explore-southside-and-get-help/index.html",
+      "title": "Explore Southside and report a rendering problem",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 355
+    },
+    {
+      "path": "help/find-app-privacy-information/index.html",
+      "title": "Find app privacy information and data-removal guidance",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 356
+    },
+    {
+      "path": "help/find-right-3d-printing-guide/index.html",
+      "title": "Choose a MooreCode guide for your 3D printing task",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 379
+    },
+    {
+      "path": "help/get-blackjack-now-support/index.html",
+      "title": "Get help with Blackjack Now",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 374
+    },
+    {
+      "path": "help/get-mathsteps-help/index.html",
+      "title": "Start MathSteps and report a staircase problem",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 355
+    },
+    {
+      "path": "help/index.html",
+      "title": "MooreCode Help Center",
+      "headings": [
+        "App support",
+        "Troubleshooting",
+        "Privacy",
+        "Consulting",
+        "Maker resources",
+        "Site resources",
+        "Need more help?"
+      ],
+      "words": 763
+    },
+    {
+      "path": "help/practice-blackjack-strategy/index.html",
+      "title": "Practice strategy and review your Blackjack Now results",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 368
+    },
+    {
+      "path": "help/record-prototype-inspection/index.html",
+      "title": "Record evidence from a prototype inspection",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 363
+    },
+    {
+      "path": "help/recover-nibchime-dictation/index.html",
+      "title": "Recover missing Nibchime text and request help",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 380
+    },
+    {
+      "path": "help/report-an-app-bug/index.html",
+      "title": "Write a useful MooreCode app bug report",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 399
+    },
+    {
+      "path": "help/review-website-analytics-consent/index.html",
+      "title": "Review MooreCode’s website analytics consent",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 365
+    },
+    {
+      "path": "help/send-consulting-email/index.html",
+      "title": "Use the consulting email outline or text fallback",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 360
+    },
+    {
+      "path": "help/set-up-nibchime-keyboard/index.html",
+      "title": "Set up the Nibchime keyboard on your iPhone",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 363
+    },
+    {
+      "path": "help/start-consulting-inquiry/index.html",
+      "title": "Start a product or software consulting inquiry",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 365
+    },
+    {
+      "path": "help/troubleshoot-mybutter-conversations/index.html",
+      "title": "Check why a MyButter conversation will not load",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 381
+    },
+    {
+      "path": "help/use-blog-and-rss/index.html",
+      "title": "Find project notes and ask about the RSS feed",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 387
+    },
+    {
+      "path": "help/write-prototype-brief/index.html",
+      "title": "Write a prototype brief around a test question",
+      "headings": [
+        "Steps",
+        "Practical tips",
+        "Common questions",
+        "Related articles",
+        "Need more help?"
+      ],
+      "words": 370
+    },
+    {
+      "path": "resources/prototype-brief.html",
+      "title": "Prototype brief",
+      "headings": [
+        "Route-change note"
+      ],
+      "words": 444
+    }
+  ],
+  "articles": [
+    {
+      "slug": "prevent-double-submit",
+      "title": "How do you prevent duplicate form submissions?",
+      "description": "Prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/01.txt",
+      "wordCount": 638
+    },
+    {
+      "slug": "retry-background-jobs",
+      "title": "How should a small app retry failed background jobs?",
+      "description": "Retry background jobs only when the failure could reasonably be temporary, and make repeating the job safe.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/01.txt",
+      "wordCount": 653
+    },
+    {
+      "slug": "database-change-compatible-release",
+      "title": "How can you change a database without breaking an older app?",
+      "description": "Change a database in stages when old and new application versions may run at the same time.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/01.txt",
+      "wordCount": 659
+    },
+    {
+      "slug": "verify-backup-by-restoring",
+      "title": "How do you know whether an app backup can actually restore?",
+      "description": "Verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/01.txt",
+      "wordCount": 656
+    },
+    {
+      "slug": "offline-edit-conflict-policy",
+      "title": "What should an app do when two offline edits conflict?",
+      "description": "When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/01.txt",
+      "wordCount": 650
+    },
+    {
+      "slug": "printed-enclosure-service-access",
+      "title": "How do you design a printed enclosure that is easy to open for repairs?",
+      "description": "Design a repairable printed enclosure around the order in which someone will disconnect, open, inspect, and reassemble it.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 738
+    },
+    {
+      "slug": "captive-nut-pocket-design",
+      "title": "How do you design a captive nut pocket in a 3D-printed part?",
+      "description": "Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 753
+    },
+    {
+      "slug": "alignment-pins-printed-halves",
+      "title": "How do you align two 3D-printed halves with locating pins?",
+      "description": "Align printed halves by using pins and matching holes to establish position before the joint is tightened or bonded.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 727
+    },
+    {
+      "slug": "split-oversized-print-model",
+      "title": "Where should you split a model that is larger than the print bed?",
+      "description": "Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part's purpose.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 724
+    },
+    {
+      "slug": "clearance-coupon-for-mating-parts",
+      "title": "How do you make a clearance coupon before printing mating parts?",
+      "description": "Make a clearance coupon by isolating the actual mating feature and printing several clearly labeled fit variations in the same orientation and settings intended for the final parts.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 719
+    },
+    {
+      "slug": "printed-screw-boss-cracking",
+      "title": "How do you keep a printed screw boss from cracking during assembly?",
+      "description": "Reduce cracking around a printed screw boss by matching the hole to the intended fastener, supporting the boss at its base, and checking how the screw applies force during assembly.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 698
+    },
+    {
+      "slug": "removable-cable-pass-through",
+      "title": "How do you design a cable opening without trapping the cable in a printed case?",
+      "description": "Design a serviceable cable opening around the cable's largest permanent connector and its required removal path.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 701
+    },
+    {
+      "slug": "separate-pin-printed-hinge",
+      "title": "How do you design a printed hinge with a removable pin?",
+      "description": "Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 703
+    },
+    {
+      "slug": "sliding-lid-binding-check",
+      "title": "Why does a printed sliding lid bind halfway through its travel?",
+      "description": "A printed sliding lid often binds because its rails are not parallel, the lid or box is distorted, or a local surface defect narrows the running clearance.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 686
+    },
+    {
+      "slug": "replaceable-wear-pad-design",
+      "title": "How do you add replaceable wear pads to a printed fixture?",
+      "description": "Add replaceable wear pads by separating the surface that touches the workpiece from the printed body that establishes position.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 701
+    },
+    {
+      "slug": "printed-hole-layout-template",
+      "title": "How do you verify a printed hole-layout template before marking a workpiece?",
+      "description": "Verify a printed hole-layout template by checking its scale, reference edges, and complete hole pattern against the intended drawing before it touches the final workpiece.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 658
+    },
+    {
+      "slug": "straightedge-alignment-jig",
+      "title": "How do you make an alignment jig that registers against a straightedge?",
+      "description": "Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 666
+    },
+    {
+      "slug": "printed-mount-irregular-surface",
+      "title": "How do you fit a printed mount to an uneven surface?",
+      "description": "Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 662
+    },
+    {
+      "slug": "printable-internal-passages",
+      "title": "How do you design an internal passage that does not trap print supports?",
+      "description": "Design an internal passage by checking whether it can print in the chosen orientation and whether every required support can be reached and removed afterward.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 669
+    },
+    {
+      "slug": "first-layer-mating-edge-clearance",
+      "title": "How do you keep first-layer expansion from blocking a printed mating edge?",
+      "description": "Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 652
+    },
+    {
+      "slug": "printed-panel-flatness-check",
+      "title": "How do you check whether a printed panel is flat enough for its job?",
+      "description": "Check a printed panel's flatness by placing it against a suitable reference, observing where gaps or rocking occur, and comparing those observations with the panel's actual function.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 654
+    },
+    {
+      "slug": "printed-desktop-bracket-orientation",
+      "title": "How do you choose print orientation for a lightly loaded desktop bracket?",
+      "description": "Choose print orientation by tracing the expected force through the bracket, examining narrow attachment regions, and comparing how each orientation prints those regions and its mating surfaces.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 637
+    },
+    {
+      "slug": "printed-magnet-pocket-retention",
+      "title": "How do you retain a magnet in a printed pocket without cracking the wall?",
+      "description": "Retain a magnet by giving it a measured pocket and a deliberate cover, suitable bonding method, or other planned retainer instead of relying on an uncontrolled press fit.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 664
+    },
+    {
+      "slug": "interlocking-printed-tile-registration",
+      "title": "How do you keep modular printed tiles aligned across a large layout?",
+      "description": "Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 625
+    },
+    {
+      "slug": "printed-adjustment-slot-design",
+      "title": "How do you design an adjustment slot in a printed part?",
+      "description": "Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 650
+    },
+    {
+      "slug": "mirrored-printed-parts-handedness",
+      "title": "How do you avoid left-right mistakes when mirroring a printed part?",
+      "description": "Avoid left-right mistakes by defining the assembly's viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 641
+    },
+    {
+      "slug": "cad-parameter-dependency-check",
+      "title": "How do you change a CAD parameter without breaking related features?",
+      "description": "Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 630
+    },
+    {
+      "slug": "curved-cad-mesh-export-quality",
+      "title": "How do you export curved CAD parts without visibly faceted surfaces?",
+      "description": "Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 659
+    },
+    {
+      "slug": "shared-coordinate-exported-parts",
+      "title": "How do you keep separately exported parts in a shared coordinate system?",
+      "description": "Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 658
+    },
+    {
+      "slug": "printed-kit-assembly-sequence",
+      "title": "How do you document the assembly sequence for a printed kit?",
+      "description": "Document a printed kit by showing the order of operations, the orientation of each part, and the checks required before a later step hides access.",
+      "category": "Maker practice",
+      "source": "docs/article-batch-2026-12-21/02-maker.txt",
+      "wordCount": 660
+    },
+    {
+      "slug": "app-first-launch-sample-data",
+      "title": "How should an indie app use sample data on first launch?",
+      "description": "Sample data is a fictional example that demonstrates one useful outcome before users create their own records.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 733
+    },
+    {
+      "slug": "app-device-permission-timing",
+      "title": "When should an app ask for device permissions?",
+      "description": "The right permission moment is the point when a user starts an action that clearly needs device access.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 702
+    },
+    {
+      "slug": "useful-app-empty-states",
+      "title": "How do you design useful empty states in a small app?",
+      "description": "An empty state is a screen condition in which a collection has no visible items.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 708
+    },
+    {
+      "slug": "undo-versus-confirmation-dialog",
+      "title": "When should an app offer Undo instead of a confirmation dialog?",
+      "description": "Undo is a recovery action that restores the meaningful effects of a previous operation.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 675
+    },
+    {
+      "slug": "app-return-state-restoration",
+      "title": "What should an app restore when users return?",
+      "description": "State restoration is the process of rebuilding useful task context when a person returns to an app.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 676
+    },
+    {
+      "slug": "reduce-app-notification-fatigue",
+      "title": "How do you reduce notification fatigue in a reminder app?",
+      "description": "Notification fatigue is a loss of attention caused by excessive or unhelpful alerts.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 672
+    },
+    {
+      "slug": "prepare-app-text-localization",
+      "title": "How do you prepare interface text for localization?",
+      "description": "Localization readiness is a foundation for adapting an interface to different languages and conventions.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 655
+    },
+    {
+      "slug": "software-keyboard-app-testing",
+      "title": "How do you test an app with the software keyboard open?",
+      "description": "Keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 685
+    },
+    {
+      "slug": "solo-developer-beta-feedback-triage",
+      "title": "How should a solo developer triage beta feedback?",
+      "description": "Beta feedback triage is the process of turning tester reports into clear investigation and release decisions.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 690
+    },
+    {
+      "slug": "actionable-app-release-notes",
+      "title": "How do you write app release notes users can act on?",
+      "description": "A release note is a user-facing explanation of what changed in a particular app version.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 678
+    },
+    {
+      "slug": "privacy-conscious-app-diagnostic-report",
+      "title": "What belongs in a privacy-conscious app diagnostic report?",
+      "description": "An app diagnostic report is a focused record of the technical conditions surrounding a problem.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 680
+    },
+    {
+      "slug": "understandable-app-search-filters",
+      "title": "How do you design search with filters that users can understand?",
+      "description": "Search filtering is the process of narrowing a collection using explicit conditions.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 674
+    },
+    {
+      "slug": "app-long-running-task-cancellation",
+      "title": "How should an app handle long-running tasks and cancellation?",
+      "description": "Task cancellation is a request to stop ongoing work and leave the app in a defined state.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 660
+    },
+    {
+      "slug": "large-text-app-layout-testing",
+      "title": "How do you test large text without breaking app layouts?",
+      "description": "Large-text testing is a task-based check that increased text size preserves readable content and usable controls.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 648
+    },
+    {
+      "slug": "optional-drag-and-drop-controls",
+      "title": "How do you make drag-and-drop optional in an app?",
+      "description": "A drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 658
+    },
+    {
+      "slug": "explain-app-unsaved-changes",
+      "title": "How should an app explain unsaved changes?",
+      "description": "An unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 677
+    },
+    {
+      "slug": "trustworthy-app-progress-indicators",
+      "title": "How do you design a trustworthy progress indicator?",
+      "description": "A progress indicator is a statement about ongoing work, so it should show only what the app can actually determine.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 664
+    },
+    {
+      "slug": "organize-small-app-settings",
+      "title": "How do you organize app settings without creating a junk drawer?",
+      "description": "An app settings screen is a place for persistent preferences that shape future behavior.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 653
+    },
+    {
+      "slug": "app-dates-across-midnight",
+      "title": "How should an app handle dates across midnight?",
+      "description": "A date boundary is the point where an app's idea of the current day changes.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 674
+    },
+    {
+      "slug": "small-app-dark-appearance",
+      "title": "How do you plan a small app's dark appearance?",
+      "description": "A dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 643
+    },
+    {
+      "slug": "app-link-missing-content",
+      "title": "What should happen when an app opens a link to missing content?",
+      "description": "A missing-content destination is a recovery screen for a link whose intended item cannot be shown.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 693
+    },
+    {
+      "slug": "test-first-run-app-tutorial",
+      "title": "How do you test a first-run tutorial with new users?",
+      "description": "A first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 657
+    },
+    {
+      "slug": "mobile-selection-bulk-actions",
+      "title": "How do you design selection and bulk actions on mobile?",
+      "description": "A bulk action is a single operation applied to an explicitly selected set of items.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 653
+    },
+    {
+      "slug": "app-archived-items-design",
+      "title": "How should an app show archived items?",
+      "description": "An archive is a retained collection of items removed from ordinary active views.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 666
+    },
+    {
+      "slug": "app-sounds-haptics-feedback",
+      "title": "How do you choose sounds and haptics for app feedback?",
+      "description": "Sensory feedback is a sound or tactile cue that reinforces an interface event.",
+      "category": "Indie app building",
+      "source": "docs/article-batch-2026-12-21/03-indie.txt",
+      "wordCount": 663
+    },
+    {
+      "slug": "choose-relative-website-links",
+      "title": "Should a static website use relative or root-relative links?",
+      "description": "Use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 714
+    },
+    {
+      "slug": "diagnose-static-site-404",
+      "title": "Why does a static page work locally but return 404 after deployment?",
+      "description": "A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 705
+    },
+    {
+      "slug": "diagnose-stale-css-static-website",
+      "title": "Why is my website still showing old CSS after I publish changes?",
+      "description": "Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 701
+    },
+    {
+      "slug": "size-images-for-static-articles",
+      "title": "How should I size images for a fast, readable blog article?",
+      "description": "Size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 692
+    },
+    {
+      "slug": "validate-rss-feed-before-publishing",
+      "title": "How do I validate an RSS feed before publishing new articles?",
+      "description": "Validate an RSS feed by checking its XML structure, item identities, public links, dates, and rendered content against the article inventory.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 675
+    },
+    {
+      "slug": "keep-heading-anchor-links-stable",
+      "title": "How do I keep heading links from breaking when I edit an article?",
+      "description": "Keep heading links stable by treating published fragment identifiers as part of the page's public address.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 681
+    },
+    {
+      "slug": "create-print-styles-for-guides",
+      "title": "How do I make a web guide print cleanly on paper?",
+      "description": "Make a web guide print cleanly by preserving its instructions, headings, and meaningful images while removing controls that have no use on paper.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 680
+    },
+    {
+      "slug": "preview-static-site-over-http",
+      "title": "Why should I preview a static website over HTTP instead of opening HTML files?",
+      "description": "Preview a static website over HTTP because it exercises URL resolution and browser behavior more like a hosted site.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 682
+    },
+    {
+      "slug": "progressively-enhance-article-tools",
+      "title": "How do I add JavaScript to an article without making the article depend on it?",
+      "description": "Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 673
+    },
+    {
+      "slug": "keep-canonical-urls-consistent",
+      "title": "How do I keep canonical URLs consistent on a static website?",
+      "description": "Keep canonical URLs consistent by defining one preferred public address for each page and generating metadata from that same decision.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 650
+    },
+    {
+      "slug": "maintain-links-when-moving-articles",
+      "title": "How do I move an article without leaving broken internal links?",
+      "description": "An article move is a change to a published address as well as a file location.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 646
+    },
+    {
+      "slug": "prevent-filename-case-deployment-errors",
+      "title": "Why do image and page filenames break after moving from Mac to a server?",
+      "description": "A filename case mismatch is a difference between the letters in a reference and the letters stored in the actual filename.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 643
+    },
+    {
+      "slug": "find-text-encoding-damage",
+      "title": "How do I catch broken characters before publishing an article?",
+      "description": "Text encoding damage is a mismatch between how text bytes are written and how they are interpreted.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 645
+    },
+    {
+      "slug": "keep-tutorial-screenshots-current",
+      "title": "How do I maintain tutorial screenshots when an interface changes?",
+      "description": "A screenshot review is a check that each image still supports the instruction beside it.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 653
+    },
+    {
+      "slug": "publish-useful-csv-downloads",
+      "title": "What should I check before offering a CSV download on a website?",
+      "description": "A useful CSV download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 644
+    },
+    {
+      "slug": "make-article-data-tables-readable",
+      "title": "How do I make an article table readable on small screens and with assistive technology?",
+      "description": "A data table is a structured relationship between rows, columns, and their headings.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 648
+    },
+    {
+      "slug": "write-alt-text-for-technical-images",
+      "title": "How do I write useful alt text for technical screenshots and diagrams?",
+      "description": "Alternative text is a text replacement for an image's role in its surrounding content.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 665
+    },
+    {
+      "slug": "build-useful-article-table-of-contents",
+      "title": "When does a long article need a table of contents, and how should it work?",
+      "description": "A table of contents is a navigation aid that links the article's main sections in reading order.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 652
+    },
+    {
+      "slug": "maintain-article-dates-correction-notes",
+      "title": "When should an article show an updated date or a correction note?",
+      "description": "An updated date is a record of a meaningful revision, while a correction note explains a substantive error or change that readers need to understand.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 641
+    },
+    {
+      "slug": "distinguish-source-and-generated-files",
+      "title": "Should I edit a generated HTML file or the source that creates it?",
+      "description": "A generated file is an output produced from another source, so lasting edits usually belong in that source or its generator.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 628
+    },
+    {
+      "slug": "package-project-zip-for-handoff",
+      "title": "How do I package a small web project as a ZIP someone else can use?",
+      "description": "A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 665
+    },
+    {
+      "slug": "preview-batch-file-renames",
+      "title": "How do I batch rename project files without breaking references?",
+      "description": "A safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 640
+    },
+    {
+      "slug": "clean-up-duplicate-project-files",
+      "title": "How do I clean up duplicate project files without losing the original?",
+      "description": "A duplicate-file cleanup is a decision about which copies are redundant and which serve different roles.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 636
+    },
+    {
+      "slug": "write-page-descriptions-from-article-content",
+      "title": "How do I write accurate page descriptions for technical articles?",
+      "description": "A page description is a concise summary of the article's answer and practical scope.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 623
+    },
+    {
+      "slug": "test-web-font-fallback-readability",
+      "title": "How do I check whether a website stays readable when its web font fails?",
+      "description": "A font fallback is the typeface the browser uses when a preferred font is unavailable or still loading.",
+      "category": "Web and practical tech",
+      "source": "docs/article-batch-2026-12-21/04-web.txt",
+      "wordCount": 654
+    },
+    {
+      "slug": "stable-pagination-changing-list",
+      "title": "How do you paginate a list that changes while people browse?",
+      "description": "Paginate a changing list with a stable ordering and an explicit rule for where the next page begins.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/05.txt",
+      "wordCount": 663
+    },
+    {
+      "slug": "schedule-time-zone-data-model",
+      "title": "How should an app store a recurring event's time zone?",
+      "description": "Store a recurring event's intended local time and named time zone when the event is meant to follow a local clock.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/05.txt",
+      "wordCount": 658
+    },
+    {
+      "slug": "consistent-money-rounding-code",
+      "title": "Where should an app round calculated amounts?",
+      "description": "Round calculated amounts at explicitly defined boundaries and use the same rules in previews, saved records, exports, and recalculations.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/05.txt",
+      "wordCount": 639
+    },
+    {
+      "slug": "csv-import-preview-validation",
+      "title": "What should a CSV import preview show before saving?",
+      "description": "A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/05.txt",
+      "wordCount": 648
+    },
+    {
+      "slug": "audit-log-useful-change-history",
+      "title": "What belongs in an app's useful change history?",
+      "description": "A useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/05.txt",
+      "wordCount": 635
+    },
+    {
+      "slug": "delete-record-dependent-data",
+      "title": "What should happen to related data when a record is deleted?",
+      "description": "Decide what happens to related data before allowing a record to be deleted.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/06.txt",
+      "wordCount": 693
+    },
+    {
+      "slug": "small-app-permission-matrix",
+      "title": "How do you define permissions for a small team app?",
+      "description": "Define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application's trusted boundary.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/06.txt",
+      "wordCount": 650
+    },
+    {
+      "slug": "feature-flag-removal-plan",
+      "title": "How do you keep feature flags from becoming permanent clutter?",
+      "description": "Give each feature flag an owner, a purpose, a default, and a removal condition when you introduce it.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/06.txt",
+      "wordCount": 653
+    },
+    {
+      "slug": "plan-app-release-rollback",
+      "title": "What makes an app release rollback plan usable?",
+      "description": "A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/06.txt",
+      "wordCount": 665
+    },
+    {
+      "slug": "small-project-dependency-upgrade",
+      "title": "How do you review a dependency upgrade in a small project?",
+      "description": "Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/06.txt",
+      "wordCount": 659
+    },
+    {
+      "slug": "diagnose-slow-list-query",
+      "title": "How do you investigate a slow database-backed list?",
+      "description": "Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/07.txt",
+      "wordCount": 667
+    },
+    {
+      "slug": "client-server-validation-boundary",
+      "title": "Which validation belongs in the browser and which belongs on the server?",
+      "description": "Use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/07.txt",
+      "wordCount": 652
+    },
+    {
+      "slug": "environment-config-startup-checks",
+      "title": "What configuration should an app check at startup?",
+      "description": "Check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/07.txt",
+      "wordCount": 656
+    },
+    {
+      "slug": "deterministic-time-dependent-tests",
+      "title": "How do you test code that depends on the current time?",
+      "description": "Test time-dependent code with an explicit, controllable clock and examples on both sides of important boundaries.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/07.txt",
+      "wordCount": 655
+    },
+    {
+      "slug": "investigate-flaky-test-failures",
+      "title": "How do you investigate a test that only fails sometimes?",
+      "description": "Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/07.txt",
+      "wordCount": 641
+    },
+    {
+      "slug": "realistic-fictional-test-data",
+      "title": "How do you create useful test data without real customer records?",
+      "description": "Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/08.txt",
+      "wordCount": 688
+    },
+    {
+      "slug": "file-upload-limits-recovery",
+      "title": "What should a small app do when a file upload fails?",
+      "description": "When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/08.txt",
+      "wordCount": 660
+    },
+    {
+      "slug": "external-service-outage-behavior",
+      "title": "How should an app behave when an external service is unavailable?",
+      "description": "When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/08.txt",
+      "wordCount": 662
+    },
+    {
+      "slug": "transaction-boundary-multiple-writes",
+      "title": "When should several database writes be one transaction?",
+      "description": "Use a transaction when several database changes must succeed or fail together to preserve a valid state.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/08.txt",
+      "wordCount": 651
+    },
+    {
+      "slug": "api-response-compatible-changes",
+      "title": "How do you change an API response without breaking clients?",
+      "description": "Change an API response by identifying its consumers, preserving their documented assumptions, and testing old and new clients against the proposed contract.",
+      "category": "Software engineering",
+      "source": "docs/article-batch-2026-12-21/08.txt",
+      "wordCount": 648
+    }
+  ]
+}

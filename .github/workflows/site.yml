@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - run: python3 scripts/build-article-batch.py --check
+      - run: node scripts/build-help.mjs --check
       - run: node --test tests/posthog/*.test.mjs tests/seo/*.test.mjs
       - name: Hosted prototype checklist journeys
         env:

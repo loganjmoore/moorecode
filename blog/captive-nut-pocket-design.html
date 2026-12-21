@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you design a captive nut pocket in a 3D-printed part? | MooreCode</title>
+<meta name="description" content="Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit." />
+<link rel="canonical" href="https://moorecode.com/blog/captive-nut-pocket-design.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you design a captive nut pocket in a 3D-printed part?" />
+<meta property="og:description" content="Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/captive-nut-pocket-design.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/captive-nut-pocket-design.html#post",
+      "headline": "How do you design a captive nut pocket in a 3D-printed part?",
+      "description": "Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit.",
+      "url": "https://moorecode.com/blog/captive-nut-pocket-design.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/captive-nut-pocket-design.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/captive-nut-pocket-design.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should a captive nut be a press fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It does not have to be. Clearance plus a retaining feature can be easier to assemble and less likely to stress the surrounding plastic. Use a press fit only when the specific geometry and printed samples justify it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use one pocket for every nut of the same thread size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do not assume so. Nuts with the same thread can have different outer shapes and thicknesses. Check the actual hardware and keep those measurements with the design."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the nut turn even though the pocket is hexagonal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Possible causes include excessive clearance, rounded pocket corners, thin surrounding walls, or insufficient contact depth. Inspect the physical sample while gently assembling it to identify which surface is moving."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you design a captive nut pocket in a 3D-printed part?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit. The pocket must hold the nut in its useful position while still allowing the bolt to start straight. Test a small pocket sample before committing the feature to a larger part. A captive nut pocket is a shaped recess that keeps a nut positioned and resists its rotation during fastening.</p>
+
+<h2>Identify what the nut must do</h2>
+
+<p>A captive nut can solve several different problems. It may provide a reusable thread, prevent a nut from turning where a wrench cannot reach, or keep hardware from falling out during assembly. Decide which problem matters because the best insertion route changes with the goal.</p>
+
+<p>A side-loading pocket is accessible after printing but needs a way to keep the nut from sliding out. A pocket loaded from an open face may be simpler, provided the face remains reachable until the bolt is installed. Do not bury the only insertion opening beneath a part that must already be attached.</p>
+
+<h2>Measure the hardware you will actually use</h2>
+
+<p>Measure across the nut&#39;s flats and its thickness. Inspect corners, coatings, and any flange or locking feature that affects the shape. Use those measurements as starting geometry, then add intentional clearance that will be evaluated with a printed sample.</p>
+
+<p>Keep the bolt passage separate from the nut pocket. The bolt should reach the thread without dragging the nut sideways or forcing it to tilt. Include a small lead-in where appropriate, but preserve enough flat contact area to stop rotation. A pocket that is merely a loose oversized hexagon may be easy to assemble yet fail at its intended holding task.</p>
+
+<h2>Support the walls around the pocket</h2>
+
+<p>Look at the path from the bolt load through the nut and into the printed part. Thin walls beside the nut can spread apart, and a thin floor beneath it can deform. Increasing the outer dimensions near the pocket may be more effective than only changing the pocket clearance.</p>
+
+<p>Consider print orientation as well. A pocket roof may need bridging or support, while a side opening can affect wall continuity. Inspect the sliced layers around the entire feature. The CAD model can look solid even when the chosen settings leave a narrow section with little continuous material.</p>
+
+<h2>Try a fictional adjustment knob</h2>
+
+<p>Suppose a maker is building a hand-adjusted stop for a tabletop assembly fixture. A bolt passes through the stop and engages a nut hidden in the base. The first sample holds the nut tightly, but insertion requires squeezing the walls apart.</p>
+
+<p>Instead of forcing the nut into the full fixture, print three small pocket samples with slightly different clearances. Keep their wall thickness and orientation consistent with the planned base. Select the sample that accepts the nut by the intended method, prevents easy rotation, and allows the bolt to start by hand. This tests the actual joint instead of a measurement in isolation.</p>
+
+<h2>Check assembly before loading</h2>
+
+<p>Perform the following checks with representative hardware and modest hand assembly appropriate to the prototype.</p>
+
+<ul>
+  <li>Insert the nut without damaging the pocket corners.</li>
+  <li>Confirm that it sits flat against the intended bearing face.</li>
+  <li>Start the bolt without using it to pull a tilted nut into position.</li>
+  <li>Observe whether the nut rotates or spreads the pocket walls.</li>
+  <li>Remove and reinstall the bolt to assess repeatability.</li>
+</ul>
+
+<p>If the nut must remain captive with no bolt installed, test that state explicitly. A removable cover or retaining lip may be useful, but it must not obstruct the bolt or become the primary load-bearing surface unintentionally. Record which nut and bolt were used so future reproductions can be checked against the same geometry.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should a captive nut be a press fit?</h3>
+
+<p>It does not have to be. Clearance plus a retaining feature can be easier to assemble and less likely to stress the surrounding plastic. Use a press fit only when the specific geometry and printed samples justify it.</p>
+
+<h3>Can I use one pocket for every nut of the same thread size?</h3>
+
+<p>Do not assume so. Nuts with the same thread can have different outer shapes and thicknesses. Check the actual hardware and keep those measurements with the design.</p>
+
+<h3>Why does the nut turn even though the pocket is hexagonal?</h3>
+
+<p>Possible causes include excessive clearance, rounded pocket corners, thin surrounding walls, or insufficient contact depth. Inspect the physical sample while gently assembling it to identify which surface is moving.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

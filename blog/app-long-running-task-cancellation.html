@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should an app handle long-running tasks and cancellation? | MooreCode</title>
+<meta name="description" content="Task cancellation is a request to stop ongoing work and leave the app in a defined state." />
+<link rel="canonical" href="https://moorecode.com/blog/app-long-running-task-cancellation.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should an app handle long-running tasks and cancellation?" />
+<meta property="og:description" content="Task cancellation is a request to stop ongoing work and leave the app in a defined state." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/app-long-running-task-cancellation.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/app-long-running-task-cancellation.html#post",
+      "headline": "How should an app handle long-running tasks and cancellation?",
+      "description": "Task cancellation is a request to stop ongoing work and leave the app in a defined state.",
+      "url": "https://moorecode.com/blog/app-long-running-task-cancellation.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/app-long-running-task-cancellation.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/app-long-running-task-cancellation.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does every long task need cancellation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some short or indivisible operations cannot stop meaningfully. Explain that limitation before the action when it matters, and keep the interface responsive while the operation finishes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should cancellation always delete partial output?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Choose based on whether partial output is useful and understandable. If retained results could be mistaken for complete work, label them clearly or avoid exposing them as finished output."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is closing the app a cancellation strategy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It should not be the intended control. Define what happens when the app is interrupted, but provide an explicit in-app action when users reasonably need to stop a running task."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How should an app handle long-running tasks and cancellation?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Task cancellation is a request to stop ongoing work and leave the app in a defined state. Offer it when stopping is meaningful, explain what will be preserved or discarded, and distinguish stopping the work from merely closing its progress screen. Users should know whether the task continues after they leave.</p>
+
+<h2>Define the operation&#39;s stages</h2>
+
+<p>Break the task into meaningful stages, such as preparing files, processing them, and saving results. Identify where cancellation can take effect safely. Some operations can stop immediately; others need to finish a small unit before stopping without leaving confusing partial output.</p>
+
+<p>Describe that behavior in the product contract. Avoid showing an instant &quot;Canceled&quot; message if the app is still completing consequential work. A brief &quot;Stopping&quot; state is more honest when cancellation has been requested but not yet completed.</p>
+
+<h2>Explain what remains after stopping</h2>
+
+<p>Decide whether completed portions remain available. For a batch export, users may want files already produced. For a single composite document, a partial result may be misleading. State the policy in terms of the output, not technical cleanup operations.</p>
+
+<p>Keep dismissal and cancellation distinct. A Close button can reasonably hide a progress panel while work continues, but only if that behavior is clear. If closing actually stops the operation, label it accordingly. Ambiguity here can waste time or create duplicate attempts.</p>
+
+<h2>Provide a stable place to check progress</h2>
+
+<p>If users can continue using the app, leave an accessible indication of the running task. They should be able to return to its status without starting it again. Prevent competing actions only where they would conflict with the work in progress.</p>
+
+<ul>
+  <li>Identify the task and its current stage.</li>
+  <li>Explain whether leaving the screen keeps it running.</li>
+  <li>Offer cancellation only when it has a defined effect.</li>
+  <li>Confirm when the task has actually stopped.</li>
+  <li>Show completed output or a clear route to retry.</li>
+</ul>
+
+<p>Do not erase the original inputs when cancellation occurs unless that is an explicit, understandable choice. Keeping selections and settings makes a later retry less frustrating and helps users correct the reason they stopped.</p>
+
+<h2>Rehearse a fictional photo contact sheet</h2>
+
+<p>A photo utility is building a contact sheet from forty selected images. During preparation, the user notices the wrong album was selected. Cancel stops the operation, removes the incomplete sheet, and preserves the selection screen so the user can choose a different album.</p>
+
+<p>Near the final save stage, cancellation may need a short stopping interval. The interface explains that it is finishing the current step, then confirms that no completed sheet was saved. If a result was already saved, the app should report that fact instead of falsely claiming cancellation prevented it.</p>
+
+<p>The developer tests both moments because timing changes the outcome. A cancellation button that works during preparation may behave incorrectly when pressed at the exact transition to saving.</p>
+
+<h2>Verify interruptions and repeated actions</h2>
+
+<p>Cancel early, halfway through, and just before completion. Tap cancellation twice, leave the screen, and return. Confirm that the app does not create duplicate tasks, lose the input selection, or show a completed result as still running.</p>
+
+<p>Also test an ordinary failure during stopping. The message should distinguish an unsuccessful operation from a successful cancellation. Keep enough task context to explain the outcome, and avoid making users infer it from an empty destination folder or a vanished progress bar.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does every long task need cancellation?</h3>
+
+<p>No. Some short or indivisible operations cannot stop meaningfully. Explain that limitation before the action when it matters, and keep the interface responsive while the operation finishes.</p>
+
+<h3>Should cancellation always delete partial output?</h3>
+
+<p>No. Choose based on whether partial output is useful and understandable. If retained results could be mistaken for complete work, label them clearly or avoid exposing them as finished output.</p>
+
+<h3>Is closing the app a cancellation strategy?</h3>
+
+<p>It should not be the intended control. Define what happens when the app is interrupted, but provide an explicit in-app action when users reasonably need to stop a running task.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

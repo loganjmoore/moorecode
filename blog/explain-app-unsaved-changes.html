@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should an app explain unsaved changes? | MooreCode</title>
+<meta name="description" content="An unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits." />
+<link rel="canonical" href="https://moorecode.com/blog/explain-app-unsaved-changes.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should an app explain unsaved changes?" />
+<meta property="og:description" content="An unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/explain-app-unsaved-changes.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/explain-app-unsaved-changes.html#post",
+      "headline": "How should an app explain unsaved changes?",
+      "description": "An unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits.",
+      "url": "https://moorecode.com/blog/explain-app-unsaved-changes.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/explain-app-unsaved-changes.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/explain-app-unsaved-changes.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should automatic-save apps show unsaved warnings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when work remains unconfirmed and leaving would put it at risk. Prefer accurate saving status and draft preservation when those mechanisms can resolve the issue without repeated interruption."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is closing a screen the same as discarding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not inherently. Define the behavior clearly. Many users expect drafts to survive navigation, so a screen that discards work on close needs an explicit warning before loss occurs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a discard action require a second confirmation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not when the first dialog already names the loss clearly. Repeated confirmations add confusion. Improve the original choices or provide recovery where possible instead of stacking dialogs."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How should an app explain unsaved changes?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">An unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits. Show it only when meaningful changes would actually be lost, name the available choices clearly, and preserve the draft until the user deliberately decides. The message should resolve uncertainty about saving rather than introduce another ambiguous step.</p>
+
+<h2>Choose a consistent saving model</h2>
+
+<p>Decide whether a workflow saves automatically, uses an explicit Save action, or keeps a draft until completion. Explain that model through visible behavior. Mixing models without clear signals makes users unsure whether leaving a screen is safe.</p>
+
+<p>Automatic saving still needs status feedback when completion is uncertain. Explicit saving needs a clear difference between Save and Cancel. A draft workflow needs to distinguish unfinished work from a completed record. The warning should follow the chosen model instead of compensating for an unclear one.</p>
+
+<h2>Detect meaningful edits</h2>
+
+<p>Opening a form and closing it without changes should not trigger a loss warning. Neither should focusing a field or moving the cursor. Compare meaningful content and settings, accounting for normal formatting that the app applies consistently.</p>
+
+<p>Be careful with changes that are not visible in the first field. Added attachments, reordered items, and altered toggles can represent substantial work. A warning mechanism that checks only text fields may protect the easiest case while losing other edits silently.</p>
+
+<h2>Label the choices by their outcome</h2>
+
+<p>Use labels such as &quot;Save changes,&quot; &quot;Discard changes,&quot; and &quot;Keep editing&quot; when those are the actual options. A dialog with Yes and No forces people to reread the question to infer what each button does. Avoid calling a destructive discard action simply &quot;Leave.&quot;</p>
+
+<ul>
+  <li>Explain which draft or item contains unsaved work.</li>
+  <li>Keep the safest continuation route easy to identify.</li>
+  <li>Preserve entered content if saving fails.</li>
+  <li>Apply the same rule to back navigation and close controls.</li>
+  <li>Avoid warning again after a confirmed successful save.</li>
+</ul>
+
+<p>If a form cannot be saved because required information is missing, offer a truthful alternative. Saving a draft may be possible if designed. Otherwise, return to editing and identify the missing information without erasing the existing work.</p>
+
+<h2>Follow a fictional equipment checklist</h2>
+
+<p>A user edits an equipment checklist, adds two items, and then taps Back. The app offers Save changes, Discard changes, and Keep editing. Choosing Keep editing returns to the same position with both additions intact.</p>
+
+<p>Choosing Save changes completes the save before leaving. If saving cannot finish, the checklist stays open with an explanation and the draft preserved. The app does not navigate away and later announce failure after the content has disappeared from view.</p>
+
+<p>The developer also tests a form opened and closed without edits. No warning appears. Finally, they change one checkbox, restore it to its original value, and leave. Whether that counts as a change should follow the final meaningful state rather than the mere fact that a control was touched.</p>
+
+<h2>Test every exit route</h2>
+
+<p>Try the navigation back action, a close button, switching tabs, opening another record, and any supported gesture that dismisses the screen. The protection should not depend on one particular button. Also test interruption and relaunch according to the app&#39;s draft-restoration policy.</p>
+
+<p>Review the exact text at larger sizes and with a long item name. A warning that clips the action labels can make the risky choice hard to distinguish. Verify the stored record after each path so the test proves both the message and its consequence.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should automatic-save apps show unsaved warnings?</h3>
+
+<p>Only when work remains unconfirmed and leaving would put it at risk. Prefer accurate saving status and draft preservation when those mechanisms can resolve the issue without repeated interruption.</p>
+
+<h3>Is closing a screen the same as discarding?</h3>
+
+<p>Not inherently. Define the behavior clearly. Many users expect drafts to survive navigation, so a screen that discards work on close needs an explicit warning before loss occurs.</p>
+
+<h3>Should a discard action require a second confirmation?</h3>
+
+<p>Usually not when the first dialog already names the loss clearly. Repeated confirmations add confusion. Improve the original choices or provide recovery where possible instead of stacking dialogs.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

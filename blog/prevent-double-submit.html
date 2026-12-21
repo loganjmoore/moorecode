@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you prevent duplicate form submissions? | MooreCode</title>
+<meta name="description" content="Prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved." />
+<link rel="canonical" href="https://moorecode.com/blog/prevent-double-submit.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you prevent duplicate form submissions?" />
+<meta property="og:description" content="Prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/prevent-double-submit.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/prevent-double-submit.html#post",
+      "headline": "How do you prevent duplicate form submissions?",
+      "description": "Prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved.",
+      "url": "https://moorecode.com/blog/prevent-double-submit.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/prevent-double-submit.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/prevent-double-submit.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is disabling the button enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It reduces accidental repeated clicks in one interface, but other tabs, client retries, and delayed requests can bypass that interface state. Enforce the rule where the operation is persisted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should identical form data always be rejected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Identical data can describe separate valid requests. Distinguish the identity of an intended operation from the content of the record it creates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should operation identifiers be retained?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose a retention period that covers the supported retry window and operational requirements. Document what happens after it expires. Do not promise duplicate protection beyond the period the system actually remembers."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you prevent duplicate form submissions?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved. Disabling the submit button improves feedback, but it cannot protect against a repeated network request, a refreshed page, or two open tabs. Design the interface and the storage rule together so a retry returns the original result instead of creating another record. Duplicate submission protection is a rule that lets repeated attempts represent one intended operation.</p>
+
+<h2>Separate a click from an operation</h2>
+
+<p>A click is an interface event. An operation is the user&#39;s intended change, such as creating a service request. Several clicks can represent one operation, and one click can trigger several network attempts. Decide when a fresh operation begins before deciding how to recognize a duplicate.</p>
+
+<p>For a new request, create an operation identifier when the user begins submission. Preserve it while the outcome is uncertain. Once the saved result is confirmed, a deliberate new request should receive a new identifier. Do not identify duplicates solely by matching names or descriptions: two legitimate jobs can have identical text.</p>
+
+<h2>Put the rule at the save boundary</h2>
+
+<p>Store the operation identifier with its result under a uniqueness rule. The check and the creation must act as one protected operation. A separate check followed by a separate insert can allow two simultaneous requests to pass the check before either insert finishes.</p>
+
+<p>Associate the identifier with the appropriate account and operation type. Reusing an identifier with different submitted data should produce an explicit conflict rather than silently returning an unrelated result. Keep enough information to return the saved record&#39;s identifier and outcome to a retrying client.</p>
+
+<h2>Give an uncertain request an honest state</h2>
+
+<p>Show submitting feedback immediately, then distinguish confirmed success from a connection failure. A timeout does not prove that saving failed. The server may have saved the request while the response was lost. Offer a retry that preserves the operation identity or a way to check its status.</p>
+
+<p>Avoid clearing the form before confirmation. Preserve entered information and make the next action obvious. A message such as &quot;We could not confirm whether this request was saved&quot; is more accurate than &quot;Nothing was saved&quot; when the client does not know.</p>
+
+<h2>Test a fictional booking request</h2>
+
+<p>Suppose a customer submits a workshop appointment and loses connectivity after the server saves it. The first attempt uses operation A. The retry also uses A, so it receives the existing appointment rather than creating a second appointment. A later intentional booking uses operation B, even if its description is identical.</p>
+
+<p>Run the following checks against a test environment with fictional records:</p>
+
+<ul>
+  <li>Double-click submit and verify there is one saved appointment.</li>
+  <li>Send two simultaneous requests with the same operation identifier.</li>
+  <li>Lose the response after saving, then retry the same operation.</li>
+  <li>Reuse an identifier with changed data and confirm the conflict is clear.</li>
+  <li>Start a deliberate second booking and confirm it remains possible.</li>
+  <li>Reload the result page and check the saved appointment identifier.</li>
+</ul>
+
+<p>Check related effects too. One saved appointment with two confirmation messages is still a duplicate-action problem. Give downstream work its own reliable association with the original operation so retrying a notification does not recreate the booking.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is disabling the button enough?</h3>
+
+<p>No. It reduces accidental repeated clicks in one interface, but other tabs, client retries, and delayed requests can bypass that interface state. Enforce the rule where the operation is persisted.</p>
+
+<h3>Should identical form data always be rejected?</h3>
+
+<p>No. Identical data can describe separate valid requests. Distinguish the identity of an intended operation from the content of the record it creates.</p>
+
+<h3>How long should operation identifiers be retained?</h3>
+
+<p>Choose a retention period that covers the supported retry window and operational requirements. Document what happens after it expires. Do not promise duplicate protection beyond the period the system actually remembers.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you fit a printed mount to an uneven surface? | MooreCode</title>
+<meta name="description" content="Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations." />
+<link rel="canonical" href="https://moorecode.com/blog/printed-mount-irregular-surface.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you fit a printed mount to an uneven surface?" />
+<meta property="og:description" content="Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/printed-mount-irregular-surface.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/printed-mount-irregular-surface.html#post",
+      "headline": "How do you fit a printed mount to an uneven surface?",
+      "description": "Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations.",
+      "url": "https://moorecode.com/blog/printed-mount-irregular-surface.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/printed-mount-irregular-surface.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/printed-mount-irregular-surface.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a 3D scan for an uneven surface?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. A few measured contact points can be enough when the mount does not need to reproduce the entire shape. Use the simplest measurement approach that answers the positioning question."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the whole back face touch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the function requires it and you can verify that contact. Deliberate pads with clearance between them can reduce rocking and make inspection easier for many modest mounting tasks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can foam hide measurement errors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It may accommodate some variation, but it also changes how the mount moves under pressure. Treat any compliant layer as part of the design and test it rather than using it to conceal an unexplained mismatch."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you fit a printed mount to an uneven surface?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations. A mounting datum is the reference that defines position. Trying to reproduce every bump can make a mount harder to seat consistently than using a simpler, controlled contact arrangement.</p>
+
+<h2>Separate appearance from contact</h2>
+
+<p>Decide which surfaces actually need to touch. A decorative cover may need to follow a visible outline while contacting only at several hidden pads. A lightweight desk accessory may need stable support without matching the entire surface beneath it.</p>
+
+<p>Identify the direction in which the mount could rock or slide. Choose contact regions that address those movements without depending on a fragile ridge or loose finish. Keep the use modest and appropriate to the prototype. This process does not qualify a printed mount for overhead, structural, or safety-critical service.</p>
+
+<h2>Measure from a stable reference</h2>
+
+<p>Choose an accessible reference plane or edge and record the contact locations relative to it. A simple sketch with measured offsets may be more useful than a detailed model whose reference is unclear. Include the location of any nearby obstacle that affects installation.</p>
+
+<p>Check several placements of the measuring tool. If the surface is soft, pressing harder may change the reading. If it is curved, a tool held at a different angle can measure a different distance. Record what was measured and how rather than saving unexplained numbers.</p>
+
+<h2>Use adjustable contact when appropriate</h2>
+
+<p>A separate spacer or interchangeable pad can accommodate uncertainty without requiring the entire mount to be reprinted. Keep the pad positively located so it does not shift during assembly. Record its thickness and position as part of the design.</p>
+
+<p>Do not use tightening force to pull a rigid mount across an unexplained gap. That can distort the printed body or concentrate contact in an unintended place. First determine whether the gap is expected clearance or evidence that a reference surface was measured incorrectly.</p>
+
+<h2>Work through a fictional shelf accessory</h2>
+
+<p>A maker wants a small cable organizer to sit against the curved back edge of a desk shelf. Modeling the entire curve produces a part that rocks because a small finish ridge was not captured. The organizer only needs stable positioning for lightweight cables.</p>
+
+<p>The maker changes the back face to two contact pads with relief between them, plus a separate bottom support. A short sample containing those contacts is tested on the shelf. One pad needs a different offset, which can be changed without revising the whole organizer. The final geometry follows the positioning requirement rather than every visible surface detail.</p>
+
+<h2>Check installation and removal</h2>
+
+<p>Test the contact arrangement before adding cosmetic details.</p>
+
+<ul>
+  <li>Place the sample against the intended reference regions.</li>
+  <li>Observe rocking without forcing the part into position.</li>
+  <li>Confirm that nearby objects do not create hidden contact.</li>
+  <li>Check the chosen attachment method separately.</li>
+  <li>Remove and replace the sample to assess repeatability.</li>
+  <li>Inspect the contacted surface for unwanted marks.</li>
+</ul>
+
+<p>Record whether protective pads or spacers were present during the test. Those pieces change the geometry and should not be omitted from later copies. If the mount is intended for multiple objects, inspect their variation rather than assuming one measured example represents all of them.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Do I need a 3D scan for an uneven surface?</h3>
+
+<p>Not always. A few measured contact points can be enough when the mount does not need to reproduce the entire shape. Use the simplest measurement approach that answers the positioning question.</p>
+
+<h3>Should the whole back face touch?</h3>
+
+<p>Only if the function requires it and you can verify that contact. Deliberate pads with clearance between them can reduce rocking and make inspection easier for many modest mounting tasks.</p>
+
+<h3>Can foam hide measurement errors?</h3>
+
+<p>It may accommodate some variation, but it also changes how the mount moves under pressure. Treat any compliant layer as part of the design and test it rather than using it to conceal an unexplained mismatch.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

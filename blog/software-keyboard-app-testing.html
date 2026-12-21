@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you test an app with the software keyboard open? | MooreCode</title>
+<meta name="description" content="Keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space." />
+<link rel="canonical" href="https://moorecode.com/blog/software-keyboard-app-testing.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you test an app with the software keyboard open?" />
+<meta property="og:description" content="Keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/software-keyboard-app-testing.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/software-keyboard-app-testing.html#post",
+      "headline": "How do you test an app with the software keyboard open?",
+      "description": "Keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space.",
+      "url": "https://moorecode.com/blog/software-keyboard-app-testing.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/software-keyboard-app-testing.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/software-keyboard-app-testing.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should tapping outside a field dismiss the keyboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can, but the behavior should not conflict with other controls or discard input. Make sure users can still select text, scroll, and interact with nearby content predictably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is simulator testing sufficient?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is useful for quick coverage, but verify important input workflows on a real supported device too. Keyboard behavior, touch interaction, and available space can expose issues missed by a desktop-driven test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should Save remain visible at all times?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily, but it must remain easy to reach. The user should be able to finish without guessing how to dismiss the keyboard or losing their place in the form."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you test an app with the software keyboard open?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space. Complete real input tasks on every important form, including the lowest field, validation errors, and the final action. Verify that the active field remains visible, users can move between inputs, and dismissing the keyboard does not discard work or leave the layout broken.</p>
+
+<h2>Begin with a complete task</h2>
+
+<p>A screenshot of the first field is not enough. Choose a realistic form and enter information from beginning to end. Use long names, several lines of notes, and fields near the bottom of the screen. The keyboard changes the available space throughout that journey.</p>
+
+<p>Record the device size, orientation, text size, and input method used. These conditions help reproduce a problem without implying that one successful device proves every supported layout. Include the smallest layout your app intentionally supports.</p>
+
+<h2>Inspect focus and movement</h2>
+
+<p>Focus should follow a sensible sequence. When a user advances from one field to another, the destination should become visible without an abrupt jump that loses context. Labels and error messages should remain associated with the correct input.</p>
+
+<p>Check what the keyboard&#39;s action key does. A key that suggests advancing should not unexpectedly submit an incomplete form. A submission action should use the same validation and saving behavior as the visible button, so users do not encounter two conflicting paths.</p>
+
+<h2>Exercise the awkward cases</h2>
+
+<p>The most revealing tests involve changes while editing. Trigger an error, expand a section, rotate the device if supported, and switch between short and multiline fields. Inspect both the focused field and the controls needed to finish.</p>
+
+<ul>
+  <li>Reach the bottom field without dismissing the keyboard first.</li>
+  <li>Correct an error whose explanation appears below the input.</li>
+  <li>Paste a long value and move the insertion point.</li>
+  <li>Open a picker from an adjacent field and return to typing.</li>
+  <li>Dismiss and reopen the keyboard without losing the draft.</li>
+</ul>
+
+<p>Test scrolling inside multiline input separately from scrolling the form. Nested scrolling can make it difficult to reach either the end of the note or the form&#39;s final button. Users should not need an undocumented gesture to escape the field.</p>
+
+<h2>Rehearse a fictional event form</h2>
+
+<p>A small event-planning app asks for a title, location, date, and notes. On a compact phone, the notes field sits near the bottom. When focused, the keyboard covers the Save button and the final lines of the note.</p>
+
+<p>The developer adjusts the layout so the form responds to the available area and the focused content can scroll into view. They then retest with a six-line note and a validation message for the missing title. The test succeeds only when the person can return to the title, correct it, and save without losing the note.</p>
+
+<p>Next, they use the keyboard action to finish. It should not create a second save path with different behavior. The same record should result whether the user taps the screen button or uses an available keyboard action.</p>
+
+<h2>Include input methods beyond typing letters</h2>
+
+<p>Try dictation, pasted text, composition where relevant to supported languages, and an external keyboard if the app supports that usage. These methods can introduce text in larger chunks or change focus differently from ordinary tapping.</p>
+
+<p>Watch for content moving beneath sticky toolbars, buttons obscured by suggestions, and screens retaining an empty gap after dismissal. Review the final saved values as well as the layout. A visually successful form can still trim, reorder, or omit input unexpectedly.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should tapping outside a field dismiss the keyboard?</h3>
+
+<p>It can, but the behavior should not conflict with other controls or discard input. Make sure users can still select text, scroll, and interact with nearby content predictably.</p>
+
+<h3>Is simulator testing sufficient?</h3>
+
+<p>It is useful for quick coverage, but verify important input workflows on a real supported device too. Keyboard behavior, touch interaction, and available space can expose issues missed by a desktop-driven test.</p>
+
+<h3>Should Save remain visible at all times?</h3>
+
+<p>Not necessarily, but it must remain easy to reach. The user should be able to finish without guessing how to dismiss the keyboard or losing their place in the form.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What makes an app release rollback plan usable? | MooreCode</title>
+<meta name="description" content="A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again." />
+<link rel="canonical" href="https://moorecode.com/blog/plan-app-release-rollback.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What makes an app release rollback plan usable?" />
+<meta property="og:description" content="A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/plan-app-release-rollback.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/plan-app-release-rollback.html#post",
+      "headline": "What makes an app release rollback plan usable?",
+      "description": "A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again.",
+      "url": "https://moorecode.com/blog/plan-app-release-rollback.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/plan-app-release-rollback.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/plan-app-release-rollback.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does every release need a long rollback document?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A concise, accurate checklist can be enough. The important part is that it names concrete versions, decisions, and verification steps rather than relying on memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a backup replace a rollback plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A backup addresses data recovery, while a rollback plan coordinates code, configuration, work in progress, and user-visible validation. Restoring data may also discard legitimate newer work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should a rollback be considered complete?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After the representative affected workflow succeeds and the recovered environment's identity is confirmed. Track residual cleanup separately instead of treating an initial health response as full recovery."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>What makes an app release rollback plan usable?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again. It must account for data and configuration changes as well as application code. &quot;Deploy the previous version&quot; is incomplete when the new release has changed what that version expects to read. A rollback plan is a documented route back to a verified working state.</p>
+
+<h2>Define the decision before release</h2>
+
+<p>Name the person who can stop the rollout and the symptoms that justify doing so. Examples include failure of the primary save workflow or a new error affecting a critical integration. Avoid waiting for a vague consensus while users continue encountering a known severe problem.</p>
+
+<p>Distinguish a rollback from a forward repair. A small correction may be safer when data has already changed incompatibly. The plan should describe the conditions under which each option is reasonable, including what information the operator needs before acting.</p>
+
+<h2>Preserve a concrete recovery target</h2>
+
+<p>Record the exact release identifier and configuration version that last passed the relevant checks. Keep the artifact or source available through the normal release system. A branch name that has since moved is not a precise recovery target.</p>
+
+<p>Review migrations, queued jobs, generated files, and external effects. An older worker might not understand jobs created by the new release. An older application might not tolerate newly populated fields or changed values. Test compatibility before treating the old release as a safe destination.</p>
+
+<h2>Prepare a short operational checklist</h2>
+
+<ul>
+  <li>Confirm the affected environment and current release identity.</li>
+  <li>Pause new exposure or background work when the plan requires it.</li>
+  <li>Preserve useful diagnostic evidence without delaying urgent recovery.</li>
+  <li>Apply the chosen code and configuration recovery steps.</li>
+  <li>Check database compatibility and pending work.</li>
+  <li>Complete a representative user task against the recovered system.</li>
+  <li>Record the final release and any remaining data repairs.</li>
+</ul>
+
+<p>Avoid improvising destructive database reversals during an incident. If restoration is necessary, understand what newer data would be lost and who must authorize that consequence. A tested compatible migration strategy can reduce the need for that choice.</p>
+
+<h2>A fictional export regression</h2>
+
+<p>A release changes an export worker and the website that starts exports. Users can still browse records, but export jobs fail. The rollback plan notes that the older worker understands the queued job payloads because their format was preserved during the release.</p>
+
+<p>The operator pauses job intake, restores the known worker version, resumes processing, and requests a fictional export. The test is complete only after the file can be downloaded and its contents match the selected records. Seeing the old worker start successfully is useful evidence, but not the end of recovery.</p>
+
+<h2>Rehearse without an incident</h2>
+
+<p>Practice on a nonproduction environment using the same release mechanism. Time the procedure and note every missing permission, unavailable artifact, or ambiguous instruction. Include a case where a queue contains work from both versions so compatibility is exercised rather than assumed.</p>
+
+<p>After a real rollback, keep the failed release identifiable and record why it was withdrawn. Before trying again, reproduce the failure and verify the repair. Do not let the urgency of restoring service turn the next release into another untested experiment.</p>
+
+<p>Update the plan when deployment structure changes. A recovery note written for one service is not automatically correct after the app adds a separate worker, storage destination, or scheduled process.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Does every release need a long rollback document?</h3>
+
+<p>No. A concise, accurate checklist can be enough. The important part is that it names concrete versions, decisions, and verification steps rather than relying on memory.</p>
+
+<h3>Can a backup replace a rollback plan?</h3>
+
+<p>No. A backup addresses data recovery, while a rollback plan coordinates code, configuration, work in progress, and user-visible validation. Restoring data may also discard legitimate newer work.</p>
+
+<h3>When should a rollback be considered complete?</h3>
+
+<p>After the representative affected workflow succeeds and the recovered environment&#39;s identity is confirmed. Track residual cleanup separately instead of treating an initial health response as full recovery.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

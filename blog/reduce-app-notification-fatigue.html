@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you reduce notification fatigue in a reminder app? | MooreCode</title>
+<meta name="description" content="Notification fatigue is a loss of attention caused by excessive or unhelpful alerts." />
+<link rel="canonical" href="https://moorecode.com/blog/reduce-app-notification-fatigue.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you reduce notification fatigue in a reminder app?" />
+<meta property="og:description" content="Notification fatigue is a loss of attention caused by excessive or unhelpful alerts." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/reduce-app-notification-fatigue.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/reduce-app-notification-fatigue.html#post",
+      "headline": "How do you reduce notification fatigue in a reminder app?",
+      "description": "Notification fatigue is a loss of attention caused by excessive or unhelpful alerts.",
+      "url": "https://moorecode.com/blog/reduce-app-notification-fatigue.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/reduce-app-notification-fatigue.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/reduce-app-notification-fatigue.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should overdue tasks generate repeated notifications?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when that behavior is explicitly useful and understandable to the user. Offer a clear limit or cadence, and provide a simple way to stop the sequence without hiding the task."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a daily digest always better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A digest can suit low-urgency updates, while a time-specific task may need its own reminder. Match delivery to the user's decision rather than applying one pattern everywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should happen when notifications are unavailable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the task and its schedule understandable inside the app. Explain the current limitation near reminder settings, and avoid claiming that a reminder will arrive when the app cannot establish that capability."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you reduce notification fatigue in a reminder app?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Notification fatigue is a loss of attention caused by excessive or unhelpful alerts. Reduce it by tying each reminder to an explicit user intention, giving people control over timing, and stopping alerts when they no longer help. A useful reminder arrives when a person can act and clearly identifies the decision or task awaiting them.</p>
+
+<h2>Separate reminders from announcements</h2>
+
+<p>Inventory the messages the app can send. User-requested reminders, important changes to existing work, product announcements, and promotional messages have different purposes. Combining them under one vague switch prevents people from keeping useful alerts while disabling distractions.</p>
+
+<p>For each category, write the reason it exists and what action the recipient can take. If no useful action or awareness follows, reconsider whether a notification is needed at all. An in-app update may communicate the information without interrupting someone&#39;s day.</p>
+
+<h2>Start with a manageable default</h2>
+
+<p>Let users choose reminders as part of setting up the relevant task. Show the actual schedule in understandable language. &quot;Every weekday at 8:30 AM&quot; is clearer than an unexplained recurrence code or a collection of unlabeled toggles.</p>
+
+<p>Avoid silently enabling several alerts for one event. If a task gets a morning reminder, a due-time reminder, and repeated overdue messages, explain that sequence before saving. The combined experience matters more than whether each individual alert seems reasonable.</p>
+
+<h2>Give users control at the point of friction</h2>
+
+<p>Make it easy to change the reminder that just interrupted them. A useful destination opens the relevant item and exposes its schedule. Generic navigation to a crowded home screen creates work before the user can resolve the interruption.</p>
+
+<ul>
+  <li>Offer a clear way to disable one reminder without deleting the task.</li>
+  <li>Make snoozing meaningfully different from marking work complete.</li>
+  <li>Show when the next reminder is expected.</li>
+  <li>Stop reminders for completed or removed items.</li>
+  <li>Explain whether a paused routine resumes automatically.</li>
+</ul>
+
+<p>Respect the user&#39;s language around postponement. A person who chooses &quot;Tomorrow&quot; expects a recognizable next-day time, not an unexplained interval that happens to cross midnight. State the resulting time before or immediately after the choice.</p>
+
+<h2>Examine a fictional practice tracker</h2>
+
+<p>A music practice app lets a user schedule practice on Monday, Wednesday, and Friday evenings. The user completes Monday&#39;s session early. Monday&#39;s reminder should no longer ask them to do the same session, unless they deliberately requested a separate preparation alert.</p>
+
+<p>On Wednesday, they pause the routine for a week. The app shows the pause end date and the next planned reminder. It does not continue sending overdue nudges for every missed session during the pause. When the routine resumes, it should not unload a backlog of irrelevant alerts.</p>
+
+<p>The developer tests the schedule using a written sequence of actions and expected messages. That sequence exposes contradictions that are easy to miss when testing one notification in isolation.</p>
+
+<h2>Measure whether alerts remain useful</h2>
+
+<p>Gather feedback about unwanted timing, duplicate alerts, and reminders that arrive after completion. Do not judge quality solely by whether users open a notification. A person may act without opening the app, or open it only to disable an irritating alert.</p>
+
+<p>During testing, review an entire simulated week. Include changes in routine, completion before the scheduled time, snoozing, pausing, and returning after an absence. Verify the schedule shown in the interface against what is actually planned. An accurate schedule preview gives users a chance to catch mistakes before interruptions occur.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should overdue tasks generate repeated notifications?</h3>
+
+<p>Only when that behavior is explicitly useful and understandable to the user. Offer a clear limit or cadence, and provide a simple way to stop the sequence without hiding the task.</p>
+
+<h3>Is a daily digest always better?</h3>
+
+<p>No. A digest can suit low-urgency updates, while a time-specific task may need its own reminder. Match delivery to the user&#39;s decision rather than applying one pattern everywhere.</p>
+
+<h3>What should happen when notifications are unavailable?</h3>
+
+<p>Keep the task and its schedule understandable inside the app. Explain the current limitation near reminder settings, and avoid claiming that a reminder will arrive when the app cannot establish that capability.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you change a CAD parameter without breaking related features? | MooreCode</title>
+<meta name="description" content="Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting." />
+<link rel="canonical" href="https://moorecode.com/blog/cad-parameter-dependency-check.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you change a CAD parameter without breaking related features?" />
+<meta property="og:description" content="Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/cad-parameter-dependency-check.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/cad-parameter-dependency-check.html#post",
+      "headline": "How do you change a CAD parameter without breaking related features?",
+      "description": "Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting.",
+      "url": "https://moorecode.com/blog/cad-parameter-dependency-check.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/cad-parameter-dependency-check.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/cad-parameter-dependency-check.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every dimension become a named parameter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Parameterize dimensions that represent useful variation or important relationships. Excessive abstraction can make a small model harder to understand without improving its reliability."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a successful rebuild prove the new size works?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The geometry can be valid while losing tool access, clearance, or sufficient material around a feature. Inspect functional relationships and test the affected interface where needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I scale the whole model instead of changing parameters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scaling changes hardware openings, wall thicknesses, and clearances together. It may suit a purely decorative object, but parameter changes are usually more deliberate when the part must mate with fixed components."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you change a CAD parameter without breaking related features?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting. A parameter dependency is a relationship in which one dimension or feature changes because another changes. Useful parameterization preserves design intent instead of merely making many dimensions editable.</p>
+
+<h2>Name the dimension by its role</h2>
+
+<p>Use names that explain meaning, such as inner_width or lid_overlap, rather than a collection of unexplained numbers. Keep measured hardware dimensions distinct from design allowances. A screw diameter and the clearance around it are related inputs, but they should not become indistinguishable in the model.</p>
+
+<p>Record the reference for each important parameter. If box width means outside width in one expression and inside width in another, changing it can produce unexpected wall thickness. A short parameter note can prevent confusion long after the original modeling session.</p>
+
+<h2>Decide what must remain constant</h2>
+
+<p>Before editing, list the relationships that should survive. Increasing an enclosure&#39;s width might preserve wall thickness, centered display position, and fixed screw size while changing the distance between corner bosses. Another design may need the mounting holes to remain fixed because they match an existing bracket.</p>
+
+<p>This distinction is design intent. Do not let incidental sketch constraints decide it silently. Review dimensions and references that were attached to temporary edges or generated faces. A feature based on an unstable reference may fail when a seemingly unrelated dimension changes.</p>
+
+<h2>Test more than the current value</h2>
+
+<p>Choose a reasonable small, middle, and large value within the intended design range. Rebuild at each value and inspect the result. A model that works only at its original size is not yet a dependable configurable design.</p>
+
+<p>Look for self-intersections, vanished walls, inverted offsets, and features that remain technically valid but become impractical. A boss may still exist while moving too close to a connector opening. Automated rebuild success is useful evidence, but it does not replace checking the functional geometry.</p>
+
+<h2>Revise a fictional storage case</h2>
+
+<p>A maker builds a case with configurable internal width. The first parameter change widens the cavity but leaves the lid&#39;s locating lip unchanged because that lip was dimensioned independently. The model rebuilds without an error, yet the two parts no longer mate.</p>
+
+<p>The maker introduces a shared cavity reference and derives the matching lid feature from it with a separate clearance parameter. Wall thickness remains independent. Small, medium, and large configurations are then checked together. The improvement is not simply fewer dimensions; it is a clearer relationship between the two mating parts.</p>
+
+<h2>Use a parameter-change checklist</h2>
+
+<ul>
+  <li>State why the parameter is changing and its intended range.</li>
+  <li>Identify dependent parts and shared interface dimensions.</li>
+  <li>Rebuild at representative values across that range.</li>
+  <li>Inspect mating features, wall regions, and hardware access.</li>
+  <li>Export the selected configuration with an unambiguous name.</li>
+  <li>Print a representative interface sample when fit is affected.</li>
+</ul>
+
+<p>Save the accepted parameter values with each exported revision. A mesh file may not reveal which configuration produced it. Keeping that record lets you reproduce a successful part or explain why a later copy differs without reconstructing the entire modeling history.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every dimension become a named parameter?</h3>
+
+<p>No. Parameterize dimensions that represent useful variation or important relationships. Excessive abstraction can make a small model harder to understand without improving its reliability.</p>
+
+<h3>Does a successful rebuild prove the new size works?</h3>
+
+<p>No. The geometry can be valid while losing tool access, clearance, or sufficient material around a feature. Inspect functional relationships and test the affected interface where needed.</p>
+
+<h3>Can I scale the whole model instead of changing parameters?</h3>
+
+<p>Scaling changes hardware openings, wall thicknesses, and clearances together. It may suit a purely decorative object, but parameter changes are usually more deliberate when the part must mate with fixed components.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>When should several database writes be one transaction? | MooreCode</title>
+<meta name="description" content="Use a transaction when several database changes must succeed or fail together to preserve a valid state." />
+<link rel="canonical" href="https://moorecode.com/blog/transaction-boundary-multiple-writes.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="When should several database writes be one transaction?" />
+<meta property="og:description" content="Use a transaction when several database changes must succeed or fail together to preserve a valid state." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/transaction-boundary-multiple-writes.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/transaction-boundary-multiple-writes.html#post",
+      "headline": "When should several database writes be one transaction?",
+      "description": "Use a transaction when several database changes must succeed or fail together to preserve a valid state.",
+      "url": "https://moorecode.com/blog/transaction-boundary-multiple-writes.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/transaction-boundary-multiple-writes.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/transaction-boundary-multiple-writes.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should an entire request always be one transaction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. The right boundary is the set of database changes that must remain consistent together. External work and unrelated reads may need different handling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a transaction prevent all race conditions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Behavior depends on constraints and concurrency semantics as well as transaction boundaries. Test the specific simultaneous operations your workflow permits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a rollback undo an email?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A database rollback does not retract an external message. Coordinate external effects through an explicit workflow with durable intent, retries, and duplicate prevention where needed."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>When should several database writes be one transaction?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Use a transaction when several database changes must succeed or fail together to preserve a valid state. A transaction is a unit of database work with defined commit and rollback behavior. Choose its boundary around a business invariant, then handle external effects separately because a database rollback cannot automatically unsend a message or reverse every remote action.</p>
+
+<h2>Name the invariant in ordinary language</h2>
+
+<p>An invariant describes what must remain true. For example, assigning an item to one location should remove it from the previous location in the same logical change. If only one half succeeds, the application may claim that the item exists in two places or in neither.</p>
+
+<p>Write the expected final state and the unacceptable partial states. This gives the implementation a concrete target. Do not group writes merely because they happen to appear in the same function; group them because users rely on their relationship remaining consistent.</p>
+
+<h2>Keep the protected work focused</h2>
+
+<p>Perform the database operations needed to enforce the invariant within the transaction. Avoid holding it open while waiting for user input or an unpredictable external service. Long transactions can create contention and make failures harder to recover from.</p>
+
+<p>Consider concurrent operations as well as exceptions. Two requests can each look valid when checked independently and still violate a rule when both proceed. Use the database&#39;s established constraints and concurrency controls appropriate to the invariant rather than relying solely on an earlier application-level check.</p>
+
+<h2>Plan external effects explicitly</h2>
+
+<ul>
+  <li>Identify which writes must commit together.</li>
+  <li>Define how conflicting concurrent changes are handled.</li>
+  <li>Keep remote calls outside the critical transaction when possible.</li>
+  <li>Record durable pending work when an external effect must follow a commit.</li>
+  <li>Make retries recognize an effect that already occurred.</li>
+  <li>Test rollback before and after each important write.</li>
+  <li>Verify the final persisted state after simulated interruption.</li>
+</ul>
+
+<p>A common pattern is to save the business change and a record of pending follow-up work together. A worker can then perform the external action with its own retry and duplicate-handling rules. The details depend on the application, but the principle is to avoid losing the intent between saving data and starting follow-up work.</p>
+
+<h2>A fictional equipment transfer</h2>
+
+<p>A workshop tracks which cabinet holds each tool. Moving a tool updates its current location and creates a transfer history entry. The application requires those two changes to agree. If the history write fails, leaving the location changed would create an unexplained movement.</p>
+
+<p>The database transaction therefore covers both writes. A notification to the next shift happens afterward through recorded pending work. If notification delivery fails, the tool&#39;s location remains correct and the follow-up can retry without moving the tool again.</p>
+
+<h2>Test failure where it matters</h2>
+
+<p>Introduce a controlled failure after the first write and verify that no partial state remains. Test two simultaneous transfers of the same item and confirm the documented conflict behavior. Then simulate failure after commit but before notification delivery to verify that follow-up work is not lost.</p>
+
+<p>Inspect the stored records directly through the application&#39;s supported test interface or database checks. A rejected HTTP response does not prove rollback occurred, just as a success response does not prove every downstream effect finished.</p>
+
+<p>Document the transaction&#39;s purpose beside the operation or its tests. Future maintainers may otherwise move a write outside the boundary during refactoring without realizing that it protects a user-visible rule.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should an entire request always be one transaction?</h3>
+
+<p>Not necessarily. The right boundary is the set of database changes that must remain consistent together. External work and unrelated reads may need different handling.</p>
+
+<h3>Does a transaction prevent all race conditions?</h3>
+
+<p>No. Behavior depends on constraints and concurrency semantics as well as transaction boundaries. Test the specific simultaneous operations your workflow permits.</p>
+
+<h3>Can a rollback undo an email?</h3>
+
+<p>No. A database rollback does not retract an external message. Coordinate external effects through an explicit workflow with durable intent, retries, and duplicate prevention where needed.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

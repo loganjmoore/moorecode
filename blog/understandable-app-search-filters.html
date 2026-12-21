@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you design search with filters that users can understand? | MooreCode</title>
+<meta name="description" content="Search filtering is the process of narrowing a collection using explicit conditions." />
+<link rel="canonical" href="https://moorecode.com/blog/understandable-app-search-filters.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you design search with filters that users can understand?" />
+<meta property="og:description" content="Search filtering is the process of narrowing a collection using explicit conditions." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/understandable-app-search-filters.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/understandable-app-search-filters.html#post",
+      "headline": "How do you design search with filters that users can understand?",
+      "description": "Search filtering is the process of narrowing a collection using explicit conditions.",
+      "url": "https://moorecode.com/blog/understandable-app-search-filters.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/understandable-app-search-filters.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/understandable-app-search-filters.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should filters survive an app restart?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can when that supports an ongoing task, but restored filters must remain visible. Hidden persistence is especially confusing when users return days later and forget what they selected."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a result count necessary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can help explain scope, especially with filters. Avoid presenting estimates as exact counts, and do not delay useful results solely to calculate a number the user does not need."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should search include archived items automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose according to the product's meaning of archive. Whatever the default, make it clear and provide a deliberate way to include or exclude archived content when that capability is supported."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you design search with filters that users can understand?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Search filtering is the process of narrowing a collection using explicit conditions. Make the query, active filters, and resulting scope visible together so users understand why an item appears or disappears. Provide a simple reset path, preserve useful context when opening a result, and distinguish no matches from a failure to search.</p>
+
+<h2>Define the search scope in plain language</h2>
+
+<p>Decide which fields and collections are searched. A person may expect a search box above a folder to search that folder, while the implementation searches the whole library. Label the scope when it is not obvious, and let users change it deliberately if the app supports multiple scopes.</p>
+
+<p>Explain important exclusions through the interface. If archived records are omitted, make that behavior discoverable near the filters or results. Users should not have to remember an invisible rule whenever an older item fails to appear.</p>
+
+<h2>Show conditions where they can be changed</h2>
+
+<p>Keep active filters visible as understandable labels rather than burying them behind an unlabeled icon. A count of active filters can help, but it does not explain their meaning by itself. For a small app, a short row of current conditions is often enough.</p>
+
+<p>Make removing one filter different from clearing the entire query. People often want to broaden a search gradually. A single reset button that erases all their work can make exploration frustrating, especially when the query was carefully entered.</p>
+
+<h2>Define combination behavior</h2>
+
+<p>Write down what multiple selections mean. Selecting two categories might mean either category, while selecting a category and a date range usually means both conditions apply. The interface should help users predict the result instead of exposing implementation terminology.</p>
+
+<ul>
+  <li>Label the collection being searched.</li>
+  <li>Keep the entered query visible after results load.</li>
+  <li>Show active conditions and a way to remove each one.</li>
+  <li>State the result count only when it is known.</li>
+  <li>Preserve search context when returning from a detail page.</li>
+</ul>
+
+<p>Avoid showing a confident zero while an updated query is still being processed. If results are pending, communicate that state. Otherwise, people may repeatedly change a valid query because the app briefly suggests nothing exists.</p>
+
+<h2>Follow a fictional workshop inventory</h2>
+
+<p>A maker searches for &quot;clamp&quot; in a workshop inventory while &quot;Loaned out&quot; is selected. Two results appear. The screen shows both the query and the loan filter, making it clear that other clamps may exist in storage.</p>
+
+<p>The user removes only the loan filter and sees all matching clamps. They open one result, inspect its shelf location, and return. The query and scroll position remain, so they can compare the next result without starting over.</p>
+
+<p>Now they add a category that excludes every clamp. The empty state says that no items match the current conditions and offers to clear that category. It does not claim the inventory itself is empty or suggest creating a duplicate clamp record.</p>
+
+<h2>Test names that do not behave nicely</h2>
+
+<p>Use long titles, punctuation, repeated names, and partial matches in test data. Decide whether matching is case-sensitive and how leading or trailing spaces are treated. The exact policy can vary, but it should be consistent enough to explain and test.</p>
+
+<p>Try several filters, clear them one at a time, navigate away, and reopen search. Verify the visible controls against the actual results after each step. A stale filter label is as misleading as an incorrect result because it breaks the user&#39;s understanding of the search scope.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should filters survive an app restart?</h3>
+
+<p>They can when that supports an ongoing task, but restored filters must remain visible. Hidden persistence is especially confusing when users return days later and forget what they selected.</p>
+
+<h3>Is a result count necessary?</h3>
+
+<p>It can help explain scope, especially with filters. Avoid presenting estimates as exact counts, and do not delay useful results solely to calculate a number the user does not need.</p>
+
+<h3>Should search include archived items automatically?</h3>
+
+<p>Choose according to the product&#39;s meaning of archive. Whatever the default, make it clear and provide a deliberate way to include or exclude archived content when that capability is supported.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

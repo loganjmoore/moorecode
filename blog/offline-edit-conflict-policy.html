@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What should an app do when two offline edits conflict? | MooreCode</title>
+<meta name="description" content="When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them." />
+<link rel="canonical" href="https://moorecode.com/blog/offline-edit-conflict-policy.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What should an app do when two offline edits conflict?" />
+<meta property="og:description" content="When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/offline-edit-conflict-policy.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/offline-edit-conflict-policy.html#post",
+      "headline": "What should an app do when two offline edits conflict?",
+      "description": "When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them.",
+      "url": "https://moorecode.com/blog/offline-edit-conflict-policy.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/offline-edit-conflict-policy.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/offline-edit-conflict-policy.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is last-write-wins always wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It can be reasonable for data where overwriting has little cost and the rule is clear. It is a poor default when it silently discards substantial user-created content."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Must every conflict interrupt the user?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Independent additions or clearly separate field edits may merge safely. Ask for a choice only when the application cannot infer a reliable result from the operation's meaning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a conflict be tested with one device?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can simulate two client states in automated tests, but also rehearse the supported device workflow. Persistence, reconnection, and app lifecycle behavior can reveal problems beyond the merge function."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>What should an app do when two offline edits conflict?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them. Do not silently overwrite meaningful user work merely because one device reconnects later. Decide which fields can merge automatically, which changes require a choice, and how users can recover the version that did not become current. A synchronization conflict is a disagreement between changes based on different or outdated versions of the same data.</p>
+
+<h2>Describe the conflict precisely</h2>
+
+<p>Two devices editing different records usually do not conflict. Two devices changing the same field from the same starting version do. Track the version a client originally edited so the server can distinguish an ordinary update from a change based on stale information.</p>
+
+<p>Some data can merge naturally. Adding separate checklist items is different from replacing a single note body. Treat the actual operation as part of the design. A whole-record overwrite can destroy an unrelated field change even when the users never edited the same field.</p>
+
+<h2>Choose rules by the meaning of the data</h2>
+
+<p>For low-stakes preferences, a documented latest-change rule may be acceptable. For substantial notes or business records, show both versions or preserve a conflict copy. For quantities and ordered actions, consider whether the system should record operations rather than simply replacing a final value.</p>
+
+<p>Do not use device clock time as unquestioned proof of user intent. Devices can disagree about time, and the last arrival is not necessarily the most recent deliberate edit. Explain any automatic rule in terms the user can understand, including what information it preserves.</p>
+
+<h2>Build the recovery path before the polish</h2>
+
+<ul>
+  <li>Save the local edit before attempting synchronization.</li>
+  <li>Retain the starting version or revision identifier.</li>
+  <li>Detect whether the remote version changed meanwhile.</li>
+  <li>Merge only the changes whose meaning is unambiguous.</li>
+  <li>Present a choice when important content would otherwise be discarded.</li>
+  <li>Keep a recoverable copy according to the app&#39;s retention policy.</li>
+  <li>Confirm the selected result on both devices after synchronization.</li>
+</ul>
+
+<p>A conflict message should identify the affected record and the available action. Avoid asking users to understand database terminology. &quot;This note changed on another device&quot; is more useful than a generic sync failure when the app already knows the cause.</p>
+
+<h2>Walk through a shared packing list</h2>
+
+<p>In a fictional trip app, one device adds &quot;charger&quot; while offline and another adds &quot;rain jacket.&quot; If each addition has its own identity, the combined list can contain both. Replacing the entire list with whichever copy reconnects last would unnecessarily lose one addition.</p>
+
+<p>Now imagine both devices edit the trip&#39;s single meeting location. Combining the strings would not produce a sensible answer. Preserve both proposed locations and ask the user to choose. The appropriate policy depends on the field&#39;s meaning, even within one small app.</p>
+
+<h2>Test reconnection in several orders</h2>
+
+<p>Repeat the scenario with device A reconnecting first, then device B reconnecting first. Close the app before the sync response, reconnect with a weak connection, and reopen the conflict screen. Verify that retries do not create duplicate conflict copies or apply the same addition twice.</p>
+
+<p>Document the expected final state for each scenario before testing. A sync indicator disappearing is not enough evidence. Inspect the content on both devices and verify that the discarded or deferred version remains available exactly as promised.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is last-write-wins always wrong?</h3>
+
+<p>No. It can be reasonable for data where overwriting has little cost and the rule is clear. It is a poor default when it silently discards substantial user-created content.</p>
+
+<h3>Must every conflict interrupt the user?</h3>
+
+<p>No. Independent additions or clearly separate field edits may merge safely. Ask for a choice only when the application cannot infer a reliable result from the operation&#39;s meaning.</p>
+
+<h3>Can a conflict be tested with one device?</h3>
+
+<p>You can simulate two client states in automated tests, but also rehearse the supported device workflow. Persistence, reconnection, and app lifecycle behavior can reveal problems beyond the merge function.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

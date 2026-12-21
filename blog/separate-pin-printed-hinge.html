@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you design a printed hinge with a removable pin? | MooreCode</title>
+<meta name="description" content="Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal." />
+<link rel="canonical" href="https://moorecode.com/blog/separate-pin-printed-hinge.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you design a printed hinge with a removable pin?" />
+<meta property="og:description" content="Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/separate-pin-printed-hinge.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/separate-pin-printed-hinge.html#post",
+      "headline": "How do you design a printed hinge with a removable pin?",
+      "description": "Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal.",
+      "url": "https://moorecode.com/blog/separate-pin-printed-hinge.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/separate-pin-printed-hinge.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/separate-pin-printed-hinge.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a separate pin better than a print-in-place hinge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the task. A separate pin makes inspection and replacement easier but adds assembly work and requires insertion access. Choose based on the object's maintenance and motion needs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the hinge bind only after assembly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The knuckle axes may not align, the panel may distort the hinge, or adjacent knuckle faces may rub. Test the complete hinge pattern with its nearby walls to locate the cause."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the hinge itself act as the opening stop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be designed that way, but accidental contact at a thin knuckle is not a deliberate stop. Define the contact surfaces and evaluate them under the intended gentle use before relying on that behavior."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you design a printed hinge with a removable pin?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal. Test both rotation and side clearance before adding the hinge to a large part. A pin that fits through separate knuckles may still bind when the complete hinge is assembled. A hinge knuckle is a segment around the pin that connects the moving or fixed side to the rotation axis.</p>
+
+<h2>Establish the motion envelope</h2>
+
+<p>Sketch the lid or moving panel at its closed position, desired open position, and intermediate angles. The hinge axis must allow those positions without the edges colliding. Moving the axis slightly can change the useful opening angle more than changing the knuckle size.</p>
+
+<p>Include nearby walls, handles, and the surface beneath the object. A lid that opens freely in an isolated CAD view may strike the table or an adjacent case wall. Decide whether the hinge needs a separate stop rather than allowing a thin printed feature to take the entire opening force.</p>
+
+<h2>Plan the pin route</h2>
+
+<p>A removable pin requires space beyond one end of the hinge. Check that space in the final assembly location. If the object is mounted against another surface, the pin may need to enter from the opposite side or be divided into a different mechanism.</p>
+
+<p>Decide what prevents the pin from sliding out during normal use. A head, accessible retainer, or separate end feature can serve that role. Keep retention understandable and removable. Do not make a supposedly serviceable pin depend on a hidden destructive step to release it.</p>
+
+<h2>Test knuckle clearance as an assembly</h2>
+
+<p>Leave deliberate space between adjacent knuckles so their ends do not rub heavily. Keep the holes aligned from a shared axis in the CAD model. If the two hinge halves are modeled separately, reference the same axis rather than locating each set of holes by eye.</p>
+
+<p>Printing orientation affects both the bore and the knuckle connection to the panel. Inspect the sliced structure at the root of each knuckle. A beautifully shaped hinge can still have a narrow attachment region that becomes the first point of damage during handling.</p>
+
+<h2>Build a fictional small display lid</h2>
+
+<p>Suppose a maker wants a clear opening motion on a printed display cover. The first hinge sample turns freely until the lid reaches halfway open, when its rear edge hits the base. Enlarging the pin hole will not fix that collision.</p>
+
+<p>The maker moves the hinge axis rearward, then prints a short section containing the hinge and both adjacent walls. A second check reveals that the pin cannot be removed while the box sits against its intended backing panel. The insertion direction is reversed before the full cover is printed. These are assembly decisions, not simply printer calibration issues.</p>
+
+<h2>Evaluate useful motion</h2>
+
+<p>Use the intended pin and representative panel geometry for the final sample.</p>
+
+<ul>
+  <li>Insert the pin without forcing individual knuckles into line.</li>
+  <li>Rotate through the complete intended angle.</li>
+  <li>Check clearance between the panel edges and surrounding walls.</li>
+  <li>Observe side movement and whether it affects the closed position.</li>
+  <li>Remove the pin with the hinge installed as intended.</li>
+  <li>Inspect knuckle roots after repeated gentle operation.</li>
+</ul>
+
+<p>Keep the test scope modest. A desktop cover hinge is not evidence that the same shape can support a heavy door or hold a person. Record the panel size, pin, orientation, and observed behavior so future changes can be judged against the actual prototype.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is a separate pin better than a print-in-place hinge?</h3>
+
+<p>It depends on the task. A separate pin makes inspection and replacement easier but adds assembly work and requires insertion access. Choose based on the object&#39;s maintenance and motion needs.</p>
+
+<h3>Why does the hinge bind only after assembly?</h3>
+
+<p>The knuckle axes may not align, the panel may distort the hinge, or adjacent knuckle faces may rub. Test the complete hinge pattern with its nearby walls to locate the cause.</p>
+
+<h3>Can the hinge itself act as the opening stop?</h3>
+
+<p>It can be designed that way, but accidental contact at a thin knuckle is not a deliberate stop. Define the contact surfaces and evaluate them under the intended gentle use before relying on that behavior.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

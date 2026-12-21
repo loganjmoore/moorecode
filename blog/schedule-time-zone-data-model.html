@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How should an app store a recurring event&#39;s time zone? | MooreCode</title>
+<meta name="description" content="Store a recurring event&#39;s intended local time and named time zone when the event is meant to follow a local clock." />
+<link rel="canonical" href="https://moorecode.com/blog/schedule-time-zone-data-model.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How should an app store a recurring event&#39;s time zone?" />
+<meta property="og:description" content="Store a recurring event&#39;s intended local time and named time zone when the event is meant to follow a local clock." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/schedule-time-zone-data-model.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/schedule-time-zone-data-model.html#post",
+      "headline": "How should an app store a recurring event's time zone?",
+      "description": "Store a recurring event's intended local time and named time zone when the event is meant to follow a local clock.",
+      "url": "https://moorecode.com/blog/schedule-time-zone-data-model.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/schedule-time-zone-data-model.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/schedule-time-zone-data-model.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every time be stored as a universal timestamp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An actual occurrence can be represented as an instant, but a future recurring local schedule needs more context. Preserve the rule and named time zone that express the user's intent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the device's time zone enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when the feature explicitly follows the device. A workplace appointment, remote class, or venue event may belong to a different location regardless of where the viewer travels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the app hide all time zone details?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can simplify the main display, but provide enough context to resolve ambiguity. Show the schedule's zone when creating, editing, or comparing events across locations."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How should an app store a recurring event&#39;s time zone?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Store a recurring event&#39;s intended local time and named time zone when the event is meant to follow a local clock. A single converted timestamp does not fully describe future repetitions. Distinguish the recurrence rule from each occurrence&#39;s actual instant, and specify how the app handles local times that are skipped or repeated during clock changes. A recurring local schedule is a rule tied to a calendar and a place, rather than one fixed offset.</p>
+
+<h2>Ask what the time means</h2>
+
+<p>&quot;Every Tuesday at nine in the morning in Chicago&quot; differs from &quot;every 168 hours.&quot; The first follows a local calendar and clock. The second describes an elapsed interval. Neither interpretation is universally correct, so ask which promise the user is making when they create the schedule.</p>
+
+<p>Also distinguish the event&#39;s time zone from the viewer&#39;s current time zone. A traveler might want to see an appointment in their current local time while the appointment itself remains anchored to its original location. Changing display preferences should not silently reschedule the event.</p>
+
+<h2>Keep the schedule ingredients separate</h2>
+
+<p>Store the recurrence pattern, local time, intended time zone, start boundary, and any end condition. Record exceptions such as a canceled occurrence or a one-time moved appointment without changing the entire recurring series unless the user chooses that action.</p>
+
+<p>Use established date and time facilities for conversion and recurrence calculations. Avoid implementing time zone rules as a fixed number of hours added to a timestamp. Offsets can vary, and a location&#39;s rules are distinct from its offset at one particular moment.</p>
+
+<h2>Define ambiguous-time behavior</h2>
+
+<ul>
+  <li>Decide whether a nonexistent local time is skipped or moved.</li>
+  <li>Decide which occurrence is chosen when a local time appears twice.</li>
+  <li>Explain the consequence when the user edits the series time zone.</li>
+  <li>Keep &quot;this occurrence&quot; separate from &quot;this and future occurrences.&quot;</li>
+  <li>Recalculate upcoming instances through the supported date library.</li>
+  <li>Preserve past occurrence records when they represent completed work.</li>
+  <li>Show the event time zone in details where confusion is likely.</li>
+</ul>
+
+<p>These choices should be part of the schedule contract, not accidental library defaults. The interface does not need a long technical explanation, but it should make consequential changes reviewable before saving.</p>
+
+<h2>Work through a fictional weekly meeting</h2>
+
+<p>A small team schedules a weekly review for 9:00 a.m. in its office&#39;s time zone. A teammate visits another region and opens the app. The meeting should still belong to the office schedule, while the teammate can see its equivalent local time.</p>
+
+<p>If the teammate changes their device time zone, the schedule itself should not move. If an administrator deliberately relocates the recurring meeting, the app should preview which future occurrences will change. A confirmation can name the effective date and preserve completed meetings in the history.</p>
+
+<h2>Build tests around boundaries</h2>
+
+<p>Test dates before and after a clock change, an event near midnight, a month boundary, and an exception to one occurrence. Include a user changing device time zones between creation and viewing. Verify both the displayed local time and the underlying occurrence instant.</p>
+
+<p>Use a controllable clock in tests rather than depending on the date the suite happens to run. Save representative expected outcomes with an explanation of the scheduling rule. If a date library or time zone data changes, review those expectations deliberately instead of automatically accepting every new output.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every time be stored as a universal timestamp?</h3>
+
+<p>An actual occurrence can be represented as an instant, but a future recurring local schedule needs more context. Preserve the rule and named time zone that express the user&#39;s intent.</p>
+
+<h3>Is the device&#39;s time zone enough?</h3>
+
+<p>Only when the feature explicitly follows the device. A workplace appointment, remote class, or venue event may belong to a different location regardless of where the viewer travels.</p>
+
+<h3>Can the app hide all time zone details?</h3>
+
+<p>It can simplify the main display, but provide enough context to resolve ambiguity. Show the schedule&#39;s zone when creating, editing, or comparing events across locations.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

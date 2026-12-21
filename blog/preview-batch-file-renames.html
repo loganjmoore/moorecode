@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I batch rename project files without breaking references? | MooreCode</title>
+<meta name="description" content="A safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification." />
+<link rel="canonical" href="https://moorecode.com/blog/preview-batch-file-renames.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I batch rename project files without breaking references?" />
+<meta property="og:description" content="A safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/preview-batch-file-renames.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/preview-batch-file-renames.html#post",
+      "headline": "How do I batch rename project files without breaking references?",
+      "description": "A safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification.",
+      "url": "https://moorecode.com/blog/preview-batch-file-renames.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/preview-batch-file-renames.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/preview-batch-file-renames.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I just rename files in a file manager?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a few files, that may be fine if you also update references and inspect the result. Large batches benefit from an explicit mapping because collisions and unintended scope are harder to notice manually."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a rename also change an article's title?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the editorial task calls for it. A filename, public URL, and visible title are related but distinct. Avoid changing all three automatically when the goal is repository organization."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the most useful final check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inspect the diff and run the site's link and asset verification against generated output. Then open representative affected pages so a valid path does not conceal a mismatched or misleading image."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I batch rename project files without breaking references?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification. Generate the proposed mapping before changing files. Check collisions, case-only differences, and public URL effects so a naming cleanup does not silently overwrite files or break the website that uses them.</p>
+
+<h2>Define the transformation precisely</h2>
+
+<p>Write down what should change: a prefix, numbering format, capitalization convention, or a mistaken word. Limit the operation to the intended directory and file types. Broad rules such as replace every occurrence can affect source code, published URLs, and unrelated filenames in ways that are hard to undo.</p>
+
+<p>Keep content changes separate unless they are explicitly required. Renaming a screenshot does not mean changing its pixels. Renaming an article source may or may not change its public route. Understand the repository&#39;s publishing behavior before treating every path as an internal organizational detail.</p>
+
+<h2>Produce a dry-run mapping</h2>
+
+<p>List old and new paths side by side. Reject mappings where two originals produce the same destination, a destination already exists unexpectedly, or the transformation produces an empty or invalid filename. Check names that differ only by case, especially when collaborators use different filesystems.</p>
+
+<p>Review a sample from the beginning, middle, and end of the set, then scan the complete mapping for exceptions. Numbered names can sort unexpectedly when padding changes. Files containing spaces or punctuation deserve deliberate handling rather than a shell loop that splits paths at whitespace.</p>
+
+<h2>Locate dependent references</h2>
+
+<p>Search article content, stylesheets, scripts, manifests, and build configuration for the old paths. Some references are assembled from data fields, so literal search alone may not find them. Use the existing build and link-checking workflow to catch generated references after the rename.</p>
+
+<p>Published page addresses need an explicit decision. If a rename changes a public URL, preserve the old address through the site&#39;s normal redirect policy where appropriate. Avoid turning a cosmetic source cleanup into an undocumented content migration.</p>
+
+<h2>Apply and verify in a controlled sequence</h2>
+
+<ul>
+  <li>Save or review the current working-tree state before editing.</li>
+  <li>Approve the exact old-to-new mapping.</li>
+  <li>Perform the rename without overwriting unrelated destinations.</li>
+  <li>Update authoritative references and regenerate outputs.</li>
+  <li>Inspect the version-control diff for unexpected deletions or content changes.</li>
+  <li>Run link and asset checks against the built site.</li>
+</ul>
+
+<p>Keep the mapping until verification is complete. It is useful for reversing the operation if a hidden assumption fails. Do not immediately delete intermediate evidence or combine the rename with a broad reformat, because that makes the final diff harder to understand.</p>
+
+<h2>Work through a fictional screenshot cleanup</h2>
+
+<p>A guide folder contains screenshots named step1.png through step12.png. The maintainer wants descriptive names tied to each action. A dry run reveals that two files would both become open-settings.png because they show similar screens at different stages.</p>
+
+<p>The maintainer gives the two actions distinct names, updates the article references, and checks the built pages. One stylesheet still refers to a renamed background image outside the article content. The asset checker finds it, the source reference is corrected, and the final diff contains only the intended renames and path updates.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Can I just rename files in a file manager?</h3>
+
+<p>For a few files, that may be fine if you also update references and inspect the result. Large batches benefit from an explicit mapping because collisions and unintended scope are harder to notice manually.</p>
+
+<h3>Should a rename also change an article&#39;s title?</h3>
+
+<p>Only if the editorial task calls for it. A filename, public URL, and visible title are related but distinct. Avoid changing all three automatically when the goal is repository organization.</p>
+
+<h3>What is the most useful final check?</h3>
+
+<p>Inspect the diff and run the site&#39;s link and asset verification against generated output. Then open representative affected pages so a valid path does not conceal a mismatched or misleading image.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

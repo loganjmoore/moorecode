@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Which validation belongs in the browser and which belongs on the server? | MooreCode</title>
+<meta name="description" content="Use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation." />
+<link rel="canonical" href="https://moorecode.com/blog/client-server-validation-boundary.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="Which validation belongs in the browser and which belongs on the server?" />
+<meta property="og:description" content="Use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/client-server-validation-boundary.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/client-server-validation-boundary.html#post",
+      "headline": "Which validation belongs in the browser and which belongs on the server?",
+      "description": "Use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation.",
+      "url": "https://moorecode.com/blog/client-server-validation-boundary.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/client-server-validation-boundary.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/client-server-validation-boundary.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can browser validation be skipped entirely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The server still needs to validate, but useful browser feedback can reduce avoidable errors. Choose feedback that helps the user without pretending it replaces authoritative checks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every field validate while typing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Some checks are distracting before the user has finished entering a value. Match the timing to the field and provide complete feedback at submission."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a disabled submit button enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Explain what prevents submission and enforce the same rules at acceptance. A disabled control alone can leave users guessing about what they need to fix."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>Which validation belongs in the browser and which belongs on the server?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation. Input validation is a check that submitted data meets the operation&#39;s rules. The server must not rely on a browser having performed that check, because requests can arrive through other clients or older interfaces.</p>
+
+<h2>Separate helpful feedback from acceptance</h2>
+
+<p>The interface can identify a missing field as soon as the user leaves it or submits the form. That reduces frustration and unnecessary requests. It can also explain units, examples, and allowed formats before the user makes a mistake.</p>
+
+<p>The trusted boundary must independently verify required fields, supported values, relationships, and authorization. A field that was valid when the screen loaded may no longer be valid when the request arrives. For example, a selectable project may have been archived or reassigned meanwhile.</p>
+
+<h2>Keep business rules authoritative</h2>
+
+<p>Format validation asks whether a value has an acceptable shape. Business validation asks whether the requested action makes sense now. A date can be syntactically valid while falling outside the allowed scheduling window. A record identifier can be well formed while referring to a record the user cannot edit.</p>
+
+<p>Share pure validation logic when the architecture supports it, but do not let code reuse obscure responsibility. The server remains responsible for accepting the operation. If the browser and server use separate implementations, maintain representative examples that both must handle consistently.</p>
+
+<h2>Return errors the interface can use</h2>
+
+<ul>
+  <li>Associate field errors with stable field identifiers.</li>
+  <li>Explain the correction in ordinary language.</li>
+  <li>Preserve the user&#39;s input after a rejected submission.</li>
+  <li>Distinguish a validation failure from a temporary service failure.</li>
+  <li>Avoid revealing private records through detailed rejection messages.</li>
+  <li>Provide a form-level explanation when several fields conflict.</li>
+  <li>Recheck state-dependent rules immediately before saving.</li>
+</ul>
+
+<p>Do not overload one generic &quot;invalid request&quot; message for every case. The user should know whether to correct a field, refresh stale information, or wait for a service to recover. The system can provide that guidance without exposing internal exception details.</p>
+
+<h2>Work through a fictional equipment reservation</h2>
+
+<p>A reservation form requires an item and a return date. The browser checks that both are present and that the date has the expected format. The server also checks that the item exists, that the user may reserve it, and that it remains available for the requested interval.</p>
+
+<p>Another user reserves the item while the first form is open. The first user&#39;s submission is rejected with a clear availability message and their entered information remains on screen. The interface did its job, but only the server had current information at the acceptance boundary.</p>
+
+<h2>Test beyond the visible form</h2>
+
+<p>Send a request with omitted fields, unsupported values, stale record references, and data that bypasses the normal controls. Test the server directly as well as through the interface. Then verify that the interface displays each expected error in a useful place and supports correction without starting over.</p>
+
+<p>Include normalization rules in the contract. Trimming surrounding whitespace may be helpful for some fields but inappropriate for others. Do not silently transform meaningful identifiers or free-form text simply because a general-purpose helper makes that easy.</p>
+
+<p>When requirements change, review both the acceptance rule and the explanatory copy. A form that still advertises an old limit can frustrate users even if the server correctly enforces the new one.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Can browser validation be skipped entirely?</h3>
+
+<p>The server still needs to validate, but useful browser feedback can reduce avoidable errors. Choose feedback that helps the user without pretending it replaces authoritative checks.</p>
+
+<h3>Should every field validate while typing?</h3>
+
+<p>No. Some checks are distracting before the user has finished entering a value. Match the timing to the field and provide complete feedback at submission.</p>
+
+<h3>Is a disabled submit button enough?</h3>
+
+<p>No. Explain what prevents submission and enforce the same rules at acceptance. A disabled control alone can leave users guessing about what they need to fix.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

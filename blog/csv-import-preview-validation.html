@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What should a CSV import preview show before saving? | MooreCode</title>
+<meta name="description" content="A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed." />
+<link rel="canonical" href="https://moorecode.com/blog/csv-import-preview-validation.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What should a CSV import preview show before saving?" />
+<meta property="og:description" content="A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/csv-import-preview-validation.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/csv-import-preview-validation.html#post",
+      "headline": "What should a CSV import preview show before saving?",
+      "description": "A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed.",
+      "url": "https://moorecode.com/blog/csv-import-preview-validation.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/csv-import-preview-validation.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/csv-import-preview-validation.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should imports accept every spreadsheet format?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only support formats the application can parse and validate reliably. A clearly documented CSV contract is more useful than broad format claims with inconsistent handling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can invalid rows simply be skipped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if partial success is intentional and every skipped row is reported with a reason. Silent skipping makes it difficult to trust the resulting collection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a preview necessary for small files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is especially valuable when an import updates existing records. Even a two-row file can cause significant damage if its columns or overwrite rules are misunderstood."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>What should a CSV import preview show before saving?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed. Let the user review those consequences before writing data. Showing the first few rows without explaining validation and update behavior is not enough to make an import safe to approve. An import preview is a review of proposed data changes before the application applies them.</p>
+
+<h2>Identify the meaning of each column</h2>
+
+<p>Ask for explicit mappings when column names are ambiguous. &quot;Name&quot; might mean a person, company, or project. Preserve source row numbers in the preview so an error can be found in the original file. Distinguish an empty value from a missing column when those cases have different effects.</p>
+
+<p>Make parsing assumptions visible. Dates, decimal separators, leading zeros, and multiline cells can change meaning if interpreted incorrectly. An account code such as 0012 may be text even though it contains only digits. Avoid guessing conversions that cannot be reversed confidently.</p>
+
+<h2>Separate validation from writing</h2>
+
+<p>Parse and validate the entire supported file before showing a final approval summary. If only a sample is inspected, label it as a sample and do not imply the rest passed. Put file size and row limits near the upload action so users understand the supported workload.</p>
+
+<p>Decide whether the import is all-or-nothing or allows partial success. Either model can work, but the preview and result must tell the same story. For partial imports, provide a useful rejected-row report and make retry behavior clear so accepted rows are not accidentally duplicated.</p>
+
+<h2>Explain matching and overwriting</h2>
+
+<ul>
+  <li>Name the field or combination used to match existing records.</li>
+  <li>Distinguish new records from updates in the summary.</li>
+  <li>Show whether blank source cells erase existing values.</li>
+  <li>Identify repeated keys within the uploaded file.</li>
+  <li>Highlight records whose matching key is missing or ambiguous.</li>
+  <li>Preserve the original file or an audit reference as appropriate.</li>
+  <li>Offer a cancellation path before any approved changes are applied.</li>
+</ul>
+
+<p>Do not use a person&#39;s display name as a unique key unless the workflow actually guarantees uniqueness. Two people can share a name. A preview that matches the wrong record confidently is more dangerous than one that asks for clarification.</p>
+
+<h2>Walk through a fictional contact import</h2>
+
+<p>A team uploads a file with 120 contacts. The preview identifies 90 new entries, 20 proposed updates, and 10 rows needing correction. One source column called &quot;Code&quot; contains leading zeros, so the user maps it to a text identifier rather than a numeric field.</p>
+
+<p>Before approval, the team reviews whether empty phone cells should leave existing phone numbers untouched. After import, the result reports exactly which rows were saved. The ten rejected rows can be corrected and resubmitted without repeating the 110 successful operations.</p>
+
+<h2>Verify the preview against the outcome</h2>
+
+<p>Test quoted commas, embedded line breaks, blank rows, repeated identifiers, unusual characters, and a file with headers only. Change existing data between preview and confirmation to test stale previews. The system should revalidate or detect the conflict rather than applying an outdated assumption without notice.</p>
+
+<p>Compare the approval summary with persisted records after completion. If the operation stops halfway through, the result must identify what happened and how to continue. A spinner disappearing should never be the only evidence that a large import finished.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should imports accept every spreadsheet format?</h3>
+
+<p>Only support formats the application can parse and validate reliably. A clearly documented CSV contract is more useful than broad format claims with inconsistent handling.</p>
+
+<h3>Can invalid rows simply be skipped?</h3>
+
+<p>Yes, if partial success is intentional and every skipped row is reported with a reason. Silent skipping makes it difficult to trust the resulting collection.</p>
+
+<h3>Is a preview necessary for small files?</h3>
+
+<p>It is especially valuable when an import updates existing records. Even a two-row file can cause significant damage if its columns or overwrite rules are misunderstood.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

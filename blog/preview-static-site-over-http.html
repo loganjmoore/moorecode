@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Why should I preview a static website over HTTP instead of opening HTML files? | MooreCode</title>
+<meta name="description" content="Preview a static website over HTTP because it exercises URL resolution and browser behavior more like a hosted site." />
+<link rel="canonical" href="https://moorecode.com/blog/preview-static-site-over-http.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="Why should I preview a static website over HTTP instead of opening HTML files?" />
+<meta property="og:description" content="Preview a static website over HTTP because it exercises URL resolution and browser behavior more like a hosted site." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/preview-static-site-over-http.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/preview-static-site-over-http.html#post",
+      "headline": "Why should I preview a static website over HTTP instead of opening HTML files?",
+      "description": "Preview a static website over HTTP because it exercises URL resolution and browser behavior more like a hosted site.",
+      "url": "https://moorecode.com/blog/preview-static-site-over-http.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/preview-static-site-over-http.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/preview-static-site-over-http.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is opening an HTML file ever useful?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for a quick isolated markup check. It should not be the final evidence for navigation, generated output, fetch behavior, or hosting compatibility because those depend on a served environment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a local HTTP preview prove deployment will work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It reduces avoidable differences but may not reproduce redirects, caching, headers, or clean URL rules. Compare the preview's behavior with the actual hosting configuration before claiming parity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I preview source files or the build directory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the build directory for publication checks. Source previews can speed editing, but the final review should inspect the files and paths that the deployment process will actually publish."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>Why should I preview a static website over HTTP instead of opening HTML files?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Preview a static website over HTTP because it exercises URL resolution and browser behavior more like a hosted site. Opening HTML directly from disk is useful for a quick look, but it can conceal routing mistakes or create file-origin restrictions that do not represent deployment. Serve the built output locally and test the same paths visitors will use. An HTTP preview is a locally served version of the site that the browser accesses through ordinary web requests.</p>
+
+<h2>Know what a file preview leaves out</h2>
+
+<p>A file opened from disk uses a file URL rather than a website origin. Root-relative navigation may point somewhere unintended, and requests made by scripts can behave differently. The address bar also does not reveal whether a host will serve directory indexes, redirects, or missing pages as expected.</p>
+
+<p>This does not mean every local server reproduces production automatically. Development servers sometimes provide generous fallback behavior or rewrite paths. Choose a preview command that serves the actual publish directory, then understand which hosting rules still require separate verification.</p>
+
+<h2>Find the repository&#39;s supported preview</h2>
+
+<p>Read the project scripts and publishing notes before installing a new tool. Use the existing preview command when one is available. Build first if the site generates pages, copies assets, or transforms metadata. Serving source files can bypass exactly the steps most likely to omit a new page.</p>
+
+<p>Record the output directory and local address. Make sure the server is not accidentally exposing a broader parent directory. Keep the preview bound appropriately for your development environment, especially if source folders contain files that do not belong in the published site.</p>
+
+<h2>Test navigation as several entry paths</h2>
+
+<ul>
+  <li>Start from the homepage and navigate to an article.</li>
+  <li>Paste a nested article URL into a new tab.</li>
+  <li>Refresh that nested page.</li>
+  <li>Open an image and a downloadable asset from its actual article location.</li>
+  <li>Request one nonexistent path and inspect the response.</li>
+  <li>Try the deployment base path if the site lives under a subdirectory.</li>
+</ul>
+
+<p>These paths catch different defects. Homepage navigation can work while direct loads fail. A page can load while its relative stylesheet breaks. A catch-all response can make nonexistent URLs appear healthy unless you inspect the returned heading and status.</p>
+
+<h2>Inspect the generated artifact</h2>
+
+<p>Treat the publish directory as a deliverable. Confirm that newly added pages, sitemap entries, and feed updates are present there. If a script cleans the directory before building, verify that required static files are copied back. A file sitting in the repository is not proof that it ships.</p>
+
+<p>Avoid editing the output as a permanent repair. If a generated page has an error, trace it to its source or generator and rebuild. Otherwise, the next preview can reintroduce the defect. Keep the distinction between authoring files and published artifacts clear in project instructions.</p>
+
+<h2>Follow a fictional image failure</h2>
+
+<p>A developer opens a new article directly from disk and sees the text but no shared stylesheet. They assume the page is broken and begin rewriting its asset paths. Before changing anything, they run the project&#39;s HTTP preview and discover that the root-relative paths work exactly as designed at the site root.</p>
+
+<p>The same preview then reveals a genuine issue: the build omitted the new article from the output directory. The direct file view could not expose that omission. Registering the article in the build source fixes the publication problem, and a direct HTTP visit confirms both content and styling.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Is opening an HTML file ever useful?</h3>
+
+<p>Yes, for a quick isolated markup check. It should not be the final evidence for navigation, generated output, fetch behavior, or hosting compatibility because those depend on a served environment.</p>
+
+<h3>Does a local HTTP preview prove deployment will work?</h3>
+
+<p>No. It reduces avoidable differences but may not reproduce redirects, caching, headers, or clean URL rules. Compare the preview&#39;s behavior with the actual hosting configuration before claiming parity.</p>
+
+<h3>Should I preview source files or the build directory?</h3>
+
+<p>Use the build directory for publication checks. Source previews can speed editing, but the final review should inspect the files and paths that the deployment process will actually publish.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What should a small app do when a file upload fails? | MooreCode</title>
+<meta name="description" content="When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments." />
+<link rel="canonical" href="https://moorecode.com/blog/file-upload-limits-recovery.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What should a small app do when a file upload fails?" />
+<meta property="og:description" content="When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/file-upload-limits-recovery.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/file-upload-limits-recovery.html#post",
+      "headline": "What should a small app do when a file upload fails?",
+      "description": "When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments.",
+      "url": "https://moorecode.com/blog/file-upload-limits-recovery.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/file-upload-limits-recovery.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/file-upload-limits-recovery.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should failed uploads retry automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only for failures that may be temporary and when repetition is safe. Unsupported content or an exceeded size limit requires a different user action, not an automatic retry loop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the app clear the form after transfer completes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wait until the required record and attachment relationship are confirmed. Transferred bytes alone do not prove that the user's complete submission was saved successfully."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are file extensions enough to validate uploads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Treat them as one hint and use established server-side validation appropriate to the supported content. Keep processing constrained to the application's intended file types and limits."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>What should a small app do when a file upload fails?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments. An upload is a transfer that may have separate selection, transfer, processing, and attachment stages. Show those stages honestly instead of treating every failure as though nothing reached the server.</p>
+
+<h2>Define supported files before transfer</h2>
+
+<p>Tell users the supported file types and size limits near the selection control. Enforce those rules at the receiving boundary as well as in the interface. A browser&#39;s file picker is a convenience, not a guarantee about the content that arrives.</p>
+
+<p>Choose limits that match the actual processing and storage path. Consider individual file size, total request size, file count, and processing time. A transfer that fits the network limit can still exceed the capacity of the conversion or preview step that follows.</p>
+
+<h2>Separate transfer from readiness</h2>
+
+<p>A completed transfer may still need validation or processing before the attachment is usable. Use a pending state when that work is required. Do not show &quot;ready&quot; merely because all bytes were sent from the browser.</p>
+
+<p>Give each intended attachment a stable operation identity where retries need duplicate protection. Record whether the file is stored, processed, and associated with the destination record. Temporary unassociated uploads need a cleanup policy so abandoned forms do not leave storage growing indefinitely.</p>
+
+<h2>Provide useful recovery choices</h2>
+
+<ul>
+  <li>Preserve the user&#39;s other form fields after an upload failure.</li>
+  <li>Distinguish unsupported content from a temporary connection problem.</li>
+  <li>Explain whether a retry resumes, replaces, or starts a transfer.</li>
+  <li>Prevent repeated clicks from attaching the same upload multiple times.</li>
+  <li>Allow users to remove a failed selection and choose another file.</li>
+  <li>Clean up abandoned temporary files according to a defined policy.</li>
+  <li>Verify authorization when files are later downloaded or replaced.</li>
+</ul>
+
+<p>Avoid displaying raw storage addresses, credentials, or internal processing errors in a user-facing message. The user needs to know what to do next. Operators can use a safe operation identifier to investigate the corresponding internal event.</p>
+
+<h2>A fictional inspection attachment</h2>
+
+<p>An inspector fills out a report and selects a photo. The transfer finishes, but the connection drops before the app receives confirmation. The form keeps the report text and shows that the photo&#39;s status could not be confirmed. A retry checks the same upload operation rather than immediately creating another attachment.</p>
+
+<p>If processing failed because the file was unsupported, the app offers a replacement action. The report text remains intact. The user should not have to retype a long inspection note merely because one attachment needs to be selected again.</p>
+
+<h2>Test the full attachment lifecycle</h2>
+
+<p>Try an oversized file, an unsupported file, an interrupted transfer, and a failure during processing. Close the page after transfer but before attachment confirmation. Repeat the same action and inspect both the visible record and the stored attachments.</p>
+
+<p>Check deletion too. Removing an attachment from the form before saving may have a different cleanup path from deleting a saved attachment later. Test both, including a file referenced by more than one record if the application supports sharing.</p>
+
+<p>Use fictional files with known content for these checks. Verify that a successfully attached file can be opened by an authorized user and cannot be retrieved through an unintended access path. A progress bar reaching its end is only one step in that evidence chain.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should failed uploads retry automatically?</h3>
+
+<p>Only for failures that may be temporary and when repetition is safe. Unsupported content or an exceeded size limit requires a different user action, not an automatic retry loop.</p>
+
+<h3>Can the app clear the form after transfer completes?</h3>
+
+<p>Wait until the required record and attachment relationship are confirmed. Transferred bytes alone do not prove that the user&#39;s complete submission was saved successfully.</p>
+
+<h3>Are file extensions enough to validate uploads?</h3>
+
+<p>No. Treat them as one hint and use established server-side validation appropriate to the supported content. Keep processing constrained to the application&#39;s intended file types and limits.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

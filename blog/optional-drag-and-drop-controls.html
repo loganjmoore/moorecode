@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you make drag-and-drop optional in an app? | MooreCode</title>
+<meta name="description" content="A drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture." />
+<link rel="canonical" href="https://moorecode.com/blog/optional-drag-and-drop-controls.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you make drag-and-drop optional in an app?" />
+<meta property="og:description" content="A drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/optional-drag-and-drop-controls.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/optional-drag-and-drop-controls.html#post",
+      "headline": "How do you make drag-and-drop optional in an app?",
+      "description": "A drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture.",
+      "url": "https://moorecode.com/blog/optional-drag-and-drop-controls.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/optional-drag-and-drop-controls.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/optional-drag-and-drop-controls.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should drag-and-drop be removed entirely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. It can be efficient for many users. Keep it when useful, while providing a reliable alternative that reaches the same result without depending on gesture precision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are up and down arrows enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can work for short lists. Long lists often need a direct destination or position choice so moving an item does not require dozens of repeated actions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should moves always have confirmation dialogs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually a clear result and easy recovery are enough for reversible organization changes. Use confirmation when moving content has additional consequences that users need to understand before proceeding."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you make drag-and-drop optional in an app?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture. Offer actions such as Move to, Move up, or Choose position, and preserve the same result and feedback across interaction methods. Dragging can remain convenient without becoming the only route through the task.</p>
+
+<h2>Identify what the gesture means</h2>
+
+<p>Dragging can reorder an item, move it into a folder, attach it to another object, or copy it elsewhere. Define the intended operation before choosing an alternative. A generic Move button will not explain whether the original remains or disappears.</p>
+
+<p>Separate reorder from relocation when both exist. Reordering changes position within a collection. Relocation changes the collection itself. Users need clear labels because the consequences differ, even when the visual gesture looks similar.</p>
+
+<h2>Put the alternative near the item</h2>
+
+<p>An item menu can expose &quot;Move to collection&quot; or &quot;Change position.&quot; For a short ordered list, explicit up and down controls may be sufficient. For a long list, choosing a destination or position can be less tedious than tapping an arrow repeatedly.</p>
+
+<p>Make the controls discoverable without requiring a hover state or a long press that is never explained. The exact presentation depends on available space, but the user should be able to learn that the operation exists through visible interface structure.</p>
+
+<h2>Keep results consistent</h2>
+
+<p>The alternative should obey the same placement rules as dragging. If certain destinations are unavailable, explain why rather than silently ignoring the selection. After moving an item, keep it visible or provide an understandable way to find its new location.</p>
+
+<ul>
+  <li>Name whether the action moves, copies, or reorders.</li>
+  <li>Show the current location before choosing a new one.</li>
+  <li>Make invalid destinations understandable.</li>
+  <li>Confirm the completed move with the destination name.</li>
+  <li>Offer recovery when the operation is readily reversible.</li>
+</ul>
+
+<p>Preserve focus or selection after the change where practical. A keyboard user who moves an item should not unexpectedly lose their place at the top of the screen. A touch user should receive equally clear feedback about the new position.</p>
+
+<h2>Work through a fictional trip itinerary</h2>
+
+<p>A trip-planning app lets users drag activities into the day&#39;s order. One person finds the gesture difficult on a small screen. The app also provides &quot;Change order&quot; in each activity&#39;s menu, followed by a list of positions described by neighboring activities.</p>
+
+<p>The user moves &quot;Lunch&quot; before &quot;Museum visit.&quot; The itinerary updates and keeps Lunch selected. A brief message identifies the new relationship. This communicates the result more clearly than a bare position number when the list may change later.</p>
+
+<p>Moving Lunch to another day uses a separate &quot;Move to day&quot; action. That distinction prevents the reorder control from becoming a complicated picker with several unrelated meanings. Both routes preserve the activity&#39;s notes and other associated information.</p>
+
+<h2>Test without using the gesture</h2>
+
+<p>Complete the full organization task using only the alternative controls. Include the first and last positions, repeated moves, long lists, and a destination that becomes unavailable. Confirm the final order by reading the list rather than trusting the animation.</p>
+
+<p>Then compare the result with drag-and-drop. If one method duplicates an item while another moves it, the experience is inconsistent. Shared operation logic can help, but rendered testing is still necessary to verify labels, focus, and feedback. The alternative should feel like a supported workflow, not an emergency workaround.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should drag-and-drop be removed entirely?</h3>
+
+<p>Not necessarily. It can be efficient for many users. Keep it when useful, while providing a reliable alternative that reaches the same result without depending on gesture precision.</p>
+
+<h3>Are up and down arrows enough?</h3>
+
+<p>They can work for short lists. Long lists often need a direct destination or position choice so moving an item does not require dozens of repeated actions.</p>
+
+<h3>Should moves always have confirmation dialogs?</h3>
+
+<p>Usually a clear result and easy recovery are enough for reversible organization changes. Use confirmation when moving content has additional consequences that users need to understand before proceeding.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

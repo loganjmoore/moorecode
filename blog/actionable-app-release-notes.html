@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you write app release notes users can act on? | MooreCode</title>
+<meta name="description" content="A release note is a user-facing explanation of what changed in a particular app version." />
+<link rel="canonical" href="https://moorecode.com/blog/actionable-app-release-notes.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you write app release notes users can act on?" />
+<meta property="og:description" content="A release note is a user-facing explanation of what changed in a particular app version." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/actionable-app-release-notes.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/actionable-app-release-notes.html#post",
+      "headline": "How do you write app release notes users can act on?",
+      "description": "A release note is a user-facing explanation of what changed in a particular app version.",
+      "url": "https://moorecode.com/blog/actionable-app-release-notes.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/actionable-app-release-notes.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/actionable-app-release-notes.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long should release notes be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Long enough to explain meaningful changes and necessary actions. A small maintenance release may need only a few sentences. A workflow change may require more detail or a link to verified guidance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should known issues appear in release notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Include limitations that materially affect safe or successful use of the release. State the affected condition and any verified workaround without burying the issue under promotional language."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can release notes mention performance improvements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when the claim is supported by testing and scoped accurately. Describe the affected operation, and avoid unverified percentages or broad claims that the entire app is faster."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you write app release notes users can act on?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A release note is a user-facing explanation of what changed in a particular app version. Describe what now works differently, who benefits, and whether any action is needed. Lead with the most useful change and describe fixes in the language of the task. Avoid vague claims such as &quot;many improvements&quot; when a concrete explanation is available.</p>
+
+<h2>Start from verified behavior</h2>
+
+<p>Review the actual release contents and validation evidence before drafting. A merged change may not be included in the build being distributed. A feature behind a restricted rollout may not be available to everyone reading the notes. Match every statement to the audience and version receiving it.</p>
+
+<p>Separate visible improvements from internal maintenance. Internal work can matter, but users usually need to understand its effect rather than the name of a refactor. If there is no observable benefit worth describing, a short maintenance statement is better than an inflated promise.</p>
+
+<h2>Describe the before and after</h2>
+
+<p>A useful fix note identifies a recognizable trigger and outcome. &quot;Notes now keep their text when you return from another app&quot; is more informative than &quot;Fixed state handling.&quot; It lets affected users know that retrying their workflow may be worthwhile.</p>
+
+<p>Keep explanations proportionate. A minor spacing correction does not need a paragraph, while a changed navigation path may need a sentence explaining where the action moved. Avoid implying that every historical issue is resolved when the release fixes one specific condition.</p>
+
+<h2>Highlight required action separately</h2>
+
+<p>If users must review a setting, complete a transition, or learn a changed workflow, make that visible. Do not bury important instructions among cosmetic updates. Explain the reason and provide the actual path using labels present in the shipped interface.</p>
+
+<ul>
+  <li>State which users are affected by the change.</li>
+  <li>Identify the action they need to take, if any.</li>
+  <li>Explain what happens if they take no action.</li>
+  <li>Mention known limitations that change how the feature should be used.</li>
+  <li>Link to relevant in-app or published guidance only when it exists.</li>
+</ul>
+
+<p>Do not invent support material to make a note look complete. If the workflow requires substantial explanation, prepare and verify that guidance before referring users to it.</p>
+
+<h2>Draft notes for a fictional sketch app</h2>
+
+<p>Suppose a sketch organizer adds collection sorting and fixes a problem where renaming a collection hid its current selection. The notes can say that collections may now be sorted by name or recent activity, then identify where the sorting control appears.</p>
+
+<p>The fix note explains that selected drawings remain selected after renaming their collection. That statement is narrow enough to test and useful to someone who encountered the problem. It does not claim that all selection behavior has been redesigned.</p>
+
+<p>If sorting defaults remain unchanged for existing users, the note should not suggest that everyone&#39;s library will rearrange itself. Read the text while following the actual update path to catch mismatches between a fresh installation and an upgraded one.</p>
+
+<h2>Keep a durable change history</h2>
+
+<p>Preserve version labels and publication dates wherever the project maintains its release history. Support conversations often depend on identifying when behavior changed. A durable record also helps avoid repeating the same generic wording every release.</p>
+
+<p>Before publishing, have someone unfamiliar with the implementation read the notes and locate the changed behavior. Remove jargon they cannot connect to a task. Check that promised actions are available and that examples use fictional information. The final text should set accurate expectations without becoming a miniature engineering report.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>How long should release notes be?</h3>
+
+<p>Long enough to explain meaningful changes and necessary actions. A small maintenance release may need only a few sentences. A workflow change may require more detail or a link to verified guidance.</p>
+
+<h3>Should known issues appear in release notes?</h3>
+
+<p>Include limitations that materially affect safe or successful use of the release. State the affected condition and any verified workaround without burying the issue under promotional language.</p>
+
+<h3>Can release notes mention performance improvements?</h3>
+
+<p>Yes, when the claim is supported by testing and scoped accurately. Describe the affected operation, and avoid unverified percentages or broad claims that the entire app is faster.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

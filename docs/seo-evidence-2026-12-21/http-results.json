@@ -1,0 +1,506 @@
+{
+  "origin": "http://127.0.0.1:4173",
+  "count": 100,
+  "results": [
+    {
+      "path": "/blog/prevent-double-submit.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/retry-background-jobs.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/database-change-compatible-release.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/verify-backup-by-restoring.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/offline-edit-conflict-policy.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-enclosure-service-access.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/captive-nut-pocket-design.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/alignment-pins-printed-halves.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/split-oversized-print-model.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/clearance-coupon-for-mating-parts.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-screw-boss-cracking.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/removable-cable-pass-through.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/separate-pin-printed-hinge.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/sliding-lid-binding-check.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/replaceable-wear-pad-design.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-hole-layout-template.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/straightedge-alignment-jig.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-mount-irregular-surface.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printable-internal-passages.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/first-layer-mating-edge-clearance.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-panel-flatness-check.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-desktop-bracket-orientation.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-magnet-pocket-retention.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/interlocking-printed-tile-registration.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-adjustment-slot-design.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/mirrored-printed-parts-handedness.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/cad-parameter-dependency-check.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/curved-cad-mesh-export-quality.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/shared-coordinate-exported-parts.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/printed-kit-assembly-sequence.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/app-first-launch-sample-data.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/app-device-permission-timing.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/useful-app-empty-states.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/undo-versus-confirmation-dialog.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/app-return-state-restoration.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/reduce-app-notification-fatigue.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/prepare-app-text-localization.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/software-keyboard-app-testing.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/solo-developer-beta-feedback-triage.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/actionable-app-release-notes.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/privacy-conscious-app-diagnostic-report.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/understandable-app-search-filters.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/app-long-running-task-cancellation.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/large-text-app-layout-testing.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/optional-drag-and-drop-controls.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/explain-app-unsaved-changes.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/trustworthy-app-progress-indicators.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/organize-small-app-settings.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/app-dates-across-midnight.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/small-app-dark-appearance.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/app-link-missing-content.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/test-first-run-app-tutorial.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/mobile-selection-bulk-actions.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/app-archived-items-design.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/app-sounds-haptics-feedback.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/choose-relative-website-links.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/diagnose-static-site-404.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/diagnose-stale-css-static-website.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/size-images-for-static-articles.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/validate-rss-feed-before-publishing.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/keep-heading-anchor-links-stable.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/create-print-styles-for-guides.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/preview-static-site-over-http.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/progressively-enhance-article-tools.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/keep-canonical-urls-consistent.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/maintain-links-when-moving-articles.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/prevent-filename-case-deployment-errors.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/find-text-encoding-damage.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/keep-tutorial-screenshots-current.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/publish-useful-csv-downloads.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/make-article-data-tables-readable.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/write-alt-text-for-technical-images.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/build-useful-article-table-of-contents.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/maintain-article-dates-correction-notes.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/distinguish-source-and-generated-files.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/package-project-zip-for-handoff.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/preview-batch-file-renames.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/clean-up-duplicate-project-files.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/write-page-descriptions-from-article-content.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/test-web-font-fallback-readability.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/stable-pagination-changing-list.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/schedule-time-zone-data-model.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/consistent-money-rounding-code.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/csv-import-preview-validation.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/audit-log-useful-change-history.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/delete-record-dependent-data.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/small-app-permission-matrix.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/feature-flag-removal-plan.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/plan-app-release-rollback.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/small-project-dependency-upgrade.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/diagnose-slow-list-query.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/client-server-validation-boundary.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/environment-config-startup-checks.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/deterministic-time-dependent-tests.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/investigate-flaky-test-failures.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/realistic-fictional-test-data.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/file-upload-limits-recovery.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/external-service-outage-behavior.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/transaction-boundary-multiple-writes.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/blog/api-response-compatible-changes.html",
+      "status": 200,
+      "matchesBuiltFile": true
+    }
+  ]
+}

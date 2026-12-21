@@ -1,0 +1,5 @@
+{
+  "status": "blocked",
+  "renderedPages": 0,
+  "reason": "Local Chrome launch exited with SIGABRT in the restricted environment; browser access host unavailable. No screenshots or visual pass claimed."
+}

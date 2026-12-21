@@ -209,7 +209,7 @@ const blogSchema = blogGraph.find((item) => item['@type'] === 'Blog');
 const blogPostIds = new Set(blogSchema.blogPost.map((item) => item['@id']));
 assert.match(blog, /<title>Software, Consulting and 3D Printing Guides · MooreCode<\/title>/);
 assert.match(blog, /<h1>Software, consulting, and 3D printing guides<\/h1>/);
-assert.match(blog, /The MooreCode blog is a collection of seventy practical guides/);
+assert.match(blog, /The MooreCode blog is a collection of 170 practical guides/);
 assert.equal((blog.match(/class="post-card"/g) || []).length, publishedArticlePaths.length);
 for (const path of publishedArticlePaths) {
   const url = `https://moorecode.com/${path}`;

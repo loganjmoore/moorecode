@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you choose sounds and haptics for app feedback? | MooreCode</title>
+<meta name="description" content="Sensory feedback is a sound or tactile cue that reinforces an interface event." />
+<link rel="canonical" href="https://moorecode.com/blog/app-sounds-haptics-feedback.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you choose sounds and haptics for app feedback?" />
+<meta property="og:description" content="Sensory feedback is a sound or tactile cue that reinforces an interface event." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/app-sounds-haptics-feedback.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/app-sounds-haptics-feedback.html#post",
+      "headline": "How do you choose sounds and haptics for app feedback?",
+      "description": "Sensory feedback is a sound or tactile cue that reinforces an interface event.",
+      "url": "https://moorecode.com/blog/app-sounds-haptics-feedback.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/app-sounds-haptics-feedback.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Indie app building",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/app-sounds-haptics-feedback.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should sound be enabled by default?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose based on the app's purpose and the user's expectations. Make the preference easy to understand and change. Avoid surprising audio in workflows where silence is a reasonable expectation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can haptics replace a confirmation message?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can reinforce a simple action, but important outcomes still need an understandable non-tactile representation. Users may not perceive the cue or may have disabled it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many different cues should an app use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use only as many as users can meaningfully distinguish. A small, consistent set tied to clear events is easier to learn than a different effect for every control."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
+  <h1>How do you choose sounds and haptics for app feedback?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Sensory feedback is a sound or tactile cue that reinforces an interface event. Use it selectively for meaningful actions, keep essential information available visually and accessibly, and respect the user&#39;s feedback preferences. A cue should help someone understand what happened without becoming a repeated interruption or the only evidence of success.</p>
+
+<h2>Give each cue a clear job</h2>
+
+<p>List the events that might deserve feedback: completing a task, reaching a timer endpoint, making an invalid selection, or confirming a deliberate control action. Then ask whether the cue adds useful information beyond what the screen already communicates.</p>
+
+<p>Not every tap needs sound or vibration. Frequent low-value cues become noise, especially in workflows involving many small actions. Reserve stronger feedback for events whose meaning is clear, and avoid using the same cue for success and failure.</p>
+
+<h2>Keep meaning consistent</h2>
+
+<p>Create a small vocabulary of feedback rather than choosing effects screen by screen. A completion cue should mean that the action actually completed, not merely that the user pressed the button. If saving later fails, an earlier celebratory sound may have conveyed a false result.</p>
+
+<p>Pair cues with visible state changes or readable messages. Some users will not hear sound, feel vibration, or want either enabled. The task must remain understandable without them. Feedback can reinforce information but should not carry an essential distinction alone.</p>
+
+<h2>Respect context and user control</h2>
+
+<p>Provide controls when sound or tactile feedback is a meaningful part of the product. Label the options by their effect, and make previews deliberate. Opening settings should not unexpectedly play every available sound.</p>
+
+<ul>
+  <li>Distinguish routine interaction feedback from timed alerts.</li>
+  <li>Keep essential outcomes visible when cues are disabled.</li>
+  <li>Avoid repeating feedback for the same completed event.</li>
+  <li>Test rapid actions for overwhelming cue sequences.</li>
+  <li>Preserve the user&#39;s chosen settings across normal app use.</li>
+</ul>
+
+<p>Consider quiet environments and situations where users interact with one hand or cannot watch the screen continuously. The appropriate cue depends on the task, but the app should not assume that more intensity always improves usability.</p>
+
+<h2>Tune a fictional focus timer</h2>
+
+<p>A focus timer offers an optional sound at the end of a session and subtle tactile feedback when starting or pausing. The end sound occurs once when the session completes. Reopening the completed screen does not play it again.</p>
+
+<p>The screen also displays &quot;Session complete&quot; and the recorded duration, so disabling sound does not hide the outcome. If the user pauses and resumes several times while adjusting their setup, the feedback remains restrained rather than producing a noisy sequence of confirmations.</p>
+
+<p>The developer tests with sound disabled, tactile feedback disabled, and both disabled. They also finish a session while another screen is open. The resulting message and cue should describe the same event without duplication or disagreement about whether the session ended.</p>
+
+<h2>Test real interaction sequences</h2>
+
+<p>Evaluate cues during a complete task rather than in isolation. An effect that sounds pleasant once may become irritating after twenty list selections. Ask testers what each cue means before explaining your intention. If the interpretation differs, simplify the vocabulary or change the pairing.</p>
+
+<p>Check failure and cancellation paths too. Canceling a task should not produce the same celebratory cue as completing it. Verify that feedback follows confirmed state changes and that repeated rendering or navigation does not replay old events. This keeps the sensory layer tied to the actual product behavior.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should sound be enabled by default?</h3>
+
+<p>Choose based on the app&#39;s purpose and the user&#39;s expectations. Make the preference easy to understand and change. Avoid surprising audio in workflows where silence is a reasonable expectation.</p>
+
+<h3>Can haptics replace a confirmation message?</h3>
+
+<p>They can reinforce a simple action, but important outcomes still need an understandable non-tactile representation. Users may not perceive the cue or may have disabled it.</p>
+
+<h3>How many different cues should an app use?</h3>
+
+<p>Use only as many as users can meaningfully distinguish. A small, consistent set tied to clear events is easier to learn than a different effect for every control.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

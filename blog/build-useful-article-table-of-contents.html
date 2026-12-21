@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>When does a long article need a table of contents, and how should it work? | MooreCode</title>
+<meta name="description" content="A table of contents is a navigation aid that links the article&#39;s main sections in reading order." />
+<link rel="canonical" href="https://moorecode.com/blog/build-useful-article-table-of-contents.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="When does a long article need a table of contents, and how should it work?" />
+<meta property="og:description" content="A table of contents is a navigation aid that links the article&#39;s main sections in reading order." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/build-useful-article-table-of-contents.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/build-useful-article-table-of-contents.html#post",
+      "headline": "When does a long article need a table of contents, and how should it work?",
+      "description": "A table of contents is a navigation aid that links the article's main sections in reading order.",
+      "url": "https://moorecode.com/blog/build-useful-article-table-of-contents.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/build-useful-article-table-of-contents.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/build-useful-article-table-of-contents.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every blog post include a table of contents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Use it when section navigation helps the reading task. A short answer with only a few paragraphs may be clearer without an additional navigation block."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the contents labels differ from the headings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can be shorter, but the connection should be obvious. Matching labels are easier to maintain, especially when the contents list is generated automatically from the final headings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a sticky contents panel need JavaScript?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Basic positioning can often be handled by layout styles. Add scripting only for behavior that improves the experience, and preserve ordinary fragment navigation when that enhancement is unavailable."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>When does a long article need a table of contents, and how should it work?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A table of contents is a navigation aid that links the article&#39;s main sections in reading order. Add one when readers are likely to jump to a particular task or return to a reference section. It should reveal the article&#39;s structure without becoming a second, more complicated article at the top of the page.</p>
+
+<h2>Let the reader&#39;s task set the threshold</h2>
+
+<p>Word count alone is not a complete rule. A compact troubleshooting guide with several independent branches may benefit from section navigation. A longer narrative with one continuous argument may not need a large contents block. Consider whether headings answer separate questions that readers might seek directly.</p>
+
+<p>Place the direct opening answer before navigation when possible. Readers arriving with a specific question should receive an immediate useful response rather than a large list of links before any explanation. The contents block can then help them choose the level of detail they need.</p>
+
+<h2>Keep labels aligned with headings</h2>
+
+<p>Use the article&#39;s actual section headings or concise equivalents that preserve their meaning. A link labeled Setup should not land on a broad theory section. If heading wording changes, update the contents source through the same workflow so labels and destinations remain consistent.</p>
+
+<p>Include the main levels that help navigation, usually without listing every tiny subsection. An overly detailed hierarchy makes a short article look difficult and forces readers to scan more structure than content. For large reference documents, grouping can help, but the grouping should reflect the page&#39;s real organization.</p>
+
+<h2>Make the links dependable</h2>
+
+<p>Each destination needs a unique, stable identifier. Test direct fragment links as well as clicks from the contents block. Fixed headers should not cover the target heading. The jump should leave readers oriented with the destination title visible, not halfway through a paragraph.</p>
+
+<p>Use normal links so navigation works before optional scripts load. A JavaScript highlight indicating the current section can be a useful enhancement, but it should not be required to reach that section. Keep focus behavior predictable and avoid animated movement that makes the page difficult to follow.</p>
+
+<h2>Check the contents block as a reader</h2>
+
+<ul>
+  <li>Scan the labels without reading the article and predict its organization.</li>
+  <li>Follow every destination and confirm the correct heading appears.</li>
+  <li>Open one copied fragment in a new tab.</li>
+  <li>Test narrow screens and increased text size.</li>
+  <li>Navigate links with a keyboard.</li>
+  <li>Verify that optional active-section styling does not obscure the text.</li>
+</ul>
+
+<p>A sticky contents panel can be helpful on a wide screen but consume too much space on a narrow one. Let the layout adapt without hiding essential navigation behind a control that fails to initialize. Simple in-flow links are often a reliable foundation.</p>
+
+<h2>Work through a fictional troubleshooting article</h2>
+
+<p>A guide covers missing files, broken image paths, and stale styles. Readers usually arrive with one symptom, so the author adds three clear section links after the opening answer. An initial draft also lists every FAQ and minor checklist, making the contents block nearly as long as the first section.</p>
+
+<p>The author removes the unnecessary detail and retains the main diagnostic branches plus the FAQ section. After a heading rewrite, an automated check catches a stale fragment. The corrected contents block now gives readers a useful map without duplicating the article&#39;s entire outline.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every blog post include a table of contents?</h3>
+
+<p>No. Use it when section navigation helps the reading task. A short answer with only a few paragraphs may be clearer without an additional navigation block.</p>
+
+<h3>Can the contents labels differ from the headings?</h3>
+
+<p>They can be shorter, but the connection should be obvious. Matching labels are easier to maintain, especially when the contents list is generated automatically from the final headings.</p>
+
+<h3>Does a sticky contents panel need JavaScript?</h3>
+
+<p>Not necessarily. Basic positioning can often be handled by layout styles. Add scripting only for behavior that improves the experience, and preserve ordinary fragment navigation when that enhancement is unavailable.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

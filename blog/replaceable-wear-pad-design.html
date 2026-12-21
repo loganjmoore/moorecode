@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you add replaceable wear pads to a printed fixture? | MooreCode</title>
+<meta name="description" content="Add replaceable wear pads by separating the surface that touches the workpiece from the printed body that establishes position." />
+<link rel="canonical" href="https://moorecode.com/blog/replaceable-wear-pad-design.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you add replaceable wear pads to a printed fixture?" />
+<meta property="og:description" content="Add replaceable wear pads by separating the surface that touches the workpiece from the printed body that establishes position." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/replaceable-wear-pad-design.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/replaceable-wear-pad-design.html#post",
+      "headline": "How do you add replaceable wear pads to a printed fixture?",
+      "description": "Add replaceable wear pads by separating the surface that touches the workpiece from the printed body that establishes position.",
+      "url": "https://moorecode.com/blog/replaceable-wear-pad-design.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/replaceable-wear-pad-design.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Maker practice",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/replaceable-wear-pad-design.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should the wear pad use the same material as the body?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It may, but there is no requirement to do so. Choose based on the actual contact, replacement method, and workpiece needs. Verify the complete arrangement instead of relying on a material label alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can adhesive hold a replaceable pad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be part of a planned method, but removal and cleanup must be practical. If removing the pad damages the reference surface, it is not serving the intended maintenance goal well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know when to replace a pad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use an observable criterion such as loss of contact height, rocking, contamination that cannot be cleaned appropriately, or visible damage affecting the work. Avoid an arbitrary schedule when actual condition can be checked directly."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Maker practice</p>
+  <h1>How do you add replaceable wear pads to a printed fixture?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Add replaceable wear pads by separating the surface that touches the workpiece from the printed body that establishes position. Give each pad a defined seat, an accessible retention method, and a way to replace it without losing the fixture&#39;s reference geometry. The pad should be a planned service part rather than an improvised patch after the main body wears. A wear pad is a separate contact piece intended to be serviced without replacing the fixture body.</p>
+
+<h2>Identify the contact that changes over time</h2>
+
+<p>Look for surfaces that are rubbed, repeatedly clamped, or exposed to debris during ordinary use. Decide whether the pad protects the fixture, the workpiece, or both. Those goals can require different shapes and materials, so avoid treating every contact surface as interchangeable.</p>
+
+<p>Mark the dimensions that depend on pad thickness. If a pad establishes the workpiece&#39;s final location, replacing it with a different thickness changes the fixture. Record the intended finished contact position from a stable reference on the body, not only the nominal thickness of the removable piece.</p>
+
+<h2>Create a repeatable seat</h2>
+
+<p>A recess or shoulder can position the pad while screws or another suitable retainer keep it attached. The seat should resist the expected direction of movement without relying entirely on friction from tightening. Keep the pad from rocking on debris or an uneven floor.</p>
+
+<p>Provide access for removal. A pad that fits flush into a blind recess may need a small lifting notch or a push-out opening. Make that feature accessible when the fixture is assembled. Otherwise replacing a simple pad can require dismantling unrelated parts and disturb the setup you intended to preserve.</p>
+
+<h2>Keep retention away from the working surface</h2>
+
+<p>Place screw heads and other hard features where they will not unexpectedly contact the workpiece. If hardware sits below the pad surface, account for wear that reduces that separation. A recess that is safe when new may expose hardware later.</p>
+
+<p>Inspect the printed seat and retainer areas in the sliced preview. Thin sections around countersunk or recessed features can be less substantial than the outside shape suggests. Choose a construction that you can inspect and replace with ordinary tools available at the workbench.</p>
+
+<h2>Plan a fictional assembly support</h2>
+
+<p>Imagine a fixture that holds painted craft panels while small nonstructural fittings are positioned. The original printed contact edge gradually collects scratches and adhesive residue. Reprinting the entire fixture would discard an otherwise useful body.</p>
+
+<p>The maker adds two removable pads seated against a common shoulder. Each pad can be lifted out from an exposed end after its accessible retainer is removed. A simple reference block checks the contact height after replacement. The design now distinguishes the durable positioning structure from the surfaces expected to become dirty or worn.</p>
+
+<h2>Define the replacement check</h2>
+
+<p>Replacement should include a quick inspection of the seat and the new pad, not merely a hardware swap.</p>
+
+<ul>
+  <li>Remove debris from the seat without changing its reference surfaces.</li>
+  <li>Inspect the body for damage that a new pad cannot correct.</li>
+  <li>Confirm the replacement pad matches the intended revision.</li>
+  <li>Seat it fully before securing the retainer.</li>
+  <li>Check the working contact position against the original reference.</li>
+  <li>Run one representative setup before returning to repeated use.</li>
+</ul>
+
+<p>Keep a spare pad with its identifier if the fixture supports recurring work. Note why the old pad was replaced. Repeated damage in the same place may indicate a positioning or handling issue that should be corrected rather than accepted as normal consumption.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should the wear pad use the same material as the body?</h3>
+
+<p>It may, but there is no requirement to do so. Choose based on the actual contact, replacement method, and workpiece needs. Verify the complete arrangement instead of relying on a material label alone.</p>
+
+<h3>Can adhesive hold a replaceable pad?</h3>
+
+<p>It can be part of a planned method, but removal and cleanup must be practical. If removing the pad damages the reference surface, it is not serving the intended maintenance goal well.</p>
+
+<h3>How do I know when to replace a pad?</h3>
+
+<p>Use an observable criterion such as loss of contact height, rocking, contamination that cannot be cleaned appropriately, or visible damage affecting the work. Avoid an arbitrary schedule when actual condition can be checked directly.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

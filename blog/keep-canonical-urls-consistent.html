@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I keep canonical URLs consistent on a static website? | MooreCode</title>
+<meta name="description" content="Keep canonical URLs consistent by defining one preferred public address for each page and generating metadata from that same decision." />
+<link rel="canonical" href="https://moorecode.com/blog/keep-canonical-urls-consistent.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I keep canonical URLs consistent on a static website?" />
+<meta property="og:description" content="Keep canonical URLs consistent by defining one preferred public address for each page and generating metadata from that same decision." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/keep-canonical-urls-consistent.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/keep-canonical-urls-consistent.html#post",
+      "headline": "How do I keep canonical URLs consistent on a static website?",
+      "description": "Keep canonical URLs consistent by defining one preferred public address for each page and generating metadata from that same decision.",
+      "url": "https://moorecode.com/blog/keep-canonical-urls-consistent.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/keep-canonical-urls-consistent.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/keep-canonical-urls-consistent.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should every article point its canonical to the homepage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. That would fail to identify each article's own content. Use the article's preferred public URL unless there is a deliberate, justified relationship with another equivalent page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a canonical automatically redirect visitors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Visitors can still reach the current URL. Redirects and canonical metadata are different mechanisms, so test actual navigation separately from inspecting metadata."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a local preview use production canonicals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when that matches the project's publishing design. Keep previews from being treated as public production pages through the appropriate preview controls, and verify that production output never retains a temporary preview origin."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I keep canonical URLs consistent on a static website?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Keep canonical URLs consistent by defining one preferred public address for each page and generating metadata from that same decision. Match the production origin, path, and trailing-slash convention used by the published site. A canonical should identify the intended article, not a preview address, a generic homepage, or a different page that happens to share a template. A canonical URL is the preferred public address declared for a page.</p>
+
+<h2>Establish the public address convention</h2>
+
+<p>Inspect existing routes and hosting behavior. Determine whether published articles use file extensions, directory indexes, or another established pattern. Record the preferred scheme, host, and path style. Do not invent a cleaner-looking URL unless the site actually serves or redirects it as intended.</p>
+
+<p>Decide where the public origin is configured. A shared configuration value reduces copy-and-paste mistakes, but it must distinguish production metadata from local preview navigation. Building on a developer&#39;s machine should not accidentally turn localhost into the canonical host.</p>
+
+<h2>Generate related metadata from one identity</h2>
+
+<p>Page canonicals, social-sharing URLs, sitemap locations, and feed links should refer to the same intended public page. They serve different purposes, but inconsistent addresses create unnecessary ambiguity. A content manifest can hold the canonical path while generators add the public origin in a controlled way.</p>
+
+<p>Inspect the rendered HTML for exactly the expected canonical. Shared templates and page-specific additions can accidentally produce two. A duplicated canonical tag is not improved by making both look plausible. Remove the source of duplication and keep one authoritative output path.</p>
+
+<h2>Validate destination and meaning</h2>
+
+<ul>
+  <li>Resolve the canonical and confirm it reaches the intended page.</li>
+  <li>Compare its path with the sitemap entry and article index link.</li>
+  <li>Check that the page title and heading match the intended article.</li>
+  <li>Reject preview hosts, local ports, and accidental query parameters.</li>
+  <li>Verify that separate articles do not inherit the same canonical.</li>
+  <li>Inspect redirects so the declared address matches the preferred final destination.</li>
+</ul>
+
+<p>Canonical metadata is a signal, not a substitute for routing. If an obsolete path should move, implement the appropriate redirect through the site&#39;s publishing system. If two pages answer different questions, they generally need distinct identities rather than being collapsed because they share a layout.</p>
+
+<h2>Keep query parameters in perspective</h2>
+
+<p>Some parameters change only tracking, while others materially change content. Decide what the page represents before stripping every query string mechanically. For ordinary static articles, the preferred URL often excludes tracking parameters, but a general rule should follow actual page behavior rather than assumptions.</p>
+
+<p>Fragments identify locations within a page and usually do not represent separate article identities. Keep section links useful without treating every heading destination as its own page canonical. A checker can compare normalized article URLs while still checking fragment targets separately.</p>
+
+<h2>Review a fictional copied article</h2>
+
+<p>An author copies a previous HTML article to create a new guide. They update the title, heading, and body but leave the old canonical unchanged. Both pages load, and ordinary browsing looks fine. A metadata inventory catches two distinct article paths declaring the same preferred URL.</p>
+
+<p>The author fixes the source field, regenerates the sitemap and feed, and compares all three outputs. They then move the canonical construction into the existing article metadata workflow so the next new page cannot silently inherit a previous article&#39;s address from copied markup.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should every article point its canonical to the homepage?</h3>
+
+<p>No. That would fail to identify each article&#39;s own content. Use the article&#39;s preferred public URL unless there is a deliberate, justified relationship with another equivalent page.</p>
+
+<h3>Does a canonical automatically redirect visitors?</h3>
+
+<p>No. Visitors can still reach the current URL. Redirects and canonical metadata are different mechanisms, so test actual navigation separately from inspecting metadata.</p>
+
+<h3>Can a local preview use production canonicals?</h3>
+
+<p>Yes, when that matches the project&#39;s publishing design. Keep previews from being treated as public production pages through the appropriate preview controls, and verify that production output never retains a temporary preview origin.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

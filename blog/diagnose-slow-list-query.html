@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do you investigate a slow database-backed list? | MooreCode</title>
+<meta name="description" content="Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform." />
+<link rel="canonical" href="https://moorecode.com/blog/diagnose-slow-list-query.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do you investigate a slow database-backed list?" />
+<meta property="og:description" content="Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/diagnose-slow-list-query.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/diagnose-slow-list-query.html#post",
+      "headline": "How do you investigate a slow database-backed list?",
+      "description": "Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform.",
+      "url": "https://moorecode.com/blog/diagnose-slow-list-query.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/diagnose-slow-list-query.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Software engineering",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/diagnose-slow-list-query.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I add an index before measuring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Measure first when practical. An index can help a suitable access pattern, but it will not fix excess application requests, oversized responses, or slow rendering unrelated to database retrieval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a smaller page size an acceptable fix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes, if it still supports the user's task. Treat it as a product and performance decision, and verify navigation rather than hiding necessary results without a usable continuation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can development timings prove production performance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only within their tested conditions. Data size, concurrency, hardware, and caching can differ. Report those limits and verify the relevant environment before making broader claims."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <h1>How do you investigate a slow database-backed list?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform. A query plan is a description of how the database intends to retrieve results. Use it alongside observed timings rather than assuming that every slow screen needs another index.</p>
+
+<h2>Separate the visible delay into stages</h2>
+
+<p>Measure request handling, database execution, data transfer, and rendering separately where practical. A database query may finish quickly while the application spends time formatting thousands of records or making additional requests for each row. Optimizing the wrong stage can produce a complicated change with little visible benefit.</p>
+
+<p>Capture the active filters, sort order, page size, and approximate data volume. A query that is fast on a tiny development database may behave differently with years of records. Use representative fictional or appropriately handled test data, and avoid copying private production contents into casual debugging output.</p>
+
+<h2>Inspect the amount of work</h2>
+
+<p>Check whether the query retrieves more columns or rows than the screen needs. Look for repeated per-row queries that could be replaced by a deliberate combined retrieval. Count the requests as well as measuring their individual duration, because many short queries can still create a long overall wait.</p>
+
+<p>Review the database&#39;s execution information using its established tools. Compare the filters and ordering with existing indexes. Indexes have maintenance and storage costs, so add one to support a demonstrated access pattern rather than applying them to every column that appears in a form.</p>
+
+<h2>Keep the experiment controlled</h2>
+
+<ul>
+  <li>Save the slow query and its representative parameters.</li>
+  <li>Record baseline timings and returned row counts.</li>
+  <li>Check whether the test is using warm or cold caches.</li>
+  <li>Change one relevant factor at a time.</li>
+  <li>Compare results for common and unusually broad filters.</li>
+  <li>Confirm that the optimized query returns the same intended records.</li>
+  <li>Measure the complete screen again after the database change.</li>
+</ul>
+
+<p>Do not remove a permission filter or a required relationship simply because it makes the query faster. Performance work must preserve the application&#39;s data boundaries and the meaning of the result.</p>
+
+<h2>A fictional work-order list</h2>
+
+<p>A team list displays twenty work orders, each with its assigned person&#39;s name. The main query is quick, but the application performs one additional lookup for every displayed row. A page therefore triggers many small database requests before it can render.</p>
+
+<p>The developer changes retrieval so the required names arrive with the page&#39;s work-order data. The test checks that unassigned orders still appear and that users see only permitted projects. The useful improvement is demonstrated by the complete page timing, not merely by reducing one query&#39;s duration.</p>
+
+<h2>Check behavior under realistic use</h2>
+
+<p>Repeat the measurement with the largest supported page size and the filters users actually choose. Include empty results, ties in the sort order, and records with missing optional relationships. Compare repeated runs rather than treating one unusually fast result as the new normal.</p>
+
+<p>If the problem appears only under concurrent use, investigate contention and workload before changing the query further. A fast isolated query does not prove that the database can serve the application&#39;s peak workload. Keep the performance claim limited to the conditions actually measured.</p>
+
+<p>Write down the access pattern the change supports. That helps a future maintainer understand why an index or retrieval shape exists and recognize when a later feature changes the assumptions behind it.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should I add an index before measuring?</h3>
+
+<p>Measure first when practical. An index can help a suitable access pattern, but it will not fix excess application requests, oversized responses, or slow rendering unrelated to database retrieval.</p>
+
+<h3>Is a smaller page size an acceptable fix?</h3>
+
+<p>Sometimes, if it still supports the user&#39;s task. Treat it as a product and performance decision, and verify navigation rather than hiding necessary results without a usable continuation.</p>
+
+<h3>Can development timings prove production performance?</h3>
+
+<p>Only within their tested conditions. Data size, concurrency, hardware, and caching can differ. Report those limits and verify the relevant environment before making broader claims.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

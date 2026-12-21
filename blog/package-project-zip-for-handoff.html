@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How do I package a small web project as a ZIP someone else can use? | MooreCode</title>
+<meta name="description" content="A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output." />
+<link rel="canonical" href="https://moorecode.com/blog/package-project-zip-for-handoff.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="How do I package a small web project as a ZIP someone else can use?" />
+<meta property="og:description" content="A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/package-project-zip-for-handoff.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/package-project-zip-for-handoff.html#post",
+      "headline": "How do I package a small web project as a ZIP someone else can use?",
+      "description": "A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output.",
+      "url": "https://moorecode.com/blog/package-project-zip-for-handoff.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/package-project-zip-for-handoff.html",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "articleSection": "Web and practical tech",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/package-project-zip-for-handoff.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I include the version-control history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only when it is part of the agreed handoff. A source snapshot and a full repository serve different needs. Explain which one the archive contains so the recipient does not assume history is available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the build output enough for future editing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Generated files may omit templates, source content, and configuration needed for maintenance. Include authoritative sources when editing or rebuilding is part of the recipient's task."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why test in another folder if the original project works?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fresh location reveals hidden dependencies on local paths, omitted assets, and existing caches. It checks the archive itself rather than the richer workspace from which it was created."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <h1>How do I package a small web project as a ZIP someone else can use?</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output. Build the package from an explicit inclusion list, inspect its contents, and test it after extraction into a fresh folder. A ZIP that opens successfully can still be missing the files needed to run or maintain the project.</p>
+
+<h2>Define the recipient&#39;s task</h2>
+
+<p>Decide whether the recipient needs to view a finished static site, edit the source, or reproduce the build. Those tasks require different contents. A finished-site package may need only published files and viewing instructions. A source handoff needs configuration, dependency declarations, and the commands that produce the output.</p>
+
+<p>State the scope in a short readme. Identify the project, the included version or snapshot, the intended entry point, and any external services that are not part of the archive. Do not imply that a static snapshot includes server behavior or private service configuration that the recipient cannot access.</p>
+
+<h2>Include deliberately rather than archiving everything</h2>
+
+<p>Start from a clean staging folder or an explicit packaging command. Include source files, necessary assets, project metadata, and documentation according to the handoff purpose. Avoid blindly archiving the entire working directory, which can contain temporary captures, caches, local credentials, or unrelated personal files.</p>
+
+<p>Inspect hidden files intentionally. Some are required configuration; others are local machine state. A rule that excludes all hidden files can break a project, while including all of them can expose information that does not belong in the handoff. Make the decision from file purpose, not appearance.</p>
+
+<h2>Keep paths and names portable</h2>
+
+<p>Use a single clearly named top-level folder so extraction does not scatter files into the recipient&#39;s current directory. Check filename case and avoid relying on absolute paths from your machine. An instruction pointing to your personal home directory is not a reproducible setup step.</p>
+
+<p>If the project requires installed dependencies, include the appropriate declarations and lockfile rather than assuming a copied dependency folder is portable. Follow the repository&#39;s documented workflow. Do not remove build inputs merely because the current generated output happens to work without them.</p>
+
+<h2>Verify the archive as a fresh recipient</h2>
+
+<ul>
+  <li>List the archive contents before sharing.</li>
+  <li>Extract it into a new folder outside the original project.</li>
+  <li>Follow only the included instructions.</li>
+  <li>Run the stated build or preview command where applicable.</li>
+  <li>Open a nested page and a representative asset.</li>
+  <li>Confirm that no step silently depends on files outside the extracted folder.</li>
+</ul>
+
+<p>Record any prerequisite that the test reveals. If a particular runtime or tool is required, describe the project&#39;s supported requirement rather than guessing a version. Keep instructions concise but executable by someone who did not participate in creating the package.</p>
+
+<h2>Work through a fictional static-site handoff</h2>
+
+<p>A developer packages a small documentation site for a collaborator. The first archive contains the source pages but omits a shared image folder because it sat outside the selected directory. The site looked correct in the original workspace, where that folder remained available.</p>
+
+<p>Fresh extraction exposes the missing images immediately. The developer adjusts the package boundary, includes the required assets, and adds an HTTP preview instruction. They then inspect the archive for local environment files and repeat the clean extraction test. The delivered package now matches its stated purpose and can be reviewed independently.</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Should I include the version-control history?</h3>
+
+<p>Only when it is part of the agreed handoff. A source snapshot and a full repository serve different needs. Explain which one the archive contains so the recipient does not assume history is available.</p>
+
+<h3>Is the build output enough for future editing?</h3>
+
+<p>Not necessarily. Generated files may omit templates, source content, and configuration needed for maintenance. Include authoritative sources when editing or rebuilding is part of the recipient&#39;s task.</p>
+
+<h3>Why test in another folder if the original project works?</h3>
+
+<p>A fresh location reveals hidden dependencies on local paths, omitted assets, and existing caches. It checks the archive itself rather than the richer workspace from which it was created.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
