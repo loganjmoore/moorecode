@@ -317,6 +317,7 @@ section h2 {
 }
 
 .portfolio-proof .section-sub a,
+.proof-list p a,
 .consulting-capabilities a {
   color: var(--accent);
   border-bottom: 1px solid rgba(245,185,66,0.35);
@@ -528,6 +529,11 @@ section h2 {
 .icon-loxa      { background: linear-gradient(135deg, #475569, #64748b); }
 .icon-roast     { background: linear-gradient(135deg, #dc2626, #f97316); font-size: 22px; }
 .icon-notipper  { background: linear-gradient(135deg, #0ea5e9, #14b8a6); }
+.icon-venuebill { background: #365267; }
+.icon-frontstep { background: #8b452f; }
+.icon-turfplanner { background: #28633d; }
+.icon-poolservice { background: #146580; }
+.icon-qrmenu { background: #75432f; }
 .icon-bubba     { background: linear-gradient(135deg, #0891b2, #0e7490); }
 .icon-jpking    { background: linear-gradient(135deg, #b45309, #d97706); }
 .icon-tailgate  { background: linear-gradient(135deg, #15803d, #65a30d); }
