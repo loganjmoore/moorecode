@@ -208,7 +208,7 @@
       <link>https://moorecode.com/blog/shared-coordinate-exported-parts.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/shared-coordinate-exported-parts.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files.</description>
+      <description>Keep separately exported parts aligned: model them against a shared origin, preserve placement during export, and check a combined import before printing.</description>
     </item>
     <item>
       <title>How do you document the assembly sequence for a printed kit?</title>
@@ -411,7 +411,7 @@
       <link>https://moorecode.com/blog/diagnose-stale-css-static-website.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/diagnose-stale-css-static-website.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited.</description>
+      <description>Old styling after publishing usually means the browser got an older stylesheet, an older HTML reference, or a different deployment than the one you edited.</description>
     </item>
     <item>
       <title>How should I size images for a fast, readable blog article?</title>
@@ -453,7 +453,7 @@
       <link>https://moorecode.com/blog/progressively-enhance-article-tools.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/progressively-enhance-article-tools.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready.</description>
+      <description>Add JavaScript as an enhancement to useful HTML: keep the content and navigation working before scripts run, then activate optional controls when ready.</description>
     </item>
     <item>
       <title>How do I keep canonical URLs consistent on a static website?</title>
@@ -537,7 +537,7 @@
       <link>https://moorecode.com/blog/package-project-zip-for-handoff.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/package-project-zip-for-handoff.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output.</description>
+      <description>A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output.</description>
     </item>
     <item>
       <title>How do I batch rename project files without breaking references?</title>
