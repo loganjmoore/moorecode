@@ -1687,7 +1687,7 @@
       "description": "Keep separately exported parts aligned: model them against a shared origin, preserve placement during export, and check a combined import before printing.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
-      "wordCount": 658
+      "wordCount": 651
     },
     {
       "slug": "printed-kit-assembly-sequence",
@@ -1919,7 +1919,7 @@
       "description": "Old styling after publishing usually means the browser got an older stylesheet, an older HTML reference, or a different deployment than the one you edited.",
       "category": "Web and practical tech",
       "source": "docs/article-batch-2026-12-21/04-web.txt",
-      "wordCount": 701
+      "wordCount": 700
     },
     {
       "slug": "size-images-for-static-articles",
@@ -1967,7 +1967,7 @@
       "description": "Add JavaScript as an enhancement to useful HTML: keep the content and navigation working before scripts run, then activate optional controls when ready.",
       "category": "Web and practical tech",
       "source": "docs/article-batch-2026-12-21/04-web.txt",
-      "wordCount": 673
+      "wordCount": 668
     },
     {
       "slug": "keep-canonical-urls-consistent",
@@ -2063,7 +2063,7 @@
       "description": "A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output.",
       "category": "Web and practical tech",
       "source": "docs/article-batch-2026-12-21/04-web.txt",
-      "wordCount": 665
+      "wordCount": 664
     },
     {
       "slug": "preview-batch-file-renames",
