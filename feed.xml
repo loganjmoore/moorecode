@@ -54,7 +54,7 @@
       <link>https://moorecode.com/blog/captive-nut-pocket-design.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/captive-nut-pocket-design.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit.</description>
+      <description>Design a captive nut pocket: measure the real nut, provide an insertion route, and support the surrounding plastic so it resists rotation without a forced fit.</description>
     </item>
     <item>
       <title>How do you align two 3D-printed halves with locating pins?</title>
@@ -68,21 +68,21 @@
       <link>https://moorecode.com/blog/split-oversized-print-model.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/split-oversized-print-model.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part&#39;s purpose.</description>
+      <description>Split an oversized model where each piece prints cleanly, the joint assembles with accessible tools, and the seam won&#39;t undermine the part&#39;s purpose.</description>
     </item>
     <item>
       <title>How do you make a clearance coupon before printing mating parts?</title>
       <link>https://moorecode.com/blog/clearance-coupon-for-mating-parts.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/clearance-coupon-for-mating-parts.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Make a clearance coupon by isolating the actual mating feature and printing several clearly labeled fit variations in the same orientation and settings intended for the final parts.</description>
+      <description>Make a clearance coupon: isolate the mating feature and print labeled fit variations in the same orientation and settings as the final parts.</description>
     </item>
     <item>
       <title>How do you keep a printed screw boss from cracking during assembly?</title>
       <link>https://moorecode.com/blog/printed-screw-boss-cracking.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/printed-screw-boss-cracking.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Reduce cracking around a printed screw boss by matching the hole to the intended fastener, supporting the boss at its base, and checking how the screw applies force during assembly.</description>
+      <description>Reduce cracking around a printed screw boss: match the hole to the fastener, support the boss at its base, and check how the screw loads it.</description>
     </item>
     <item>
       <title>How do you design a cable opening without trapping the cable in a printed case?</title>
@@ -96,7 +96,7 @@
       <link>https://moorecode.com/blog/separate-pin-printed-hinge.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/separate-pin-printed-hinge.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal.</description>
+      <description>Design a printed hinge with a removable pin: define the rotation axis, alternate the knuckles around it, and keep a clear route for pin insertion.</description>
     </item>
     <item>
       <title>Why does a printed sliding lid bind halfway through its travel?</title>
@@ -117,21 +117,21 @@
       <link>https://moorecode.com/blog/printed-hole-layout-template.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/printed-hole-layout-template.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Verify a printed hole-layout template by checking its scale, reference edges, and complete hole pattern against the intended drawing before it touches the final workpiece.</description>
+      <description>Verify a printed hole-layout template: check its scale, reference edges, and full hole pattern against the drawing before using it on the workpiece.</description>
     </item>
     <item>
       <title>How do you make an alignment jig that registers against a straightedge?</title>
       <link>https://moorecode.com/blog/straightedge-alignment-jig.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/straightedge-alignment-jig.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement.</description>
+      <description>Make a straightedge alignment jig: define a stable reference face, use clear contact points, and check the feature stays square or parallel on placement.</description>
     </item>
     <item>
       <title>How do you fit a printed mount to an uneven surface?</title>
       <link>https://moorecode.com/blog/printed-mount-irregular-surface.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/printed-mount-irregular-surface.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations.</description>
+      <description>Fit a printed mount to an uneven surface: choose a few deliberate contact regions, measure their relationship, and let the rest clear variations.</description>
     </item>
     <item>
       <title>How do you design an internal passage that does not trap print supports?</title>
@@ -145,70 +145,70 @@
       <link>https://moorecode.com/blog/first-layer-mating-edge-clearance.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/first-layer-mating-edge-clearance.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment.</description>
+      <description>Keep first-layer expansion from blocking a joint: identify the bed-facing mating edges, check the printed profile, and add relief or a verified adjustment.</description>
     </item>
     <item>
       <title>How do you check whether a printed panel is flat enough for its job?</title>
       <link>https://moorecode.com/blog/printed-panel-flatness-check.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/printed-panel-flatness-check.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Check a printed panel&#39;s flatness by placing it against a suitable reference, observing where gaps or rocking occur, and comparing those observations with the panel&#39;s actual function.</description>
+      <description>Check a printed panel&#39;s flatness against a suitable reference, note where gaps or rocking occur, and compare that with the panel&#39;s function.</description>
     </item>
     <item>
       <title>How do you choose print orientation for a lightly loaded desktop bracket?</title>
       <link>https://moorecode.com/blog/printed-desktop-bracket-orientation.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/printed-desktop-bracket-orientation.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Choose print orientation by tracing the expected force through the bracket, examining narrow attachment regions, and comparing how each orientation prints those regions and its mating surfaces.</description>
+      <description>Choose print orientation by tracing force through the bracket, examining narrow attachment regions, and comparing how each orientation prints them.</description>
     </item>
     <item>
       <title>How do you retain a magnet in a printed pocket without cracking the wall?</title>
       <link>https://moorecode.com/blog/printed-magnet-pocket-retention.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/printed-magnet-pocket-retention.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Retain a magnet by giving it a measured pocket and a deliberate cover, suitable bonding method, or other planned retainer instead of relying on an uncontrolled press fit.</description>
+      <description>Retain a magnet with a measured pocket and a deliberate cover, bonding method, or retainer instead of relying on an uncontrolled press fit.</description>
     </item>
     <item>
       <title>How do you keep modular printed tiles aligned across a large layout?</title>
       <link>https://moorecode.com/blog/interlocking-printed-tile-registration.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/interlocking-printed-tile-registration.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout.</description>
+      <description>Keep modular tiles aligned: define a common edge reference, control connector clearance, and check cumulative spacing across several tiles.</description>
     </item>
     <item>
       <title>How do you design an adjustment slot in a printed part?</title>
       <link>https://moorecode.com/blog/printed-adjustment-slot-design.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/printed-adjustment-slot-design.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part.</description>
+      <description>Design an adjustment slot: define the required travel, keep material around its ends, and give it a clamping surface that holds without crushing the part.</description>
     </item>
     <item>
       <title>How do you avoid left-right mistakes when mirroring a printed part?</title>
       <link>https://moorecode.com/blog/mirrored-printed-parts-handedness.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/mirrored-printed-parts-handedness.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Avoid left-right mistakes by defining the assembly&#39;s viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context.</description>
+      <description>Avoid left-right mistakes: define the viewing direction, mirror only features that should change sides, and check labels, fasteners, and interfaces.</description>
     </item>
     <item>
       <title>How do you change a CAD parameter without breaking related features?</title>
       <link>https://moorecode.com/blog/cad-parameter-dependency-check.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/cad-parameter-dependency-check.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting.</description>
+      <description>Change a CAD parameter safely: find dependent features, decide which relationships stay fixed, and rebuild through the intended range before export.</description>
     </item>
     <item>
       <title>How do you export curved CAD parts without visibly faceted surfaces?</title>
       <link>https://moorecode.com/blog/curved-cad-mesh-export-quality.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/curved-cad-mesh-export-quality.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size.</description>
+      <description>Export curved CAD parts with enough mesh detail to preserve important curves, then inspect the mesh and sliced preview at the intended physical size.</description>
     </item>
     <item>
       <title>How do you keep separately exported parts in a shared coordinate system?</title>
       <link>https://moorecode.com/blog/shared-coordinate-exported-parts.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/shared-coordinate-exported-parts.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files.</description>
+      <description>Keep exported parts aligned: model them against a shared origin, preserve that placement on export, and check a combined import before printing.</description>
     </item>
     <item>
       <title>How do you document the assembly sequence for a printed kit?</title>
@@ -411,7 +411,7 @@
       <link>https://moorecode.com/blog/diagnose-stale-css-static-website.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/diagnose-stale-css-static-website.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited.</description>
+      <description>Old styling after publishing usually means an older stylesheet, an older HTML reference, or a different deployment than the one you edited.</description>
     </item>
     <item>
       <title>How should I size images for a fast, readable blog article?</title>
@@ -453,7 +453,7 @@
       <link>https://moorecode.com/blog/progressively-enhance-article-tools.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/progressively-enhance-article-tools.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready.</description>
+      <description>Add JavaScript as an enhancement: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls.</description>
     </item>
     <item>
       <title>How do I keep canonical URLs consistent on a static website?</title>
@@ -537,7 +537,7 @@
       <link>https://moorecode.com/blog/package-project-zip-for-handoff.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/package-project-zip-for-handoff.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output.</description>
+      <description>A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and context that separates source from published output.</description>
     </item>
     <item>
       <title>How do I batch rename project files without breaking references?</title>
@@ -593,7 +593,7 @@
       <link>https://moorecode.com/blog/csv-import-preview-validation.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/csv-import-preview-validation.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed.</description>
+      <description>A CSV import preview should show column-to-field mapping, which rows are accepted or rejected, and whether existing records will change.</description>
     </item>
     <item>
       <title>What belongs in an app&#39;s useful change history?</title>
@@ -628,21 +628,21 @@
       <link>https://moorecode.com/blog/plan-app-release-rollback.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/plan-app-release-rollback.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again.</description>
+      <description>A usable rollback plan names the last working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work.</description>
     </item>
     <item>
       <title>How do you review a dependency upgrade in a small project?</title>
       <link>https://moorecode.com/blog/small-project-dependency-upgrade.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/small-project-dependency-upgrade.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary.</description>
+      <description>Review a dependency upgrade: find where it affects your app, read the changes relevant to that usage, and test the user workflows that cross it.</description>
     </item>
     <item>
       <title>How do you investigate a slow database-backed list?</title>
       <link>https://moorecode.com/blog/diagnose-slow-list-query.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/diagnose-slow-list-query.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform.</description>
+      <description>Investigate a slow list: measure where the time goes, reproduce the query with representative data, and check the work the database and app perform.</description>
     </item>
     <item>
       <title>Which validation belongs in the browser and which belongs on the server?</title>
@@ -670,28 +670,28 @@
       <link>https://moorecode.com/blog/investigate-flaky-test-failures.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/investigate-flaky-test-failures.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome.</description>
+      <description>Investigate an intermittent test: preserve failure evidence, reproduce the conditions, and find which uncontrolled dependency changes the outcome.</description>
     </item>
     <item>
       <title>How do you create useful test data without real customer records?</title>
       <link>https://moorecode.com/blog/realistic-fictional-test-data.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/realistic-fictional-test-data.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content.</description>
+      <description>Create fictional test data that keeps the shapes, relationships, and edge cases your app handles without copying real customer identities or content.</description>
     </item>
     <item>
       <title>What should a small app do when a file upload fails?</title>
       <link>https://moorecode.com/blog/file-upload-limits-recovery.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/file-upload-limits-recovery.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments.</description>
+      <description>When a file upload fails, preserve the form work, explain whether the file was accepted, and offer recovery that avoids duplicate attachments.</description>
     </item>
     <item>
       <title>How should an app behave when an external service is unavailable?</title>
       <link>https://moorecode.com/blog/external-service-outage-behavior.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/external-service-outage-behavior.html</guid>
       <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
-      <description>When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior.</description>
+      <description>When an external service is down, stop promising dependent results, preserve recoverable user work, and keep independent features usable.</description>
     </item>
     <item>
       <title>When should several database writes be one transaction?</title>
