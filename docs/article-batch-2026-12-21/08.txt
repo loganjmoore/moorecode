@@ -1,6 +1,6 @@
 @ realistic-fictional-test-data | How do you create useful test data without real customer records? | Software engineering
 
-Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content. A test fixture is a repeatable set of data prepared for a specific scenario. Its value comes from the behavior it exercises, not from how closely its names resemble actual customers.
+Create fictional test data that keeps the shapes, relationships, and edge cases your app handles without copying real customer identities or content. A test fixture is a repeatable set of data prepared for a specific scenario. Its value comes from the behavior it exercises, not from how closely its names resemble actual customers.
 
 ## Model the structure before the names
 
@@ -58,7 +58,7 @@ Enough to exercise the behavior and its important boundaries. Keep functional fi
 
 @ file-upload-limits-recovery | What should a small app do when a file upload fails? | Software engineering
 
-When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments. An upload is a transfer that may have separate selection, transfer, processing, and attachment stages. Show those stages honestly instead of treating every failure as though nothing reached the server.
+When a file upload fails, preserve the form work, explain whether the file was accepted, and offer recovery that avoids duplicate attachments. An upload is a transfer that may have separate selection, transfer, processing, and attachment stages. Show those stages honestly instead of treating every failure as though nothing reached the server.
 
 ## Define supported files before transfer
 
@@ -114,7 +114,7 @@ No. Treat them as one hint and use established server-side validation appropriat
 
 @ external-service-outage-behavior | How should an app behave when an external service is unavailable? | Software engineering
 
-When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior. Degraded operation is a deliberately limited mode in which some capabilities remain available. It should be designed and tested, not improvised by swallowing errors and showing success.
+When an external service is down, stop promising dependent results, preserve recoverable user work, and keep independent features usable. Degraded operation is a deliberately limited mode in which some capabilities remain available. It should be designed and tested, not improvised by swallowing errors and showing success.
 
 ## Map the dependency's role
 

@@ -1,6 +1,6 @@
 @ diagnose-slow-list-query | How do you investigate a slow database-backed list? | Software engineering
 
-Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform. A query plan is a description of how the database intends to retrieve results. Use it alongside observed timings rather than assuming that every slow screen needs another index.
+Investigate a slow list: measure where the time goes, reproduce the query with representative data, and check the work the database and app perform. A query plan is a description of how the database intends to retrieve results. Use it alongside observed timings rather than assuming that every slow screen needs another index.
 
 ## Separate the visible delay into stages
 
@@ -224,7 +224,7 @@ They may hide timing problems while making the suite slower. Prefer a controlled
 
 @ investigate-flaky-test-failures | How do you investigate a test that only fails sometimes? | Software engineering
 
-Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome. A flaky test is a test whose result varies without an intended behavior change. Repeatedly rerunning until it passes hides the uncertainty rather than establishing that the application works.
+Investigate an intermittent test: preserve failure evidence, reproduce the conditions, and find which uncontrolled dependency changes the outcome. A flaky test is a test whose result varies without an intended behavior change. Repeatedly rerunning until it passes hides the uncertainty rather than establishing that the application works.
 
 ## Preserve the first useful failure
 

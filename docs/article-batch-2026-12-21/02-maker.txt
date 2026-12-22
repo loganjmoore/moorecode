@@ -54,7 +54,7 @@ Yes. Use simple printed or cardboard component shapes and representative cable p
 
 @ captive-nut-pocket-design | How do you design a captive nut pocket in a 3D-printed part? | Maker practice
 
-Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit. The pocket must hold the nut in its useful position while still allowing the bolt to start straight. Test a small pocket sample before committing the feature to a larger part. A captive nut pocket is a shaped recess that keeps a nut positioned and resists its rotation during fastening.
+Design a captive nut pocket: measure the real nut, provide an insertion route, and support the surrounding plastic so it resists rotation without a forced fit. The pocket must hold the nut in its useful position while still allowing the bolt to start straight. Test a small pocket sample before committing the feature to a larger part. A captive nut pocket is a shaped recess that keeps a nut positioned and resists its rotation during fastening.
 
 ## Identify what the nut must do
 
@@ -162,7 +162,7 @@ The distance or angle between their holes may differ across the two parts. Testi
 
 @ split-oversized-print-model | Where should you split a model that is larger than the print bed? | Maker practice
 
-Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part's purpose. Start with the final assembly and its important surfaces, then work backward to printable sections. A cut that merely fits the bed may create a difficult or visibly misaligned joint. A split joint is the interface that reconnects separately printed sections into the intended object.
+Split an oversized model where each piece prints cleanly, the joint assembles with accessible tools, and the seam won't undermine the part's purpose. Start with the final assembly and its important surfaces, then work backward to printable sections. A cut that merely fits the bed may create a difficult or visibly misaligned joint. A split joint is the interface that reconnects separately printed sections into the intended object.
 
 ## Identify surfaces that must remain continuous
 
@@ -216,7 +216,7 @@ Only if its purpose allows that change. Scaling also changes holes, wall thickne
 
 @ clearance-coupon-for-mating-parts | How do you make a clearance coupon before printing mating parts? | Maker practice
 
-Make a clearance coupon by isolating the actual mating feature and printing several clearly labeled fit variations in the same orientation and settings intended for the final parts. Evaluate the movement the joint needs, not just whether the pieces can be forced together. A useful coupon reduces uncertainty about one specific interface without pretending to calibrate every shape your printer can produce. A clearance coupon is a small test part that represents a specific mating interface.
+Make a clearance coupon: isolate the mating feature and print labeled fit variations in the same orientation and settings as the final parts. Evaluate the movement the joint needs, not just whether the pieces can be forced together. A useful coupon reduces uncertainty about one specific interface without pretending to calibrate every shape your printer can produce. A clearance coupon is a small test part that represents a specific mating interface.
 
 ## Define what a good fit means
 
@@ -271,7 +271,7 @@ Use enough to bracket a useful fit without producing a large set of nearly ident
 
 @ printed-screw-boss-cracking | How do you keep a printed screw boss from cracking during assembly? | Maker practice
 
-Reduce cracking around a printed screw boss by matching the hole to the intended fastener, supporting the boss at its base, and checking how the screw applies force during assembly. Do not assume a thicker outer cylinder alone solves the problem. An undersized hole, bottomed screw, poorly supported root, or angled insertion can each damage an otherwise substantial feature. A screw boss is a raised region that supports a fastener and transfers its force into the surrounding part.
+Reduce cracking around a printed screw boss: match the hole to the fastener, support the boss at its base, and check how the screw loads it. Do not assume a thicker outer cylinder alone solves the problem. An undersized hole, bottomed screw, poorly supported root, or angled insertion can each damage an otherwise substantial feature. A screw boss is a raised region that supports a fastener and transfers its force into the surrounding part.
 
 ## Identify the fastening method
 
@@ -379,7 +379,7 @@ Not necessarily. Excessive squeeze can make assembly difficult and damage a jack
 
 @ separate-pin-printed-hinge | How do you design a printed hinge with a removable pin? | Maker practice
 
-Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal. Test both rotation and side clearance before adding the hinge to a large part. A pin that fits through separate knuckles may still bind when the complete hinge is assembled. A hinge knuckle is a segment around the pin that connects the moving or fixed side to the rotation axis.
+Design a printed hinge with a removable pin: define the rotation axis, alternate the knuckles around it, and keep a clear route for pin insertion. Test both rotation and side clearance before adding the hinge to a large part. A pin that fits through separate knuckles may still bind when the complete hinge is assembled. A hinge knuckle is a segment around the pin that connects the moving or fixed side to the rotation axis.
 
 ## Establish the motion envelope
 
@@ -542,7 +542,7 @@ Use an observable criterion such as loss of contact height, rocking, contaminati
 
 @ printed-hole-layout-template | How do you verify a printed hole-layout template before marking a workpiece? | Maker practice
 
-Verify a printed hole-layout template by checking its scale, reference edges, and complete hole pattern against the intended drawing before it touches the final workpiece. A layout template is a guide for transferring positions, not proof that the positions are correct. Begin on scrap or paper and confirm the transferred pattern using an independent measurement.
+Verify a printed hole-layout template: check its scale, reference edges, and full hole pattern against the drawing before using it on the workpiece. A layout template is a guide for transferring positions, not proof that the positions are correct. Begin on scrap or paper and confirm the transferred pattern using an independent measurement.
 
 ## Define the template's limited job
 
@@ -597,7 +597,7 @@ Use both. CAD establishes the intended geometry, while the printed template and 
 
 @ straightedge-alignment-jig | How do you make an alignment jig that registers against a straightedge? | Maker practice
 
-Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement. A registration face is the surface that establishes the jig's position. It should be easy to inspect and should not depend on decorative edges or flexible projections.
+Make a straightedge alignment jig: define a stable reference face, use clear contact points, and check the feature stays square or parallel on placement. A registration face is the surface that establishes the jig's position. It should be easy to inspect and should not depend on decorative edges or flexible projections.
 
 ## Choose a trustworthy reference
 
@@ -650,7 +650,7 @@ The design may depend on a particular pressure or placement habit. Observe diffe
 
 @ printed-mount-irregular-surface | How do you fit a printed mount to an uneven surface? | Maker practice
 
-Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations. A mounting datum is the reference that defines position. Trying to reproduce every bump can make a mount harder to seat consistently than using a simpler, controlled contact arrangement.
+Fit a printed mount to an uneven surface: choose a few deliberate contact regions, measure their relationship, and let the rest clear variations. A mounting datum is the reference that defines position. Trying to reproduce every bump can make a mount harder to seat consistently than using a simpler, controlled contact arrangement.
 
 ## Separate appearance from contact
 
@@ -758,7 +758,7 @@ Design an inspection method before printing. A representative object, visible ac
 
 @ first-layer-mating-edge-clearance | How do you keep first-layer expansion from blocking a printed mating edge? | Maker practice
 
-Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment. First-layer expansion is an outward enlargement near the build surface. It can obstruct an otherwise correctly sized lid, tab, or locating shoulder.
+Keep first-layer expansion from blocking a joint: identify the bed-facing mating edges, check the printed profile, and add relief or a verified adjustment. First-layer expansion is an outward enlargement near the build surface. It can obstruct an otherwise correctly sized lid, tab, or locating shoulder.
 
 ## Confirm where the interference occurs
 
@@ -811,7 +811,7 @@ The larger part may have additional distortion or alignment differences. A coupo
 
 @ printed-panel-flatness-check | How do you check whether a printed panel is flat enough for its job? | Maker practice
 
-Check a printed panel's flatness by placing it against a suitable reference, observing where gaps or rocking occur, and comparing those observations with the panel's actual function. Flatness is the relationship of a surface to a plane, not simply whether the panel looks straight from one angle. Define what matters before deciding whether a visible gap requires a reprint.
+Check a printed panel's flatness against a suitable reference, note where gaps or rocking occur, and compare that with the panel's function. Flatness is the relationship of a surface to a plane, not simply whether the panel looks straight from one angle. Define what matters before deciding whether a visible gap requires a reprint.
 
 ## Set a functional requirement
 
@@ -864,7 +864,7 @@ No practical measurement proves perfection. Set an appropriate requirement for t
 
 @ printed-desktop-bracket-orientation | How do you choose print orientation for a lightly loaded desktop bracket? | Maker practice
 
-Choose print orientation by tracing the expected force through the bracket, examining narrow attachment regions, and comparing how each orientation prints those regions and its mating surfaces. A load path is the route force follows through the part to its supports. For a modest desktop prototype, use representative testing and keep the stated use within what you actually evaluated.
+Choose print orientation by tracing force through the bracket, examining narrow attachment regions, and comparing how each orientation prints them. A load path is the route force follows through the part to its supports. For a modest desktop prototype, use representative testing and keep the stated use within what you actually evaluated.
 
 ## Describe the real use first
 
@@ -917,7 +917,7 @@ A single informal test does not establish a dependable rating. Describe the spec
 
 @ printed-magnet-pocket-retention | How do you retain a magnet in a printed pocket without cracking the wall? | Maker practice
 
-Retain a magnet by giving it a measured pocket and a deliberate cover, suitable bonding method, or other planned retainer instead of relying on an uncontrolled press fit. A magnet pocket is a recess that locates the magnet, while retention keeps it from leaving that recess. Treat those as separate design functions and test them with the actual hardware.
+Retain a magnet with a measured pocket and a deliberate cover, bonding method, or retainer instead of relying on an uncontrolled press fit. A magnet pocket is a recess that locates the magnet, while retention keeps it from leaving that recess. Treat those as separate design functions and test them with the actual hardware.
 
 ## Define the handling conditions
 
@@ -970,7 +970,7 @@ Resolve the orientation before final closure whenever possible. If removal would
 
 @ interlocking-printed-tile-registration | How do you keep modular printed tiles aligned across a large layout? | Maker practice
 
-Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout. A registration feature is a shape that establishes the relative position of adjoining pieces. It should guide assembly without forcing every tile into an overconstrained grid.
+Keep modular tiles aligned: define a common edge reference, control connector clearance, and check cumulative spacing across several tiles. A registration feature is a shape that establishes the relative position of adjoining pieces. It should guide assembly without forcing every tile into an overconstrained grid.
 
 ## Define what alignment means
 
@@ -1023,7 +1023,7 @@ Possibly, if they are designed to establish height and supported appropriately. 
 
 @ printed-adjustment-slot-design | How do you design an adjustment slot in a printed part? | Maker practice
 
-Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part. An adjustment slot is an elongated opening that allows a fastener or locating feature to move through a controlled range. Its useful range depends on the full assembly, not just the slot's drawn length.
+Design an adjustment slot: define the required travel, keep material around its ends, and give it a clamping surface that holds without crushing the part. An adjustment slot is an elongated opening that allows a fastener or locating feature to move through a controlled range. Its useful range depends on the full assembly, not just the slot's drawn length.
 
 ## Define the actual movement
 
@@ -1076,7 +1076,7 @@ The clamping surfaces may be uneven, the hardware may drag the part sideways, or
 
 @ mirrored-printed-parts-handedness | How do you avoid left-right mistakes when mirroring a printed part? | Maker practice
 
-Avoid left-right mistakes by defining the assembly's viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context. A handed part is a component whose left and right versions are not interchangeable. A mirrored outline does not guarantee that every functional detail belongs in the mirrored position.
+Avoid left-right mistakes: define the viewing direction, mirror only features that should change sides, and check labels, fasteners, and interfaces. A handed part is a component whose left and right versions are not interchangeable. A mirrored outline does not guarantee that every functional detail belongs in the mirrored position.
 
 ## Define left and right from one viewpoint
 
@@ -1129,7 +1129,7 @@ Their assembly spacing, inward-facing features, or references may differ from wh
 
 @ cad-parameter-dependency-check | How do you change a CAD parameter without breaking related features? | Maker practice
 
-Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting. A parameter dependency is a relationship in which one dimension or feature changes because another changes. Useful parameterization preserves design intent instead of merely making many dimensions editable.
+Change a CAD parameter safely: find dependent features, decide which relationships stay fixed, and rebuild through the intended range before export. A parameter dependency is a relationship in which one dimension or feature changes because another changes. Useful parameterization preserves design intent instead of merely making many dimensions editable.
 
 ## Name the dimension by its role
 
@@ -1182,7 +1182,7 @@ Scaling changes hardware openings, wall thicknesses, and clearances together. It
 
 @ curved-cad-mesh-export-quality | How do you export curved CAD parts without visibly faceted surfaces? | Maker practice
 
-Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size. A mesh approximation is a surface represented by many flat elements. More elements can improve a curve's approximation, but an unnecessarily huge file does not automatically produce a better print.
+Export curved CAD parts with enough mesh detail to preserve important curves, then inspect the mesh and sliced preview at the intended physical size. A mesh approximation is a surface represented by many flat elements. More elements can improve a curve's approximation, but an unnecessarily huge file does not automatically produce a better print.
 
 ## Identify the curves that matter
 
@@ -1235,7 +1235,7 @@ Yes, when their geometry affects fit. A hidden opening can be functionally impor
 
 @ shared-coordinate-exported-parts | How do you keep separately exported parts in a shared coordinate system? | Maker practice
 
-Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files. A coordinate system is the origin and axis directions used to describe position. If each file is independently recentered or rotated, their original assembly relationship may be lost even when every part remains correctly shaped.
+Keep exported parts aligned: model them against a shared origin, preserve that placement on export, and check a combined import before printing. A coordinate system is the origin and axis directions used to describe position. If each file is independently recentered or rotated, their original assembly relationship may be lost even when every part remains correctly shaped.
 
 ## Define the purpose of shared placement
 

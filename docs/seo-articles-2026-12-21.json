@@ -1508,7 +1508,7 @@
     {
       "slug": "captive-nut-pocket-design",
       "title": "How do you design a captive nut pocket in a 3D-printed part?",
-      "description": "Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit.",
+      "description": "Design a captive nut pocket: measure the real nut, provide an insertion route, and support the surrounding plastic so it resists rotation without a forced fit.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 753
@@ -1524,7 +1524,7 @@
     {
       "slug": "split-oversized-print-model",
       "title": "Where should you split a model that is larger than the print bed?",
-      "description": "Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part's purpose.",
+      "description": "Split an oversized model where each piece prints cleanly, the joint assembles with accessible tools, and the seam won't undermine the part's purpose.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 724
@@ -1532,7 +1532,7 @@
     {
       "slug": "clearance-coupon-for-mating-parts",
       "title": "How do you make a clearance coupon before printing mating parts?",
-      "description": "Make a clearance coupon by isolating the actual mating feature and printing several clearly labeled fit variations in the same orientation and settings intended for the final parts.",
+      "description": "Make a clearance coupon: isolate the mating feature and print labeled fit variations in the same orientation and settings as the final parts.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 719
@@ -1540,7 +1540,7 @@
     {
       "slug": "printed-screw-boss-cracking",
       "title": "How do you keep a printed screw boss from cracking during assembly?",
-      "description": "Reduce cracking around a printed screw boss by matching the hole to the intended fastener, supporting the boss at its base, and checking how the screw applies force during assembly.",
+      "description": "Reduce cracking around a printed screw boss: match the hole to the fastener, support the boss at its base, and check how the screw loads it.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 698
@@ -1556,7 +1556,7 @@
     {
       "slug": "separate-pin-printed-hinge",
       "title": "How do you design a printed hinge with a removable pin?",
-      "description": "Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal.",
+      "description": "Design a printed hinge with a removable pin: define the rotation axis, alternate the knuckles around it, and keep a clear route for pin insertion.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 703
@@ -1580,7 +1580,7 @@
     {
       "slug": "printed-hole-layout-template",
       "title": "How do you verify a printed hole-layout template before marking a workpiece?",
-      "description": "Verify a printed hole-layout template by checking its scale, reference edges, and complete hole pattern against the intended drawing before it touches the final workpiece.",
+      "description": "Verify a printed hole-layout template: check its scale, reference edges, and full hole pattern against the drawing before using it on the workpiece.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 658
@@ -1588,7 +1588,7 @@
     {
       "slug": "straightedge-alignment-jig",
       "title": "How do you make an alignment jig that registers against a straightedge?",
-      "description": "Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement.",
+      "description": "Make a straightedge alignment jig: define a stable reference face, use clear contact points, and check the feature stays square or parallel on placement.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 666
@@ -1596,7 +1596,7 @@
     {
       "slug": "printed-mount-irregular-surface",
       "title": "How do you fit a printed mount to an uneven surface?",
-      "description": "Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations.",
+      "description": "Fit a printed mount to an uneven surface: choose a few deliberate contact regions, measure their relationship, and let the rest clear variations.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 662
@@ -1612,7 +1612,7 @@
     {
       "slug": "first-layer-mating-edge-clearance",
       "title": "How do you keep first-layer expansion from blocking a printed mating edge?",
-      "description": "Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment.",
+      "description": "Keep first-layer expansion from blocking a joint: identify the bed-facing mating edges, check the printed profile, and add relief or a verified adjustment.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 652
@@ -1620,7 +1620,7 @@
     {
       "slug": "printed-panel-flatness-check",
       "title": "How do you check whether a printed panel is flat enough for its job?",
-      "description": "Check a printed panel's flatness by placing it against a suitable reference, observing where gaps or rocking occur, and comparing those observations with the panel's actual function.",
+      "description": "Check a printed panel's flatness against a suitable reference, note where gaps or rocking occur, and compare that with the panel's function.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 654
@@ -1628,7 +1628,7 @@
     {
       "slug": "printed-desktop-bracket-orientation",
       "title": "How do you choose print orientation for a lightly loaded desktop bracket?",
-      "description": "Choose print orientation by tracing the expected force through the bracket, examining narrow attachment regions, and comparing how each orientation prints those regions and its mating surfaces.",
+      "description": "Choose print orientation by tracing force through the bracket, examining narrow attachment regions, and comparing how each orientation prints them.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 637
@@ -1636,7 +1636,7 @@
     {
       "slug": "printed-magnet-pocket-retention",
       "title": "How do you retain a magnet in a printed pocket without cracking the wall?",
-      "description": "Retain a magnet by giving it a measured pocket and a deliberate cover, suitable bonding method, or other planned retainer instead of relying on an uncontrolled press fit.",
+      "description": "Retain a magnet with a measured pocket and a deliberate cover, bonding method, or retainer instead of relying on an uncontrolled press fit.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 664
@@ -1644,7 +1644,7 @@
     {
       "slug": "interlocking-printed-tile-registration",
       "title": "How do you keep modular printed tiles aligned across a large layout?",
-      "description": "Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout.",
+      "description": "Keep modular tiles aligned: define a common edge reference, control connector clearance, and check cumulative spacing across several tiles.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 625
@@ -1652,7 +1652,7 @@
     {
       "slug": "printed-adjustment-slot-design",
       "title": "How do you design an adjustment slot in a printed part?",
-      "description": "Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part.",
+      "description": "Design an adjustment slot: define the required travel, keep material around its ends, and give it a clamping surface that holds without crushing the part.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 650
@@ -1660,7 +1660,7 @@
     {
       "slug": "mirrored-printed-parts-handedness",
       "title": "How do you avoid left-right mistakes when mirroring a printed part?",
-      "description": "Avoid left-right mistakes by defining the assembly's viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context.",
+      "description": "Avoid left-right mistakes: define the viewing direction, mirror only features that should change sides, and check labels, fasteners, and interfaces.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 641
@@ -1668,7 +1668,7 @@
     {
       "slug": "cad-parameter-dependency-check",
       "title": "How do you change a CAD parameter without breaking related features?",
-      "description": "Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting.",
+      "description": "Change a CAD parameter safely: find dependent features, decide which relationships stay fixed, and rebuild through the intended range before export.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 630
@@ -1676,7 +1676,7 @@
     {
       "slug": "curved-cad-mesh-export-quality",
       "title": "How do you export curved CAD parts without visibly faceted surfaces?",
-      "description": "Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size.",
+      "description": "Export curved CAD parts with enough mesh detail to preserve important curves, then inspect the mesh and sliced preview at the intended physical size.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 659
@@ -1684,7 +1684,7 @@
     {
       "slug": "shared-coordinate-exported-parts",
       "title": "How do you keep separately exported parts in a shared coordinate system?",
-      "description": "Keep separately exported parts aligned by modeling them against a shared origin, preserving that placement during export, and checking a combined import before printing or handing off the files.",
+      "description": "Keep exported parts aligned: model them against a shared origin, preserve that placement on export, and check a combined import before printing.",
       "category": "Maker practice",
       "source": "docs/article-batch-2026-12-21/02-maker.txt",
       "wordCount": 658
@@ -1916,7 +1916,7 @@
     {
       "slug": "diagnose-stale-css-static-website",
       "title": "Why is my website still showing old CSS after I publish changes?",
-      "description": "Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited.",
+      "description": "Old styling after publishing usually means an older stylesheet, an older HTML reference, or a different deployment than the one you edited.",
       "category": "Web and practical tech",
       "source": "docs/article-batch-2026-12-21/04-web.txt",
       "wordCount": 701
@@ -1964,7 +1964,7 @@
     {
       "slug": "progressively-enhance-article-tools",
       "title": "How do I add JavaScript to an article without making the article depend on it?",
-      "description": "Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready.",
+      "description": "Add JavaScript as an enhancement: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls.",
       "category": "Web and practical tech",
       "source": "docs/article-batch-2026-12-21/04-web.txt",
       "wordCount": 673
@@ -2060,7 +2060,7 @@
     {
       "slug": "package-project-zip-for-handoff",
       "title": "How do I package a small web project as a ZIP someone else can use?",
-      "description": "A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output.",
+      "description": "A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and context that separates source from published output.",
       "category": "Web and practical tech",
       "source": "docs/article-batch-2026-12-21/04-web.txt",
       "wordCount": 665
@@ -2124,7 +2124,7 @@
     {
       "slug": "csv-import-preview-validation",
       "title": "What should a CSV import preview show before saving?",
-      "description": "A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed.",
+      "description": "A CSV import preview should show column-to-field mapping, which rows are accepted or rejected, and whether existing records will change.",
       "category": "Software engineering",
       "source": "docs/article-batch-2026-12-21/05.txt",
       "wordCount": 648
@@ -2164,7 +2164,7 @@
     {
       "slug": "plan-app-release-rollback",
       "title": "What makes an app release rollback plan usable?",
-      "description": "A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again.",
+      "description": "A usable rollback plan names the last working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work.",
       "category": "Software engineering",
       "source": "docs/article-batch-2026-12-21/06.txt",
       "wordCount": 665
@@ -2172,7 +2172,7 @@
     {
       "slug": "small-project-dependency-upgrade",
       "title": "How do you review a dependency upgrade in a small project?",
-      "description": "Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary.",
+      "description": "Review a dependency upgrade: find where it affects your app, read the changes relevant to that usage, and test the user workflows that cross it.",
       "category": "Software engineering",
       "source": "docs/article-batch-2026-12-21/06.txt",
       "wordCount": 659
@@ -2180,7 +2180,7 @@
     {
       "slug": "diagnose-slow-list-query",
       "title": "How do you investigate a slow database-backed list?",
-      "description": "Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform.",
+      "description": "Investigate a slow list: measure where the time goes, reproduce the query with representative data, and check the work the database and app perform.",
       "category": "Software engineering",
       "source": "docs/article-batch-2026-12-21/07.txt",
       "wordCount": 667
@@ -2212,7 +2212,7 @@
     {
       "slug": "investigate-flaky-test-failures",
       "title": "How do you investigate a test that only fails sometimes?",
-      "description": "Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome.",
+      "description": "Investigate an intermittent test: preserve failure evidence, reproduce the conditions, and find which uncontrolled dependency changes the outcome.",
       "category": "Software engineering",
       "source": "docs/article-batch-2026-12-21/07.txt",
       "wordCount": 641
@@ -2220,7 +2220,7 @@
     {
       "slug": "realistic-fictional-test-data",
       "title": "How do you create useful test data without real customer records?",
-      "description": "Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content.",
+      "description": "Create fictional test data that keeps the shapes, relationships, and edge cases your app handles without copying real customer identities or content.",
       "category": "Software engineering",
       "source": "docs/article-batch-2026-12-21/08.txt",
       "wordCount": 688
@@ -2228,7 +2228,7 @@
     {
       "slug": "file-upload-limits-recovery",
       "title": "What should a small app do when a file upload fails?",
-      "description": "When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments.",
+      "description": "When a file upload fails, preserve the form work, explain whether the file was accepted, and offer recovery that avoids duplicate attachments.",
       "category": "Software engineering",
       "source": "docs/article-batch-2026-12-21/08.txt",
       "wordCount": 660
@@ -2236,7 +2236,7 @@
     {
       "slug": "external-service-outage-behavior",
       "title": "How should an app behave when an external service is unavailable?",
-      "description": "When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior.",
+      "description": "When an external service is down, stop promising dependent results, preserve recoverable user work, and keep independent features usable.",
       "category": "Software engineering",
       "source": "docs/article-batch-2026-12-21/08.txt",
       "wordCount": 662

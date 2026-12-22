@@ -104,7 +104,7 @@ Filesystems and servers can treat case differently. A local environment may acce
 
 @ diagnose-stale-css-static-website | Why is my website still showing old CSS after I publish changes? | Web and practical tech
 
-Old styling after publication usually means the browser is receiving an older stylesheet, an older HTML reference, or a different deployment than the one you edited. Inspect the requested stylesheet and its response before repeatedly clearing caches. A hard refresh is a useful diagnostic step, but it does not explain why returning visitors might continue receiving stale assets. A stale stylesheet is a previously served version that no longer matches the intended published design.
+Old styling after publishing usually means an older stylesheet, an older HTML reference, or a different deployment than the one you edited. Inspect the requested stylesheet and its response before repeatedly clearing caches. A hard refresh is a useful diagnostic step, but it does not explain why returning visitors might continue receiving stale assets. A stale stylesheet is a previously served version that no longer matches the intended published design.
 
 ## Confirm which file the page requests
 
@@ -420,7 +420,7 @@ Use the build directory for publication checks. Source previews can speed editin
 
 @ progressively-enhance-article-tools | How do I add JavaScript to an article without making the article depend on it? | Web and practical tech
 
-Add JavaScript as an enhancement to useful HTML: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls only when they are ready. This makes an article more resilient to loading failures and simpler to understand. Interactive behavior should improve the reading task without replacing the basic information readers came to find. Progressive enhancement is a method of building optional behavior on top of an already useful document.
+Add JavaScript as an enhancement: keep the explanation, navigation, and essential content available before scripts run, then activate optional controls. This makes an article more resilient to loading failures and simpler to understand. Interactive behavior should improve the reading task without replacing the basic information readers came to find. Progressive enhancement is a method of building optional behavior on top of an already useful document.
 
 ## Define the page's noninteractive value
 
@@ -1053,7 +1053,7 @@ No. Some projects deliberately track them for hosting or review. Follow the exis
 Fix the generator or its inputs, then regenerate representative outputs and run relevant checks. A temporary manual patch should be explicitly documented if unavoidable, because the next generation step may overwrite it.
 @ package-project-zip-for-handoff | How do I package a small web project as a ZIP someone else can use? | Web and practical tech
 
-A useful project ZIP is a portable handoff containing the intended files, clear startup instructions, and enough context to distinguish source from published output. Build the package from an explicit inclusion list, inspect its contents, and test it after extraction into a fresh folder. A ZIP that opens successfully can still be missing the files needed to run or maintain the project.
+A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and context that separates source from published output. Build the package from an explicit inclusion list, inspect its contents, and test it after extraction into a fresh folder. A ZIP that opens successfully can still be missing the files needed to run or maintain the project.
 
 ## Define the recipient's task
 
