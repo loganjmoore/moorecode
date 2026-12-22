@@ -442,13 +442,13 @@ assert.match(firstParagraphAfterH1(projects), /^The MooreCode project collection
 assert.match(projects, /<h2 id="ios-apps-heading">Shipped iOS apps<\/h2>/);
 assert.match(projects, /<h2 id="web-products-heading">Web products<\/h2>/);
 assert.match(projects, /<h2 id="project-consulting-heading">How this work translates to client projects<\/h2>/);
-assert.equal((projects.match(/class="card"/g) || []).length, 11);
-assert.equal((projects.match(/class="verified-facts"/g) || []).length, 11);
-assert.equal(projectList.numberOfItems, 11);
-assert.equal(projectList.itemListElement.length, 11);
+assert.equal((projects.match(/class="card"/g) || []).length, 16);
+assert.equal((projects.match(/class="verified-facts"/g) || []).length, 16);
+assert.equal(projectList.numberOfItems, 16);
+assert.equal(projectList.itemListElement.length, 16);
 assert.match(projects, /href="\/blog\/simple-invoicing-app-pricing-service-businesses\.html">Compare billing software pricing<\/a>/);
 assert.ok(questionHeadingCount(projects) >= 2, 'Projects page needs at least two question-style headings');
-assert.match(projects, /As of October 13, 2026, this page lists 11 products: eight iOS apps and three web products\./);
+assert.match(projects, /As of December 21, 2026, this page lists 16 products: eight iOS apps and eight web products\./);
 assert.match(read('blog/3d-printmaking-checklist-mirrored-art-inked-proof.html'), /covers six stages from SVG to finished impression/);
 
 const hobbies = read('hobbies.html');

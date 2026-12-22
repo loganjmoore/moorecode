@@ -11,7 +11,7 @@
 - [Contact Logan Moore — Software Consulting | MooreCode](https://moorecode.com/contact.html): Contact Logan Moore directly about iOS and web products or software consulting. Download a project brief to outline your goal and useful first result.
 - [Hobbies · Logan Moore](https://moorecode.com/hobbies.html): The hands-on hobbies Logan Moore loves: flower farming, light shows, 3D printing, ham radio, robotics, and landscaping.
 - [Website analytics details](https://moorecode.com/posthog-privacy.html): Learn what MooreCode’s optional PostHog analytics collect, how consent works, and how to manage your analytics choice.
-- [iOS and Web Apps by Logan Moore | MooreCode](https://moorecode.com/projects.html): Explore 11 iOS and web apps by Logan Moore, including public App Store products, web products, and clearly labeled private projects.
+- [iOS and Web Apps by Logan Moore | MooreCode](https://moorecode.com/projects.html): Explore 16 iOS and web apps by Logan Moore, including public App Store products, web products, and clearly labeled private projects.
 - [YouTube · Logan Moore](https://moorecode.com/youtube.html): Logan Moore's YouTube channels are coming soon.
 - [Blackjack Now · Privacy Policy](https://moorecode.com/blackjack-privacy.html): Privacy Policy for the Blackjack Now iOS app.
 - [Blackjack Now · Support](https://moorecode.com/blackjack-support.html): Support and help for the Blackjack Now iOS app — contact, FAQ, and how-to.
