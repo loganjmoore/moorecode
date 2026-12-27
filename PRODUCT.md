@@ -20,7 +20,7 @@ The site connects a solo developer's shipped software and consulting practice wi
 
 ## Operating Context
 
-Visitors browse a static website, compare projects and guides, use practical resources, and can continue to the site's existing contact workflow. The site is deployed through GitHub Pages.
+Visitors browse a static website, compare projects and guides, use practical resources, and can continue to the site's existing contact workflow. The site is deployed from the `main` branch through Render at moorecode.com.
 
 ## Capabilities and Constraints
 

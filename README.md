@@ -2,4 +2,4 @@
 
 Source for [moorecode.com](https://moorecode.com) — Logan Moore's personal site.
 
-Static site, deployed via GitHub Pages.
+Static site, deployed from the `main` branch through Render at [moorecode.com](https://moorecode.com).
