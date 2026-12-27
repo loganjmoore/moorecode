@@ -923,21 +923,21 @@
       <link>https://moorecode.com/blog/voice-dictation-editing-workflow-short-drafts.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/voice-dictation-editing-workflow-short-drafts.html</guid>
       <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Turn short dictated phrases into reviewed drafts with a deliberate capture, correction, and insertion workflow using Nibchime&#39;s documented behavior.</description>
+      <description>Turn short dictated phrases into reviewed drafts with a deliberate capture, correction, and insertion workflow.</description>
     </item>
     <item>
       <title>On-device dictation vs the receiving app: where does your text go?</title>
       <link>https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html</guid>
       <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Understand the boundary between Nibchime&#39;s local recognition, transcript history, clipboard copying, and the app that receives inserted text.</description>
+      <description>Understand the boundary between local speech recognition, transcript history, clipboard copying, and the app that receives inserted text.</description>
     </item>
     <item>
-      <title>Mobile AI client vs hosted assistant: what does MyButter provide?</title>
+      <title>Mobile AI client vs hosted assistant: what does a mobile AI client provide?</title>
       <link>https://moorecode.com/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html</guid>
       <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Distinguish a native conversation client from a hosted assistant service using MyButter&#39;s documented server requirement and development-preview status.</description>
+      <description>Distinguish a native conversation client from a hosted assistant service when the client depends on a server you configure.</description>
     </item>
     <item>
       <title>How to evaluate a tilt-controlled iPhone game before committing time</title>
@@ -951,7 +951,7 @@
       <link>https://moorecode.com/blog/evaluate-arithmetic-game-short-practice-rounds.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/evaluate-arithmetic-game-short-practice-rounds.html</guid>
       <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Assess arithmetic game fit through question clarity, time pressure, feedback, and the documented limits of the MathSteps development preview.</description>
+      <description>Assess arithmetic game fit through question clarity, time pressure, and feedback.</description>
     </item>
     <item>
       <title>A delivery driver&#39;s end-of-shift trip record review checklist</title>
@@ -1200,6 +1200,90 @@
       <pubDate>Sun, 04 Oct 2026 10:00:00 +0000</pubDate>
       <description>Which delivery miles count as business miles, the 2026 IRS rates, and what a mileage log needs.</description>
       <enclosure url="https://moorecode.com/blog/images/mileage-tracker-delivery-drivers-tax-deduction.png" length="90811" type="image/png" />
+    </item>
+    <item>
+      <title>Why I Prefer Flat Monthly Pricing</title>
+      <link>https://moorecode.com/blog/why-i-prefer-flat-monthly-pricing.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/why-i-prefer-flat-monthly-pricing.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I prefer software pricing that a business owner can understand before signing up, with a clear monthly cost and fewer surprises.</description>
+    </item>
+    <item>
+      <title>Why My SaaS Trials Require a Card</title>
+      <link>https://moorecode.com/blog/why-my-saas-trials-require-a-card.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/why-my-saas-trials-require-a-card.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I ask for a card on my SaaS trials, and I believe that choice comes with a responsibility to explain billing and cancellation clearly.</description>
+    </item>
+    <item>
+      <title>What I Learned When Bot Clicks Ate Ad Spend</title>
+      <link>https://moorecode.com/blog/when-bot-clicks-ate-ad-spend.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/when-bot-clicks-ate-ad-spend.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>Ad spend seemed to disappear into bot clicks, especially on Google. Here is how that changed the way I judge traffic and signups.</description>
+    </item>
+    <item>
+      <title>Customers Should Get Paid Inside the Product</title>
+      <link>https://moorecode.com/blog/customers-should-get-paid-inside-the-product.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/customers-should-get-paid-inside-the-product.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I want business owners to manage payment work inside the software they already use, with clear records and Stripe Connect direct charges.</description>
+    </item>
+    <item>
+      <title>A Small Software Tool Does Not Need to Become Everything</title>
+      <link>https://moorecode.com/blog/a-small-software-tool-does-not-need-to-become-everything.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/a-small-software-tool-does-not-need-to-become-everything.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I build focused tools because a useful product can do one job well without growing into a complicated system for every part of a business.</description>
+    </item>
+    <item>
+      <title>What I Am Doing So AI Search Can Find My Websites</title>
+      <link>https://moorecode.com/blog/what-i-am-doing-so-ai-search-can-find-my-websites.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/what-i-am-doing-so-ai-search-can-find-my-websites.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I am working on clearer pages, llms.txt, structured data, and directory listings so my websites are easier to find and understand.</description>
+    </item>
+    <item>
+      <title>Why I Build Software for Specific Kinds of Businesses</title>
+      <link>https://moorecode.com/blog/why-i-build-software-for-specific-businesses.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/why-i-build-software-for-specific-businesses.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I build software around specific kinds of businesses because clear language and familiar workflows matter more to me than broad promises.</description>
+    </item>
+    <item>
+      <title>Why Change Orders Deserve Their Own Tool</title>
+      <link>https://moorecode.com/blog/why-change-orders-deserve-their-own-tool.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/why-change-orders-deserve-their-own-tool.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I see change orders as a specific job worth handling clearly: record the change, explain its effect, and make the agreement easy to find.</description>
+    </item>
+    <item>
+      <title>Building Software From Southside, Alabama</title>
+      <link>https://moorecode.com/blog/building-software-from-southside-alabama.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/building-software-from-southside-alabama.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I am a solo iOS and web developer in Southside, Alabama, near Gadsden. I build focused software for practical small-business work.</description>
+    </item>
+    <item>
+      <title>Money Software Should Be Easy to Understand</title>
+      <link>https://moorecode.com/blog/money-software-should-be-easy-to-understand.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/money-software-should-be-easy-to-understand.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I want money software to explain its numbers clearly. Debtless reflects my interest in making financial information easier to work with.</description>
+    </item>
+    <item>
+      <title>Directory Listings Are Boring Work Worth Doing Carefully</title>
+      <link>https://moorecode.com/blog/directory-listings-are-boring-work-worth-doing-carefully.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/directory-listings-are-boring-work-worth-doing-carefully.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I treat directory listings as small pieces of public product information. Accurate names, links, categories, and descriptions deserve care.</description>
+    </item>
+    <item>
+      <title>What Shipped Means to Me as a Solo Developer</title>
+      <link>https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I call software shipped when the intended user can reach it and complete the core work, with a clear distinction between release stages.</description>
     </item>
   </channel>
 </rss>

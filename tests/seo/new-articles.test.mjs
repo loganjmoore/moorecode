@@ -23,17 +23,31 @@ assert.equal(new Set(newPaths).size, 50, 'New slugs must be unique');
 const oldPaths = new Set(existingBlog.map(({ path }) => path));
 const actualNew = readdirSync(new URL('blog/', root)).filter((file) => file.endsWith('.html') && file !== 'index.html')
   .map((file) => `blog/${file}`).filter((path) => !oldPaths.has(path));
-assert.deepEqual(actualNew.sort(), [...newPaths, ...nextPaths].sort(), 'Both recorded batches must account for every added blog article');
+const december27 = [
+  'why-i-prefer-flat-monthly-pricing',
+  'why-my-saas-trials-require-a-card',
+  'when-bot-clicks-ate-ad-spend',
+  'customers-should-get-paid-inside-the-product',
+  'a-small-software-tool-does-not-need-to-become-everything',
+  'what-i-am-doing-so-ai-search-can-find-my-websites',
+  'why-i-build-software-for-specific-businesses',
+  'why-change-orders-deserve-their-own-tool',
+  'building-software-from-southside-alabama',
+  'money-software-should-be-easy-to-understand',
+  'directory-listings-are-boring-work-worth-doing-carefully',
+  'what-shipped-means-to-me-as-a-solo-developer',
+].map((slug) => 'blog/' + slug + '.html');
+assert.deepEqual(actualNew.sort(), [...newPaths, ...nextPaths, ...december27].sort(), 'Recorded batches must account for every added blog article');
 const titles = new Set(existing.map(({ title }) => normalized(title)));
 const slugs = new Set(existing.map(({ path }) => path.startsWith('help/') ? path.split('/')[1] : path.split('/').at(-1).replace(/\.html$/, '')));
 const index = read('blog/index.html');
 const blog = graph(index).find((node) => node['@type'] === 'Blog');
-assert.equal(blog.blogPost.length, 170);
+assert.equal(blog.blogPost.length, 182);
 const feed = read('feed.xml');
 const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
-assert.equal(feedItems.length, 170);
+assert.equal(feedItems.length, 182);
 const feedUrls = feedItems.map((item) => item.match(/<link>([^<]+)<\/link>/)[1]);
-assert.equal(new Set(feedUrls).size, 170);
+assert.equal(new Set(feedUrls).size, 182);
 assert.deepEqual(feedUrls.slice(100, 150), newPaths.map((path) => `https://moorecode.com/${path}`));
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

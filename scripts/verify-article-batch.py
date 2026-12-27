@@ -30,9 +30,9 @@ for filename in tracked:
 
 rss = ET.parse(ROOT / "feed.xml").getroot()
 items = rss.findall("channel/item")
-assert len(items) == 170
+assert len(items) == 182
 urls = [item.findtext("link") for item in items]
-assert len(set(urls)) == 170
+assert len(set(urls)) == 182
 assert set(urls[:100]) == {"https://moorecode.com/" + p for p in expected}
 for item in items[:100]:
     assert item.findtext("guid") == item.findtext("link")

@@ -181,8 +181,7 @@ for (const [path, pageType] of [['about.html', 'AboutPage'], ['contact.html', 'C
 }
 
 const projects = read('projects.html');
-const blackjackCard = projects.slice(projects.indexOf('<h3>Blackjack Now</h3>'), projects.indexOf('<h3>TILT</h3>'));
-assert.match(blackjackCard, /href="blackjack-support\.html">Support<\/a>/);
+assert.doesNotMatch(projects, /Blackjack Now|PancakeBudget|Math Prizes|RoastMyBudget|Charted Purpose/);
 
 const analyticsPrivacy = read('posthog-privacy.html');
 assert.match(analyticsPrivacy, /<link rel="canonical" href="https:\/\/moorecode\.com\/posthog-privacy\.html">/);
@@ -209,7 +208,7 @@ const blogSchema = blogGraph.find((item) => item['@type'] === 'Blog');
 const blogPostIds = new Set(blogSchema.blogPost.map((item) => item['@id']));
 assert.match(blog, /<title>Software, Consulting and 3D Printing Guides · MooreCode<\/title>/);
 assert.match(blog, /<h1>Software, consulting, and 3D printing guides<\/h1>/);
-assert.match(blog, /The MooreCode blog is a collection of 170 practical guides/);
+assert.match(blog, /The MooreCode blog is a collection of 182 practical guides/);
 assert.equal((blog.match(/class="post-card"/g) || []).length, publishedArticlePaths.length);
 for (const path of publishedArticlePaths) {
   const url = `https://moorecode.com/${path}`;
@@ -442,13 +441,13 @@ assert.match(firstParagraphAfterH1(projects), /^The MooreCode project collection
 assert.match(projects, /<h2 id="ios-apps-heading">Shipped iOS apps<\/h2>/);
 assert.match(projects, /<h2 id="web-products-heading">Web products<\/h2>/);
 assert.match(projects, /<h2 id="project-consulting-heading">How this work translates to client projects<\/h2>/);
-assert.equal((projects.match(/class="card"/g) || []).length, 28);
-assert.equal((projects.match(/class="verified-facts"/g) || []).length, 28);
-assert.equal(projectList.numberOfItems, 28);
-assert.equal(projectList.itemListElement.length, 28);
+assert.equal((projects.match(/class="card"/g) || []).length, 35);
+assert.equal((projects.match(/class="verified-facts"/g) || []).length, 35);
+assert.equal(projectList.numberOfItems, 35);
+assert.equal(projectList.itemListElement.length, 35);
 assert.match(projects, /href="\/blog\/simple-invoicing-app-pricing-service-businesses\.html">Compare billing software pricing<\/a>/);
 assert.ok(questionHeadingCount(projects) >= 2, 'Projects page needs at least two question-style headings');
-assert.match(projects, /As of December 27, 2026, this page lists 28 products: ten iOS apps and eighteen web products\./);
+assert.match(projects, /As of December 27, 2026, this page lists 9 published iOS apps and 26 live web products\./);
 assert.match(read('blog/3d-printmaking-checklist-mirrored-art-inked-proof.html'), /covers six stages from SVG to finished impression/);
 
 const hobbies = read('hobbies.html');

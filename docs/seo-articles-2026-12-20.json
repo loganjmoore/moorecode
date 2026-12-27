@@ -398,19 +398,19 @@
     {
       "slug": "voice-dictation-editing-workflow-short-drafts",
       "title": "A voice dictation editing workflow for short drafts on iPhone",
-      "description": "Turn short dictated phrases into reviewed drafts with a deliberate capture, correction, and insertion workflow using Nibchime's documented behavior.",
+      "description": "Turn short dictated phrases into reviewed drafts with a deliberate capture, correction, and insertion workflow.",
       "category": "Product workflows"
     },
     {
       "slug": "on-device-dictation-vs-destination-app-privacy",
       "title": "On-device dictation vs the receiving app: where does your text go?",
-      "description": "Understand the boundary between Nibchime's local recognition, transcript history, clipboard copying, and the app that receives inserted text.",
+      "description": "Understand the boundary between local speech recognition, transcript history, clipboard copying, and the app that receives inserted text.",
       "category": "Product workflows"
     },
     {
       "slug": "mobile-ai-client-vs-hosted-assistant-mybutter",
-      "title": "Mobile AI client vs hosted assistant: what does MyButter provide?",
-      "description": "Distinguish a native conversation client from a hosted assistant service using MyButter's documented server requirement and development-preview status.",
+      "title": "Mobile AI client vs hosted assistant: what does a mobile AI client provide?",
+      "description": "Distinguish a native conversation client from a hosted assistant service using a client that depends on a server you configure.",
       "category": "Product workflows"
     },
     {
@@ -422,7 +422,7 @@
     {
       "slug": "evaluate-arithmetic-game-short-practice-rounds",
       "title": "How to evaluate an arithmetic game for short practice rounds",
-      "description": "Assess arithmetic game fit through question clarity, time pressure, feedback, and the documented limits of the MathSteps development preview.",
+      "description": "Assess arithmetic game fit through question clarity, time pressure, and feedback.",
       "category": "Product workflows"
     },
     {

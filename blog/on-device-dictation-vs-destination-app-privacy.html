@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>On-device dictation vs the receiving app: where does your text go? | MooreCode</title>
-<meta name="description" content="Understand the boundary between Nibchime&#39;s local recognition, transcript history, clipboard copying, and the app that receives inserted text." />
+<meta name="description" content="Understand the boundary between local speech recognition, transcript history, clipboard copying, and the app that receives inserted text." />
 <link rel="canonical" href="https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
 <meta name="theme-color" content="#0b0c10" />
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/style.css" />
 <link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
 <meta property="og:title" content="On-device dictation vs the receiving app: where does your text go?" />
-<meta property="og:description" content="Understand the boundary between Nibchime&#39;s local recognition, transcript history, clipboard copying, and the app that receives inserted text." />
+<meta property="og:description" content="Understand the boundary between local speech recognition, transcript history, clipboard copying, and the app that receives inserted text." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html" />
 <meta name="twitter:card" content="summary" />
@@ -28,7 +28,7 @@
       "@type": "BlogPosting",
       "@id": "https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html#post",
       "headline": "On-device dictation vs the receiving app: where does your text go?",
-      "description": "Understand the boundary between Nibchime's local recognition, transcript history, clipboard copying, and the app that receives inserted text.",
+      "description": "Understand the boundary between local speech recognition, transcript history, clipboard copying, and the app that receives inserted text.",
       "url": "https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html",
       "mainEntityOfPage": "https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html",
       "datePublished": "2026-12-20",
@@ -53,7 +53,7 @@
           "name": "Does local dictation mean no network connection is ever involved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Nibchime documents a setup model download. Local speech processing and initial resource downloads are separate parts of the product's behavior."
+            "text": "No. A setup download for a speech model is separate from the later handling of recognized text."
           }
         },
         {
@@ -122,13 +122,13 @@
 </header>
 
 <section class="prose">
-<p class="lede">On-device dictation describes where speech recognition happens; it does not describe every later use of the resulting text. Nibchime&#39;s privacy policy says recording and transcripts stay on the iPhone during recognition and cleanup. Once you insert or paste text into another app, that app&#39;s own privacy practices apply. The destination boundary is the point where recognized text enters another application&#39;s data-handling workflow.</p>
+<p class="lede">On-device dictation describes where speech recognition happens; it does not describe every later use of the resulting text. Some dictation tools keep recording and transcripts on the iPhone during recognition and cleanup. Once you insert or paste text into another app, that app&#39;s own privacy practices apply. The destination boundary is the point where recognized text enters another application&#39;s data-handling workflow.</p>
 
 <h2>Follow the text through the workflow</h2>
 
 <p>Separate recording, recognition, local history, clipboard use, and the destination document. These are distinct stages. A privacy claim about one stage should not be stretched to cover all of them. This is especially relevant when the destination is an email client, shared document, or messaging application.</p>
 
-<p>The <a href="/nibchime-privacy.html">Nibchime policy</a> states that up to 50 recent transcripts, dictionary entries, and settings are stored locally. It also says tapping a history entry copies it to the system clipboard. Those details help you understand recovery and reuse without assuming a cloud transcript account exists.</p>
+<p>A local history may keep recent transcripts, dictionary entries, and settings on the device. Tapping a history entry can copy it to the system clipboard. Those details help you understand recovery and reuse without assuming a cloud transcript account exists.</p>
 
 <h2>Check these boundaries before a sensitive draft</h2>
 
@@ -144,25 +144,25 @@
 
 <h2>Understand setup traffic separately</h2>
 
-<p>Nibchime&#39;s policy says the speech model is downloaded from Hugging Face during setup and that the host receives ordinary connection information. It separately states that Nibchime does not upload dictation audio, transcripts, or keyboard input. Model-download traffic and speech-processing traffic are different claims.</p>
+<p>A speech model may be downloaded during setup, and that host can receive ordinary connection information. That is different from uploading dictation audio, transcripts, or keyboard input. Model-download traffic and speech-processing traffic are different claims.</p>
 
 <p>The policy also describes optional on-device cleanup using Apple&#39;s language model when available. That wording is a limit: it does not promise the cleanup capability on every device or configuration. Verify the current documented behavior instead of generalizing from another dictation product.</p>
 
 <h2>Plan removal with the destination in mind</h2>
 
-<p>Deleting Nibchime removes its local data according to the policy, but text already inserted elsewhere must be handled in the receiving app. Device backups and clipboard settings are managed by iOS. Removing one app should not be interpreted as retracting messages or deleting documents already created through another service.</p>
+<p>Deleting a dictation app can remove its local data, but text already inserted elsewhere must be handled in the receiving app. Device backups and clipboard settings are managed by iOS. Removing one app should not be interpreted as retracting messages or deleting documents already created through another service.</p>
 
 <p>For a fictional meeting note, local recognition can produce the draft, while pasting it into a shared workspace changes who can access it. The meaningful decision is where the reviewed text should live, not only how it was transcribed.</p>
 
 <h2>Use the published support route</h2>
 
-<p>Read <a href="/nibchime-support.html">Nibchime support</a> for session behavior and text recovery. If asking for help, describe the steps and device context without sending a private transcript merely to prove that a problem occurred.</p>
+<p>Check the dictation tool's own support notes for session behavior and text recovery. If asking for help, describe the steps and device context without sending a private transcript merely to prove that a problem occurred.</p>
 
 <h2>Frequently asked questions</h2>
 
 <h3>Does local dictation mean no network connection is ever involved?</h3>
 
-<p>No. Nibchime documents a setup model download. Local speech processing and initial resource downloads are separate parts of the product&#39;s behavior.</p>
+<p>No. A setup download for a speech model is separate from the later handling of recognized text.</p>
 
 <h3>Does deleting the dictation app delete sent messages?</h3>
 

@@ -103,7 +103,7 @@ index = (ROOT / 'blog/index.html').read_text()
 index_graph = json.loads(re.search(graph_pattern, index)[2])
 blog = next(n for n in index_graph['@graph'] if n['@type'] == 'Blog')
 blog['blogPost'] = [{'@id': url + '#post'} for url in urls] + [x for x in blog['blogPost'] if x['@id'].removesuffix('#post') not in urls]
-assert len(blog['blogPost']) == 170
+assert len(blog['blogPost']) == 182
 index = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(index_graph, indent=2, ensure_ascii=False) + '\n' + m[3], index)
 cards = '\n\n'.join(f'''  <li class="post-card">
     <div>
@@ -120,7 +120,7 @@ for category in dict.fromkeys(a['category'] for a in articles):
     groups.append(f'  <section aria-labelledby="{identifier}">\n    <h2 id="{identifier}">{esc(category)}</h2>\n    <ul>\n{links}\n    </ul>\n  </section>')
 topic_anchor = re.search(r'<nav class="topic-groups"[^>]*>', index)[0]
 index = replace_region(index, 'article-topics-2026-12-21', '\n'.join(groups), topic_anchor)
-index = index.replace('collection of seventy practical guides', 'collection of 170 practical guides')
+index = index.replace('collection of seventy practical guides', 'collection of 182 practical guides')
 outputs['blog/index.html'] = index
 
 feed = (ROOT / 'feed.xml').read_text()

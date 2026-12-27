@@ -105,13 +105,13 @@ class PortfolioPaths(unittest.TestCase):
     def test_portfolio_has_four_numeric_store_destinations(self):
         links = Page((ROOT / "projects.html").read_text()).store_links
         store_links = [link for link in links if urlsplit(link).hostname == "apps.apple.com"]
-        self.assertEqual(len(store_links), 4)
-        self.assertEqual(len(set(store_links)), 4)
+        self.assertEqual(len(store_links), 9)
+        self.assertEqual(len(set(store_links)), 9)
 
     def test_unverified_products_keep_inquiry_and_support_paths(self):
         source = (ROOT / "projects.html").read_text()
-        for label, target in (("Ask about PancakeBudget", "contact.html"), ("Ask about Math Prizes", "contact.html"), ("About Blackjack Now", "blackjack-support.html")):
-            self.assertRegex(source, rf'<a\b[^>]*href="{re.escape(target)}"[^>]*>{re.escape(label)}</a>')
+        for name in ("PancakeBudget", "Blackjack Now", "Math Prizes", "RoastMyBudget", "Charted Purpose"):
+            self.assertNotIn(name, source)
         self.assertIn("mailto:loganjmoore@gmail.com", Page((ROOT / "contact.html").read_text()).links)
 
 

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What Shipped Means to Me as a Solo Developer | MooreCode</title>
+<meta name="description" content="I call software shipped when the intended user can reach it and complete the core work, with a clear distinction between release stages." />
+<link rel="canonical" href="https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="What Shipped Means to Me as a Solo Developer" />
+<meta property="og:description" content="I call software shipped when the intended user can reach it and complete the core work, with a clear distinction between release stages." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html#post",
+      "headline": "What Shipped Means to Me as a Solo Developer",
+      "description": "I call software shipped when the intended user can reach it and complete the core work, with a clear distinction between release stages.",
+      "url": "https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "articleSection": "Product notes",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a successful build enough for me to call something shipped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. I also want to verify availability and the core task from the intended user's starting point."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a test release the same as a public release?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I keep those separate. Both can be progress, but I want the release description to match who can actually access it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does shipped mean there is no work left?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. I see maintenance and clear communication as continuing responsibilities once a product becomes available to people."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/">
+    <span class="brand-mark">M</span>
+    <span class="brand-text">moorecode</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<header class="post-head">
+  <p class="post-meta">December 27, 2026 · By Logan Moore · Product notes</p>
+  <h1>What Shipped Means to Me as a Solo Developer</h1>
+</header>
+
+<section class="prose">
+<p class="lede">A shipped product is a tool someone can actually open and use. As a solo developer, I can finish a piece of code and still have work left before the product is ready for someone else. I want the word shipped to mean something more useful than finished on my computer. To me, it means the intended user can reach the product and do the main job it promises to handle.</p>
+<h2>The result needs to exist outside my development setup</h2>
+<p>A feature working while I build it is necessary, but it is not the whole result. The person using the product starts from a different place. They need to find it, open it, understand the first step, and get through the task without knowing how I put it together. I want to evaluate the work from that starting point.</p>
+<p>That changes what I consider evidence. A successful build tells me something about the code. A published page tells me something about availability. Neither one, by itself, proves the main workflow makes sense. I want to follow the path a person would take and check that the outcome matches what the product says it will do.</p>
+<h2>Release stages need honest names</h2>
+<p>I distinguish a local build, a test release, and a public release. Those stages can all represent real progress, but they do not mean the same thing. For an iOS app, being available for testing is different from being published on the App Store. For a website, a preview is different from the live experience at its public address.</p>
+<p>I do not want to blur those distinctions to make an update sound more complete. Saying exactly where the work stands makes the next step clearer. It also helps me avoid assuming that a technical handoff finished the whole job. I can acknowledge meaningful progress while still being honest about what remains before the intended audience can use the product.</p>
+<h2>The main action needs a real outcome</h2>
+<p>If a product lets someone create a record, I want to check that the record is still there when they return. If it presents a status, I want that status to match the underlying result. The screen responding to a click is not enough. I care about whether the action produced the outcome a person reasonably expected.</p>
+<p>I also want to check what happens when the ordinary path is interrupted. A useful product needs to explain missing information and failed actions clearly enough that someone can continue. I cannot check every possible situation, but I can take the core task seriously. That means looking past the first successful screen and following the work through to an understandable result.</p>
+<ul>
+<li>Reach the actual release</li>
+<li>Complete the core task</li>
+<li>Check the saved result afterward</li>
+</ul>
+<h2>Shipping starts the responsibility to maintain it</h2>
+<p>I do not think shipped means finished forever. Once people can use a product, I need to care about whether its descriptions remain accurate and its important workflows continue to work. That is one reason I favor focused tools. A clear purpose gives me a more manageable set of promises to maintain as the software changes.</p>
+<p>I want to be able to explain a release in ordinary terms: what someone can now do, where they can do it, and what limits still apply. That is more useful than a list of internal changes. As a solo developer, I own both the implementation and the explanation. Calling something shipped should reflect the experience available to the person using it, not just the point where I stopped writing code.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is a successful build enough for me to call something shipped?</h3>
+<p>No. I also want to verify availability and the core task from the intended user&#x27;s starting point.</p>
+<h3>Is a test release the same as a public release?</h3>
+<p>I keep those separate. Both can be progress, but I want the release description to match who can actually access it.</p>
+<h3>Does shipped mean there is no work left?</h3>
+<p>No. I see maintenance and clear communication as continuing responsibilities once a product becomes available to people.</p>
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

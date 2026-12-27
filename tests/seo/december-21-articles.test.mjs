@@ -21,12 +21,26 @@ const before = new Set(batch.existingInventory.filter(x => x.path.startsWith('bl
 assert.equal(before.size, 70);
 assert.equal(batch.articles.length, 100);
 const after = readdirSync(new URL('blog/', root)).filter(x => x.endsWith('.html') && x !== 'index.html').map(x => `blog/${x}`);
-assert.equal(after.length, 170);
-assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths].sort());
+assert.equal(after.length, 182);
+const december27 = [
+  'why-i-prefer-flat-monthly-pricing',
+  'why-my-saas-trials-require-a-card',
+  'when-bot-clicks-ate-ad-spend',
+  'customers-should-get-paid-inside-the-product',
+  'a-small-software-tool-does-not-need-to-become-everything',
+  'what-i-am-doing-so-ai-search-can-find-my-websites',
+  'why-i-build-software-for-specific-businesses',
+  'why-change-orders-deserve-their-own-tool',
+  'building-software-from-southside-alabama',
+  'money-software-should-be-easy-to-understand',
+  'directory-listings-are-boring-work-worth-doing-carefully',
+  'what-shipped-means-to-me-as-a-solo-developer',
+].map((slug) => 'blog/' + slug + '.html');
+assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27].sort());
 assert.equal(new Set(urls).size, urls.length);
-assert.equal(feed.length, 170);
+assert.equal(feed.length, 182);
 assert.deepEqual(feedUrls.slice(0, 100), newPaths.map(path => `https://moorecode.com/${path}`));
-assert.equal(posts.length, 170);
+assert.equal(posts.length, 182);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
 for (const { path } of batch.existingInventory) {
