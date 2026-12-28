@@ -66,7 +66,12 @@ function hubLd() {
 }
 const helpPaths = () => [HELP + "/", ...help.articles.map((a) => HELP + "/" + a.slug + "/")];
 
-const fullTitle = (t) => (/Help Center/.test(t) ? t : t + ' | MooreCode Help');
+const fullTitle = (t) => {
+  if (/Help Center/.test(t)) return t;
+  const full = t + ' | MooreCode Help';
+  // Drop the help suffix when it would push the title past 60 characters.
+  return full.length <= 60 || t.length > 60 ? full : t;
+};
 function page({ title, description, path, body, lds, back }) {
   return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />\n'
   + '<title>' + esc(fullTitle(title)) + '</title>\n'
