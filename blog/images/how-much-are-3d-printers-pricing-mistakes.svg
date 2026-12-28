@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">How Much Are 3D Printers? 6 Pricing Mistakes to Avoid</title>
+  <desc id="desc">Bar chart style cover showing a printer price tag split into purchase price, machine-hour cost, failure allowance, and labor.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0c10"/><stop offset="1" stop-color="#1b1e26"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="12" height="630" fill="#f5b942"/>
+  <text x="70" y="82" fill="#f5b942" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="3">HOW MUCH ARE 3D PRINTERS</text>
+  <text x="70" y="150" fill="#e8eaef" font-family="Inter,Arial,sans-serif" font-size="52" font-weight="800">How Much Are 3D Printers?</text>
+  <text x="70" y="212" fill="#e8eaef" font-family="Inter,Arial,sans-serif" font-size="52" font-weight="800">6 Pricing Mistakes to</text>
+  <text x="70" y="274" fill="#e8eaef" font-family="Inter,Arial,sans-serif" font-size="52" font-weight="800">Avoid</text>
+  <g transform="translate(70 360)"><g fill="#14161c" stroke="#343946" stroke-width="3"><rect width="760" height="170" rx="18"/></g><rect x="40" y="100" width="90" height="40" fill="#f5b942"/><rect x="170" y="70" width="90" height="70" fill="#e07a5f"/><rect x="300" y="40" width="90" height="100" fill="#4fd1c5"/><rect x="430" y="55" width="90" height="85" fill="#e8eaef"/><g fill="#9aa1ad" font-family="Inter,Arial,sans-serif" font-size="16"><text x="40" y="162">PRICE</text><text x="170" y="162">HOURS</text><text x="300" y="162">FAILS</text><text x="430" y="162">LABOR</text></g></g>
+  <text x="70" y="598" fill="#9aa1ad" font-family="Inter,Arial,sans-serif" font-size="20">moorecode.com · December 28, 2026</text>
+</svg>

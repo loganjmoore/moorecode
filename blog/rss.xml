@@ -6,12 +6,36 @@
     <description>Practical guides and project notes by Logan Moore about software choices, consulting decisions, everyday app workflows, and 3D printing.</description>
     <language>en-us</language>
     <atom:link href="https://moorecode.com/blog/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 27 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
     <image>
       <url>https://moorecode.com/favicon.svg</url>
       <title>MooreCode Blog</title>
       <link>https://moorecode.com/blog/</link>
     </image>
+    <item>
+      <title>3D Resin Printer Checklist: 7 Checks Before You Buy</title>
+      <link>https://moorecode.com/blog/3d-resin-printer-checklist-before-you-buy.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-resin-printer-checklist-before-you-buy.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Buying a 3D resin printer? Check build volume, XY resolution, resin cost per gram, gloves, ventilation, wash and cure gear, and a failure allowance first.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-resin-printer-checklist-before-you-buy.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How Much Are 3D Printers? 6 Pricing Mistakes to Avoid</title>
+      <link>https://moorecode.com/blog/how-much-are-3d-printers-pricing-mistakes.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/how-much-are-3d-printers-pricing-mistakes.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>How much are 3D printers? Real Prusa shop prices from $657.40 to $2,128.70, plus six mistakes that make the true cost of owning one much higher.</description>
+      <media:content url="https://moorecode.com/blog/images/how-much-are-3d-printers-pricing-mistakes.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>3D Printer Program Compared: PrusaSlicer, Cura, Orca</title>
+      <link>https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Which 3D printer program should you use? PrusaSlicer, UltiMaker Cura, and OrcaSlicer compared by license, printer support, and how time estimates affect cost.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-printer-program-prusaslicer-cura-orcaslicer-compared.svg" medium="image" type="image/svg+xml" />
+    </item>
     <item>
       <title>Why I Prefer Flat Monthly Pricing</title>
       <link>https://moorecode.com/blog/why-i-prefer-flat-monthly-pricing.html</link>

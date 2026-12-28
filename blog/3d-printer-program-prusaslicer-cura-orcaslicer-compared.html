@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D Printer Program Compared: PrusaSlicer, Cura, Orca</title>
+<meta name="description" content="Which 3D printer program should you use? PrusaSlicer, UltiMaker Cura, and OrcaSlicer compared by license, printer support, and how time estimates affect cost." />
+<link rel="canonical" href="https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<link rel="alternate" type="application/rss+xml" title="MooreCode blog RSS" href="/rss.xml" />
+<meta property="og:title" content="3D Printer Program Compared: PrusaSlicer, Cura, Orca" />
+<meta property="og:description" content="Which 3D printer program should you use? PrusaSlicer, UltiMaker Cura, and OrcaSlicer compared by license, printer support, and how time estimates affect cost." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html" />
+<meta property="og:image" content="https://moorecode.com/blog/images/3d-printer-program-prusaslicer-cura-orcaslicer-compared.svg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html#post",
+      "headline": "3D Printer Program Compared: PrusaSlicer, Cura, Orca",
+      "description": "Which 3D printer program should you use? PrusaSlicer, UltiMaker Cura, and OrcaSlicer compared by license, printer support, and how time estimates affect cost.",
+      "url": "https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "image": "https://moorecode.com/blog/images/3d-printer-program-prusaslicer-cura-orcaslicer-compared.svg",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a 3D printer program?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 3D printer program, or slicer, converts a 3D model into layer-by-layer instructions for a specific printer. PrusaSlicer, Cura, and OrcaSlicer are free examples."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which free 3D printer program is best?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your printer. Use the one with a maintained profile for your exact machine and check its time estimate against a real print."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are PrusaSlicer, Cura, and OrcaSlicer free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Their GitHub pages list open-source licenses: AGPL-3.0 for PrusaSlicer and OrcaSlicer, and LGPL-3.0 for Cura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a 3D printer program handle resin printers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PrusaSlicer's README says it supports mSLA printers as well as FDM. Check any other program's own documentation for your resin printer."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/about.html",
+      "jobTitle": "Solo developer"
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-text">moorecode</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navlinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/consulting.html">Consulting</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/about.html">About</a><a href="/blog/" class="active">Blog</a><a href="/contact.html">Contact</a></nav>
+</header>
+<main><article>
+<header class="post-head"><p class="post-meta">December 28, 2026 · By Logan Moore · Maker workflows</p><h1>3D Printer Program Compared: PrusaSlicer, Cura, Orca</h1></header>
+<section class="prose">
+  <img class="post-cover" src="/blog/images/3d-printer-program-prusaslicer-cura-orcaslicer-compared.svg" width="1200" height="630" alt="Three side-by-side program windows labeled PrusaSlicer, Cura, and OrcaSlicer, each with a layer preview and a print time estimate." />
+
+  <p class="lede">A 3D printer program, usually called a slicer, is a type of software that turns a model file into the layer-by-layer instructions a printer runs. The three free choices for filament machines are PrusaSlicer, UltiMaker Cura, and OrcaSlicer. All three publish their source on GitHub: PrusaSlicer and OrcaSlicer under AGPL-3.0, Cura under LGPL-3.0. Pick the one with a tested profile for your printer, then check its print-time estimate against a real print, because that estimate feeds straight into your cost per part.</p>
+
+  <h2>Which 3D printer program should you choose?</h2>
+  <p>Choose the 3D printer program that ships a maintained profile for your exact printer, since all three leading free slicers cost nothing and produce usable files. The table collects what each project's own GitHub page states, so it shows what the maintainers say. I haven't benchmarked their output.</p>
+  <table>
+    <thead><tr><th scope="col">Program</th><th scope="col">License on GitHub</th><th scope="col">What its page says</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/prusa3d/PrusaSlicer">PrusaSlicer</a></td><td>AGPL-3.0</td><td>Supports both FDM and mSLA printers, and machines from many makers</td></tr>
+      <tr><td><a href="https://github.com/Ultimaker/Cura">UltiMaker Cura</a></td><td>LGPL-3.0</td><td>A 3D printer slicing GUI built on the Uranium framework</td></tr>
+      <tr><td><a href="https://github.com/OrcaSlicer/OrcaSlicer">OrcaSlicer</a></td><td>AGPL-3.0</td><td>Lists Bambu, Prusa, Voron, VzBot, RatRig, and Creality printers</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What does PrusaSlicer do?</h2>
+  <p>PrusaSlicer takes 3D models and generates the instructions that go to a printer. Its README says "It supports both FDM 3D printers and mSLA 3D printers" and that apart from Prusa printers it supports machines from a wide variety of manufacturers. That makes it the one program in this comparison that also covers a resin machine, which matters if you may add one later. The README also says it is based on Slic3r and the RepRap community.</p>
+
+  <h2>What does Cura do?</h2>
+  <p>Cura is a slicing program that began with UltiMaker's own printers and is open source, so other manufacturers ship tuned copies of it. Its GitHub page describes it as a 3D printer slicing GUI built on top of the Uranium framework and lists the LGPL-3.0 license. If your printer's maker already distributes a Cura build, that profile may be the best tested one you can get.</p>
+
+  <h2>What does OrcaSlicer do?</h2>
+  <p>OrcaSlicer is an open-source slicer whose README names Bambu, Prusa, Voron, VzBot, RatRig, and Creality printers among those it supports. It is licensed under the GNU Affero General Public License, version 3, the same family as PrusaSlicer. For a Bambu machine I'd try it first. For anything else I'd check each program's profile list before choosing.</p>
+
+  <h2>How does the slicer's time estimate change your cost?</h2>
+  <p>The slicer's print-time estimate changes your cost because the MooreCode calculator multiplies it directly by the machine rate. This is the line from <code>calculators/3d-printing-price-calculator.js</code>:</p>
+<pre><code>const machine = quantity * number(values.printHours) * number(values.machineRate);</code></pre>
+  <p>With the calculator's example numbers, 2 parts at 4 hours and $1.50 per hour, that line gives $12.00. If a different program estimates 4.5 hours, the same line gives 2 × 4.5 × $1.50 = $13.50, a difference of $1.50 on the job before the failure allowance and markup. The estimates don't have to match. You do need to know which one your quotes use. The <a href="/calculators/3d-printing-price-calculator.html">3D print price calculator</a> takes your time figure as an input.</p>
+
+  <h2>How do you compare slicers fairly?</h2>
+  <p>Compare slicers by slicing the same model with each one, recording the estimated time and grams, then printing the result and timing it. Use one file, the same nozzle, layer height, and material in all three programs. Record four numbers per run: estimated hours, actual hours, estimated grams, and actual grams. After a few models you'll know which program's estimate runs closest on your printer. I'd rather find that out on a test cube than on a customer's order.</p>
+  <p>Setting names and defaults can differ between programs, so do not assume a profile transfers cleanly. The <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">checklist for a printable 3D printer</a> shows the same habit applied to a build: keep one configuration, one release, and one record of the settings that worked.</p>
+
+  <h2>What should a slicer comparison record sheet look like?</h2>
+  <p>A slicer comparison sheet needs one row per program and four measured columns, and the gap between estimate and actual is the figure to watch. Fill it in by hand while the print runs.</p>
+  <table>
+    <thead><tr><th scope="col">Program</th><th scope="col">Estimated hours</th><th scope="col">Actual hours</th><th scope="col">Estimated grams</th><th scope="col">Actual grams</th></tr></thead>
+    <tbody>
+      <tr><td>PrusaSlicer</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>UltiMaker Cura</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>OrcaSlicer</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p>Divide the actual hours by the estimated hours for each row. A ratio near 1.00 means you can quote from that program's estimate. A ratio of 1.10 means the real print runs 10 percent longer, so add that margin to every quote you build from it.</p>
+
+  <h2>Do you need a paid 3D printer program?</h2>
+  <p>You do not need a paid program to start, because the three above cost nothing to use. Paid slicers exist, but I have not tested them and I am not ranking them here. If an in-house printer is still a maybe, my guide to <a href="/blog/3d-printer-rapid-prototyping-in-house-or-outsource.html">rapid prototyping in-house or outsourced</a> helps with that decision before you spend on anything.</p>
+
+  <h2>What do people ask about 3D printer programs?</h2>
+  <h3>What is a 3D printer program?</h3>
+  <p>A 3D printer program, or slicer, converts a 3D model into layer-by-layer instructions for a specific printer. PrusaSlicer, Cura, and OrcaSlicer are free examples.</p>
+  <h3>Which free 3D printer program is best?</h3>
+  <p>It depends on your printer. Use the one with a maintained profile for your exact machine and check its time estimate against a real print.</p>
+  <h3>Are PrusaSlicer, Cura, and OrcaSlicer free?</h3>
+  <p>Yes. Their GitHub pages list open-source licenses: AGPL-3.0 for PrusaSlicer and OrcaSlicer, and LGPL-3.0 for Cura.</p>
+  <h3>Can a 3D printer program handle resin printers?</h3>
+  <p>PrusaSlicer's README says it supports mSLA printers as well as FDM. Check any other program's own documentation for your resin printer.</p>
+</section>
+</article></main>
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Moore Family Lights on YouTube</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

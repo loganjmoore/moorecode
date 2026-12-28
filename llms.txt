@@ -28,6 +28,9 @@
 
 ## Blog
 
+- [3D Resin Printer Checklist: 7 Checks Before You Buy](https://moorecode.com/blog/3d-resin-printer-checklist-before-you-buy.html): Buying a 3D resin printer? Check build volume, XY resolution, resin cost per gram, gloves, ventilation, wash and cure gear, and a failure allowance first.
+- [How Much Are 3D Printers? 6 Pricing Mistakes to Avoid](https://moorecode.com/blog/how-much-are-3d-printers-pricing-mistakes.html): How much are 3D printers? Real Prusa shop prices from $657.40 to $2,128.70, plus six mistakes that make the true cost of owning one much higher.
+- [3D Printer Program Compared: PrusaSlicer, Cura, Orca](https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html): Which 3D printer program should you use? PrusaSlicer, UltiMaker Cura, and OrcaSlicer compared by license, printer support, and how time estimates affect cost.
 - [Why I Prefer Flat Monthly Pricing | MooreCode](https://moorecode.com/blog/why-i-prefer-flat-monthly-pricing.html): I prefer software pricing that a business owner can understand before signing up, with a clear monthly cost and fewer surprises.
 - [Why My SaaS Trials Require a Card | MooreCode](https://moorecode.com/blog/why-my-saas-trials-require-a-card.html): I ask for a card on my SaaS trials, and I believe that choice comes with a responsibility to explain billing and cancellation clearly.
 - [What I Learned When Bot Clicks Ate Ad Spend | MooreCode](https://moorecode.com/blog/when-bot-clicks-ate-ad-spend.html): Ad spend seemed to disappear into bot clicks, especially on Google. Here is how that changed the way I judge traffic and signups.
