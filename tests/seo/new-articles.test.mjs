@@ -36,19 +36,22 @@ const december27 = [
   'money-software-should-be-easy-to-understand',
   'directory-listings-are-boring-work-worth-doing-carefully',
   'what-shipped-means-to-me-as-a-solo-developer',
+  '3d-print-file-types-stl-3mf-step',
+  '3d-printing-services-read-a-quote-line-by-line',
+  '3d-printer-software-cad-slicer-firmware-host',
 ].map((slug) => 'blog/' + slug + '.html');
 assert.deepEqual(actualNew.sort(), [...newPaths, ...nextPaths, ...december27].sort(), 'Recorded batches must account for every added blog article');
 const titles = new Set(existing.map(({ title }) => normalized(title)));
 const slugs = new Set(existing.map(({ path }) => path.startsWith('help/') ? path.split('/')[1] : path.split('/').at(-1).replace(/\.html$/, '')));
 const index = read('blog/index.html');
 const blog = graph(index).find((node) => node['@type'] === 'Blog');
-assert.equal(blog.blogPost.length, 182);
+assert.equal(blog.blogPost.length, 185);
 const feed = read('feed.xml');
 const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
-assert.equal(feedItems.length, 182);
+assert.equal(feedItems.length, 185);
 const feedUrls = feedItems.map((item) => item.match(/<link>([^<]+)<\/link>/)[1]);
-assert.equal(new Set(feedUrls).size, 182);
-assert.deepEqual(feedUrls.slice(100, 150), newPaths.map((path) => `https://moorecode.com/${path}`));
+assert.equal(new Set(feedUrls).size, 185);
+assert.deepEqual(feedUrls.slice(103, 153), newPaths.map((path) => `https://moorecode.com/${path}`));
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.equal(locations.length, new Set(locations).size, 'No duplicate sitemap URLs');

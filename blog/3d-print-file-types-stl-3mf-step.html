@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D Print File Types: STL, 3MF, or STEP?</title>
+<meta name="description" content="A 3D print file is a model your slicer reads. Use STL for simple parts, 3MF to carry color and settings, and keep STEP as the editable original." />
+<link rel="canonical" href="https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="3D Print File Types: STL, 3MF, or STEP?" />
+<meta property="og:description" content="Which 3D print file to send: STL, 3MF, or STEP, what each stores, and how a units mistake changes size and material cost." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html" />
+<meta property="og:image" content="https://moorecode.com/blog/images/3d-print-file-types-stl-3mf-step.svg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html#post",
+      "headline": "3D Print File Types: STL, 3MF, or STEP? A Plain Guide",
+      "description": "A 3D print file is a model your slicer reads. Use STL for simple parts, 3MF to carry color and settings, and keep STEP as the editable original.",
+      "url": "https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "image": "https://moorecode.com/blog/images/3d-print-file-types-stl-3mf-step.svg",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a 3D print file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 3D print file is a digital model, most often STL or 3MF, that a slicer reads and converts into G-code. The printer itself runs the G-code, not the model file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is STL or 3MF better for 3D printing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use STL for a simple single-material part that has to open in any slicer. Use 3MF when color, multiple materials, or slicer settings should travel with the model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a 3D printer read a STEP file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. STEP describes exact CAD geometry, and slicers generally need a mesh, so export an STL or 3MF from the STEP file and keep the STEP as your editable original."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my 3D print file come out tiny?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "STL files carry no unit, so a model drawn in inches can be read as millimeters. A 2 inch part read as 2 mm is 25.4 times too small. Check the size in the slicer before printing."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/about.html",
+      "jobTitle": "Solo developer"
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-text">moorecode</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navlinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/consulting.html">Consulting</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/about.html">About</a><a href="/blog/" class="active">Blog</a><a href="/contact.html">Contact</a></nav>
+</header>
+<main><article>
+<header class="post-head"><p class="post-meta">December 28, 2026 · By Logan Moore</p><h1>3D Print File Types: STL, 3MF, or STEP?</h1></header>
+<section class="prose">
+  <img class="post-cover" src="/blog/images/3d-print-file-types-stl-3mf-step.svg" width="1200" height="630" alt="Diagram of a 3D print file moving from a STEP source through an STL or 3MF export and a slicer to G-code on a printer." />
+
+  <p class="lede">A 3D print file is a digital model, usually STL or 3MF, that a slicer converts into the layer-by-layer instructions a printer runs. Send STL for a plain single-material part, send 3MF when color, materials, or settings should travel with the model, and keep the STEP or native CAD file as your editable original. The printer never reads any of these directly.</p>
+
+  <h2>What is a 3D print file?</h2>
+  <p>A 3D print file is the shape of a part saved in a format a slicer can open. The slicer cuts that shape into layers and writes G-code, the text file of moves and temperatures your printer actually follows. So the file you download or export sits in the middle of a chain.</p>
+
+  <table>
+    <thead><tr><th scope="col">Stage</th><th scope="col">File</th><th scope="col">Who reads it</th></tr></thead>
+    <tbody>
+      <tr><td>Design</td><td>STEP or native CAD</td><td>CAD program</td></tr>
+      <tr><td>Exchange</td><td>STL or 3MF</td><td>Slicer</td></tr>
+      <tr><td>Machine</td><td>G-code</td><td>Printer</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Which 3D print file format should you use?</h2>
+  <p>The right 3D print file format depends on what has to survive the trip to the slicer. Geometry survives in every format. Color, materials, and settings survive in only some, so pick the format that carries the ones your slicer needs.</p>
+
+  <table>
+    <thead><tr><th scope="col">Format</th><th scope="col">Stores</th><th scope="col">Use it when</th></tr></thead>
+    <tbody>
+      <tr><td><strong>STL</strong></td><td>Surface as triangles, no color, no unit</td><td>One material, simple part, maximum compatibility</td></tr>
+      <tr><td><strong>3MF</strong></td><td>Geometry plus color, materials, and metadata</td><td>Multi-color prints or a shared project</td></tr>
+      <tr><td><strong>OBJ</strong></td><td>Triangles plus color and texture data</td><td>Scans and visual models</td></tr>
+      <tr><td><strong>STEP</strong></td><td>Exact CAD geometry, not a mesh</td><td>Editing, archiving, sending to a machinist</td></tr>
+    </tbody>
+  </table>
+
+  <p>I keep the STEP file for every part I design and export STL or 3MF from it only when I am ready to slice. My <a href="/blog/distinguish-source-and-generated-files.html">post on editing the source instead of the generated file</a> makes the same argument for web pages. You can regenerate an export any time. You can't regenerate a lost source.</p>
+
+  <h2>What does 3MF store that STL does not?</h2>
+  <p>3MF stores more than geometry, which is its main advantage over STL. The <a href="https://3mf.io/resources/why-use-3mf-for-additive-manufacturing/">3MF Consortium's own site</a> lists &quot;Color, materials, and texture in a single file&quot; among its features and says &quot;3MF lets you embed authorship and license information directly in the file.&quot; An STL file holds only the triangle surface.</p>
+
+  <p>That matters most on printers with multiple colors or materials, where a 3MF keeps each region assigned instead of leaving you to repaint it in the slicer. It also helps when you pass a project to someone else: the settings arrive with the model. If you only print single-color PLA, the extra data buys you little, and STL stays fine.</p>
+
+  <h2>Why does a 3D print file open at the wrong size?</h2>
+  <p>A 3D print file opens at the wrong size when its units are guessed wrong, because STL stores coordinates with no unit attached. Most slicers read them as millimeters. A part drawn at 2 inches therefore arrives as 2 mm, and the real size is 2 &times; 25.4 = 50.8 mm.</p>
+
+  <p>Scaling the other direction is just as easy to get wrong. Scale a 40 g part to 120% and every dimension grows by 1.2, but volume grows by 1.2 &times; 1.2 &times; 1.2 = 1.728. Walls and infill do not scale perfectly evenly, so treat that as an upper-end estimate, about 40 &times; 1.728 = 69.1 g.</p>
+
+  <p>Here is that mistake in money. The <a href="/calculators/3d-printing-price-calculator.html">MooreCode price calculator</a> prices material with this line from its source:</p>
+
+<pre><code>const material = quantity * number(values.materialGrams) / spoolWeight * number(values.spoolPrice);</code></pre>
+
+  <p>With one part and a $22 spool of 1,000 g, the 40 g original costs 1 &times; 40 / 1,000 &times; 22 = $0.88 in filament. The 120% version at 69.1 g costs about $1.52, a 73% increase for a 20% change in size. The $22 and 40 g are round numbers I made up for the example.</p>
+
+  <h2>Where do you find a 3D print file?</h2>
+  <p>You can find a ready-made 3D print file on a model library, and each library lists its own license. My <a href="/blog/best-3d-printing-websites-files-2026.html">guide to 3D printing websites for files</a> compares the main ones. Read the license on the model page before you sell prints, because a free download does not always allow commercial use.</p>
+
+  <h2>How do you check a 3D print file before slicing?</h2>
+  <p>Check a 3D print file by opening it in the slicer and confirming four things before you press print.</p>
+  <ul>
+    <li><strong>Size.</strong> Read the dimensions in the slicer and compare one against a measurement you trust.</li>
+    <li><strong>Orientation.</strong> The flat face you want on the bed should be on the bed.</li>
+    <li><strong>Mesh health.</strong> Look for holes, flipped faces, or stray shells. Slicers flag many of these on import.</li>
+    <li><strong>Curve quality.</strong> Faceted curves mean the export was too coarse. My note on <a href="/blog/curved-cad-mesh-export-quality.html">exporting curved CAD parts as meshes</a> covers how to choose the detail.</li>
+  </ul>
+
+  <p>Then preview the sliced layers. If the preview looks right at the right size, slice it for real.</p>
+
+  <h2>What do people ask about 3d print file?</h2>
+  <h3>What is a 3D print file?</h3>
+  <p>A 3D print file is a digital model, most often STL or 3MF, that a slicer reads and converts into G-code. The printer itself runs the G-code, not the model file.</p>
+  <h3>Is STL or 3MF better for 3D printing?</h3>
+  <p>Use STL for a simple single-material part that has to open in any slicer. Use 3MF when color, multiple materials, or slicer settings should travel with the model.</p>
+  <h3>Can a 3D printer read a STEP file?</h3>
+  <p>Usually not. STEP describes exact CAD geometry, and slicers generally need a mesh, so export an STL or 3MF from the STEP file and keep the STEP as your editable original.</p>
+  <h3>Why did my 3D print file come out tiny?</h3>
+  <p>STL files carry no unit, so a model drawn in inches can be read as millimeters. A 2 inch part read as 2 mm is 25.4 times too small. Check the size in the slicer before printing.</p>
+</section>
+</article></main>
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

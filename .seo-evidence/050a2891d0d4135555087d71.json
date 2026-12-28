@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/3d-print-file-types-stl-3mf-step.html",
+  "artifact": ".seo-evidence/050a2891d0d4135555087d71.json",
+  "verifiedAt": "2026-12-28T06:48:28.850Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const material = quantity * number(values.materialGrams) / spoolWeight * number(values.spoolPrice);"
+    }
+  ],
+  "example": {
+    "description": "The post walks the calculator's material-cost line with a 40 g part at a $22 spool of 1,000 g, then at 120% scale (69.1 g): $0.88 vs about $1.52.",
+    "operation": "source_walkthrough",
+    "inputs": [],
+    "result": null,
+    "excerpt": "const material = quantity * number(values.materialGrams) / spoolWeight * number(values.spoolPrice);",
+    "reproducedBy": "worker source inspection"
+  },
+  "references": [
+    {
+      "url": "https://3mf.io/resources/why-use-3mf-for-additive-manufacturing/",
+      "status": 200,
+      "sha256": "e190c411192974e2e9e29587c77d9607139403d42b4b390ab0254fab7be8a4a2",
+      "sourceExcerpt": "Color, materials, and texture in a single file",
+      "supportingClaim": "Color, materials, and texture in a single file",
+      "primarySourceRationale": "3mf.io is the site of the 3MF Consortium, the body that maintains the 3MF format, so it is the primary source for what 3MF stores."
+    }
+  ],
+  "claimRationale": "The 3MF Consortium page supports the claim that 3MF carries color, materials and texture in one file. The unit, scale and cost arithmetic is derived from the calculator source line plus invented round example inputs ($22 spool, 40 g); it shows the method, not market prices. The claim that STL has no unit is general format knowledge and the 3mf.io page was not found to state it."
+}

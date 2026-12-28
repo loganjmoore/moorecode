@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/3d-printing-services-read-a-quote-line-by-line.html",
+  "artifact": ".seo-evidence/9461284ceafe344ef06d8b25.json",
+  "verifiedAt": "2026-12-28T06:48:30.078Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const labor = number(values.laborHours) * number(values.laborRate);"
+    }
+  ],
+  "example": {
+    "description": "The post walks the calculator's labor line (entered once per job) and totals a 10-lid job at $61.34 (about $24.36 for a single lid) using stated example inputs.",
+    "operation": "source_walkthrough",
+    "inputs": [],
+    "result": null,
+    "excerpt": "const labor = number(values.laborHours) * number(values.laborRate);",
+    "reproducedBy": "worker source inspection"
+  },
+  "references": [
+    {
+      "url": "https://www.stratasys.com/en/stratasysdirect/resources/articles/3d-printing-price-top-factors/",
+      "status": 200,
+      "sha256": "f02b29fe646b4d37d6a0f0173b6c464d14d066b2ebecd78836cb2674fc0455de",
+      "sourceExcerpt": "The following factors impact price of an online 3D printing quote at Stratasys Direct Manufacturing:",
+      "supportingClaim": "The following factors impact price of an online 3D printing quote at Stratasys Direct Manufacturing:",
+      "primarySourceRationale": "Stratasys Direct Manufacturing is a 3D printing service bureau, so its own article is a primary source for what drives its quotes (article dated 2018)."
+    }
+  ],
+  "claimRationale": "Stratasys supports the list of quote cost drivers for one provider, dated 2018. Home cost figures come from the calculator formula with invented example inputs. The $110 service quote is explicitly hypothetical, so it supports the comparison method only, not any vendor's real pricing."
+}

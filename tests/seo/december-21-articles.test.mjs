@@ -21,7 +21,7 @@ const before = new Set(batch.existingInventory.filter(x => x.path.startsWith('bl
 assert.equal(before.size, 70);
 assert.equal(batch.articles.length, 100);
 const after = readdirSync(new URL('blog/', root)).filter(x => x.endsWith('.html') && x !== 'index.html').map(x => `blog/${x}`);
-assert.equal(after.length, 182);
+assert.equal(after.length, 185);
 const december27 = [
   'why-i-prefer-flat-monthly-pricing',
   'why-my-saas-trials-require-a-card',
@@ -35,12 +35,15 @@ const december27 = [
   'money-software-should-be-easy-to-understand',
   'directory-listings-are-boring-work-worth-doing-carefully',
   'what-shipped-means-to-me-as-a-solo-developer',
+  '3d-print-file-types-stl-3mf-step',
+  '3d-printing-services-read-a-quote-line-by-line',
+  '3d-printer-software-cad-slicer-firmware-host',
 ].map((slug) => 'blog/' + slug + '.html');
 assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27].sort());
 assert.equal(new Set(urls).size, urls.length);
-assert.equal(feed.length, 182);
-assert.deepEqual(feedUrls.slice(0, 100), newPaths.map(path => `https://moorecode.com/${path}`));
-assert.equal(posts.length, 182);
+assert.equal(feed.length, 185);
+assert.deepEqual(feedUrls.slice(3, 103), newPaths.map(path => `https://moorecode.com/${path}`));
+assert.equal(posts.length, 185);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
 for (const { path } of batch.existingInventory) {
@@ -96,7 +99,7 @@ for (const [i, article] of batch.articles.entries()) {
   assert.equal(urls.filter(u => u === url).length, 1);
   assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>2026-12-21</lastmod>`));
   assert.ok(read('llms.txt').includes(`](${url})`));
-  assert.match(feed[i], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
+  assert.match(feed[i + 3], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
 }
 
 // Crawl every public HTML page, including link fragments and local asset references.

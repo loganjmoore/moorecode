@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D Printer Software: The 4 Tools From Model to Print</title>
+<meta name="description" content="3D printer software is four jobs: CAD to design, a slicer to make G-code, firmware to run the machine, and a host to send and watch the print." />
+<link rel="canonical" href="https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<meta property="og:title" content="3D Printer Software: The 4 Tools From Model to Print" />
+<meta property="og:description" content="Which 3D printer software you need: CAD, slicer, firmware, and host, with a how-to for the first print and a worked electricity cost." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html" />
+<meta property="og:image" content="https://moorecode.com/blog/images/3d-printer-software-cad-slicer-firmware-host.svg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html#post",
+      "headline": "3D Printer Software: The 4 Tools From Model to Print",
+      "description": "3D printer software is four jobs: CAD to design, a slicer to make G-code, firmware to run the machine, and a host to send and watch the print.",
+      "url": "https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "image": "https://moorecode.com/blog/images/3d-printer-software-cad-slicer-firmware-host.svg",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What software do I need to run a 3D printer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need a slicer to turn a model into G-code. CAD is optional if you download models, firmware ships inside the printer, and a host or web interface is optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 3D printer software free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The common path is free. OrcaSlicer states that it is free and open-source software, licensed under AGPL-3.0, and other popular slicers also cost nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is firmware the same as a slicer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The slicer runs on your computer and writes G-code. Firmware runs inside the printer and carries out that G-code by moving motors and heaters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do resin printers use the same software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Resin printers use a slicer too, but it is usually the maker's resin-specific tool and exports a different file than FDM G-code. Check your printer's documentation."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/about.html",
+      "jobTitle": "Solo developer"
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "moorecode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-text">moorecode</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navlinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/consulting.html">Consulting</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/about.html">About</a><a href="/blog/" class="active">Blog</a><a href="/contact.html">Contact</a></nav>
+</header>
+<main><article>
+<header class="post-head"><p class="post-meta">December 28, 2026 · By Logan Moore</p><h1>3D Printer Software: The 4 Tools From Model to Print</h1></header>
+<section class="prose">
+  <img class="post-cover" src="/blog/images/3d-printer-software-cad-slicer-firmware-host.svg" width="1200" height="630" alt="Four-step diagram of 3D printer software: CAD design, slicer, printer firmware, and a host or web interface." />
+
+  <p class="lede">3D printer software is a set of four separate jobs rather than one program: CAD to design the part, a slicer to turn it into G-code, firmware inside the printer to move the motors and heaters, and an optional host or web interface to send and watch the print. Most people only ever choose the slicer. OrcaSlicer, one popular choice, says it is &quot;licensed under AGPL-3.0&quot; and free to use.</p>
+
+  <h2>What software does a 3D printer need?</h2>
+  <p>A 3D printer needs a slicer and firmware, and the rest depends on how you work. The slicer is the one program you operate on every print, while firmware is already flashed on the printer.</p>
+
+  <table>
+    <thead><tr><th scope="col">Job</th><th scope="col">Examples</th><th scope="col">Required?</th><th scope="col">Output</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CAD</strong></td><td>Fusion, FreeCAD, Onshape</td><td>Only if you design parts</td><td>STEP, STL, 3MF</td></tr>
+      <tr><td><strong>Slicer</strong></td><td>OrcaSlicer, PrusaSlicer, Cura</td><td>Yes</td><td>G-code</td></tr>
+      <tr><td><strong>Firmware</strong></td><td>Marlin, Klipper, vendor builds</td><td>Yes, preinstalled</td><td>Motion and heat</td></tr>
+      <tr><td><strong>Host</strong></td><td>Printer screen, web interface, vendor app</td><td>No</td><td>Job control</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How do you set up 3D printer software for a first print?</h2>
+  <p>Set up 3D printer software by installing the slicer, selecting your exact printer profile, and slicing one small test file before anything large.</p>
+  <ol>
+    <li>Install a slicer from its official site and pick your printer model from its profile list.</li>
+    <li>Confirm the filament type and nozzle size match what is loaded.</li>
+    <li>Import a small, known-good model. If you need one, <a href="/blog/3d-print-file-types-stl-3mf-step.html">pick the right 3D print file type</a> first.</li>
+    <li>Check the dimensions shown in the slicer against the real part.</li>
+    <li>Slice, then scrub through the layer preview, especially the first layer and any overhangs.</li>
+    <li>Send the G-code by card, cable, or network, and watch the first layer.</li>
+  </ol>
+
+  <h2>What does a 3D printing slicer actually change?</h2>
+  <p>A 3D printing slicer controls layer height, wall count, infill, supports, speeds, and temperatures, then reports a time and filament estimate for the result. In my experience those settings change a part more than most hardware upgrades do. Lower layer height gives finer surfaces and a longer print; more infill gives a stronger, heavier part.</p>
+
+  <p>For FDM that is the whole story, and my <a href="/blog/what-is-fdm-3d-printing.html">explainer on how FDM works</a> covers the machine side. For resin, the maker usually supplies its own slicer, and the printed layers behave differently, so read <a href="/blog/when-resin-3d-printing-beats-fdm.html">when resin beats FDM</a> before assuming settings transfer. A slicer also cannot fix a broken model. If a scanned file has holes, repair it first, as described in the <a href="/blog/3d-scanning-to-printing-repair-scale-slice.html">scan-to-print workflow</a>.</p>
+
+  <h2>Is free 3D printer software good enough?</h2>
+  <p>Free 3D printer software is good enough for nearly all desktop printing. Its FAQ answers the question directly: &quot;Yes. OrcaSlicer is free and open-source software.&quot; The <a href="https://www.orcaslicer.com/">OrcaSlicer site</a> also states: &quot;OrcaSlicer is licensed under AGPL-3.0 and developed in the open by SoftFever and hundreds of contributors.&quot; PrusaSlicer and Cura are likewise free to download.</p>
+
+  <p>I wouldn't pay for a slicer until a free one fails at something specific. The money goes further on filament.</p>
+
+  <h2>Does firmware matter to a new user?</h2>
+  <p>Firmware matters to a new user mainly because you should leave it alone until the maker says otherwise. It is the program inside the printer's controller that reads G-code and drives the motors and heaters. Marlin and Klipper are two widely used open-source examples, and many makers ship their own builds.</p>
+
+  <p>Update it only by following the maker's instructions for your exact model, and never disable thermal protection. A wrong firmware build can leave a heater running with no safety cutoff.</p>
+
+  <h2>What does a slicer estimate cost you in electricity?</h2>
+  <p>A slicer's time estimate lets you work out the electricity for a print, which the MooreCode calculator does with this line of its source:</p>
+
+<pre><code>const electricity = quantity * number(values.printHours) * number(values.printerWatts) / 1000 * number(values.energyRate);</code></pre>
+
+  <p>Say the slicer reports 5 hours 30 minutes, which is 5.5 hours. I assume an average draw of 200 W and $0.15 per kWh, both example inputs. Then 1 &times; 5.5 &times; 200 / 1,000 = 1.1 kWh, and 1.1 &times; $0.15 = $0.165, under 17 cents. Electricity is small next to filament and your time, which is why the <a href="/calculators/3d-printing-price-calculator.html">price calculator</a> treats it as one line among several. Measure your own printer's draw with a plug-in meter before trusting my 200 W.</p>
+
+  <h2>Do you need a host such as a web interface?</h2>
+  <p>You don't need a host to print, but one saves walking to the printer. A host is any screen or web page that uploads G-code, starts and pauses jobs, and shows temperatures or a camera view. Many printers include one, and the printer's own touchscreen and an SD card work fine for a first month. I'd add a networked host once you're printing most days, and I'd keep it on your home network rather than exposing the printer to the internet.</p>
+
+  <h2>What should you do when the software and printer disagree?</h2>
+  <p>When the slicer and the printer disagree, start with the profile, because a mismatched printer or nozzle profile causes most first-print surprises. Check the bed size, nozzle diameter, and filament type in the slicer against the real machine, then reslice before changing anything physical.</p>
+
+  <h2>What do people ask about 3d printer software?</h2>
+  <h3>What software do I need to run a 3D printer?</h3>
+  <p>You need a slicer to turn a model into G-code. CAD is optional if you download models, firmware ships inside the printer, and a host or web interface is optional.</p>
+  <h3>Is 3D printer software free?</h3>
+  <p>The common path is free. OrcaSlicer states that it is free and open-source software, licensed under AGPL-3.0, and other popular slicers also cost nothing.</p>
+  <h3>Is firmware the same as a slicer?</h3>
+  <p>No. The slicer runs on your computer and writes G-code. Firmware runs inside the printer and carries out that G-code by moving motors and heaters.</p>
+  <h3>Do resin printers use the same software?</h3>
+  <p>Resin printers use a slicer too, but it is usually the maker&#x27;s resin-specific tool and exports a different file than FDM G-code. Check your printer&#x27;s documentation.</p>
+</section>
+</article></main>
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
