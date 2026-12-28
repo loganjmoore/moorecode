@@ -15,6 +15,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="/style.css" />
 <link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<link rel="alternate" type="application/rss+xml" title="MooreCode blog RSS" href="/rss.xml" />
 <meta property="og:title" content="What should an app do when two offline edits conflict?" />
 <meta property="og:description" content="When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them." />
 <meta property="og:type" content="article" />
@@ -128,6 +129,7 @@
   <p class="post-meta">December 21, 2026 · By Logan Moore · Indie app building</p>
   <h1>What should an app do when two offline edits conflict?</h1>
 </header>
+<img class="post-cover" src="/blog/covers/offline-edit-conflict-policy.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What should an app do when two offline edits conflict?" decoding="async" />
 
 <section class="prose">
 <p class="lede">When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them. Do not silently overwrite meaningful user work merely because one device reconnects later. Decide which fields can merge automatically, which changes require a choice, and how users can recover the version that did not become current. A synchronization conflict is a disagreement between changes based on different or outdated versions of the same data.</p>
@@ -189,7 +191,7 @@
 </article>
 </main>
 
-<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Moore Family Lights on YouTube</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>

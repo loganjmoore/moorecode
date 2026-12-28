@@ -1,0 +1,1472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>MooreCode Blog</title>
+    <link>https://moorecode.com/blog/</link>
+    <description>Practical guides and project notes by Logan Moore about software choices, consulting decisions, everyday app workflows, and 3D printing.</description>
+    <language>en-us</language>
+    <atom:link href="https://moorecode.com/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 27 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <image>
+      <url>https://moorecode.com/favicon.svg</url>
+      <title>MooreCode Blog</title>
+      <link>https://moorecode.com/blog/</link>
+    </image>
+    <item>
+      <title>Why I Prefer Flat Monthly Pricing</title>
+      <link>https://moorecode.com/blog/why-i-prefer-flat-monthly-pricing.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/why-i-prefer-flat-monthly-pricing.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I prefer software pricing that a business owner can understand before signing up, with a clear monthly cost and fewer surprises.</description>
+      <media:content url="https://moorecode.com/blog/covers/why-i-prefer-flat-monthly-pricing.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Why My SaaS Trials Require a Card</title>
+      <link>https://moorecode.com/blog/why-my-saas-trials-require-a-card.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/why-my-saas-trials-require-a-card.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I ask for a card on my SaaS trials, and I believe that choice comes with a responsibility to explain billing and cancellation clearly.</description>
+      <media:content url="https://moorecode.com/blog/covers/why-my-saas-trials-require-a-card.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What I Learned When Bot Clicks Ate Ad Spend</title>
+      <link>https://moorecode.com/blog/when-bot-clicks-ate-ad-spend.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/when-bot-clicks-ate-ad-spend.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>Ad spend seemed to disappear into bot clicks, especially on Google. Here is how that changed the way I judge traffic and signups.</description>
+      <media:content url="https://moorecode.com/blog/covers/when-bot-clicks-ate-ad-spend.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Customers Should Get Paid Inside the Product</title>
+      <link>https://moorecode.com/blog/customers-should-get-paid-inside-the-product.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/customers-should-get-paid-inside-the-product.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I want business owners to manage payment work inside the software they already use, with clear records and Stripe Connect direct charges.</description>
+      <media:content url="https://moorecode.com/blog/covers/customers-should-get-paid-inside-the-product.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>A Small Software Tool Does Not Need to Become Everything</title>
+      <link>https://moorecode.com/blog/a-small-software-tool-does-not-need-to-become-everything.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/a-small-software-tool-does-not-need-to-become-everything.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I build focused tools because a useful product can do one job well without growing into a complicated system for every part of a business.</description>
+      <media:content url="https://moorecode.com/blog/covers/a-small-software-tool-does-not-need-to-become-everything.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What I Am Doing So AI Search Can Find My Websites</title>
+      <link>https://moorecode.com/blog/what-i-am-doing-so-ai-search-can-find-my-websites.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/what-i-am-doing-so-ai-search-can-find-my-websites.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I am working on clearer pages, llms.txt, structured data, and directory listings so my websites are easier to find and understand.</description>
+      <media:content url="https://moorecode.com/blog/covers/what-i-am-doing-so-ai-search-can-find-my-websites.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Why I Build Software for Specific Kinds of Businesses</title>
+      <link>https://moorecode.com/blog/why-i-build-software-for-specific-businesses.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/why-i-build-software-for-specific-businesses.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I build software around specific kinds of businesses because clear language and familiar workflows matter more to me than broad promises.</description>
+      <media:content url="https://moorecode.com/blog/covers/why-i-build-software-for-specific-businesses.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Why Change Orders Deserve Their Own Tool</title>
+      <link>https://moorecode.com/blog/why-change-orders-deserve-their-own-tool.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/why-change-orders-deserve-their-own-tool.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I see change orders as a specific job worth handling clearly: record the change, explain its effect, and make the agreement easy to find.</description>
+      <media:content url="https://moorecode.com/blog/covers/why-change-orders-deserve-their-own-tool.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Building Software From Southside, Alabama</title>
+      <link>https://moorecode.com/blog/building-software-from-southside-alabama.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/building-software-from-southside-alabama.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I am a solo iOS and web developer in Southside, Alabama, near Gadsden. I build focused software for practical small-business work.</description>
+      <media:content url="https://moorecode.com/blog/covers/building-software-from-southside-alabama.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Money Software Should Be Easy to Understand</title>
+      <link>https://moorecode.com/blog/money-software-should-be-easy-to-understand.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/money-software-should-be-easy-to-understand.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I want money software to explain its numbers clearly. Debtless reflects my interest in making financial information easier to work with.</description>
+      <media:content url="https://moorecode.com/blog/covers/money-software-should-be-easy-to-understand.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Directory Listings Are Boring Work Worth Doing Carefully</title>
+      <link>https://moorecode.com/blog/directory-listings-are-boring-work-worth-doing-carefully.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/directory-listings-are-boring-work-worth-doing-carefully.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I treat directory listings as small pieces of public product information. Accurate names, links, categories, and descriptions deserve care.</description>
+      <media:content url="https://moorecode.com/blog/covers/directory-listings-are-boring-work-worth-doing-carefully.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What Shipped Means to Me as a Solo Developer</title>
+      <link>https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/what-shipped-means-to-me-as-a-solo-developer.html</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 +0000</pubDate>
+      <description>I call software shipped when the intended user can reach it and complete the core work, with a clear distinction between release stages.</description>
+      <media:content url="https://moorecode.com/blog/covers/what-shipped-means-to-me-as-a-solo-developer.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you prevent duplicate form submissions?</title>
+      <link>https://moorecode.com/blog/prevent-double-submit.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/prevent-double-submit.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved.</description>
+      <media:content url="https://moorecode.com/blog/covers/prevent-double-submit.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should a small app retry failed background jobs?</title>
+      <link>https://moorecode.com/blog/retry-background-jobs.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/retry-background-jobs.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Retry background jobs only when the failure could reasonably be temporary, and make repeating the job safe.</description>
+      <media:content url="https://moorecode.com/blog/covers/retry-background-jobs.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How can you change a database without breaking an older app?</title>
+      <link>https://moorecode.com/blog/database-change-compatible-release.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/database-change-compatible-release.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Change a database in stages when old and new application versions may run at the same time.</description>
+      <media:content url="https://moorecode.com/blog/covers/database-change-compatible-release.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you know whether an app backup can actually restore?</title>
+      <link>https://moorecode.com/blog/verify-backup-by-restoring.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/verify-backup-by-restoring.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data.</description>
+      <media:content url="https://moorecode.com/blog/covers/verify-backup-by-restoring.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What should an app do when two offline edits conflict?</title>
+      <link>https://moorecode.com/blog/offline-edit-conflict-policy.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/offline-edit-conflict-policy.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them.</description>
+      <media:content url="https://moorecode.com/blog/covers/offline-edit-conflict-policy.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design a printed enclosure that is easy to open for repairs?</title>
+      <link>https://moorecode.com/blog/printed-enclosure-service-access.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-enclosure-service-access.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Design a repairable printed enclosure around the order in which someone will disconnect, open, inspect, and reassemble it.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-enclosure-service-access.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design a captive nut pocket in a 3D-printed part?</title>
+      <link>https://moorecode.com/blog/captive-nut-pocket-design.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/captive-nut-pocket-design.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit.</description>
+      <media:content url="https://moorecode.com/blog/covers/captive-nut-pocket-design.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you align two 3D-printed halves with locating pins?</title>
+      <link>https://moorecode.com/blog/alignment-pins-printed-halves.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/alignment-pins-printed-halves.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Align printed halves by using pins and matching holes to establish position before the joint is tightened or bonded.</description>
+      <media:content url="https://moorecode.com/blog/covers/alignment-pins-printed-halves.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Where should you split a model that is larger than the print bed?</title>
+      <link>https://moorecode.com/blog/split-oversized-print-model.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/split-oversized-print-model.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part&#39;s purpose.</description>
+      <media:content url="https://moorecode.com/blog/covers/split-oversized-print-model.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you make a clearance coupon before printing mating parts?</title>
+      <link>https://moorecode.com/blog/clearance-coupon-for-mating-parts.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/clearance-coupon-for-mating-parts.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Make a clearance coupon by isolating the actual mating feature and printing several clearly labeled fit variations in the same orientation and settings intended for the final parts.</description>
+      <media:content url="https://moorecode.com/blog/covers/clearance-coupon-for-mating-parts.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you keep a printed screw boss from cracking during assembly?</title>
+      <link>https://moorecode.com/blog/printed-screw-boss-cracking.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-screw-boss-cracking.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Reduce cracking around a printed screw boss by matching the hole to the intended fastener, supporting the boss at its base, and checking how the screw applies force during assembly.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-screw-boss-cracking.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design a cable opening without trapping the cable in a printed case?</title>
+      <link>https://moorecode.com/blog/removable-cable-pass-through.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/removable-cable-pass-through.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Design a serviceable cable opening around the cable&#39;s largest permanent connector and its required removal path.</description>
+      <media:content url="https://moorecode.com/blog/covers/removable-cable-pass-through.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design a printed hinge with a removable pin?</title>
+      <link>https://moorecode.com/blog/separate-pin-printed-hinge.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/separate-pin-printed-hinge.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal.</description>
+      <media:content url="https://moorecode.com/blog/covers/separate-pin-printed-hinge.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Why does a printed sliding lid bind halfway through its travel?</title>
+      <link>https://moorecode.com/blog/sliding-lid-binding-check.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/sliding-lid-binding-check.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A printed sliding lid often binds because its rails are not parallel, the lid or box is distorted, or a local surface defect narrows the running clearance.</description>
+      <media:content url="https://moorecode.com/blog/covers/sliding-lid-binding-check.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you add replaceable wear pads to a printed fixture?</title>
+      <link>https://moorecode.com/blog/replaceable-wear-pad-design.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/replaceable-wear-pad-design.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Add replaceable wear pads by separating the surface that touches the workpiece from the printed body that establishes position.</description>
+      <media:content url="https://moorecode.com/blog/covers/replaceable-wear-pad-design.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you verify a printed hole-layout template before marking a workpiece?</title>
+      <link>https://moorecode.com/blog/printed-hole-layout-template.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-hole-layout-template.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Verify a printed hole-layout template by checking its scale, reference edges, and complete hole pattern against the intended drawing before it touches the final workpiece.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-hole-layout-template.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you make an alignment jig that registers against a straightedge?</title>
+      <link>https://moorecode.com/blog/straightedge-alignment-jig.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/straightedge-alignment-jig.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement.</description>
+      <media:content url="https://moorecode.com/blog/covers/straightedge-alignment-jig.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you fit a printed mount to an uneven surface?</title>
+      <link>https://moorecode.com/blog/printed-mount-irregular-surface.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-mount-irregular-surface.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-mount-irregular-surface.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design an internal passage that does not trap print supports?</title>
+      <link>https://moorecode.com/blog/printable-internal-passages.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printable-internal-passages.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Design an internal passage by checking whether it can print in the chosen orientation and whether every required support can be reached and removed afterward.</description>
+      <media:content url="https://moorecode.com/blog/covers/printable-internal-passages.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you keep first-layer expansion from blocking a printed mating edge?</title>
+      <link>https://moorecode.com/blog/first-layer-mating-edge-clearance.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/first-layer-mating-edge-clearance.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment.</description>
+      <media:content url="https://moorecode.com/blog/covers/first-layer-mating-edge-clearance.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you check whether a printed panel is flat enough for its job?</title>
+      <link>https://moorecode.com/blog/printed-panel-flatness-check.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-panel-flatness-check.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Check a printed panel&#39;s flatness by placing it against a suitable reference, observing where gaps or rocking occur, and comparing those observations with the panel&#39;s actual function.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-panel-flatness-check.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you choose print orientation for a lightly loaded desktop bracket?</title>
+      <link>https://moorecode.com/blog/printed-desktop-bracket-orientation.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-desktop-bracket-orientation.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose print orientation by tracing the expected force through the bracket, examining narrow attachment regions, and comparing how each orientation prints those regions and its mating surfaces.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-desktop-bracket-orientation.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you retain a magnet in a printed pocket without cracking the wall?</title>
+      <link>https://moorecode.com/blog/printed-magnet-pocket-retention.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-magnet-pocket-retention.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Retain a magnet by giving it a measured pocket and a deliberate cover, suitable bonding method, or other planned retainer instead of relying on an uncontrolled press fit.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-magnet-pocket-retention.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you keep modular printed tiles aligned across a large layout?</title>
+      <link>https://moorecode.com/blog/interlocking-printed-tile-registration.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/interlocking-printed-tile-registration.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout.</description>
+      <media:content url="https://moorecode.com/blog/covers/interlocking-printed-tile-registration.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design an adjustment slot in a printed part?</title>
+      <link>https://moorecode.com/blog/printed-adjustment-slot-design.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-adjustment-slot-design.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-adjustment-slot-design.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you avoid left-right mistakes when mirroring a printed part?</title>
+      <link>https://moorecode.com/blog/mirrored-printed-parts-handedness.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/mirrored-printed-parts-handedness.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Avoid left-right mistakes by defining the assembly&#39;s viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context.</description>
+      <media:content url="https://moorecode.com/blog/covers/mirrored-printed-parts-handedness.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you change a CAD parameter without breaking related features?</title>
+      <link>https://moorecode.com/blog/cad-parameter-dependency-check.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/cad-parameter-dependency-check.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting.</description>
+      <media:content url="https://moorecode.com/blog/covers/cad-parameter-dependency-check.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you export curved CAD parts without visibly faceted surfaces?</title>
+      <link>https://moorecode.com/blog/curved-cad-mesh-export-quality.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/curved-cad-mesh-export-quality.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size.</description>
+      <media:content url="https://moorecode.com/blog/covers/curved-cad-mesh-export-quality.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you keep separately exported parts in a shared coordinate system?</title>
+      <link>https://moorecode.com/blog/shared-coordinate-exported-parts.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/shared-coordinate-exported-parts.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Keep separately exported parts aligned: model them against a shared origin, preserve placement during export, and check a combined import before printing.</description>
+      <media:content url="https://moorecode.com/blog/covers/shared-coordinate-exported-parts.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you document the assembly sequence for a printed kit?</title>
+      <link>https://moorecode.com/blog/printed-kit-assembly-sequence.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/printed-kit-assembly-sequence.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Document a printed kit by showing the order of operations, the orientation of each part, and the checks required before a later step hides access.</description>
+      <media:content url="https://moorecode.com/blog/covers/printed-kit-assembly-sequence.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should an indie app use sample data on first launch?</title>
+      <link>https://moorecode.com/blog/app-first-launch-sample-data.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-first-launch-sample-data.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Sample data is a fictional example that demonstrates one useful outcome before users create their own records.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-first-launch-sample-data.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>When should an app ask for device permissions?</title>
+      <link>https://moorecode.com/blog/app-device-permission-timing.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-device-permission-timing.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>The right permission moment is the point when a user starts an action that clearly needs device access.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-device-permission-timing.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design useful empty states in a small app?</title>
+      <link>https://moorecode.com/blog/useful-app-empty-states.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/useful-app-empty-states.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>An empty state is a screen condition in which a collection has no visible items.</description>
+      <media:content url="https://moorecode.com/blog/covers/useful-app-empty-states.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>When should an app offer Undo instead of a confirmation dialog?</title>
+      <link>https://moorecode.com/blog/undo-versus-confirmation-dialog.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/undo-versus-confirmation-dialog.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Undo is a recovery action that restores the meaningful effects of a previous operation.</description>
+      <media:content url="https://moorecode.com/blog/covers/undo-versus-confirmation-dialog.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What should an app restore when users return?</title>
+      <link>https://moorecode.com/blog/app-return-state-restoration.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-return-state-restoration.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>State restoration is the process of rebuilding useful task context when a person returns to an app.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-return-state-restoration.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you reduce notification fatigue in a reminder app?</title>
+      <link>https://moorecode.com/blog/reduce-app-notification-fatigue.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/reduce-app-notification-fatigue.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Notification fatigue is a loss of attention caused by excessive or unhelpful alerts.</description>
+      <media:content url="https://moorecode.com/blog/covers/reduce-app-notification-fatigue.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you prepare interface text for localization?</title>
+      <link>https://moorecode.com/blog/prepare-app-text-localization.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/prepare-app-text-localization.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Localization readiness is a foundation for adapting an interface to different languages and conventions.</description>
+      <media:content url="https://moorecode.com/blog/covers/prepare-app-text-localization.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you test an app with the software keyboard open?</title>
+      <link>https://moorecode.com/blog/software-keyboard-app-testing.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-keyboard-app-testing.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space.</description>
+      <media:content url="https://moorecode.com/blog/covers/software-keyboard-app-testing.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should a solo developer triage beta feedback?</title>
+      <link>https://moorecode.com/blog/solo-developer-beta-feedback-triage.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/solo-developer-beta-feedback-triage.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Beta feedback triage is the process of turning tester reports into clear investigation and release decisions.</description>
+      <media:content url="https://moorecode.com/blog/covers/solo-developer-beta-feedback-triage.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you write app release notes users can act on?</title>
+      <link>https://moorecode.com/blog/actionable-app-release-notes.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/actionable-app-release-notes.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A release note is a user-facing explanation of what changed in a particular app version.</description>
+      <media:content url="https://moorecode.com/blog/covers/actionable-app-release-notes.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What belongs in a privacy-conscious app diagnostic report?</title>
+      <link>https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/privacy-conscious-app-diagnostic-report.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>An app diagnostic report is a focused record of the technical conditions surrounding a problem.</description>
+      <media:content url="https://moorecode.com/blog/covers/privacy-conscious-app-diagnostic-report.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design search with filters that users can understand?</title>
+      <link>https://moorecode.com/blog/understandable-app-search-filters.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/understandable-app-search-filters.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Search filtering is the process of narrowing a collection using explicit conditions.</description>
+      <media:content url="https://moorecode.com/blog/covers/understandable-app-search-filters.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should an app handle long-running tasks and cancellation?</title>
+      <link>https://moorecode.com/blog/app-long-running-task-cancellation.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-long-running-task-cancellation.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Task cancellation is a request to stop ongoing work and leave the app in a defined state.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-long-running-task-cancellation.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you test large text without breaking app layouts?</title>
+      <link>https://moorecode.com/blog/large-text-app-layout-testing.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/large-text-app-layout-testing.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Large-text testing is a task-based check that increased text size preserves readable content and usable controls.</description>
+      <media:content url="https://moorecode.com/blog/covers/large-text-app-layout-testing.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you make drag-and-drop optional in an app?</title>
+      <link>https://moorecode.com/blog/optional-drag-and-drop-controls.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/optional-drag-and-drop-controls.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture.</description>
+      <media:content url="https://moorecode.com/blog/covers/optional-drag-and-drop-controls.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should an app explain unsaved changes?</title>
+      <link>https://moorecode.com/blog/explain-app-unsaved-changes.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/explain-app-unsaved-changes.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>An unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits.</description>
+      <media:content url="https://moorecode.com/blog/covers/explain-app-unsaved-changes.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design a trustworthy progress indicator?</title>
+      <link>https://moorecode.com/blog/trustworthy-app-progress-indicators.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/trustworthy-app-progress-indicators.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A progress indicator is a statement about ongoing work, so it should show only what the app can actually determine.</description>
+      <media:content url="https://moorecode.com/blog/covers/trustworthy-app-progress-indicators.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you organize app settings without creating a junk drawer?</title>
+      <link>https://moorecode.com/blog/organize-small-app-settings.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/organize-small-app-settings.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>An app settings screen is a place for persistent preferences that shape future behavior.</description>
+      <media:content url="https://moorecode.com/blog/covers/organize-small-app-settings.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should an app handle dates across midnight?</title>
+      <link>https://moorecode.com/blog/app-dates-across-midnight.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-dates-across-midnight.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A date boundary is the point where an app&#39;s idea of the current day changes.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-dates-across-midnight.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you plan a small app&#39;s dark appearance?</title>
+      <link>https://moorecode.com/blog/small-app-dark-appearance.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/small-app-dark-appearance.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface.</description>
+      <media:content url="https://moorecode.com/blog/covers/small-app-dark-appearance.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What should happen when an app opens a link to missing content?</title>
+      <link>https://moorecode.com/blog/app-link-missing-content.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-link-missing-content.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A missing-content destination is a recovery screen for a link whose intended item cannot be shown.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-link-missing-content.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you test a first-run tutorial with new users?</title>
+      <link>https://moorecode.com/blog/test-first-run-app-tutorial.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/test-first-run-app-tutorial.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task.</description>
+      <media:content url="https://moorecode.com/blog/covers/test-first-run-app-tutorial.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you design selection and bulk actions on mobile?</title>
+      <link>https://moorecode.com/blog/mobile-selection-bulk-actions.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/mobile-selection-bulk-actions.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A bulk action is a single operation applied to an explicitly selected set of items.</description>
+      <media:content url="https://moorecode.com/blog/covers/mobile-selection-bulk-actions.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should an app show archived items?</title>
+      <link>https://moorecode.com/blog/app-archived-items-design.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-archived-items-design.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>An archive is a retained collection of items removed from ordinary active views.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-archived-items-design.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you choose sounds and haptics for app feedback?</title>
+      <link>https://moorecode.com/blog/app-sounds-haptics-feedback.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-sounds-haptics-feedback.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Sensory feedback is a sound or tactile cue that reinforces an interface event.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-sounds-haptics-feedback.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Should a static website use relative or root-relative links?</title>
+      <link>https://moorecode.com/blog/choose-relative-website-links.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/choose-relative-website-links.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths.</description>
+      <media:content url="https://moorecode.com/blog/covers/choose-relative-website-links.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Why does a static page work locally but return 404 after deployment?</title>
+      <link>https://moorecode.com/blog/diagnose-static-site-404.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/diagnose-static-site-404.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule.</description>
+      <media:content url="https://moorecode.com/blog/covers/diagnose-static-site-404.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Why is my website still showing old CSS after I publish changes?</title>
+      <link>https://moorecode.com/blog/diagnose-stale-css-static-website.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/diagnose-stale-css-static-website.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Old styling after publishing usually means the browser got an older stylesheet, an older HTML reference, or a different deployment than the one you edited.</description>
+      <media:content url="https://moorecode.com/blog/covers/diagnose-stale-css-static-website.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should I size images for a fast, readable blog article?</title>
+      <link>https://moorecode.com/blog/size-images-for-static-articles.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/size-images-for-static-articles.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes.</description>
+      <media:content url="https://moorecode.com/blog/covers/size-images-for-static-articles.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I validate an RSS feed before publishing new articles?</title>
+      <link>https://moorecode.com/blog/validate-rss-feed-before-publishing.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/validate-rss-feed-before-publishing.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Validate an RSS feed by checking its XML structure, item identities, public links, dates, and rendered content against the article inventory.</description>
+      <media:content url="https://moorecode.com/blog/covers/validate-rss-feed-before-publishing.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I keep heading links from breaking when I edit an article?</title>
+      <link>https://moorecode.com/blog/keep-heading-anchor-links-stable.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/keep-heading-anchor-links-stable.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Keep heading links stable by treating published fragment identifiers as part of the page&#39;s public address.</description>
+      <media:content url="https://moorecode.com/blog/covers/keep-heading-anchor-links-stable.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I make a web guide print cleanly on paper?</title>
+      <link>https://moorecode.com/blog/create-print-styles-for-guides.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/create-print-styles-for-guides.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Make a web guide print cleanly by preserving its instructions, headings, and meaningful images while removing controls that have no use on paper.</description>
+      <media:content url="https://moorecode.com/blog/covers/create-print-styles-for-guides.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Why should I preview a static website over HTTP instead of opening HTML files?</title>
+      <link>https://moorecode.com/blog/preview-static-site-over-http.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/preview-static-site-over-http.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Preview a static website over HTTP because it exercises URL resolution and browser behavior more like a hosted site.</description>
+      <media:content url="https://moorecode.com/blog/covers/preview-static-site-over-http.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I add JavaScript to an article without making the article depend on it?</title>
+      <link>https://moorecode.com/blog/progressively-enhance-article-tools.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/progressively-enhance-article-tools.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Add JavaScript as an enhancement to useful HTML: keep the content and navigation working before scripts run, then activate optional controls when ready.</description>
+      <media:content url="https://moorecode.com/blog/covers/progressively-enhance-article-tools.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I keep canonical URLs consistent on a static website?</title>
+      <link>https://moorecode.com/blog/keep-canonical-urls-consistent.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/keep-canonical-urls-consistent.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Keep canonical URLs consistent by defining one preferred public address for each page and generating metadata from that same decision.</description>
+      <media:content url="https://moorecode.com/blog/covers/keep-canonical-urls-consistent.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I move an article without leaving broken internal links?</title>
+      <link>https://moorecode.com/blog/maintain-links-when-moving-articles.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/maintain-links-when-moving-articles.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>An article move is a change to a published address as well as a file location.</description>
+      <media:content url="https://moorecode.com/blog/covers/maintain-links-when-moving-articles.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Why do image and page filenames break after moving from Mac to a server?</title>
+      <link>https://moorecode.com/blog/prevent-filename-case-deployment-errors.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/prevent-filename-case-deployment-errors.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A filename case mismatch is a difference between the letters in a reference and the letters stored in the actual filename.</description>
+      <media:content url="https://moorecode.com/blog/covers/prevent-filename-case-deployment-errors.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I catch broken characters before publishing an article?</title>
+      <link>https://moorecode.com/blog/find-text-encoding-damage.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/find-text-encoding-damage.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Text encoding damage is a mismatch between how text bytes are written and how they are interpreted.</description>
+      <media:content url="https://moorecode.com/blog/covers/find-text-encoding-damage.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I maintain tutorial screenshots when an interface changes?</title>
+      <link>https://moorecode.com/blog/keep-tutorial-screenshots-current.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/keep-tutorial-screenshots-current.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A screenshot review is a check that each image still supports the instruction beside it.</description>
+      <media:content url="https://moorecode.com/blog/covers/keep-tutorial-screenshots-current.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What should I check before offering a CSV download on a website?</title>
+      <link>https://moorecode.com/blog/publish-useful-csv-downloads.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/publish-useful-csv-downloads.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A useful CSV download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage.</description>
+      <media:content url="https://moorecode.com/blog/covers/publish-useful-csv-downloads.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I make an article table readable on small screens and with assistive technology?</title>
+      <link>https://moorecode.com/blog/make-article-data-tables-readable.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/make-article-data-tables-readable.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A data table is a structured relationship between rows, columns, and their headings.</description>
+      <media:content url="https://moorecode.com/blog/covers/make-article-data-tables-readable.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I write useful alt text for technical screenshots and diagrams?</title>
+      <link>https://moorecode.com/blog/write-alt-text-for-technical-images.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/write-alt-text-for-technical-images.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Alternative text is a text replacement for an image&#39;s role in its surrounding content.</description>
+      <media:content url="https://moorecode.com/blog/covers/write-alt-text-for-technical-images.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>When does a long article need a table of contents, and how should it work?</title>
+      <link>https://moorecode.com/blog/build-useful-article-table-of-contents.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/build-useful-article-table-of-contents.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A table of contents is a navigation aid that links the article&#39;s main sections in reading order.</description>
+      <media:content url="https://moorecode.com/blog/covers/build-useful-article-table-of-contents.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>When should an article show an updated date or a correction note?</title>
+      <link>https://moorecode.com/blog/maintain-article-dates-correction-notes.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/maintain-article-dates-correction-notes.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>An updated date is a record of a meaningful revision, while a correction note explains a substantive error or change that readers need to understand.</description>
+      <media:content url="https://moorecode.com/blog/covers/maintain-article-dates-correction-notes.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Should I edit a generated HTML file or the source that creates it?</title>
+      <link>https://moorecode.com/blog/distinguish-source-and-generated-files.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/distinguish-source-and-generated-files.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A generated file is an output produced from another source, so lasting edits usually belong in that source or its generator.</description>
+      <media:content url="https://moorecode.com/blog/covers/distinguish-source-and-generated-files.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I package a small web project as a ZIP someone else can use?</title>
+      <link>https://moorecode.com/blog/package-project-zip-for-handoff.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/package-project-zip-for-handoff.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output.</description>
+      <media:content url="https://moorecode.com/blog/covers/package-project-zip-for-handoff.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I batch rename project files without breaking references?</title>
+      <link>https://moorecode.com/blog/preview-batch-file-renames.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/preview-batch-file-renames.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification.</description>
+      <media:content url="https://moorecode.com/blog/covers/preview-batch-file-renames.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I clean up duplicate project files without losing the original?</title>
+      <link>https://moorecode.com/blog/clean-up-duplicate-project-files.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/clean-up-duplicate-project-files.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A duplicate-file cleanup is a decision about which copies are redundant and which serve different roles.</description>
+      <media:content url="https://moorecode.com/blog/covers/clean-up-duplicate-project-files.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I write accurate page descriptions for technical articles?</title>
+      <link>https://moorecode.com/blog/write-page-descriptions-from-article-content.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/write-page-descriptions-from-article-content.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A page description is a concise summary of the article&#39;s answer and practical scope.</description>
+      <media:content url="https://moorecode.com/blog/covers/write-page-descriptions-from-article-content.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do I check whether a website stays readable when its web font fails?</title>
+      <link>https://moorecode.com/blog/test-web-font-fallback-readability.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/test-web-font-fallback-readability.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A font fallback is the typeface the browser uses when a preferred font is unavailable or still loading.</description>
+      <media:content url="https://moorecode.com/blog/covers/test-web-font-fallback-readability.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you paginate a list that changes while people browse?</title>
+      <link>https://moorecode.com/blog/stable-pagination-changing-list.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/stable-pagination-changing-list.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Paginate a changing list with a stable ordering and an explicit rule for where the next page begins.</description>
+      <media:content url="https://moorecode.com/blog/covers/stable-pagination-changing-list.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should an app store a recurring event&#39;s time zone?</title>
+      <link>https://moorecode.com/blog/schedule-time-zone-data-model.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/schedule-time-zone-data-model.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Store a recurring event&#39;s intended local time and named time zone when the event is meant to follow a local clock.</description>
+      <media:content url="https://moorecode.com/blog/covers/schedule-time-zone-data-model.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Where should an app round calculated amounts?</title>
+      <link>https://moorecode.com/blog/consistent-money-rounding-code.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/consistent-money-rounding-code.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Round calculated amounts at explicitly defined boundaries and use the same rules in previews, saved records, exports, and recalculations.</description>
+      <media:content url="https://moorecode.com/blog/covers/consistent-money-rounding-code.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What should a CSV import preview show before saving?</title>
+      <link>https://moorecode.com/blog/csv-import-preview-validation.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/csv-import-preview-validation.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed.</description>
+      <media:content url="https://moorecode.com/blog/covers/csv-import-preview-validation.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What belongs in an app&#39;s useful change history?</title>
+      <link>https://moorecode.com/blog/audit-log-useful-change-history.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/audit-log-useful-change-history.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected.</description>
+      <media:content url="https://moorecode.com/blog/covers/audit-log-useful-change-history.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What should happen to related data when a record is deleted?</title>
+      <link>https://moorecode.com/blog/delete-record-dependent-data.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/delete-record-dependent-data.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Decide what happens to related data before allowing a record to be deleted.</description>
+      <media:content url="https://moorecode.com/blog/covers/delete-record-dependent-data.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you define permissions for a small team app?</title>
+      <link>https://moorecode.com/blog/small-app-permission-matrix.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/small-app-permission-matrix.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application&#39;s trusted boundary.</description>
+      <media:content url="https://moorecode.com/blog/covers/small-app-permission-matrix.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you keep feature flags from becoming permanent clutter?</title>
+      <link>https://moorecode.com/blog/feature-flag-removal-plan.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/feature-flag-removal-plan.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Give each feature flag an owner, a purpose, a default, and a removal condition when you introduce it.</description>
+      <media:content url="https://moorecode.com/blog/covers/feature-flag-removal-plan.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What makes an app release rollback plan usable?</title>
+      <link>https://moorecode.com/blog/plan-app-release-rollback.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/plan-app-release-rollback.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again.</description>
+      <media:content url="https://moorecode.com/blog/covers/plan-app-release-rollback.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you review a dependency upgrade in a small project?</title>
+      <link>https://moorecode.com/blog/small-project-dependency-upgrade.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/small-project-dependency-upgrade.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary.</description>
+      <media:content url="https://moorecode.com/blog/covers/small-project-dependency-upgrade.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you investigate a slow database-backed list?</title>
+      <link>https://moorecode.com/blog/diagnose-slow-list-query.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/diagnose-slow-list-query.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform.</description>
+      <media:content url="https://moorecode.com/blog/covers/diagnose-slow-list-query.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Which validation belongs in the browser and which belongs on the server?</title>
+      <link>https://moorecode.com/blog/client-server-validation-boundary.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/client-server-validation-boundary.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation.</description>
+      <media:content url="https://moorecode.com/blog/covers/client-server-validation-boundary.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What configuration should an app check at startup?</title>
+      <link>https://moorecode.com/blog/environment-config-startup-checks.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/environment-config-startup-checks.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload.</description>
+      <media:content url="https://moorecode.com/blog/covers/environment-config-startup-checks.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you test code that depends on the current time?</title>
+      <link>https://moorecode.com/blog/deterministic-time-dependent-tests.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/deterministic-time-dependent-tests.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Test time-dependent code with an explicit, controllable clock and examples on both sides of important boundaries.</description>
+      <media:content url="https://moorecode.com/blog/covers/deterministic-time-dependent-tests.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you investigate a test that only fails sometimes?</title>
+      <link>https://moorecode.com/blog/investigate-flaky-test-failures.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/investigate-flaky-test-failures.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome.</description>
+      <media:content url="https://moorecode.com/blog/covers/investigate-flaky-test-failures.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you create useful test data without real customer records?</title>
+      <link>https://moorecode.com/blog/realistic-fictional-test-data.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/realistic-fictional-test-data.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content.</description>
+      <media:content url="https://moorecode.com/blog/covers/realistic-fictional-test-data.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What should a small app do when a file upload fails?</title>
+      <link>https://moorecode.com/blog/file-upload-limits-recovery.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/file-upload-limits-recovery.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>When a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments.</description>
+      <media:content url="https://moorecode.com/blog/covers/file-upload-limits-recovery.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should an app behave when an external service is unavailable?</title>
+      <link>https://moorecode.com/blog/external-service-outage-behavior.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/external-service-outage-behavior.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior.</description>
+      <media:content url="https://moorecode.com/blog/covers/external-service-outage-behavior.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>When should several database writes be one transaction?</title>
+      <link>https://moorecode.com/blog/transaction-boundary-multiple-writes.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/transaction-boundary-multiple-writes.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use a transaction when several database changes must succeed or fail together to preserve a valid state.</description>
+      <media:content url="https://moorecode.com/blog/covers/transaction-boundary-multiple-writes.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How do you change an API response without breaking clients?</title>
+      <link>https://moorecode.com/blog/api-response-compatible-changes.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/api-response-compatible-changes.html</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Change an API response by identifying its consumers, preserving their documented assumptions, and testing old and new clients against the proposed contract.</description>
+      <media:content url="https://moorecode.com/blog/covers/api-response-compatible-changes.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Solo developer vs agency: which fits a small business software project?</title>
+      <link>https://moorecode.com/blog/solo-developer-vs-agency-small-business-software.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/solo-developer-vs-agency-small-business-software.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare a solo developer and an agency by project scope, continuity, communication, and the evidence to request before hiring.</description>
+      <media:content url="https://moorecode.com/blog/covers/solo-developer-vs-agency-small-business-software.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Custom software vs a spreadsheet: when do handoffs justify a change?</title>
+      <link>https://moorecode.com/blog/custom-software-vs-spreadsheet-handoff-problems.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/custom-software-vs-spreadsheet-handoff-problems.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate spreadsheet handoff failures before commissioning custom software, using ownership, validation, and a small pilot workflow.</description>
+      <media:content url="https://moorecode.com/blog/covers/custom-software-vs-spreadsheet-handoff-problems.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Off-the-shelf vs custom software: test workflow fit before buying</title>
+      <link>https://moorecode.com/blog/off-the-shelf-vs-custom-software-workflow-fit.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/off-the-shelf-vs-custom-software-workflow-fit.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use one representative workflow to compare existing software, a custom build, and a hybrid approach without relying on feature counts.</description>
+      <media:content url="https://moorecode.com/blog/covers/off-the-shelf-vs-custom-software-workflow-fit.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Software discovery vs a full build: what should you buy first?</title>
+      <link>https://moorecode.com/blog/paid-discovery-vs-full-software-build.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/paid-discovery-vs-full-software-build.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Decide whether a bounded discovery phase is useful, and specify outputs that make the next software investment reviewable.</description>
+      <media:content url="https://moorecode.com/blog/covers/paid-discovery-vs-full-software-build.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to compare software consulting proposals with different scopes</title>
+      <link>https://moorecode.com/blog/compare-software-consulting-proposals.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/compare-software-consulting-proposals.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Normalize consulting proposals by deliverables, assumptions, acceptance, operating costs, and handover before comparing prices.</description>
+      <media:content url="https://moorecode.com/blog/covers/compare-software-consulting-proposals.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to define an MVP around one complete customer workflow</title>
+      <link>https://moorecode.com/blog/define-mvp-one-complete-workflow.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/define-mvp-one-complete-workflow.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Scope a first software release around a complete user task, with exceptions, acceptance checks, and a deliberate list of deferred features.</description>
+      <media:content url="https://moorecode.com/blog/covers/define-mvp-one-complete-workflow.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Acceptance criteria template for an internal business tool</title>
+      <link>https://moorecode.com/blog/acceptance-criteria-internal-business-tool.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/acceptance-criteria-internal-business-tool.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Write observable acceptance checks for an internal tool, including invalid inputs, permissions, exports, and handover evidence.</description>
+      <media:content url="https://moorecode.com/blog/covers/acceptance-criteria-internal-business-tool.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Software project handover checklist for a business owner</title>
+      <link>https://moorecode.com/blog/software-project-handover-checklist-owner.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-project-handover-checklist-owner.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Prepare for software handover with account ownership, source files, operating notes, recovery responsibilities, and a practical rehearsal.</description>
+      <media:content url="https://moorecode.com/blog/covers/software-project-handover-checklist-owner.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to budget for software maintenance beyond launch</title>
+      <link>https://moorecode.com/blog/software-maintenance-budget-beyond-launch.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-maintenance-budget-beyond-launch.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Build a maintenance budget from real operating responsibilities, recurring services, support needs, and planned improvements rather than a guessed percentage.</description>
+      <media:content url="https://moorecode.com/blog/covers/software-maintenance-budget-beyond-launch.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to prioritize internal automation by measurable time savings</title>
+      <link>https://moorecode.com/blog/prioritize-internal-automation-time-savings.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/prioritize-internal-automation-time-savings.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose an automation candidate using observed workload, exceptions, human review, and an explicitly hypothetical cost-benefit calculation.</description>
+      <media:content url="https://moorecode.com/blog/covers/prioritize-internal-automation-time-savings.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Website vs web app: what does a service business actually need?</title>
+      <link>https://moorecode.com/blog/website-vs-web-app-service-business.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/website-vs-web-app-service-business.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Distinguish an informational website from a transactional web app by user tasks, stored records, and ongoing operating responsibilities.</description>
+      <media:content url="https://moorecode.com/blog/covers/website-vs-web-app-service-business.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Native iOS app vs mobile web: choosing a first release</title>
+      <link>https://moorecode.com/blog/native-ios-vs-mobile-web-first-release.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/native-ios-vs-mobile-web-first-release.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare native iOS and mobile web through audience, device tasks, distribution, and maintenance rather than assuming every idea needs an app.</description>
+      <media:content url="https://moorecode.com/blog/covers/native-ios-vs-mobile-web-first-release.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Replace or improve a legacy internal tool? A decision checklist</title>
+      <link>https://moorecode.com/blog/legacy-tool-replace-or-improve.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/legacy-tool-replace-or-improve.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Assess whether an existing internal tool needs a focused repair or replacement using workflow evidence, maintainability, and migration risk.</description>
+      <media:content url="https://moorecode.com/blog/covers/legacy-tool-replace-or-improve.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Data migration checklist for a small business app replacement</title>
+      <link>https://moorecode.com/blog/data-migration-checklist-small-business-app.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/data-migration-checklist-small-business-app.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Plan a small-business data migration with field mapping, sample records, reconciliation, cutover ownership, and a clear recovery decision.</description>
+      <media:content url="https://moorecode.com/blog/covers/data-migration-checklist-small-business-app.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Fixed scope vs time-based software work: how to compare agreements</title>
+      <link>https://moorecode.com/blog/fixed-scope-vs-time-based-software-project.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/fixed-scope-vs-time-based-software-project.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare fixed-scope and time-based software arrangements through uncertainty, change handling, progress evidence, and spending boundaries.</description>
+      <media:content url="https://moorecode.com/blog/covers/fixed-scope-vs-time-based-software-project.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What should a service business intake tool collect?</title>
+      <link>https://moorecode.com/blog/service-business-intake-tool-requirements.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/service-business-intake-tool-requirements.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Design a service-request intake workflow around decisions, required fields, incomplete requests, and a clear staff handoff.</description>
+      <media:content url="https://moorecode.com/blog/covers/service-business-intake-tool-requirements.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to scope approval workflow software for a small team</title>
+      <link>https://moorecode.com/blog/small-team-approval-workflow-software.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/small-team-approval-workflow-software.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Map approval states, decision owners, revisions, and exceptions before buying or building a small-team approval tool.</description>
+      <media:content url="https://moorecode.com/blog/covers/small-team-approval-workflow-software.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Customer portal vs email: when do service updates need a portal?</title>
+      <link>https://moorecode.com/blog/customer-portal-vs-email-service-updates.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/customer-portal-vs-email-service-updates.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate a customer portal against a disciplined email workflow using repeat visits, shared records, support effort, and status ownership.</description>
+      <media:content url="https://moorecode.com/blog/covers/customer-portal-vs-email-service-updates.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What metrics belong in an internal dashboard before you build it?</title>
+      <link>https://moorecode.com/blog/internal-dashboard-metrics-before-build.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/internal-dashboard-metrics-before-build.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose dashboard metrics from decisions, data definitions, update timing, and the person who acts when a number changes.</description>
+      <media:content url="https://moorecode.com/blog/covers/internal-dashboard-metrics-before-build.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to brief a developer on a custom business calculator</title>
+      <link>https://moorecode.com/blog/custom-business-calculator-requirements.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/custom-business-calculator-requirements.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Specify a browser calculator with units, formulas, assumptions, invalid-input behavior, rounding, and reviewable example outputs.</description>
+      <media:content url="https://moorecode.com/blog/covers/custom-business-calculator-requirements.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What is the best first software project for a small service team?</title>
+      <link>https://moorecode.com/blog/best-first-software-project-small-service-team.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/best-first-software-project-small-service-team.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Choose a first internal software project by repeated friction, ownership, measurable outcomes, and a manageable path from request to completion.</description>
+      <media:content url="https://moorecode.com/blog/covers/best-first-software-project-small-service-team.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How should a small landlord evaluate property management software?</title>
+      <link>https://moorecode.com/blog/software-for-small-landlord-workflow-selection.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-for-small-landlord-workflow-selection.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate property software for a handful of units with a realistic workflow trial, migration questions, and explicit feature verification.</description>
+      <media:content url="https://moorecode.com/blog/covers/software-for-small-landlord-workflow-selection.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to organize an invoice workflow before choosing an app</title>
+      <link>https://moorecode.com/blog/service-business-invoice-workflow-before-app.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/service-business-invoice-workflow-before-app.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Map service completion, invoice preparation, delivery, corrections, and record ownership before evaluating invoicing software.</description>
+      <media:content url="https://moorecode.com/blog/covers/service-business-invoice-workflow-before-app.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to pilot new business software without disrupting daily work</title>
+      <link>https://moorecode.com/blog/software-pilot-without-disrupting-operations.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-pilot-without-disrupting-operations.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Plan a limited software pilot with participants, source-of-truth rules, feedback, stopping criteria, and a clear expansion decision.</description>
+      <media:content url="https://moorecode.com/blog/covers/software-pilot-without-disrupting-operations.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>A software demo script for small business buyers</title>
+      <link>https://moorecode.com/blog/software-vendor-demo-script-small-business.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/software-vendor-demo-script-small-business.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Ask vendors to demonstrate your real workflow, including corrections, exceptions, exports, and handover instead of watching only a sales tour.</description>
+      <media:content url="https://moorecode.com/blog/covers/software-vendor-demo-script-small-business.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to build a manageable daily routine when your task list is too long</title>
+      <link>https://moorecode.com/blog/drifta-daily-routine-too-many-tasks.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/drifta-daily-routine-too-many-tasks.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use a smaller daily task selection and recurring routine review, with Drifta&#39;s documented task-planning purpose as a practical starting point.</description>
+      <media:content url="https://moorecode.com/blog/covers/drifta-daily-routine-too-many-tasks.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Task list vs calendar: where should daily work go?</title>
+      <link>https://moorecode.com/blog/task-list-vs-calendar-daily-planning.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/task-list-vs-calendar-daily-planning.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Separate time commitments from flexible actions and use a task-planning app such as Drifta without assuming calendar integration.</description>
+      <media:content url="https://moorecode.com/blog/covers/task-list-vs-calendar-daily-planning.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>A weekly task reset checklist for recurring routines</title>
+      <link>https://moorecode.com/blog/weekly-task-reset-recurring-routines.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/weekly-task-reset-recurring-routines.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review stale tasks, oversized actions, and outdated recurrence rules so a daily planner remains useful instead of becoming a backlog mirror.</description>
+      <media:content url="https://moorecode.com/blog/covers/weekly-task-reset-recurring-routines.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to plan a parent-curated video library for children</title>
+      <link>https://moorecode.com/blog/parent-curated-video-library-checklist.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/parent-curated-video-library-checklist.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Create a manageable video approval process with clear selection criteria, review habits, and PARE&#39;s documented parent-controlled curation purpose.</description>
+      <media:content url="https://moorecode.com/blog/covers/parent-curated-video-library-checklist.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How can caregivers keep video approvals consistent?</title>
+      <link>https://moorecode.com/blog/caregivers-consistent-video-approval-workflow.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/caregivers-consistent-video-approval-workflow.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Create shared household video-selection rules and a simple handoff without assuming unlisted multi-user features in a curation app.</description>
+      <media:content url="https://moorecode.com/blog/covers/caregivers-consistent-video-approval-workflow.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>A voice dictation editing workflow for short drafts on iPhone</title>
+      <link>https://moorecode.com/blog/voice-dictation-editing-workflow-short-drafts.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/voice-dictation-editing-workflow-short-drafts.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Turn short dictated phrases into reviewed drafts with a deliberate capture, correction, and insertion workflow.</description>
+      <media:content url="https://moorecode.com/blog/covers/voice-dictation-editing-workflow-short-drafts.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>On-device dictation vs the receiving app: where does your text go?</title>
+      <link>https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/on-device-dictation-vs-destination-app-privacy.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Understand the boundary between local speech recognition, transcript history, clipboard copying, and the app that receives inserted text.</description>
+      <media:content url="https://moorecode.com/blog/covers/on-device-dictation-vs-destination-app-privacy.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Mobile AI client vs hosted assistant: what does a mobile AI client provide?</title>
+      <link>https://moorecode.com/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Distinguish a native conversation client from a hosted assistant service when the client depends on a server you configure.</description>
+      <media:content url="https://moorecode.com/blog/covers/mobile-ai-client-vs-hosted-assistant-mybutter.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to evaluate a tilt-controlled iPhone game before committing time</title>
+      <link>https://moorecode.com/blog/tilt-controlled-game-evaluation-iphone.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/tilt-controlled-game-evaluation-iphone.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Use TILT&#39;s documented motion-based play as a starting point for evaluating control comfort, learning clarity, and short-session fit.</description>
+      <media:content url="https://moorecode.com/blog/covers/tilt-controlled-game-evaluation-iphone.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to evaluate an arithmetic game for short practice rounds</title>
+      <link>https://moorecode.com/blog/evaluate-arithmetic-game-short-practice-rounds.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/evaluate-arithmetic-game-short-practice-rounds.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Assess arithmetic game fit through question clarity, time pressure, and feedback.</description>
+      <media:content url="https://moorecode.com/blog/covers/evaluate-arithmetic-game-short-practice-rounds.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>A delivery driver&#39;s end-of-shift trip record review checklist</title>
+      <link>https://moorecode.com/blog/delivery-driver-trip-record-review-workflow.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/delivery-driver-trip-record-review-workflow.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review delivery trip records for completeness, missing context, and usable exports without treating app records as automatic tax conclusions.</description>
+      <media:content url="https://moorecode.com/blog/covers/delivery-driver-trip-record-review-workflow.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>App export checklist: what to verify before switching tools</title>
+      <link>https://moorecode.com/blog/app-export-checklist-before-switching-tools.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-export-checklist-before-switching-tools.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate whether an app&#39;s exports preserve dates, units, identifiers, relationships, and meaning before making a new tool your source of truth.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-export-checklist-before-switching-tools.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Focused app vs all-in-one suite: which reduces work for a solo operator?</title>
+      <link>https://moorecode.com/blog/focused-app-vs-all-in-one-business-suite.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/focused-app-vs-all-in-one-business-suite.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare focused software and broad suites by complete tasks, duplicate entry, operating effort, and verified connections between tools.</description>
+      <media:content url="https://moorecode.com/blog/covers/focused-app-vs-all-in-one-business-suite.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>An app evaluation checklist for your everyday access needs</title>
+      <link>https://moorecode.com/blog/app-evaluation-checklist-personal-access-needs.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/app-evaluation-checklist-personal-access-needs.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Test an app&#39;s readability, controls, recovery, and device fit through a realistic task without assuming accessibility features from marketing labels.</description>
+      <media:content url="https://moorecode.com/blog/covers/app-evaluation-checklist-personal-access-needs.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Development preview vs production app: how to set evaluation expectations</title>
+      <link>https://moorecode.com/blog/development-preview-vs-production-app-evaluation.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/development-preview-vs-production-app-evaluation.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Evaluate a preview as a bounded learning experience, distinguish demonstrated features from release promises, and avoid relying on an unfinished workflow.</description>
+      <media:content url="https://moorecode.com/blog/covers/development-preview-vs-production-app-evaluation.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Batch 3D printing costs: separate per-job labor from per-part inputs</title>
+      <link>https://moorecode.com/blog/batch-3d-printing-labor-per-job-vs-per-part.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/batch-3d-printing-labor-per-job-vs-per-part.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Avoid multiplying setup labor twice when estimating a batch of 3D prints with MooreCode&#39;s cost calculator.</description>
+      <media:content url="https://moorecode.com/blog/covers/batch-3d-printing-labor-per-job-vs-per-part.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to compare a 3D print estimate with actual job costs</title>
+      <link>https://moorecode.com/blog/3d-print-estimate-vs-actual-job-review.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-print-estimate-vs-actual-job-review.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Review material, machine time, labor, reprints, and scope changes after a print job so future estimates improve without hiding differences.</description>
+      <media:content url="https://moorecode.com/blog/covers/3d-print-estimate-vs-actual-job-review.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How printer utilization changes a machine-hour cost allowance</title>
+      <link>https://moorecode.com/blog/3d-printer-utilization-machine-hour-allowance.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printer-utilization-machine-hour-allowance.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Build an inspectable machine-hour allowance from your own cost period and expected productive hours instead of copying a universal printing rate.</description>
+      <media:content url="https://moorecode.com/blog/covers/3d-printer-utilization-machine-hour-allowance.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to evaluate a minimum charge for a tiny 3D print order</title>
+      <link>https://moorecode.com/blog/minimum-charge-small-3d-print-order.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/minimum-charge-small-3d-print-order.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Assess small-order preparation, communication, inspection, and packaging costs before deciding whether a minimum job charge is justified.</description>
+      <media:content url="https://moorecode.com/blog/covers/minimum-charge-small-3d-print-order.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to budget for several 3D-printed prototype revisions</title>
+      <link>https://moorecode.com/blog/budget-3d-print-prototype-revisions.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/budget-3d-print-prototype-revisions.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Estimate prototype iterations as separate learning steps, distinguish repeated setup from reusable work, and define a stopping decision before printing.</description>
+      <media:content url="https://moorecode.com/blog/covers/budget-3d-print-prototype-revisions.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to plan a 3D printing queue before promising a delivery date</title>
+      <link>https://moorecode.com/blog/3d-printing-queue-promised-delivery-date.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printing-queue-promised-delivery-date.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Translate sliced print time into a realistic delivery plan that includes preparation, machine availability, inspection, finishing, and contingency decisions.</description>
+      <media:content url="https://moorecode.com/blog/covers/3d-printing-queue-promised-delivery-date.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What to save for a repeat 3D print order</title>
+      <link>https://moorecode.com/blog/repeat-3d-print-order-production-record.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/repeat-3d-print-order-production-record.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Create a repeat-order production record that preserves approved geometry, material, profile, inspection criteria, and the actual cost assumptions.</description>
+      <media:content url="https://moorecode.com/blog/covers/repeat-3d-print-order-production-record.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Custom 3D-printed organizer checklist: measure before printing the full set</title>
+      <link>https://moorecode.com/blog/custom-3d-printed-organizer-measurement-checklist.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/custom-3d-printed-organizer-measurement-checklist.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Plan a custom drawer organizer with usable dimensions, object clearances, retrieval tests, and one sample compartment before a full batch.</description>
+      <media:content url="https://moorecode.com/blog/covers/custom-3d-printed-organizer-measurement-checklist.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to proof a batch of personalized 3D-printed labels</title>
+      <link>https://moorecode.com/blog/personalized-3d-printed-label-batch-proof.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/personalized-3d-printed-label-batch-proof.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Prevent spelling, orientation, and readability mistakes in personalized print batches with an approval list and representative physical proof.</description>
+      <media:content url="https://moorecode.com/blog/covers/personalized-3d-printed-label-batch-proof.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>How to include support removal and finishing labor in a 3D print quote</title>
+      <link>https://moorecode.com/blog/support-removal-finishing-labor-3d-print-quote.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/support-removal-finishing-labor-3d-print-quote.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Estimate the finished-part workflow separately from machine time, using an approved surface standard and a representative finishing sample.</description>
+      <media:content url="https://moorecode.com/blog/covers/support-removal-finishing-labor-3d-print-quote.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Can a 3D Printer Print Another 3D Printer? A Checklist</title>
+      <link>https://moorecode.com/blog/can-a-3d-printer-print-another-3d-printer-checklist.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/can-a-3d-printer-print-another-3d-printer-checklist.html</guid>
+      <pubDate>Mon, 16 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Check the release, printed parts, purchased hardware, firmware, wiring, calibration, and spares before building a printable printer.</description>
+      <media:content url="https://moorecode.com/blog/images/can-a-3d-printer-print-another-3d-printer-checklist.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Common Build Mistakes in a 3D-Printed 3D Printer</title>
+      <link>https://moorecode.com/blog/common-build-mistakes-3d-printed-3d-printer.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/common-build-mistakes-3d-printed-3d-printer.html</guid>
+      <pubDate>Mon, 16 Nov 2026 11:00:00 +0000</pubDate>
+      <description>Diagnose mixed revisions, wrong polymers, weak orientation, distorted holes, excess fastener load, and poor service planning.</description>
+      <media:content url="https://moorecode.com/blog/images/common-build-mistakes-3d-printed-3d-printer.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>High-Speed 3D Printers: Compare the Numbers That Matter</title>
+      <link>https://moorecode.com/blog/high-speed-3d-printer-numbers-compared.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/high-speed-3d-printer-numbers-compared.html</guid>
+      <pubDate>Mon, 16 Nov 2026 10:00:00 +0000</pubDate>
+      <description>Compare print time, acceleration, hotend flow, cooling, motion control, quality, and repeatability instead of top speed alone.</description>
+      <media:content url="https://moorecode.com/blog/images/high-speed-3d-printer-numbers-compared.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Small 3D Printing Setup: Measure the Workbench First</title>
+      <link>https://moorecode.com/blog/small-3d-printing-setup-measure-workbench-first.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/small-3d-printing-setup-measure-workbench-first.html</guid>
+      <pubDate>Thu, 05 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Map the printer's full operating envelope, ventilation, clean tools, material storage, and first supervised test before a long print.</description>
+      <media:content url="https://moorecode.com/blog/images/small-3d-printing-setup-measure-workbench-first.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>3D Printer Rapid Prototyping: In-House or Outsource?</title>
+      <link>https://moorecode.com/blog/3d-printer-rapid-prototyping-in-house-or-outsource.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printer-rapid-prototyping-in-house-or-outsource.html</guid>
+      <pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Decide when desktop FDM can answer the next prototype question and when material, tolerance, finish, size, or inspection requires an outside process.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-printer-rapid-prototyping-in-house-or-outsource.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>3D Printing Materials: Types, Properties &amp; Uses</title>
+      <link>https://moorecode.com/blog/3d-printing-materials-after-pla-clamp-fails.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printing-materials-after-pla-clamp-fails.html</guid>
+      <pubDate>Wed, 21 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Compare thermoplastic filament, photopolymer resin, polymer powder, and metal feedstocks by properties, use cases, and workflow.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-printing-materials-after-pla-clamp-fails.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>3D Printing Rates: Price a Small Job Step by Step</title>
+      <link>https://moorecode.com/blog/3d-printing-rates-small-job-pricing.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printing-rates-small-job-pricing.html</guid>
+      <pubDate>Wed, 21 Oct 2026 11:00:00 +0000</pubDate>
+      <description>Build a rate from direct job costs, then apply markup or a target gross margin with the arithmetic shown.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-printing-rates-small-job-pricing.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>3D Scanning to Printing: Repair, Scale, Slice</title>
+      <link>https://moorecode.com/blog/3d-scanning-to-printing-repair-scale-slice.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-scanning-to-printing-repair-scale-slice.html</guid>
+      <pubDate>Sat, 17 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Turn a 3D scan into a printable file by repairing the mesh, correcting scale, and measuring a small test first.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-scanning-to-printing-repair-scale-slice.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Best 3D Printing Websites for Files: 2026 Maker Guide</title>
+      <link>https://moorecode.com/blog/best-3d-printing-websites-files-2026.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/best-3d-printing-websites-files-2026.html</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Five current 3D model sites compared by free files, print profiles, miniatures, search, and commercial-use licenses.</description>
+      <media:content url="https://moorecode.com/blog/images/best-3d-printing-websites-files-2026.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What Is Desktop 3D Printing? Types, Materials, Uses</title>
+      <link>https://moorecode.com/blog/desktop-3d-printing-setup-safe-workspace.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/desktop-3d-printing-setup-safe-workspace.html</guid>
+      <pubDate>Thu, 08 Oct 2026 11:00:00 +0000</pubDate>
+      <description>Compare FDM and resin desktop printer categories, materials, uses, operating costs, and workspace requirements.</description>
+      <media:content url="https://moorecode.com/blog/images/desktop-3d-printing-setup-safe-workspace.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>3D Printing Prototype Test Plan &amp; Checklist | MooreCode</title>
+      <link>https://moorecode.com/blog/3d-printing-prototype-four-stage-test-plan.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printing-prototype-four-stage-test-plan.html</guid>
+      <pubDate>Thu, 08 Oct 2026 10:00:00 +0000</pubDate>
+      <description>Plan visual, form-and-fit, functional, and pilot prototypes with an on-device printable checklist and MooreCode's 3D printing cost calculator.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-printing-prototype-four-stage-test-plan.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>3D Printmaking Checklist: Mirrored Art to Inked Proof</title>
+      <link>https://moorecode.com/blog/3d-printmaking-checklist-mirrored-art-inked-proof.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printmaking-checklist-mirrored-art-inked-proof.html</guid>
+      <pubDate>Wed, 07 Oct 2026 12:00:00 +0000</pubDate>
+      <description>A practical checklist for turning digital art into a 3D-printed relief plate and a clean inked proof.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-printmaking-checklist-mirrored-art-inked-proof.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>7 Fused Deposition Modelling Mistakes to Fix</title>
+      <link>https://moorecode.com/blog/fused-deposition-modelling-mistakes-to-fix.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/fused-deposition-modelling-mistakes-to-fix.html</guid>
+      <pubDate>Wed, 07 Oct 2026 11:00:00 +0000</pubDate>
+      <description>A symptom-first guide to seven FDM mistakes that waste filament and weaken parts.</description>
+      <media:content url="https://moorecode.com/blog/images/fused-deposition-modelling-mistakes-to-fix.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What Is Metal 3D Printing? Processes, Materials &amp; Uses</title>
+      <link>https://moorecode.com/blog/3d-printing-metal-processes-compared.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printing-metal-processes-compared.html</guid>
+      <pubDate>Wed, 07 Oct 2026 10:00:00 +0000</pubDate>
+      <description>An overview of the four main metal 3D printing processes, their feedstocks, materials, and applications.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-printing-metal-processes-compared.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>PLA 3D Printing: Settings, Uses, PLA vs PETG</title>
+      <link>https://moorecode.com/blog/3d-printing-filament-pla-petg-tpu.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printing-filament-pla-petg-tpu.html</guid>
+      <pubDate>Tue, 06 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Start PLA 3D printing with a compatible profile, clean build surface, small first-layer test, and a direct PLA versus PETG comparison.</description>
+      <media:content url="https://moorecode.com/blog/images/3d-printing-filament-pla-petg-tpu.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>What Is FDM 3D Printing? How It Works</title>
+      <link>https://moorecode.com/blog/what-is-fdm-3d-printing.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/what-is-fdm-3d-printing.html</guid>
+      <pubDate>Tue, 06 Oct 2026 11:00:00 +0000</pubDate>
+      <description>A direct definition of FDM 3D printing, its workflow, suitable parts, limits, and comparison with SLA and SLS.</description>
+      <media:content url="https://moorecode.com/blog/images/what-is-fdm-3d-printing.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>When Resin 3D Printing Beats FDM</title>
+      <link>https://moorecode.com/blog/when-resin-3d-printing-beats-fdm.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/when-resin-3d-printing-beats-fdm.html</guid>
+      <pubDate>Tue, 06 Oct 2026 10:00:00 +0000</pubDate>
+      <description>A direct resin-versus-FDM guide covering detail, safety, washing, curing, and cleanup.</description>
+      <media:content url="https://moorecode.com/blog/images/when-resin-3d-printing-beats-fdm.svg" medium="image" type="image/svg+xml" />
+    </item>
+    <item>
+      <title>Free blackjack basic strategy trainer for iPhone compared</title>
+      <link>https://moorecode.com/blog/free-blackjack-basic-strategy-trainer-iphone.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/free-blackjack-basic-strategy-trainer-iphone.html</guid>
+      <pubDate>Sun, 04 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Five free iPhone blackjack basic strategy trainers compared on ads, in-app purchases, and rule settings. One of them is my own app.</description>
+      <media:content url="https://moorecode.com/blog/images/free-blackjack-basic-strategy-trainer-iphone.png" medium="image" type="image/png" />
+    </item>
+    <item>
+      <title>Invoicing Software Pricing for Service Businesses (2026)</title>
+      <link>https://moorecode.com/blog/simple-invoicing-app-pricing-service-businesses.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/simple-invoicing-app-pricing-service-businesses.html</guid>
+      <pubDate>Sun, 04 Oct 2026 11:00:00 +0000</pubDate>
+      <description>Five invoicing tools compared on plans, free-plan limits, and what 60 invoices a month cost on each.</description>
+      <media:content url="https://moorecode.com/blog/images/simple-invoicing-app-pricing-service-businesses.png" medium="image" type="image/png" />
+    </item>
+    <item>
+      <title>Mileage tracker for delivery drivers: what the IRS lets you deduct</title>
+      <link>https://moorecode.com/blog/mileage-tracker-delivery-drivers-tax-deduction.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/mileage-tracker-delivery-drivers-tax-deduction.html</guid>
+      <pubDate>Sun, 04 Oct 2026 10:00:00 +0000</pubDate>
+      <description>Which delivery miles count as business miles, the 2026 IRS rates, and what a mileage log needs.</description>
+      <media:content url="https://moorecode.com/blog/images/mileage-tracker-delivery-drivers-tax-deduction.png" medium="image" type="image/png" />
+    </item>
+  </channel>
+</rss>

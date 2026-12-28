@@ -208,7 +208,8 @@ const blogSchema = blogGraph.find((item) => item['@type'] === 'Blog');
 const blogPostIds = new Set(blogSchema.blogPost.map((item) => item['@id']));
 assert.match(blog, /<title>Software, Consulting and 3D Printing Guides · MooreCode<\/title>/);
 assert.match(blog, /<h1>Software, consulting, and 3D printing guides<\/h1>/);
-assert.match(blog, /The MooreCode blog is a collection of 182 practical guides/);
+assert.match(blog, /The MooreCode blog is a collection of practical guides/);
+assert.doesNotMatch(blog, /collection of \d+ practical guides/, "The blog lead must not name an exact article count");
 assert.equal((blog.match(/class="post-card"/g) || []).length, publishedArticlePaths.length);
 for (const path of publishedArticlePaths) {
   const url = `https://moorecode.com/${path}`;
@@ -533,7 +534,7 @@ assert.match(blog, /<h2 id="software-topic">Software and product notes<\/h2>/);
 assert.match(blog, /Use the <a href="\/calculators\/3d-printing-price-calculator\.html">3D printing price calculator<\/a>/);
 assert.match(blog, /<a href="\/consulting\.html">explore product and software consulting<\/a>/);
 
-const topicMap = blog.slice(blog.indexOf('<nav class="topic-groups"'), blog.indexOf('<ul class="blog-list">'));
+const topicMap = blog.slice(blog.indexOf('<nav class="topic-groups"'), blog.indexOf('</nav>', blog.indexOf('<nav class="topic-groups"')));
 for (const path of publishedArticlePaths) {
   assert.equal((topicMap.match(new RegExp(`href="/${path.replaceAll('.', '\\.')}"`, 'g')) || []).length, 1, `${path} must appear in exactly one topic group`);
 }

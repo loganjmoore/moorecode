@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">How do you test an app with the software keyboard open?</title>
+  <desc id="d">MooreCode blog cover for &quot;How do you test an app with the software keyboard open?&quot;.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0c10"/><stop offset="1" stop-color="#1b1e26"/></linearGradient>
+    <radialGradient id="glow" cx="33%" cy="10%" r="70%"><stop stop-color="#f5b942" stop-opacity=".22"/><stop offset="1" stop-color="#f5b942" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity=".06"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="12" height="630" fill="#f5b942"/>
+  <text x="72" y="104" fill="#f5b942" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">INDIE APP BUILDING</text>
+  <text x="72" y="253" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">How do you test an app</text>
+  <text x="72" y="317" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">with the software</text>
+  <text x="72" y="381" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">keyboard open?</text>
+  <path d="M72 548h640" stroke="#2c3140" stroke-width="2"/>
+  <text x="72" y="588" fill="#9aa1ad" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600">moorecode<tspan fill="#e07a5f">.</tspan>com<tspan dx="22" fill="#6b7280" font-weight="500">December 21, 2026</tspan></text>
+  <g transform="translate(800 150)"><rect x="70" y="0" width="190" height="330" rx="34" fill="#14161c" stroke="#2c3140" stroke-width="4"/><rect x="135" y="16" width="60" height="12" rx="6" fill="#2c3140"/><rect x="96" y="52" width="138" height="44" rx="12" fill="#e07a5f" opacity=".85"/><rect x="104" y="120" width="92" height="18" rx="9" fill="#3a4050"/><rect x="104" y="164" width="110" height="18" rx="9" fill="#f5b942"/><rect x="104" y="208" width="110" height="18" rx="9" fill="#3a4050"/><rect x="104" y="252" width="92" height="18" rx="9" fill="#3a4050"/><circle cx="165" cy="306" r="10" fill="#2c3140"/><circle cx="262" cy="190" r="26" fill="#f5b942" opacity=".18"/><path d="M250 190l9 9 16-18" stroke="#f5b942" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

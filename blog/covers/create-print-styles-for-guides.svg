@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">How do I make a web guide print cleanly on paper?</title>
+  <desc id="d">MooreCode blog cover for &quot;How do I make a web guide print cleanly on paper?&quot;.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0c10"/><stop offset="1" stop-color="#1b1e26"/></linearGradient>
+    <radialGradient id="glow" cx="24%" cy="10%" r="70%"><stop stop-color="#7dd3fc" stop-opacity=".22"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity=".06"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="12" height="630" fill="#7dd3fc"/>
+  <text x="72" y="104" fill="#7dd3fc" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">WEB AND PRACTICAL TECH</text>
+  <text x="72" y="253" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">How do I make a web</text>
+  <text x="72" y="317" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">guide print cleanly on</text>
+  <text x="72" y="381" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">paper?</text>
+  <path d="M72 548h640" stroke="#2c3140" stroke-width="2"/>
+  <text x="72" y="588" fill="#9aa1ad" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600">moorecode<tspan fill="#a78bfa">.</tspan>com<tspan dx="22" fill="#6b7280" font-weight="500">December 21, 2026</tspan></text>
+  <g transform="translate(800 150)"><path d="M165 0v34" stroke="#9aa1ad" stroke-width="8" stroke-linecap="round"/><path d="M146 34h38l-10 26h-18z" fill="#a78bfa"/><path d="M65 262l100 -24 100 24 -100 24z" fill="#1b1e26" fill-opacity="1" stroke="#7dd3fc" stroke-width="4" stroke-linejoin="round"/><path d="M55 230l110 -24 110 24 -110 24z" fill="#1b1e26" fill-opacity="1" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round"/><path d="M45 198l120 -24 120 24 -120 24z" fill="#1b1e26" fill-opacity="1" stroke="#7dd3fc" stroke-width="4" stroke-linejoin="round"/><path d="M55 166l110 -24 110 24 -110 24z" fill="#1b1e26" fill-opacity="1" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round"/><path d="M65 134l100 -24 100 24 -100 24z" fill="#1b1e26" fill-opacity="1" stroke="#7dd3fc" stroke-width="4" stroke-linejoin="round"/><path d="M75 102l90 -24 90 24 -90 24z" fill="#7dd3fc" fill-opacity="0.9" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round"/></g>
+</svg>

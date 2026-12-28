@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">How to plan a parent-curated video library for children</title>
+  <desc id="d">MooreCode blog cover for &quot;How to plan a parent-curated video library for children&quot;.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0c10"/><stop offset="1" stop-color="#1b1e26"/></linearGradient>
+    <radialGradient id="glow" cx="71%" cy="10%" r="70%"><stop stop-color="#f0abfc" stop-opacity=".22"/><stop offset="1" stop-color="#f0abfc" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity=".06"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="12" height="630" fill="#f0abfc"/>
+  <text x="72" y="104" fill="#f0abfc" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">PRODUCT WORKFLOWS</text>
+  <text x="72" y="253" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">How to plan a</text>
+  <text x="72" y="317" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">parent-curated video</text>
+  <text x="72" y="381" fill="#f1f3f7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">library for children</text>
+  <path d="M72 548h640" stroke="#2c3140" stroke-width="2"/>
+  <text x="72" y="588" fill="#9aa1ad" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600">moorecode<tspan fill="#f5b942">.</tspan>com<tspan dx="22" fill="#6b7280" font-weight="500">December 20, 2026</tspan></text>
+  <g transform="translate(800 150)"><path d="M70 60C170 60 150 165 250 165M250 165C150 165 170 270 70 270" stroke="#3a4050" stroke-width="5" fill="none"/><circle cx="70" cy="60" r="30" fill="#14161c" stroke="#f5b942" stroke-width="6"/><rect x="116" y="51" width="145" height="18" rx="9" fill="#f5b942"/><circle cx="250" cy="165" r="30" fill="#14161c" stroke="#f0abfc" stroke-width="6"/><rect x="96" y="156" width="113" height="18" rx="9" fill="#3a4050"/><circle cx="70" cy="270" r="30" fill="#14161c" stroke="#f0abfc" stroke-width="6"/><rect x="116" y="261" width="127" height="18" rx="9" fill="#3a4050"/><path d="M58 60l8 9 16-18" stroke="#f0abfc" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

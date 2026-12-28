@@ -15,6 +15,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="/style.css" />
 <link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<link rel="alternate" type="application/rss+xml" title="MooreCode blog RSS" href="/rss.xml" />
 <meta property="og:title" content="Why does a static page work locally but return 404 after deployment?" />
 <meta property="og:description" content="A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule." />
 <meta property="og:type" content="article" />
@@ -128,6 +129,7 @@
   <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
   <h1>Why does a static page work locally but return 404 after deployment?</h1>
 </header>
+<img class="post-cover" src="/blog/covers/diagnose-static-site-404.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Why does a static page work locally but return 404 after deployment?" decoding="async" />
 
 <section class="prose">
 <p class="lede">A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule. Compare the exact public URL with the build output before editing page content. Local development servers sometimes hide missing extensions, filename case differences, or fallback behavior that the production host does not provide. A 404 response is a signal that the requested resource was not found at that address.</p>
@@ -187,7 +189,7 @@
 </article>
 </main>
 
-<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Moore Family Lights on YouTube</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>

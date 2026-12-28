@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="LOXA Property Management logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1"><stop stop-color="#cba73c"/><stop offset="1" stop-color="#856916"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#162321"/><stop offset="1" stop-color="#3c4c49"/></linearGradient>
+  </defs>
+  <rect x="3" y="3" width="186" height="186" rx="40" fill="url(#g)" stroke="#ffffff" stroke-opacity=".5" stroke-width="4"/>
+  <g transform="rotate(12 96 96)"><rect x="51" y="51" width="90" height="90" rx="14" fill="url(#d)"/><rect x="92" y="68" width="31" height="31" rx="6" fill="#f8efd3"/></g>
+</svg>
