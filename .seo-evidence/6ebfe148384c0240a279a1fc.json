@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/3d-printer-software-cad-slicer-firmware-host.html",
+  "artifact": ".seo-evidence/6ebfe148384c0240a279a1fc.json",
+  "verifiedAt": "2026-12-28T06:48:30.265Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const electricity = quantity * number(values.printHours) * number(values.printerWatts) / 1000 * number(values.energyRate);"
+    }
+  ],
+  "example": {
+    "description": "The post walks the calculator's electricity line: 1 part, 5.5 h, 200 W, $0.15/kWh gives 1.1 kWh and $0.165.",
+    "operation": "source_walkthrough",
+    "inputs": [],
+    "result": null,
+    "excerpt": "const electricity = quantity * number(values.printHours) * number(values.printerWatts) / 1000 * number(values.energyRate);",
+    "reproducedBy": "worker source inspection"
+  },
+  "references": [
+    {
+      "url": "https://www.orcaslicer.com/",
+      "status": 200,
+      "sha256": "842c5f1d3a8706cac46203a1a7d575c785048cce8b9cc75d707c449fbed9b530",
+      "sourceExcerpt": "OrcaSlicer is licensed under AGPL-3.0 and developed in the open by SoftFever and hundreds of contributors.",
+      "supportingClaim": "OrcaSlicer is licensed under AGPL-3.0 and developed in the open by SoftFever and hundreds of contributors.",
+      "primarySourceRationale": "orcaslicer.com is the project's own site, so it is the primary source for its license and free status."
+    }
+  ],
+  "claimRationale": "The OrcaSlicer site supports that one slicer is free and AGPL-3.0 licensed. Claims about PrusaSlicer and Cura being free, and Marlin/Klipper being open-source firmware, rest on general knowledge and were not fetched from primary pages. The electricity example uses assumed inputs (200 W, $0.15/kWh)."
+}

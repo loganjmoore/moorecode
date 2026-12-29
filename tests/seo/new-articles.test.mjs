@@ -36,6 +36,9 @@ const december27 = [
   'money-software-should-be-easy-to-understand',
   'directory-listings-are-boring-work-worth-doing-carefully',
   'what-shipped-means-to-me-as-a-solo-developer',
+  '3d-print-file-types-stl-3mf-step',
+  '3d-printing-services-read-a-quote-line-by-line',
+  '3d-printer-software-cad-slicer-firmware-host',
 ].map((slug) => 'blog/' + slug + '.html');
 const aiNews = [
   'ai-automation-for-small-businesses-practical-examples',
@@ -50,12 +53,12 @@ const titles = new Set(existing.map(({ title }) => normalized(title)));
 const slugs = new Set(existing.map(({ path }) => path.startsWith('help/') ? path.split('/')[1] : path.split('/').at(-1).replace(/\.html$/, '')));
 const index = read('blog/index.html');
 const blog = graph(index).find((node) => node['@type'] === 'Blog');
-assert.equal(blog.blogPost.length, 188);
+assert.equal(blog.blogPost.length, 191);
 const feed = read('feed.xml');
 const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
-assert.equal(feedItems.length, 188);
+assert.equal(feedItems.length, 191);
 const feedUrls = feedItems.map((item) => item.match(/<link>([^<]+)<\/link>/)[1]);
-assert.equal(new Set(feedUrls).size, 188);
+assert.equal(new Set(feedUrls).size, 191);
 // Feed order: AI news (6), Dec 21 batch (100), Dec 20 batch (50), older posts
 // AI news at indices 0-5, Dec 21 batch at 6-105, Dec 20 batch at 106-155
 const newPathUrls = newPaths.map((path) => `https://moorecode.com/${path}`);
