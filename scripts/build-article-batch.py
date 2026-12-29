@@ -165,7 +165,7 @@ outputs['sitemap.xml'] = sitemap
 llms = (ROOT / 'llms.txt').read_text()
 section = '\n## December 21 engineering and maker articles\n\n'
 llms = re.sub(re.escape(section) + r'[\s\S]*?(?=\n## Help center)', '', llms)
-lines = '\n'.join(f"- [{a['title']} | MooreCode]({url}): {a['description']}" for a, url in zip(articles, urls))
+lines = '\n'.join(f"- [{a['title']}]({url}): {a['description']}" for a, url in zip(articles, urls))
 assert '\n## Help center' in llms
 outputs['llms.txt'] = llms.replace('\n## Help center', section + lines + '\n\n## Help center', 1)
 manifest['articles'] = [{k: v for k, v in a.items() if k not in ('body', 'faq')} for a in articles]
