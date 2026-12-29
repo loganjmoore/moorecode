@@ -162,7 +162,7 @@ Not automatically. Decide how historical records are governed, retain the policy
 
 @ csv-import-preview-validation | What should a CSV import preview show before saving? | Software engineering
 
-A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed. Let the user review those consequences before writing data. Showing the first few rows without explaining validation and update behavior is not enough to make an import safe to approve. An import preview is a review of proposed data changes before the application applies them.
+A CSV import preview should show column-to-field mapping, which rows are accepted or rejected, and whether existing records will change. Let the user review those consequences before writing data. Showing the first few rows without explaining validation and update behavior is not enough to make an import safe to approve. An import preview is a review of proposed data changes before the application applies them.
 
 ## Identify the meaning of each column
 

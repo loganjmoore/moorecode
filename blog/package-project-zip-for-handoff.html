@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>How do I package a small web project as a ZIP someone else can use?</title>
-<meta name="description" content="A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output." />
+<meta name="description" content="A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and context that separates source from published output." />
 <link rel="canonical" href="https://moorecode.com/blog/package-project-zip-for-handoff.html" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
 <meta name="theme-color" content="#151715" />
@@ -16,7 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
 <link rel="alternate" type="application/rss+xml" title="MooreCode blog RSS" href="/rss.xml" />
 <meta property="og:title" content="How do I package a small web project as a ZIP someone else can use?" />
-<meta property="og:description" content="A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output." />
+<meta property="og:description" content="A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and context that separates source from published output." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/package-project-zip-for-handoff.html" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -30,7 +30,7 @@
       "@type": "BlogPosting",
       "@id": "https://moorecode.com/blog/package-project-zip-for-handoff.html#post",
       "headline": "How do I package a small web project as a ZIP someone else can use?",
-      "description": "A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output.",
+      "description": "A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and context that separates source from published output.",
       "url": "https://moorecode.com/blog/package-project-zip-for-handoff.html",
       "mainEntityOfPage": "https://moorecode.com/blog/package-project-zip-for-handoff.html",
       "datePublished": "2026-12-21",
@@ -173,7 +173,7 @@
 <nav class="toc" aria-label="Table of contents">
   <h2>Contents</h2>
   <ol>
-    <li><a href="#define-the-recipient-39-s-task">Define the recipient&#39;s task</a></li>
+    <li><a href="#define-the-recipient-s-task">Define the recipient&#39;s task</a></li>
     <li><a href="#include-deliberately-rather-than-archiving-everything">Include deliberately rather than archiving everything</a></li>
     <li><a href="#keep-paths-and-names-portable">Keep paths and names portable</a></li>
     <li><a href="#verify-the-archive-as-a-fresh-recipient">Verify the archive as a fresh recipient</a></li>
@@ -182,9 +182,10 @@
   </ol>
 </nav>
 
-<p class="lede">A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output. Build the package from an explicit inclusion list, inspect its contents, and test it after extraction into a fresh folder. A ZIP that opens successfully can still be missing the files needed to run or maintain the project.</p>
 
-<h2 id="define-the-recipient-39-s-task">Define the recipient&#39;s task</h2>
+<p class="lede">A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and context that separates source from published output. Build the package from an explicit inclusion list, inspect its contents, and test it after extraction into a fresh folder. A ZIP that opens successfully can still be missing the files needed to run or maintain the project.</p>
+
+<h2 id="define-the-recipient-s-task">Define the recipient&#39;s task</h2>
 
 <p>Decide whether the recipient needs to view a finished static site, edit the source, or reproduce the build. Those tasks require different contents. A finished-site package may need only published files and viewing instructions. A source handoff needs configuration, dependency declarations, and the commands that produce the output.</p>
 
