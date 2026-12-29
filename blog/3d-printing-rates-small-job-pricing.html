@@ -7,8 +7,7 @@
 <meta name="description" content="Calculate 3D printing rates from material, print time, electricity, labor, machine time, failures, and margin. Includes a two-part example." />
 <link rel="canonical" href="https://moorecode.com/blog/3d-printing-rates-small-job-pricing.html" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
-<meta name="theme-color" content="#0b0c10" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#151715" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -20,7 +19,7 @@
 <meta property="og:description" content="Build a small-job rate from direct costs, then apply markup or a target gross margin without guessing." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/3d-printing-rates-small-job-pricing.html" />
-<meta property="og:image" content="https://moorecode.com/blog/images/3d-printing-rates-small-job-pricing.svg" />
+<meta property="og:image" content="https://moorecode.com/assets/photos/printing-6.webp" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -135,14 +134,15 @@
 <script src="/navigation.js" defer></script>
 <script src="/blog/3d-printing-rates-small-job-pricing.js" defer></script>
 <script defer src="/posthog-web.js"></script>
+<meta property="og:image:alt" content="A home workshop with a 3D printer and a printed object on the table." />
+<meta name="twitter:image" content="https://moorecode.com/assets/photos/printing-6.webp" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fold" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fold" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="/">
-    <span class="brand-mark">M</span>
-    <span class="brand-text">moorecode</span>
-  </a>
+  <a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a>
   <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -173,6 +173,9 @@
   <h1>3D Printing Price Calculator for Small-Job Rates</h1>
   <p class="entity-definition">A 3D printing price calculator is a tool that turns material, machine time, hands-on labor, and markup into a repeatable job estimate.</p>
 </header>
+<img class="post-cover" src="/assets/photos/printing-6.webp" width="1200" height="750" alt="A home workshop with a 3D printer and a printed object on the table." loading="eager" decoding="async" />
+
+
 
 <section class="prose">
   <section class="rate-calculator" aria-labelledby="rate-calculator-heading">
@@ -221,7 +224,7 @@
     </section>
   </section>
 
-  <img class="post-cover" src="/blog/images/3d-printing-rates-small-job-pricing.svg" width="1200" height="630" alt="A pricing diagram adding material, electricity, labor, machine time, and a failure allowance for a two-part 3D printing job." />
+  
 
   <p class="lede">A defensible 3D printing rate is the job's direct cost plus a clearly chosen markup or target gross margin. For a small FDM job, add material, electricity, hands-on labor, machine time, the failed-print allowance, and other direct costs; divide by quantity when you need the per-part cost. MooreCode is Logan Moore's website for practical 3D printing guides, software projects, and browser tools; the illustrative two-part example below costs $38.6584 direct and reaches $48.32 after a 25% markup or $51.54 at a 25% target gross margin.</p>
 
@@ -321,19 +324,19 @@
   <h2 id="related-heading">Related posts</h2>
   <ul>
   <li>
-    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html"<img class="related-cover" src="/assets/photos/workshop-3-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />>
       
       <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
     </a>
   </li>
   <li>
-    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html"<img class="related-cover" src="/assets/photos/filament-2-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />>
       
       <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
     </a>
   </li>
   <li>
-    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html"<img class="related-cover" src="/assets/photos/printing-1-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />>
       
       <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
     </a>
@@ -354,6 +357,9 @@
 </main>
 
 <footer>
+  <div class="footer-brand"><a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a><p>Useful software and hands-on projects by Logan Moore, in Southside, Alabama.</p></div>
+  <nav class="footer-nav" aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/blog/">Blog</a><a href="/ai-news/">AI News</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/consulting.html">Consulting</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+ 
   <p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p>
   <div class="foot-links">
     <a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a>

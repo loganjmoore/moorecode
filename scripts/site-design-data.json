@@ -1,0 +1,1092 @@
+{
+  "categories": {
+    "software-engineering": "Software engineering",
+    "indie-apps": "Indie apps",
+    "web-publishing": "Web publishing",
+    "3d-printing": "3D printing",
+    "business": "Business and consulting",
+    "ai-news": "AI news"
+  },
+  "aliases": {
+    "software-engineering": "software-engineering",
+    "indie-app-building": "indie-apps",
+    "web-and-practical-tech": "web-publishing",
+    "maker-practice": "3d-printing",
+    "maker-workflows": "3d-printing",
+    "3d-printing-guides": "3d-printing",
+    "product-workflows": "indie-apps",
+    "business-workflows": "business",
+    "consulting-decisions": "business",
+    "product-notes": "business",
+    "software-and-product-notes": "indie-apps",
+    "ai-news": "ai-news"
+  },
+  "posts": {
+    "3d-print-estimate-vs-actual-job-review": {
+      "category": "3d-printing",
+      "image": "printing-1",
+      "excerpt": "Compare the quote with what the print actually took, then use the differences to make your next estimate more useful."
+    },
+    "3d-printer-rapid-prototyping-in-house-or-outsource": {
+      "category": "3d-printing",
+      "image": "printing-3",
+      "excerpt": "Before buying time on your own printer, check whether the prototype needs materials, tolerances, or finishing an outside shop can handle better."
+    },
+    "3d-printer-utilization-machine-hour-allowance": {
+      "category": "3d-printing",
+      "image": "filament-1",
+      "excerpt": "Your printer's hourly allowance should reflect its costs and productive hours, so this walks through the numbers worth checking."
+    },
+    "3d-printing-filament-pla-petg-tpu": {
+      "category": "3d-printing",
+      "image": "printing-1",
+      "excerpt": "Start with a small PLA test, then weigh whether PETG or TPU makes more sense for the part you need."
+    },
+    "3d-printing-materials-after-pla-clamp-fails": {
+      "category": "3d-printing",
+      "image": "printing-5",
+      "excerpt": "A failed PLA clamp gives the material comparison a practical starting point, with properties and tests to guide the next choice."
+    },
+    "3d-printing-metal-processes-compared": {
+      "category": "3d-printing",
+      "image": "printing-5",
+      "excerpt": "Compare four metal printing processes by their materials and applications before deciding which approach deserves a closer look."
+    },
+    "3d-printing-prototype-four-stage-test-plan": {
+      "category": "3d-printing",
+      "image": "printing-4",
+      "excerpt": "Give each prototype a specific test, from appearance and fit through functional checks, with a printable checklist to keep track."
+    },
+    "3d-printing-queue-promised-delivery-date": {
+      "category": "3d-printing",
+      "image": "printing-5",
+      "excerpt": "Sliced print time leaves out plenty of work, so build a delivery plan around preparation, inspection, finishing, and machine availability."
+    },
+    "3d-printing-rates-small-job-pricing": {
+      "category": "3d-printing",
+      "image": "printing-6",
+      "excerpt": "Work through a small print job's material, labor, machine time, and margin before settling on a price."
+    },
+    "3d-printmaking-checklist-mirrored-art-inked-proof": {
+      "category": "3d-printing",
+      "image": "workshop-2",
+      "excerpt": "Take artwork through mirroring, slicing, inking, and proofing, with checks for the details that affect a printed relief plate."
+    },
+    "3d-scanning-to-printing-repair-scale-slice": {
+      "category": "3d-printing",
+      "image": "workshop-3",
+      "excerpt": "Before printing a scan, check its mesh, scale, and thin areas against a measured test instead of trusting the file."
+    },
+    "a-small-software-tool-does-not-need-to-become-everything": {
+      "category": "business",
+      "image": "meeting-1",
+      "excerpt": "I explain why I build focused tools, how extra features affect users, and what each addition asks me to support."
+    },
+    "acceptance-criteria-internal-business-tool": {
+      "category": "business",
+      "image": "business-1",
+      "excerpt": "Turn an internal tool's requirements into checks someone can actually review, including bad inputs, permissions, exports, and handover."
+    },
+    "actionable-app-release-notes": {
+      "category": "indie-apps",
+      "image": "business-3",
+      "excerpt": "Write release notes around verified changes and anything users need to do, with a fictional app example to make it concrete.",
+      "search": "how do you write app release notes users can act on? a release note is a user-facing explanation of what changed in a particular app version. indie app building"
+    },
+    "ai-automation-for-small-businesses-practical-examples": {
+      "category": "ai-news",
+      "image": "coding-1",
+      "excerpt": "Look at practical AI automation examples for small businesses, including scheduling and invoicing, alongside the jobs that still need caution.",
+      "search": "ai automation for small businesses practical examples real examples of how small businesses are using ai automation in 2026 for customer service, scheduling, invoicing, and inventory without enterprise budgets. ai news"
+    },
+    "ai-coding-tools-in-2026-what-actually-works": {
+      "category": "ai-news",
+      "image": "mobile-2",
+      "excerpt": "I look at where AI coding assistants help solo development, where they add noise, and how reliability shapes my workflow.",
+      "search": "ai coding tools in 2026 what actually works a solo developer's honest take on ai coding assistants at the end of 2026, covering cursor, github copilot, and what helps versus what just adds noise. ai news"
+    },
+    "alignment-pins-printed-halves": {
+      "category": "3d-printing",
+      "image": "printing-1",
+      "excerpt": "Plan locating pins around the movement you need to stop, then check how both printed halves fit as a complete joint.",
+      "search": "how do you align two 3d-printed halves with locating pins? align printed halves by using pins and matching holes to establish position before the joint is tightened or bonded. maker practice"
+    },
+    "api-response-compatible-changes": {
+      "category": "software-engineering",
+      "image": "server-1",
+      "excerpt": "Check the assumptions existing clients depend on before changing an API response, using contract tests and an explicit transition plan.",
+      "search": "how do you change an api response without breaking clients? change an api response by identifying its consumers, preserving their documented assumptions, and testing old and new clients against the proposed contract. software engineering"
+    },
+    "app-archived-items-design": {
+      "category": "indie-apps",
+      "image": "coding-1",
+      "excerpt": "Work through where archived items belong, how people find them again, and what needs testing across the whole lifecycle.",
+      "search": "how should an app show archived items? an archive is a retained collection of items removed from ordinary active views. indie app building"
+    },
+    "app-dates-across-midnight": {
+      "category": "indie-apps",
+      "image": "coding-1",
+      "excerpt": "Midnight can change more than a date label, so check ongoing work, relative timestamps, and what each time field means.",
+      "search": "how should an app handle dates across midnight? a date boundary is the point where an app's idea of the current day changes. indie app building"
+    },
+    "app-device-permission-timing": {
+      "category": "indie-apps",
+      "image": "mobile-3",
+      "excerpt": "Tie permission requests to actions people understand, and plan what the app does when someone says no.",
+      "search": "when should an app ask for device permissions? the right permission moment is the point when a user starts an action that clearly needs device access. indie app building"
+    },
+    "app-evaluation-checklist-personal-access-needs": {
+      "category": "indie-apps",
+      "image": "mobile-3",
+      "excerpt": "Try an app against your actual access needs, using a complete task to check readability, controls, recovery, and device fit."
+    },
+    "app-export-checklist-before-switching-tools": {
+      "category": "indie-apps",
+      "image": "coding-1",
+      "excerpt": "Before switching tools, test whether exported records keep their dates, units, relationships, and enough context to remain useful."
+    },
+    "app-first-launch-sample-data": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Make first-launch sample data teach a useful task while keeping fictional records clearly separate from the user's real work.",
+      "search": "how should an indie app use sample data on first launch? sample data is a fictional example that demonstrates one useful outcome before users create their own records. indie app building"
+    },
+    "app-link-missing-content": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "A broken app link still represents something someone wanted, so plan a recovery route that fits what went missing.",
+      "search": "what should happen when an app opens a link to missing content? a missing-content destination is a recovery screen for a link whose intended item cannot be shown. indie app building"
+    },
+    "app-long-running-task-cancellation": {
+      "category": "indie-apps",
+      "image": "writing-2",
+      "excerpt": "Decide what stopping a long task leaves behind, where progress stays visible, and how the app handles repeated cancellation attempts.",
+      "search": "how should an app handle long-running tasks and cancellation? task cancellation is a request to stop ongoing work and leave the app in a defined state. indie app building"
+    },
+    "app-return-state-restoration": {
+      "category": "indie-apps",
+      "image": "business-3",
+      "excerpt": "Choose which work and context to restore when someone returns, then test interruptions at the moments most likely to cause confusion.",
+      "search": "what should an app restore when users return? state restoration is the process of rebuilding useful task context when a person returns to an app. indie app building"
+    },
+    "app-sounds-haptics-feedback": {
+      "category": "indie-apps",
+      "image": "business-3",
+      "excerpt": "Give sounds and haptics a specific purpose, with consistent meaning and user controls that respect where the app gets used.",
+      "search": "how do you choose sounds and haptics for app feedback? sensory feedback is a sound or tactile cue that reinforces an interface event. indie app building"
+    },
+    "audit-log-useful-change-history": {
+      "category": "software-engineering",
+      "image": "server-1",
+      "excerpt": "Build change history around the questions an operator needs answered, with clear records of who changed what and when.",
+      "search": "what belongs in an app's useful change history? a useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected. software engineering"
+    },
+    "batch-3d-printing-labor-per-job-vs-per-part": {
+      "category": "3d-printing",
+      "image": "printing-3",
+      "excerpt": "Separate batch setup from work repeated on every part so your print estimate does not count the same labor twice."
+    },
+    "best-3d-printing-websites-files-2026": {
+      "category": "3d-printing",
+      "image": "filament-2",
+      "excerpt": "Compare five places to find printable files, with attention to profiles, miniatures, search, and the licenses that govern commercial use."
+    },
+    "best-first-software-project-small-service-team": {
+      "category": "business",
+      "image": "business-1",
+      "excerpt": "Pick a first software project around recurring friction, a clear owner, and a small piece of work you can finish."
+    },
+    "budget-3d-print-prototype-revisions": {
+      "category": "3d-printing",
+      "image": "filament-2",
+      "excerpt": "Budget prototype revisions around what each print should teach you, separating reusable work from repeated setup before deciding when to stop."
+    },
+    "build-useful-article-table-of-contents": {
+      "category": "web-publishing",
+      "image": "business-3",
+      "excerpt": "Decide whether a long article needs section links, then check that their labels and destinations actually help readers move around.",
+      "search": "when does a long article need a table of contents, and how should it work? a table of contents is a navigation aid that links the article's main sections in reading order. web and practical tech"
+    },
+    "building-software-from-southside-alabama": {
+      "category": "business",
+      "image": "meeting-3",
+      "excerpt": "I explain how working solo in Southside, Alabama shapes the practical software I build and the choices I can stand behind."
+    },
+    "cad-parameter-dependency-check": {
+      "category": "3d-printing",
+      "image": "printing-5",
+      "excerpt": "Trace a CAD dimension's dependencies before changing it, then test the model across the range you expect to use.",
+      "search": "how do you change a cad parameter without breaking related features? change a cad parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting. maker practice"
+    },
+    "can-a-3d-printer-print-another-3d-printer-checklist": {
+      "category": "3d-printing",
+      "image": "workshop-3",
+      "excerpt": "Sort out which printer parts you can print and which hardware you must buy, with checks for assembly, firmware, and calibration."
+    },
+    "captive-nut-pocket-design": {
+      "category": "3d-printing",
+      "image": "filament-2",
+      "excerpt": "Measure the nut you will use and plan its insertion path before designing a pocket that keeps it from turning.",
+      "search": "how do you design a captive nut pocket in a 3d-printed part? design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit. maker practice"
+    },
+    "caregivers-consistent-video-approval-workflow": {
+      "category": "indie-apps",
+      "image": "writing-2",
+      "excerpt": "Put household video rules and caregiver handoffs in writing, while keeping content approval separate from device setup and app capabilities."
+    },
+    "choose-relative-website-links": {
+      "category": "web-publishing",
+      "image": "writing-4",
+      "excerpt": "Choose link paths based on where your site will live, then test representative pages before mixed conventions spread.",
+      "search": "should a static website use relative or root-relative links? use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths. web and practical tech"
+    },
+    "claude-opus-5-6-3d-builds-and-what-i-noticed": {
+      "category": "ai-news",
+      "image": "server-3",
+      "excerpt": "I look at Claude's 3D Builds feature and coding changes through the practical questions they raise for a solo developer.",
+      "search": "claude opus 5.6 3d builds and what i noticed anthropic released claude opus 5.6 and sonnet 5.6 on december 21 2026. here is what a solo developer thinks about the new 3d builds feature and improved coding. ai news"
+    },
+    "clean-up-duplicate-project-files": {
+      "category": "web-publishing",
+      "image": "writing-2",
+      "excerpt": "Check file contents, ownership, and references before removing duplicates, with a staged cleanup that leaves room to recover mistakes.",
+      "search": "how do i clean up duplicate project files without losing the original? a duplicate-file cleanup is a decision about which copies are redundant and which serve different roles. web and practical tech"
+    },
+    "clearance-coupon-for-mating-parts": {
+      "category": "3d-printing",
+      "image": "meeting-1",
+      "excerpt": "Test several labeled clearances on the actual mating geometry before spending time and material printing the full parts.",
+      "search": "how do you make a clearance coupon before printing mating parts? make a clearance coupon by isolating the actual mating feature and printing several clearly labeled fit variations in the same orientation and settings intended for the final parts. maker practice"
+    },
+    "client-server-validation-boundary": {
+      "category": "software-engineering",
+      "image": "server-1",
+      "excerpt": "Keep browser feedback helpful and server checks authoritative, with an example showing how validation works beyond the visible form.",
+      "search": "which validation belongs in the browser and which belongs on the server? use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation. software engineering"
+    },
+    "common-build-mistakes-3d-printed-3d-printer": {
+      "category": "3d-printing",
+      "image": "printing-1",
+      "excerpt": "Check revisions, materials, orientation, and hardware access before assembling a printed printer from parts that may not work together."
+    },
+    "compare-software-consulting-proposals": {
+      "category": "business",
+      "image": "business-4",
+      "excerpt": "Put consulting proposals on comparable terms by checking deliverables, assumptions, operating costs, and handover before comparing the price tags."
+    },
+    "consistent-money-rounding-code": {
+      "category": "software-engineering",
+      "image": "coding-4",
+      "excerpt": "Set explicit rounding rules so previews, saved amounts, exports, and later calculations all tell the same story.",
+      "search": "where should an app round calculated amounts? round calculated amounts at explicitly defined boundaries and use the same rules in previews, saved records, exports, and recalculations. software engineering"
+    },
+    "create-print-styles-for-guides": {
+      "category": "web-publishing",
+      "image": "writing-4",
+      "excerpt": "Make a guide useful on paper by preserving instructions and meaningful images, removing screen controls, and checking page breaks.",
+      "search": "how do i make a web guide print cleanly on paper? make a web guide print cleanly by preserving its instructions, headings, and meaningful images while removing controls that have no use on paper. web and practical tech"
+    },
+    "csv-import-preview-validation": {
+      "category": "software-engineering",
+      "image": "coding-1",
+      "excerpt": "Show people which CSV rows will save, which will fail, and which existing records will change before writing anything.",
+      "search": "what should a csv import preview show before saving? a csv import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed. software engineering"
+    },
+    "curved-cad-mesh-export-quality": {
+      "category": "3d-printing",
+      "image": "printing-6",
+      "excerpt": "Check curved surfaces in the exported mesh and sliced preview at their intended size before committing to a print.",
+      "search": "how do you export curved cad parts without visibly faceted surfaces? export curved cad parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size. maker practice"
+    },
+    "custom-3d-printed-organizer-measurement-checklist": {
+      "category": "3d-printing",
+      "image": "workshop-2",
+      "excerpt": "Measure the drawer as you use it, then test one organizer compartment for clearance and easy retrieval before printing the set."
+    },
+    "custom-business-calculator-requirements": {
+      "category": "business",
+      "image": "writing-2",
+      "excerpt": "Give a developer the units, formulas, rounding rules, and example results needed to build a calculator around your business decision."
+    },
+    "custom-software-vs-spreadsheet-handoff-problems": {
+      "category": "business",
+      "image": "meeting-1",
+      "excerpt": "Look at where spreadsheet handoffs break down and try a small process repair before committing to custom software."
+    },
+    "customer-portal-vs-email-service-updates": {
+      "category": "business",
+      "image": "meeting-3",
+      "excerpt": "Compare a customer portal with a disciplined email process, using repeated questions, shared records, and support effort to guide the decision."
+    },
+    "customers-should-get-paid-inside-the-product": {
+      "category": "business",
+      "image": "business-3",
+      "excerpt": "I explain why payment work belongs alongside business work, how direct charges fit, and why paid does not mean paid out."
+    },
+    "data-migration-checklist-small-business-app": {
+      "category": "business",
+      "image": "business-1",
+      "excerpt": "Plan a replacement app's data move around field meaning, sample records, reconciliation, and a clear decision about recovery."
+    },
+    "database-change-compatible-release": {
+      "category": "software-engineering",
+      "image": "coding-1",
+      "excerpt": "Stage database changes so older and newer app versions can coexist, with a worked example and a deliberate cutover.",
+      "search": "how can you change a database without breaking an older app? change a database in stages when old and new application versions may run at the same time. software engineering"
+    },
+    "define-mvp-one-complete-workflow": {
+      "category": "business",
+      "image": "writing-2",
+      "excerpt": "Scope the first release around one complete customer task, including exceptions and acceptance checks, then name what can wait."
+    },
+    "delete-record-dependent-data": {
+      "category": "software-engineering",
+      "image": "business-1",
+      "excerpt": "Map a record's dependencies before adding deletion, so related data has a deliberate policy and users can review the consequences.",
+      "search": "what should happen to related data when a record is deleted? decide what happens to related data before allowing a record to be deleted. software engineering"
+    },
+    "delivery-driver-trip-record-review-workflow": {
+      "category": "indie-apps",
+      "image": "business-3",
+      "excerpt": "Review a delivery shift's trip records for gaps, oddities, and export quality without assuming the app settles tax questions."
+    },
+    "desktop-3d-printing-setup-safe-workspace": {
+      "category": "3d-printing",
+      "image": "filament-1",
+      "excerpt": "Compare desktop FDM and resin printing by materials, costs, uses, and workspace requirements before deciding what belongs on your bench."
+    },
+    "deterministic-time-dependent-tests": {
+      "category": "software-engineering",
+      "image": "coding-3",
+      "excerpt": "Use a controllable clock to test expiration rules and other time boundaries without leaving the outcome dependent on when tests run.",
+      "search": "how do you test code that depends on the current time? test time-dependent code with an explicit, controllable clock and examples on both sides of important boundaries. software engineering"
+    },
+    "development-preview-vs-production-app-evaluation": {
+      "category": "indie-apps",
+      "image": "writing-2",
+      "excerpt": "Evaluate a development preview with low-stakes tasks and clear expectations about what has been demonstrated versus what remains a release promise."
+    },
+    "diagnose-slow-list-query": {
+      "category": "software-engineering",
+      "image": "coding-1",
+      "excerpt": "Break a slow list into measurable stages, then check database and application work against representative data before changing anything.",
+      "search": "how do you investigate a slow database-backed list? investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform. software engineering"
+    },
+    "diagnose-stale-css-static-website": {
+      "category": "web-publishing",
+      "image": "business-1",
+      "excerpt": "Trace the stylesheet your browser actually requests through source, build output, deployment, and caching to find why old styling persists.",
+      "search": "why is my website still showing old css after i publish changes? old styling after publishing usually means the browser got an older stylesheet, an older html reference, or a different deployment than the one you edited. web and practical tech"
+    },
+    "diagnose-static-site-404": {
+      "category": "web-publishing",
+      "image": "writing-1",
+      "excerpt": "Follow a failing page request through the build and published files to find where the deployed path stops matching.",
+      "search": "why does a static page work locally but return 404 after deployment? a static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule. web and practical tech"
+    },
+    "directory-listings-are-boring-work-worth-doing-carefully": {
+      "category": "business",
+      "image": "business-3",
+      "excerpt": "I explain why directory listings deserve accurate names, links, and availability details, and why submitting one does not establish publication."
+    },
+    "distinguish-source-and-generated-files": {
+      "category": "web-publishing",
+      "image": "writing-1",
+      "excerpt": "Trace which source creates a generated page so your next edit survives the build instead of disappearing with it.",
+      "search": "should i edit a generated html file or the source that creates it? a generated file is an output produced from another source, so lasting edits usually belong in that source or its generator. web and practical tech"
+    },
+    "drifta-daily-routine-too-many-tasks": {
+      "category": "indie-apps",
+      "image": "app-drifta",
+      "excerpt": "Narrow an overloaded task list to a manageable day, then review routine friction before deciding you need another tool."
+    },
+    "environment-config-startup-checks": {
+      "category": "software-engineering",
+      "image": "business-1",
+      "excerpt": "Check critical settings and their combinations before serving requests, with startup errors that explain the problem without exposing configuration values.",
+      "search": "what configuration should an app check at startup? check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload. software engineering"
+    },
+    "evaluate-arithmetic-game-short-practice-rounds": {
+      "category": "indie-apps",
+      "image": "writing-2",
+      "excerpt": "Watch a short arithmetic practice round for clear questions, time pressure, and useful feedback before deciding whether the game fits."
+    },
+    "explain-app-unsaved-changes": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Make unsaved-change warnings match the app's saving behavior, with choices that clearly explain what happens to the person's edits.",
+      "search": "how should an app explain unsaved changes? an unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits. indie app building"
+    },
+    "external-service-outage-behavior": {
+      "category": "software-engineering",
+      "image": "coding-1",
+      "excerpt": "Plan what users can still do during a service outage, how their work survives, and what happens when the dependency returns.",
+      "search": "how should an app behave when an external service is unavailable? when an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior. software engineering"
+    },
+    "feature-flag-removal-plan": {
+      "category": "software-engineering",
+      "image": "server-3",
+      "excerpt": "Give feature flags an owner and a removal condition from the start, then test the behavior on both sides.",
+      "search": "how do you keep feature flags from becoming permanent clutter? give each feature flag an owner, a purpose, a default, and a removal condition when you introduce it. software engineering"
+    },
+    "file-upload-limits-recovery": {
+      "category": "software-engineering",
+      "image": "coding-4",
+      "excerpt": "Handle failed uploads without losing surrounding form work or creating duplicate attachments, and explain whether the file was actually accepted.",
+      "search": "what should a small app do when a file upload fails? when a file upload fails, preserve the surrounding form work, explain whether the file was accepted, and offer a recovery action that does not create duplicate attachments. software engineering"
+    },
+    "find-text-encoding-damage": {
+      "category": "web-publishing",
+      "image": "writing-4",
+      "excerpt": "Catch damaged characters across publishing surfaces by checking encoding conventions and keeping text transformations narrow enough to inspect.",
+      "search": "how do i catch broken characters before publishing an article? text encoding damage is a mismatch between how text bytes are written and how they are interpreted. web and practical tech"
+    },
+    "first-layer-mating-edge-clearance": {
+      "category": "3d-printing",
+      "image": "printing-5",
+      "excerpt": "Find where first-layer expansion interferes with a joint, then test a deliberate relief or process adjustment against the actual fit.",
+      "search": "how do you keep first-layer expansion from blocking a printed mating edge? keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment. maker practice"
+    },
+    "fixed-scope-vs-time-based-software-project": {
+      "category": "business",
+      "image": "business-3",
+      "excerpt": "Compare fixed-scope and time-based work by uncertainty, change handling, spending limits, and the evidence you will see as work progresses."
+    },
+    "focused-app-vs-all-in-one-business-suite": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Compare focused apps and broad suites using complete tasks, duplicate entry, and the handoffs you can actually verify."
+    },
+    "free-blackjack-basic-strategy-trainer-iphone": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Compare iPhone blackjack trainers by ads, purchases, and rule settings before choosing which one to use for basic strategy practice."
+    },
+    "fused-deposition-modelling-mistakes-to-fix": {
+      "category": "3d-printing",
+      "image": "printing-7",
+      "excerpt": "Work through common FDM problems one cause at a time, from first-layer trouble to weak parts and excessive print speed."
+    },
+    "gemini-helium-and-google-ai-year-in-review": {
+      "category": "ai-news",
+      "image": "coding-2",
+      "excerpt": "Look at Gemini Helium, Firebase agent tools, and Project Mariner through the questions that matter to small developers.",
+      "search": "gemini helium and google ai year in review google released gemini 2.5 helium on december 23 2026 along with agent tools in firebase and project mariner. here is what it means for developers. ai news"
+    },
+    "gpt-6-3-astra-what-it-means-for-indie-developers": {
+      "category": "ai-news",
+      "image": "coding-3",
+      "excerpt": "I consider GPT-6.3 Astra's persistent mode, pricing, and media features from the perspective of building small business software.",
+      "search": "gpt-6.3 astra what it means for indie developers openai released gpt-6.3 astra in december 2026. here is what a solo developer in alabama thinks about the new flagship model and its persistent mode. ai news"
+    },
+    "high-speed-3d-printer-numbers-compared": {
+      "category": "3d-printing",
+      "image": "filament-2",
+      "excerpt": "Compare printer speed using actual print time, flow, cooling, and repeatability instead of letting the largest advertised number decide."
+    },
+    "interlocking-printed-tile-registration": {
+      "category": "3d-printing",
+      "image": "meeting-1",
+      "excerpt": "Test several connected tiles together to catch spacing drift before a small alignment problem spreads across the whole layout.",
+      "search": "how do you keep modular printed tiles aligned across a large layout? keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout. maker practice"
+    },
+    "internal-dashboard-metrics-before-build": {
+      "category": "business",
+      "image": "business-4",
+      "excerpt": "Choose dashboard metrics by the decisions they support, then define their source, freshness, and the person responsible for acting."
+    },
+    "investigate-flaky-test-failures": {
+      "category": "software-engineering",
+      "image": "server-3",
+      "excerpt": "Keep evidence from an intermittent failure and test one explanation at a time until the conditions behind it become clear.",
+      "search": "how do you investigate a test that only fails sometimes? investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome. software engineering"
+    },
+    "keep-canonical-urls-consistent": {
+      "category": "web-publishing",
+      "image": "coding-3",
+      "excerpt": "Give each page one preferred public address and check that its canonical metadata points to the right destination.",
+      "search": "how do i keep canonical urls consistent on a static website? keep canonical urls consistent by defining one preferred public address for each page and generating metadata from that same decision. web and practical tech"
+    },
+    "keep-heading-anchor-links-stable": {
+      "category": "web-publishing",
+      "image": "business-3",
+      "excerpt": "Keep published section links working when headings change by treating fragment identifiers as addresses readers may already rely on.",
+      "search": "how do i keep heading links from breaking when i edit an article? keep heading links stable by treating published fragment identifiers as part of the page's public address. web and practical tech"
+    },
+    "keep-tutorial-screenshots-current": {
+      "category": "web-publishing",
+      "image": "writing-1",
+      "excerpt": "Review screenshots alongside their instructions so an interface update does not leave readers following a picture that no longer helps.",
+      "search": "how do i maintain tutorial screenshots when an interface changes? a screenshot review is a check that each image still supports the instruction beside it. web and practical tech"
+    },
+    "large-text-app-layout-testing": {
+      "category": "indie-apps",
+      "image": "coding-1",
+      "excerpt": "Test larger text through real app tasks, checking that controls remain usable and important meaning survives the layout changes.",
+      "search": "how do you test large text without breaking app layouts? large-text testing is a task-based check that increased text size preserves readable content and usable controls. indie app building"
+    },
+    "legacy-tool-replace-or-improve": {
+      "category": "business",
+      "image": "writing-2",
+      "excerpt": "Compare a focused repair with replacement using what still works, maintenance constraints, and the risks of moving existing data."
+    },
+    "maintain-article-dates-correction-notes": {
+      "category": "web-publishing",
+      "image": "writing-4",
+      "excerpt": "Decide which article changes deserve an updated date or correction note, then keep the visible explanation and metadata consistent.",
+      "search": "when should an article show an updated date or a correction note? an updated date is a record of a meaningful revision, while a correction note explains a substantive error or change that readers need to understand. web and practical tech"
+    },
+    "maintain-links-when-moving-articles": {
+      "category": "web-publishing",
+      "image": "writing-2",
+      "excerpt": "Inventory an article's references before moving it, then check incoming and outgoing links against the new publishing location.",
+      "search": "how do i move an article without leaving broken internal links? an article move is a change to a published address as well as a file location. web and practical tech"
+    },
+    "make-article-data-tables-readable": {
+      "category": "web-publishing",
+      "image": "coding-3",
+      "excerpt": "Keep table headings connected to their data and check small-screen reading before squeezing a wide table into an article.",
+      "search": "how do i make an article table readable on small screens and with assistive technology? a data table is a structured relationship between rows, columns, and their headings. web and practical tech"
+    },
+    "mileage-tracker-delivery-drivers-tax-deduction": {
+      "category": "indie-apps",
+      "image": "app-no-tipper",
+      "excerpt": "Work through which delivery trips belong in a mileage log, what records need to show, and how a deduction example fits together."
+    },
+    "minimum-charge-small-3d-print-order": {
+      "category": "3d-printing",
+      "image": "printing-4",
+      "excerpt": "Count preparation, communication, inspection, and packaging before deciding whether a tiny print order needs a minimum job charge."
+    },
+    "mirrored-printed-parts-handedness": {
+      "category": "3d-printing",
+      "image": "printing-7",
+      "excerpt": "Check mirrored parts from one assembly viewpoint so labels, fasteners, and interfaces end up on the sides you intended.",
+      "search": "how do you avoid left-right mistakes when mirroring a printed part? avoid left-right mistakes by defining the assembly's viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context. maker practice"
+    },
+    "mobile-ai-client-vs-hosted-assistant-mybutter": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Separate what a mobile AI client provides from what its configured server must handle before comparing it with a hosted assistant."
+    },
+    "mobile-selection-bulk-actions": {
+      "category": "indie-apps",
+      "image": "writing-2",
+      "excerpt": "Make mobile selection clear about which items are included, what bulk actions will do, and how users leave selection mode.",
+      "search": "how do you design selection and bulk actions on mobile? a bulk action is a single operation applied to an explicitly selected set of items. indie app building"
+    },
+    "money-software-should-be-easy-to-understand": {
+      "category": "business",
+      "image": "business-1",
+      "excerpt": "I explain why financial numbers need plain language, why estimates should look like estimates, and how that thinking relates to Debtless."
+    },
+    "native-ios-vs-mobile-web-first-release": {
+      "category": "business",
+      "image": "business-4",
+      "excerpt": "Choose a first release by audience, device tasks, distribution, and maintenance before committing to native iOS, mobile web, or both."
+    },
+    "off-the-shelf-vs-custom-software-workflow-fit": {
+      "category": "business",
+      "image": "meeting-3",
+      "excerpt": "Run the same representative workflow through existing software, a custom proposal, and a hybrid option before comparing responsibility and fit."
+    },
+    "offline-edit-conflict-policy": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Plan offline conflict handling around the meaning of the data, preserving both versions and testing different orders of reconnection.",
+      "search": "what should an app do when two offline edits conflict? when two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them. indie app building"
+    },
+    "on-device-dictation-vs-destination-app-privacy": {
+      "category": "indie-apps",
+      "image": "coding-1",
+      "excerpt": "Follow dictated text from local recognition through history, clipboard, and the receiving app to understand where each privacy boundary falls."
+    },
+    "open-source-ai-models-you-can-run-locally-december-2026": {
+      "category": "ai-news",
+      "image": "server-1",
+      "excerpt": "Consider local AI models through hardware needs, the reasons to run them locally, and what their open source status actually means.",
+      "search": "open source ai models you can run locally december 2026 meta released muse glimmer 1.5 and mistral shipped mistral 5 in december 2026. here is what local ai models mean for indie developers. ai news"
+    },
+    "optional-drag-and-drop-controls": {
+      "category": "indie-apps",
+      "image": "business-3",
+      "excerpt": "Give people visible move and reorder controls that produce the same result as dragging, then test the task without gestures.",
+      "search": "how do you make drag-and-drop optional in an app? a drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture. indie app building"
+    },
+    "organize-small-app-settings": {
+      "category": "indie-apps",
+      "image": "writing-2",
+      "excerpt": "Sort persistent preferences by understandable purpose and explain their scope so settings do not become a pile of unrelated controls.",
+      "search": "how do you organize app settings without creating a junk drawer? an app settings screen is a place for persistent preferences that shape future behavior. indie app building"
+    },
+    "package-project-zip-for-handoff": {
+      "category": "web-publishing",
+      "image": "business-1",
+      "excerpt": "Package the files and startup instructions a recipient actually needs, then open the ZIP as someone seeing the project for the first time.",
+      "search": "how do i package a small web project as a zip someone else can use? a useful project zip is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output. web and practical tech"
+    },
+    "paid-discovery-vs-full-software-build": {
+      "category": "business",
+      "image": "business-2",
+      "excerpt": "Identify the uncertainty holding up a software decision and specify discovery outputs that make the next investment easier to review."
+    },
+    "parent-curated-video-library-checklist": {
+      "category": "indie-apps",
+      "image": "mobile-3",
+      "excerpt": "Build a small video library around household approval rules and regular review, checking PARE's documented role before relying on assumptions."
+    },
+    "personalized-3d-printed-label-batch-proof": {
+      "category": "3d-printing",
+      "image": "printing-3",
+      "excerpt": "Proof personalized labels against one approved text list, then check a physical sample for spelling, orientation, and readability before production."
+    },
+    "plan-app-release-rollback": {
+      "category": "software-engineering",
+      "image": "coding-2",
+      "excerpt": "Prepare a concrete rollback target, decision criteria, and recovery checks before a release problem forces someone to improvise.",
+      "search": "what makes an app release rollback plan usable? a usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again. software engineering"
+    },
+    "prepare-app-text-localization": {
+      "category": "indie-apps",
+      "image": "mobile-3",
+      "excerpt": "Prepare interface text with complete thoughts and useful context so translators can preserve meaning across the whole interaction.",
+      "search": "how do you prepare interface text for localization? localization readiness is a foundation for adapting an interface to different languages and conventions. indie app building"
+    },
+    "prevent-double-submit": {
+      "category": "software-engineering",
+      "image": "coding-4",
+      "excerpt": "Give each intended submission a stable identity at the save boundary, then test retries and requests whose outcomes remain uncertain.",
+      "search": "how do you prevent duplicate form submissions? prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved. software engineering"
+    },
+    "prevent-filename-case-deployment-errors": {
+      "category": "web-publishing",
+      "image": "business-3",
+      "excerpt": "Compare filename spelling and capitalization across the complete path when images or pages work on your Mac but fail after deployment.",
+      "search": "why do image and page filenames break after moving from mac to a server? a filename case mismatch is a difference between the letters in a reference and the letters stored in the actual filename. web and practical tech"
+    },
+    "preview-batch-file-renames": {
+      "category": "web-publishing",
+      "image": "coding-3",
+      "excerpt": "Preview every old and new filename before a batch rename, then update dependent references and verify the result.",
+      "search": "how do i batch rename project files without breaking references? a safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification. web and practical tech"
+    },
+    "preview-static-site-over-http": {
+      "category": "web-publishing",
+      "image": "writing-1",
+      "excerpt": "Preview your static site over HTTP to check navigation and URL behavior that opening an HTML file can miss.",
+      "search": "why should i preview a static website over http instead of opening html files? preview a static website over http because it exercises url resolution and browser behavior more like a hosted site. web and practical tech"
+    },
+    "printable-internal-passages": {
+      "category": "3d-printing",
+      "image": "workshop-3",
+      "excerpt": "Inspect a passage's sliced interior before printing so every required support has a removal route and the finished path remains usable.",
+      "search": "how do you design an internal passage that does not trap print supports? design an internal passage by checking whether it can print in the chosen orientation and whether every required support can be reached and removed afterward. maker practice"
+    },
+    "printed-adjustment-slot-design": {
+      "category": "3d-printing",
+      "image": "printing-3",
+      "excerpt": "Plan an adjustment slot's travel and clamping surfaces together, then check that the part slides freely and holds without distortion.",
+      "search": "how do you design an adjustment slot in a printed part? design an adjustment slot by defining the required travel, preserving material around its ends, and providing a clamping surface that holds position without crushing or distorting the part. maker practice"
+    },
+    "printed-desktop-bracket-orientation": {
+      "category": "3d-printing",
+      "image": "filament-2",
+      "excerpt": "Trace the expected force through a desktop bracket before comparing print orientations, attachment regions, and the surfaces that need to fit.",
+      "search": "how do you choose print orientation for a lightly loaded desktop bracket? choose print orientation by tracing the expected force through the bracket, examining narrow attachment regions, and comparing how each orientation prints those regions and its mating surfaces. maker practice"
+    },
+    "printed-enclosure-service-access": {
+      "category": "3d-printing",
+      "image": "printing-4",
+      "excerpt": "Design enclosure access around an actual repair sequence, leaving room for hands, tools, disconnection, and reassembly before finalizing the closure.",
+      "search": "how do you design a printed enclosure that is easy to open for repairs? design a repairable printed enclosure around the order in which someone will disconnect, open, inspect, and reassemble it. maker practice"
+    },
+    "printed-hole-layout-template": {
+      "category": "3d-printing",
+      "image": "workshop-2",
+      "excerpt": "Check a printed drilling template's scale, reference edges, and full hole pattern before using it to mark the final workpiece.",
+      "search": "how do you verify a printed hole-layout template before marking a workpiece? verify a printed hole-layout template by checking its scale, reference edges, and complete hole pattern against the intended drawing before it touches the final workpiece. maker practice"
+    },
+    "printed-kit-assembly-sequence": {
+      "category": "3d-printing",
+      "image": "printing-1",
+      "excerpt": "Document a printed kit's assembly order and part orientation, paying particular attention to steps that hide access or cannot easily be undone.",
+      "search": "how do you document the assembly sequence for a printed kit? document a printed kit by showing the order of operations, the orientation of each part, and the checks required before a later step hides access. maker practice"
+    },
+    "printed-magnet-pocket-retention": {
+      "category": "3d-printing",
+      "image": "printing-1",
+      "excerpt": "Measure the magnet and plan its retention before printing a pocket, instead of depending on a forceful fit to hold it.",
+      "search": "how do you retain a magnet in a printed pocket without cracking the wall? retain a magnet by giving it a measured pocket and a deliberate cover, suitable bonding method, or other planned retainer instead of relying on an uncontrolled press fit. maker practice"
+    },
+    "printed-mount-irregular-surface": {
+      "category": "3d-printing",
+      "image": "printing-3",
+      "excerpt": "Fit a mount to deliberate contact points on an uneven surface, leaving clearance elsewhere and checking installation as well as removal.",
+      "search": "how do you fit a printed mount to an uneven surface? fit a printed mount to an uneven surface by choosing a few deliberate contact regions, measuring their relationship, and allowing the remaining geometry to clear surface variations. maker practice"
+    },
+    "printed-panel-flatness-check": {
+      "category": "3d-printing",
+      "image": "printing-4",
+      "excerpt": "Compare a panel's gaps and rocking against what it needs to do before deciding whether the printed part is flat enough.",
+      "search": "how do you check whether a printed panel is flat enough for its job? check a printed panel's flatness by placing it against a suitable reference, observing where gaps or rocking occur, and comparing those observations with the panel's actual function. maker practice"
+    },
+    "printed-screw-boss-cracking": {
+      "category": "3d-printing",
+      "image": "printing-7",
+      "excerpt": "Check fastener fit, boss support, and assembly forces to separate the causes of cracking around a printed screw mount.",
+      "search": "how do you keep a printed screw boss from cracking during assembly? reduce cracking around a printed screw boss by matching the hole to the intended fastener, supporting the boss at its base, and checking how the screw applies force during assembly. maker practice"
+    },
+    "prioritize-internal-automation-time-savings": {
+      "category": "business",
+      "image": "business-2",
+      "excerpt": "Measure a complete task and its exceptions before estimating automation savings, then plan a pilot with visible human review."
+    },
+    "privacy-conscious-app-diagnostic-report": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Collect the technical context support needs while separating user content and making diagnostic sharing understandable to the person reporting a problem.",
+      "search": "what belongs in a privacy-conscious app diagnostic report? an app diagnostic report is a focused record of the technical conditions surrounding a problem. indie app building"
+    },
+    "progressively-enhance-article-tools": {
+      "category": "web-publishing",
+      "image": "business-1",
+      "excerpt": "Keep an article's content and navigation useful before JavaScript runs, then test what readers can still do when scripts fail.",
+      "search": "how do i add javascript to an article without making the article depend on it? add javascript as an enhancement to useful html: keep the content and navigation working before scripts run, then activate optional controls when ready. web and practical tech"
+    },
+    "publish-useful-csv-downloads": {
+      "category": "web-publishing",
+      "image": "business-1",
+      "excerpt": "Check CSV labels, units, and example values outside the webpage so the downloaded file still makes sense on its own.",
+      "search": "what should i check before offering a csv download on a website? a useful csv download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage. web and practical tech"
+    },
+    "realistic-fictional-test-data": {
+      "category": "software-engineering",
+      "image": "coding-2",
+      "excerpt": "Build fictional test records around realistic relationships and edge cases without copying customer identities or private content into your fixtures.",
+      "search": "how do you create useful test data without real customer records? create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content. software engineering"
+    },
+    "reduce-app-notification-fatigue": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Review reminder defaults and controls at the points where alerts become annoying, then check whether the notifications still serve a useful purpose.",
+      "search": "how do you reduce notification fatigue in a reminder app? notification fatigue is a loss of attention caused by excessive or unhelpful alerts. indie app building"
+    },
+    "removable-cable-pass-through": {
+      "category": "3d-printing",
+      "image": "printing-3",
+      "excerpt": "Size a cable opening around the largest permanent connector and rehearse removal before the case design leaves the cable trapped.",
+      "search": "how do you design a cable opening without trapping the cable in a printed case? design a serviceable cable opening around the cable's largest permanent connector and its required removal path. maker practice"
+    },
+    "repeat-3d-print-order-production-record": {
+      "category": "3d-printing",
+      "image": "printing-6",
+      "excerpt": "Save approved geometry, material, settings, inspection criteria, and cost assumptions so a repeat print order starts with usable production evidence."
+    },
+    "replaceable-wear-pad-design": {
+      "category": "3d-printing",
+      "image": "filament-1",
+      "excerpt": "Separate a fixture's wearing contact surface from its positioning body, then plan a repeatable seat and a practical replacement check.",
+      "search": "how do you add replaceable wear pads to a printed fixture? add replaceable wear pads by separating the surface that touches the workpiece from the printed body that establishes position. maker practice"
+    },
+    "retry-background-jobs": {
+      "category": "software-engineering",
+      "image": "server-1",
+      "excerpt": "Classify background job failures before retrying, set limits, and check that repeating the work will not create another problem.",
+      "search": "how should a small app retry failed background jobs? retry background jobs only when the failure could reasonably be temporary, and make repeating the job safe. software engineering"
+    },
+    "schedule-time-zone-data-model": {
+      "category": "software-engineering",
+      "image": "coding-2",
+      "excerpt": "Store recurring schedules according to their intended local clock, with named time zones and explicit rules for ambiguous times.",
+      "search": "how should an app store a recurring event's time zone? store a recurring event's intended local time and named time zone when the event is meant to follow a local clock. software engineering"
+    },
+    "separate-pin-printed-hinge": {
+      "category": "3d-printing",
+      "image": "printing-5",
+      "excerpt": "Plan a printed hinge's movement and pin removal route together, then test the knuckle clearances as a complete assembly.",
+      "search": "how do you design a printed hinge with a removable pin? design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal. maker practice"
+    },
+    "service-business-intake-tool-requirements": {
+      "category": "business",
+      "image": "meeting-1",
+      "excerpt": "Work backward from staff decisions to choose intake fields, then test incomplete requests, repeated submissions, and the handoff after submission."
+    },
+    "service-business-invoice-workflow-before-app": {
+      "category": "indie-apps",
+      "image": "app-waffleinvoice",
+      "excerpt": "Map invoice preparation, delivery, corrections, and record ownership before judging whether an invoicing app fits the way your service business works."
+    },
+    "shared-coordinate-exported-parts": {
+      "category": "3d-printing",
+      "image": "filament-1",
+      "excerpt": "Use a shared origin for related parts and check a combined import before trusting separate exports to preserve their alignment.",
+      "search": "how do you keep separately exported parts in a shared coordinate system? keep separately exported parts aligned: model them against a shared origin, preserve placement during export, and check a combined import before printing. maker practice"
+    },
+    "simple-invoicing-app-pricing-service-businesses": {
+      "category": "indie-apps",
+      "image": "app-waffleinvoice",
+      "excerpt": "Compare invoicing tools by prices, limits, and payment fees, with a monthly invoice example that puts the costs in context."
+    },
+    "size-images-for-static-articles": {
+      "category": "web-publishing",
+      "image": "coding-3",
+      "excerpt": "Size article images around the details readers need and the space available, with variants that suit different screen sizes.",
+      "search": "how should i size images for a fast, readable blog article? size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes. web and practical tech"
+    },
+    "sliding-lid-binding-check": {
+      "category": "3d-printing",
+      "image": "printing-6",
+      "excerpt": "Map where a sliding lid resists movement to distinguish rail alignment, distortion, and local defects before revising the design.",
+      "search": "why does a printed sliding lid bind halfway through its travel? a printed sliding lid often binds because its rails are not parallel, the lid or box is distorted, or a local surface defect narrows the running clearance. maker practice"
+    },
+    "small-3d-printing-setup-measure-workbench-first": {
+      "category": "3d-printing",
+      "image": "meeting-1",
+      "excerpt": "Measure the printer's working envelope and plan ventilation, tools, and resin separation before rearranging a small workbench around it."
+    },
+    "small-app-dark-appearance": {
+      "category": "indie-apps",
+      "image": "business-3",
+      "excerpt": "Plan dark appearance around surface and text roles, then check images, hierarchy, and complete tasks under realistic viewing conditions.",
+      "search": "how do you plan a small app's dark appearance? a dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface. indie app building"
+    },
+    "small-app-permission-matrix": {
+      "category": "software-engineering",
+      "image": "coding-3",
+      "excerpt": "Define permissions around actions and record scope, then test that the trusted application boundary enforces what each role may do.",
+      "search": "how do you define permissions for a small team app? define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application's trusted boundary. software engineering"
+    },
+    "small-project-dependency-upgrade": {
+      "category": "software-engineering",
+      "image": "coding-4",
+      "excerpt": "Trace where a dependency affects your app, read the relevant changes, and test the user workflows that rely on it.",
+      "search": "how do you review a dependency upgrade in a small project? review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary. software engineering"
+    },
+    "small-team-approval-workflow-software": {
+      "category": "business",
+      "image": "business-2",
+      "excerpt": "Map approval states, decision owners, revisions, and exception paths before choosing or building a tool for a small team."
+    },
+    "software-for-small-landlord-workflow-selection": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Evaluate property software with the jobs your current system handles, a realistic workflow test, and specific migration questions before switching."
+    },
+    "software-keyboard-app-testing": {
+      "category": "indie-apps",
+      "image": "writing-2",
+      "excerpt": "Complete a form with the keyboard open to catch hidden controls, awkward focus changes, and input cases that screenshots miss.",
+      "search": "how do you test an app with the software keyboard open? keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space. indie app building"
+    },
+    "software-maintenance-budget-beyond-launch": {
+      "category": "business",
+      "image": "meeting-1",
+      "excerpt": "Build a maintenance budget from recurring services, support responsibilities, and planned improvements instead of applying a guessed percentage to development costs."
+    },
+    "software-pilot-without-disrupting-operations": {
+      "category": "business",
+      "image": "meeting-3",
+      "excerpt": "Plan a limited software pilot with clear record ownership, stopping criteria, and feedback that separates functional problems from adoption friction."
+    },
+    "software-project-handover-checklist-owner": {
+      "category": "business",
+      "image": "business-3",
+      "excerpt": "Check account ownership, source files, operating notes, and recovery responsibilities at handover, then rehearse a maintenance task before calling it complete."
+    },
+    "software-vendor-demo-script-small-business": {
+      "category": "business",
+      "image": "business-3",
+      "excerpt": "Ask vendors to demonstrate your own workflow, including corrections and exceptions, so each software option faces the same practical questions."
+    },
+    "solo-developer-beta-feedback-triage": {
+      "category": "indie-apps",
+      "image": "coding-1",
+      "excerpt": "Turn beta reports into investigation and release decisions by capturing the problem, grouping related failures, and closing the feedback loop.",
+      "search": "how should a solo developer triage beta feedback? beta feedback triage is the process of turning tester reports into clear investigation and release decisions. indie app building"
+    },
+    "solo-developer-vs-agency-small-business-software": {
+      "category": "business",
+      "image": "business-3",
+      "excerpt": "Compare a solo developer and an agency through the actual delivery arrangement, communication, continuity, and evidence relevant to your project."
+    },
+    "split-oversized-print-model": {
+      "category": "3d-printing",
+      "image": "filament-1",
+      "excerpt": "Choose a split around print orientation, accessible assembly, and the surfaces that must stay continuous before cutting an oversized model.",
+      "search": "where should you split a model that is larger than the print bed? split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part's purpose. maker practice"
+    },
+    "stable-pagination-changing-list": {
+      "category": "software-engineering",
+      "image": "server-3",
+      "excerpt": "Define stable ordering and continuation rules so browsing a changing list has clear behavior when records move or arrive.",
+      "search": "how do you paginate a list that changes while people browse? paginate a changing list with a stable ordering and an explicit rule for where the next page begins. software engineering"
+    },
+    "straightedge-alignment-jig": {
+      "category": "3d-printing",
+      "image": "printing-7",
+      "excerpt": "Give a straightedge jig deliberate contact points and a stable reference face, then check repeatability before using it across a batch.",
+      "search": "how do you make an alignment jig that registers against a straightedge? make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement. maker practice"
+    },
+    "support-removal-finishing-labor-3d-print-quote": {
+      "category": "3d-printing",
+      "image": "printing-7",
+      "excerpt": "Define the required finish and time a representative sample so support removal and finishing labor have their own place in the quote."
+    },
+    "task-list-vs-calendar-daily-planning": {
+      "category": "indie-apps",
+      "image": "coding-1",
+      "excerpt": "Separate fixed appointments from flexible tasks so your calendar and task list do not become two contradictory versions of the day."
+    },
+    "test-first-run-app-tutorial": {
+      "category": "indie-apps",
+      "image": "mobile-3",
+      "excerpt": "Watch an unfamiliar user attempt one first-run task without taking over, then turn the points of confusion into focused changes.",
+      "search": "how do you test a first-run tutorial with new users? a first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task. indie app building"
+    },
+    "test-web-font-fallback-readability": {
+      "category": "web-publishing",
+      "image": "writing-4",
+      "excerpt": "Check the page with its fallback font active, including loading transitions, to see whether the article stays readable when the preferred font fails.",
+      "search": "how do i check whether a website stays readable when its web font fails? a font fallback is the typeface the browser uses when a preferred font is unavailable or still loading. web and practical tech"
+    },
+    "tilt-controlled-game-evaluation-iphone": {
+      "category": "indie-apps",
+      "image": "mobile-3",
+      "excerpt": "Try a short tilt-controlled play session to judge control comfort and learning clarity before deciding whether TILT fits how you play."
+    },
+    "transaction-boundary-multiple-writes": {
+      "category": "software-engineering",
+      "image": "business-1",
+      "excerpt": "Name which database changes must succeed together, then test failures at that boundary and plan separately for external effects.",
+      "search": "when should several database writes be one transaction? use a transaction when several database changes must succeed or fail together to preserve a valid state. software engineering"
+    },
+    "trustworthy-app-progress-indicators": {
+      "category": "indie-apps",
+      "image": "mobile-3",
+      "excerpt": "Match progress messages to what the app can measure, and make completion mean a usable result rather than just finished processing.",
+      "search": "how do you design a trustworthy progress indicator? a progress indicator is a statement about ongoing work, so it should show only what the app can actually determine. indie app building"
+    },
+    "understandable-app-search-filters": {
+      "category": "indie-apps",
+      "image": "mobile-3",
+      "excerpt": "Make search scope and filter combinations visible so people can understand why results changed and adjust the conditions themselves.",
+      "search": "how do you design search with filters that users can understand? search filtering is the process of narrowing a collection using explicit conditions. indie app building"
+    },
+    "undo-versus-confirmation-dialog": {
+      "category": "indie-apps",
+      "image": "coding-1",
+      "excerpt": "Compare Undo with confirmation by checking what reversal actually restores, where attention remains, and how timing or competing changes affect recovery.",
+      "search": "when should an app offer undo instead of a confirmation dialog? undo is a recovery action that restores the meaningful effects of a previous operation. indie app building"
+    },
+    "useful-app-empty-states": {
+      "category": "indie-apps",
+      "image": "writing-2",
+      "excerpt": "Explain why a screen has no items and give people an action that fits, whether they are starting fresh or filtering results.",
+      "search": "how do you design useful empty states in a small app? an empty state is a screen condition in which a collection has no visible items. indie app building"
+    },
+    "validate-rss-feed-before-publishing": {
+      "category": "web-publishing",
+      "image": "writing-2",
+      "excerpt": "Check feed structure, article identities, dates, and rendered content against your publishing inventory, then follow each new public link.",
+      "search": "how do i validate an rss feed before publishing new articles? validate an rss feed by checking its xml structure, item identities, public links, dates, and rendered content against the article inventory. web and practical tech"
+    },
+    "verify-backup-by-restoring": {
+      "category": "software-engineering",
+      "image": "coding-3",
+      "excerpt": "Restore a backup in isolation and complete representative user tasks to check whether the recovered data actually supports the work.",
+      "search": "how do you know whether an app backup can actually restore? verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data. software engineering"
+    },
+    "voice-dictation-editing-workflow-short-drafts": {
+      "category": "indie-apps",
+      "image": "business-3",
+      "excerpt": "Turn short dictated phrases into reviewed iPhone drafts with a deliberate sequence for capture, correction, insertion, and ending the session."
+    },
+    "website-vs-web-app-service-business": {
+      "category": "business",
+      "image": "meeting-3",
+      "excerpt": "Decide whether your service business needs a website or web app by the visitor's task, stored records, and ongoing responsibilities."
+    },
+    "weekly-task-reset-recurring-routines": {
+      "category": "indie-apps",
+      "image": "mobile-2",
+      "excerpt": "Review unfinished tasks, oversized actions, and outdated recurring rules each week so the planner stays connected to work you can actually do."
+    },
+    "what-i-am-doing-so-ai-search-can-find-my-websites": {
+      "category": "business",
+      "image": "business-2",
+      "excerpt": "I explain my work on clearer pages, structured data, llms.txt, and directories, including why those efforts do not guarantee AI search visibility."
+    },
+    "what-is-fdm-3d-printing": {
+      "category": "3d-printing",
+      "image": "meeting-1",
+      "excerpt": "Follow the FDM printing workflow and compare its useful applications and limits with SLA and SLS before choosing a process."
+    },
+    "what-shipped-means-to-me-as-a-solo-developer": {
+      "category": "business",
+      "image": "meeting-1",
+      "excerpt": "I explain why shipping requires a reachable product and a completed user task, with honest names for each release stage."
+    },
+    "when-bot-clicks-ate-ad-spend": {
+      "category": "business",
+      "image": "meeting-3",
+      "excerpt": "I explain how suspected bot clicks changed the way I evaluate ad traffic, signups, and the evidence needed before spending more."
+    },
+    "when-resin-3d-printing-beats-fdm": {
+      "category": "3d-printing",
+      "image": "filament-1",
+      "excerpt": "Weigh resin's detail and surface finish against FDM, including the washing, curing, ventilation, and protective equipment the workflow requires."
+    },
+    "why-change-orders-deserve-their-own-tool": {
+      "category": "business",
+      "image": "writing-2",
+      "excerpt": "I explain why change orders deserve a focused record that keeps the requested change, price, timing, and agreement easy to find."
+    },
+    "why-i-build-software-for-specific-businesses": {
+      "category": "business",
+      "image": "business-4",
+      "excerpt": "I explain why familiar business language and specific workflows guide my software choices more than a broad list of promised capabilities."
+    },
+    "why-i-prefer-flat-monthly-pricing": {
+      "category": "business",
+      "image": "writing-2",
+      "excerpt": "I explain my preference for clear monthly pricing, what predictability does and does not cover, and how pricing shapes product decisions."
+    },
+    "why-my-saas-trials-require-a-card": {
+      "category": "business",
+      "image": "business-1",
+      "excerpt": "I explain why my SaaS trials require a card and why that makes clear billing and cancellation information my responsibility."
+    },
+    "write-alt-text-for-technical-images": {
+      "category": "web-publishing",
+      "image": "writing-2",
+      "excerpt": "Write alt text around what a technical image contributes to the article, with different treatment for screenshots, diagrams, and decoration.",
+      "search": "how do i write useful alt text for technical screenshots and diagrams? alternative text is a text replacement for an image's role in its surrounding content. web and practical tech"
+    },
+    "write-page-descriptions-from-article-content": {
+      "category": "web-publishing",
+      "image": "business-3",
+      "excerpt": "Pull page descriptions from the article's actual answer and limits, then check that related pages each get an accurate, distinct summary.",
+      "search": "how do i write accurate page descriptions for technical articles? a page description is a concise summary of the article's answer and practical scope. web and practical tech"
+    }
+  },
+  "defaults": {
+    "software-engineering": "coding-1",
+    "indie-apps": "coding-2",
+    "web-publishing": "writing-2",
+    "3d-printing": "printing-1",
+    "business": "business-1",
+    "ai-news": "coding-3"
+  },
+  "labelAliases": {
+    "Maker workflows": "3D printing",
+    "Product notes": "Business and consulting",
+    "Consulting decisions": "Business and consulting",
+    "Indie app building": "Indie apps",
+    "AI news": "AI news",
+    "Maker practice": "3D printing",
+    "Software engineering": "Software engineering",
+    "Product workflows": "Indie apps",
+    "Business workflows": "Business and consulting",
+    "Web and practical tech": "Web publishing"
+  }
+}

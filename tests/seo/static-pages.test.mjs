@@ -393,9 +393,9 @@ assert.match(homepage, /href="\/contact\.html#project-inquiry">Start a conversat
 assert.match(homepage, /<meta name="description" content="Explore shipped iOS and web products by Logan Moore and product and software consulting through BrightPrompt Consulting LLC\." \/>/);
 assert.match(homepage, /<link rel="canonical" href="https:\/\/moorecode\.com\/" \/>/);
 assert.match(sitemap, /<loc>https:\/\/moorecode\.com\/<\/loc>/);
-const homepageHero = homepage.slice(homepage.indexOf('<section class="hero">'), homepage.indexOf('</section>', homepage.indexOf('<section class="hero">')));
-assert.match(homepageHero, /href="projects\.html">See the projects<\/a>/);
-assert.match(homepageHero, /href="contact\.html">Get in touch<\/a>/);
+const homepageHero = homepage.slice(homepage.indexOf('<section class="hero home-hero">'), homepage.indexOf('</section>', homepage.indexOf('<section class="hero home-hero">')));
+assert.match(homepageHero, /href="\/projects\.html">Explore my work →<\/a>/);
+assert.match(homepageHero, /href="\/blog\/">Read the writing →<\/a>/);
 assert.match(homepage, /href="consulting\.html">Consulting<\/a>/);
 assert.ok(homepageHero.indexOf('<div class="cta">') < homepageHero.indexOf('<p class="sub">'), 'Homepage CTA must render before the long supporting paragraph on mobile');
 assert.ok(homepageGraph.some((item) => item['@type'] === 'Organization' && item.name === 'MooreCode'));
@@ -531,8 +531,8 @@ for (const routeLabel of [
   'Find 3D-printing files',
 ]) assert.ok(selector.includes(routeLabel), `Blog guide map needs: ${routeLabel}`);
 
-assert.match(blog, /<h2 id="printing-topic">3D printing guides<\/h2>/);
-assert.match(blog, /<h2 id="software-topic">Software and product notes<\/h2>/);
+assert.match(blog, /<h2 id="topic-3d-printing">3D printing<\/h2>/);
+assert.match(blog, /<h2 id="topic-software-engineering">Software engineering<\/h2>/);
 assert.match(blog, /Use the <a href="\/calculators\/3d-printing-price-calculator\.html">3D printing price calculator<\/a>/);
 assert.match(blog, /<a href="\/consulting\.html">explore product and software consulting<\/a>/);
 

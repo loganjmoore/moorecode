@@ -7,8 +7,7 @@
 <meta name="description" content="Explore shipped iOS and web products by Logan Moore and product and software consulting through BrightPrompt Consulting LLC." />
 <link rel="canonical" href="https://moorecode.com/" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
-<meta name="theme-color" content="#0b0c10" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="theme-color" content="#151715" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -106,14 +105,16 @@
   ]
 }
 </script>
+<meta property="og:image" content="https://moorecode.com/assets/brand/og-image.png" />
+<meta property="og:image:alt" content="moorecode, Logan Moore&#x27;s site for indie apps, software consulting, and hands-on projects." />
+<meta name="twitter:image" content="https://moorecode.com/assets/brand/og-image.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fold" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fold" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="/">
-    <span class="brand-mark">M</span>
-    <span class="brand-text">moorecode</span>
-  </a>
+  <a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a>
   <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -132,16 +133,18 @@
 
 <main>
 
-<section class="hero">
-  <h1>Logan Moore</h1>
-  <p class="intro">MooreCode is a personal website by Logan Moore for his iOS and web apps, consulting work, and hands-on projects.</p>
-  <p class="tagline">Solo developer, maker, and lifelong tinkerer.</p>
-  <div class="cta">
-    <a class="btn primary" href="projects.html">See the projects</a>
-    <a class="btn ghost" href="contact.html">Get in touch</a>
-  </div>
-  <p class="sub">I build useful iOS and web apps for real people, run a small consulting practice, and spend my free time on flower farming, light shows, 3D printing, and ham radio. Grounded in faith and family. I also publish practical guides and project notes on the <a href="blog/">MooreCode blog</a>.</p>
-  <img src="/assets/illustrations/hero-dev.svg" alt="iOS and web development illustration" width="280" height="210" loading="lazy" style="margin-top: 32px;" />
+<section class="hero home-hero">
+  <div class="hero-copy">
+<p class="byline">Logan Moore · Southside, Alabama</p>
+<h1>A life spent<br>making <em>things.</em></h1>
+<p class="intro">MooreCode is a personal website by Logan Moore for useful software and hands-on projects.</p>
+<div class="cta">
+  <a class="btn primary" href="/projects.html">Explore my work →</a>
+  <a class="btn ghost" href="/blog/">Read the writing →</a>
+</div>
+<p class="sub">Solo iOS and web developer, consultant, and lifelong tinkerer. Grounded in faith and family, with a few projects in the workshop.</p>
+</div>
+  <figure class="hero-photo"><img src="/assets/photos/printing-1.webp" width="1200" height="750" alt="Close-up of 3D printer nozzle in action." loading="eager" decoding="async" /><figcaption>Software, 3D printing, and other things I like to build.</figcaption></figure>
 </section>
 
 <section class="consulting-bridge what-i-do" aria-labelledby="what-i-do-heading">
@@ -153,15 +156,57 @@
   </div>
 </section>
 
-<section class="portfolio-proof" aria-labelledby="products-heading">
+<section id="projects" class="portfolio-proof" aria-labelledby="products-heading">
   <h2 id="products-heading">iOS and web products I build</h2>
   <p class="section-sub">A selection of products from the full <a href="projects.html">MooreCode project collection</a>.</p>
   <ul class="proof-list has-logos">
-    <li>
-      <img src="/assets/project-logos/waffleinvoice.png" alt="WaffleInvoice logo" width="48" height="48" loading="lazy" />
+    <li class="product-featured">
+<img class="product-shot" src="/assets/photos/app-waffleinvoice.webp" width="1200" height="750" alt="WaffleInvoice website screenshot." loading="lazy" decoding="async" />
       <span class="platform">Web</span>
       <h3><a href="https://www.waffleinvoice.com/" target="_blank" rel="noopener">WaffleInvoice</a></h3>
       <p>Invoicing for service businesses, with a workflow for creating and sending invoices.</p>
+    </li>
+    <li class="product-featured">
+<img class="product-shot" src="/assets/photos/app-drifta.webp" width="1200" height="750" alt="Drifta website screenshot." loading="lazy" decoding="async" />
+      <span class="platform">iOS</span>
+      <h3><a href="https://apps.apple.com/us/app/drifta/id6749255417" target="_blank" rel="noopener">Drifta</a></h3>
+      <p>Daily task and recurring-routine planning built around a manageable next step. <a href="https://www.drifta.app/" target="_blank" rel="noopener">Visit website</a>.</p>
+    </li>
+    <li class="product-featured">
+<img class="product-shot" src="/assets/photos/app-venuebill.webp" width="1200" height="750" alt="VenueBill website screenshot." loading="lazy" decoding="async" />
+      <span class="platform">Web</span>
+      <h3><a href="https://www.venuebill.com/" target="_blank" rel="noopener">VenueBill</a></h3>
+      <p>Booking, proposals, and payments for event venues.</p>
+    </li>
+    <li class="product-featured">
+<img class="product-shot" src="/assets/photos/app-debtless.webp" width="1200" height="750" alt="Debtless website screenshot." loading="lazy" decoding="async" />
+      <span class="platform">iOS</span>
+      <h3><a href="https://debtlessapp.com/" target="_blank" rel="noopener">Debtless</a></h3>
+      <p>Debt payoff planning with payment tracking and strategy comparisons.</p>
+    </li>
+    <li class="product-featured">
+<img class="product-shot" src="/assets/photos/app-no-tipper.webp" width="1200" height="750" alt="No Tipper website screenshot." loading="lazy" decoding="async" />
+      <span class="platform">iOS</span>
+      <h3><a href="https://www.notipper.com/" target="_blank" rel="noopener">No Tipper</a></h3>
+      <p>Delivery driver tools for trip time, mileage, and expenses.</p>
+    </li>
+    <li class="product-featured">
+<img class="product-shot" src="/assets/photos/app-turfplanner.webp" width="1200" height="750" alt="TurfPlanner website screenshot." loading="lazy" decoding="async" />
+      <span class="platform">Web</span>
+      <h3><a href="https://turfplanner.com/" target="_blank" rel="noopener">TurfPlanner</a></h3>
+      <p>Route planning, scheduling, and billing for lawn care businesses.</p>
+    </li>
+    <li class="product-featured">
+<img class="product-shot" src="/assets/photos/app-front-step-sites.webp" width="1200" height="750" alt="Front Step Sites website screenshot." loading="lazy" decoding="async" />
+      <span class="platform">Web</span>
+      <h3><a href="https://frontstepsites.com/" target="_blank" rel="noopener">Front Step Sites</a></h3>
+      <p>Professional websites built and maintained for local service businesses.</p>
+    </li>
+    <li class="product-featured">
+<img class="product-shot" src="/assets/photos/app-dogdaycaremanager.webp" width="1200" height="750" alt="DogDaycareManager website screenshot." loading="lazy" decoding="async" />
+      <span class="platform">Web</span>
+      <h3><a href="https://dogdaycaremanager.com/" target="_blank" rel="noopener">DogDaycareManager</a></h3>
+      <p>Check-in, pet records, vaccine reminders, and booking requests for dog daycares.</p>
     </li>
     <li>
       <img src="/assets/project-logos/tilt.png" alt="TILT logo" width="48" height="48" loading="lazy" />
@@ -170,46 +215,10 @@
       <p>A tilt-controlled game with obstacle courses, floating islands, and circuits.</p>
     </li>
     <li>
-      <img src="/assets/project-logos/drifta.png" alt="Drifta logo" width="48" height="48" loading="lazy" />
-      <span class="platform">iOS</span>
-      <h3><a href="https://apps.apple.com/us/app/drifta/id6749255417" target="_blank" rel="noopener">Drifta</a></h3>
-      <p>Daily task and recurring-routine planning built around a manageable next step. <a href="https://www.drifta.app/" target="_blank" rel="noopener">Visit website</a>.</p>
-    </li>
-    <li>
       <img src="/assets/project-logos/pare-parent.png" alt="PARE Parent logo" width="48" height="48" loading="lazy" />
       <span class="platform">iOS</span>
       <h3><a href="https://apps.apple.com/us/app/pare-parent-video-controls/id6754350344" target="_blank" rel="noopener">PARE Parent</a></h3>
       <p>The published iPhone app parents use to review video requests and decide what gets approved. <a href="https://www.paremedia.com/" target="_blank" rel="noopener">Visit website</a>.</p>
-    </li>
-    <li>
-      <img src="/assets/project-logos/venuebill.png" alt="VenueBill logo" width="48" height="48" loading="lazy" />
-      <span class="platform">Web</span>
-      <h3><a href="https://www.venuebill.com/" target="_blank" rel="noopener">VenueBill</a></h3>
-      <p>Booking, proposals, and payments for event venues.</p>
-    </li>
-    <li>
-      <img src="/assets/project-logos/debtless.png" alt="Debtless logo" width="48" height="48" loading="lazy" />
-      <span class="platform">iOS</span>
-      <h3><a href="https://debtlessapp.com/" target="_blank" rel="noopener">Debtless</a></h3>
-      <p>Debt payoff planning with payment tracking and strategy comparisons.</p>
-    </li>
-    <li>
-      <img src="/assets/project-logos/no-tipper.png" alt="No Tipper logo" width="48" height="48" loading="lazy" />
-      <span class="platform">iOS</span>
-      <h3><a href="https://www.notipper.com/" target="_blank" rel="noopener">No Tipper</a></h3>
-      <p>Delivery driver tools for trip time, mileage, and expenses.</p>
-    </li>
-    <li>
-      <img src="/assets/project-logos/turfplanner.png" alt="TurfPlanner logo" width="48" height="48" loading="lazy" />
-      <span class="platform">Web</span>
-      <h3><a href="https://turfplanner.com/" target="_blank" rel="noopener">TurfPlanner</a></h3>
-      <p>Route planning, scheduling, and billing for lawn care businesses.</p>
-    </li>
-    <li>
-      <img src="/assets/project-logos/front-step-sites.png" alt="Front Step Sites logo" width="48" height="48" loading="lazy" />
-      <span class="platform">Web</span>
-      <h3><a href="https://frontstepsites.com/" target="_blank" rel="noopener">Front Step Sites</a></h3>
-      <p>Professional websites built and maintained for local service businesses.</p>
     </li>
     <li>
       <span class="platform">Web</span>
@@ -221,15 +230,25 @@
       <h3><a href="https://qrmenuboard.com/" target="_blank" rel="noopener">QRMenuBoard</a></h3>
       <p>Digital QR code menus for restaurants, coffee shops, and food trucks.</p>
     </li>
-    <li>
-      <span class="platform">Web</span>
-      <h3><a href="https://dogdaycaremanager.com/" target="_blank" rel="noopener">DogDaycareManager</a></h3>
-      <p>Check-in, pet records, vaccine reminders, and booking requests for dog daycares.</p>
-    </li>
   </ul>
 </section>
 
+<section class="home-writing" aria-labelledby="home-writing-heading">
+  <div class="section-heading"><h2 id="home-writing-heading">From the notebook</h2><a class="arrow" href="/blog/">All writing →</a></div>
+  <div class="writing-split">
+    <a class="writing-photo" href="/blog/a-small-software-tool-does-not-need-to-become-everything.html" tabindex="-1" aria-hidden="true"><img src="/assets/photos/meeting-1.webp" width="1200" height="750" alt="" loading="lazy" decoding="async" /></a>
+    <div>
+      <p class="byline">Business and consulting</p>
+      <h3><a href="/blog/a-small-software-tool-does-not-need-to-become-everything.html">A Small Software Tool Does Not Need to Become Everything</a></h3>
+      <p>I explain why I build focused tools, how extra features affect users, and what each addition asks me to support.</p>
+      <a class="arrow" href="/blog/a-small-software-tool-does-not-need-to-become-everything.html">Read the post →</a>
+      <div class="writing-next"><a href="/blog/3d-printing-filament-pla-petg-tpu.html">PLA 3D printing: settings, uses, and PLA vs PETG<span aria-hidden="true">→</span></a><a href="/blog/api-response-compatible-changes.html">How do you change an API response without breaking clients?<span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+
 <section class="coverage" aria-labelledby="coverage-heading">
+<img class="coverage-photo" src="/assets/photos/printing-5.webp" width="1200" height="750" alt="A row of 3D printers creating blue plastic cylinders on a wooden workbench." loading="lazy" decoding="async" />
   <h2 id="coverage-heading">Practical maker resources</h2>
   <p>MooreCode also publishes practical 3D printing guides and a browser-based price calculator for hands-on projects.</p>
   <ul class="coverage-links">
@@ -243,53 +262,27 @@
   </ul>
 </section>
 
-<section class="page-faq" aria-labelledby="home-faq-heading">
-  <h2 id="home-faq-heading">Questions about MooreCode</h2>
-  <div class="faq-list">
-    <div>
-      <h3>What does MooreCode build?</h3>
-      <p>MooreCode builds focused iOS and web apps, supports product and software consulting through BrightPrompt Consulting LLC, and publishes practical maker resources.</p>
-    </div>
-    <div>
-      <h3>Who runs MooreCode?</h3>
-      <p>Logan Moore runs MooreCode as a solo developer and maker, building and supporting the products listed on this site.</p>
-    </div>
-    <div>
-      <h3>Which MooreCode guide fits my 3D printing project?</h3>
-      <p>Start with MooreCode's <a href="/blog/3d-printing-filament-pla-petg-tpu.html#basic-accessories">materials and basic accessories guide</a> for PLA, PETG, TPU, and setup tools, or use the <a href="/calculators/3d-printing-price-calculator.html#business-pricing">price calculator</a> to estimate direct costs and a selling price. For a rapid prototype, MooreCode's <a href="/blog/3d-printer-rapid-prototyping-in-house-or-outsource.html">in-house-or-outsource guide</a> explains when desktop FDM is enough and when material, tolerance, finish, size, or inspection requirements make an outside service the better fit. The <a href="/blog/when-resin-3d-printing-beats-fdm.html#dental-work">resin guide</a> explains fine-detail, dental, and jewelry workflows and their safety limits, while the <a href="/blog/3d-printing-metal-processes-compared.html#manufacturing">metal guide</a> compares additive manufacturing processes; MooreCode does not currently publish a guide specific to automotive parts.</p>
-    </div>
-    <div>
-      <h3>When does SLA make more sense than FDM?</h3>
-      <p>MooreCode's <a href="/blog/what-is-fdm-3d-printing.html">process guide</a> recommends SLA when fine surface detail, small features, or a smooth finish matters more than low material cost and simple cleanup. FDM is usually the better option for larger functional parts and quick, affordable revisions.</p>
-    </div>
-    <div>
-      <h3>When does SLS make more sense than FDM?</h3>
-      <p>MooreCode's <a href="/blog/what-is-fdm-3d-printing.html">process guide</a> recommends SLS when a part needs complex geometry, durable nylon behavior, or support-free nesting that would be difficult with FDM. Because SLS requires industrial equipment and powder handling, using a service bureau is often more practical than buying a machine.</p>
-    </div>
-  </div>
-</section>
-
 <section class="ai-news-preview" aria-labelledby="ai-news-heading">
   <h2 id="ai-news-heading">AI News</h2>
   <p class="section-sub">Practical AI news for developers and small businesses. <a href="/ai-news/">See all AI news</a>.</p>
   <ul class="proof-list">
     <li>
-      <img src="/blog/covers/gpt-6-3-astra-what-it-means-for-indie-developers.webp" alt="" width="80" height="42" loading="lazy" style="border-radius: 4px; float: left; margin-right: 12px;" />
+      <img src="/assets/photos/coding-3-thumb.webp" width="720" height="450" alt="Codes on a computer monitor." loading="lazy" decoding="async" />
       <span class="platform">News</span>
       <h3><a href="/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html">GPT-6.3 Astra: What It Means for Indie Developers</a></h3>
-      <p>OpenAI released GPT-6.3 Astra with a 512K context window and improved agentic capabilities.</p>
+      <p>I consider GPT-6.3 Astra&#x27;s persistent mode, pricing, and media features from the perspective of building small business software.</p>
     </li>
     <li>
-      <img src="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" alt="" width="80" height="42" loading="lazy" style="border-radius: 4px; float: left; margin-right: 12px;" />
+      <img src="/assets/photos/server-3-thumb.webp" width="720" height="450" alt="Network servers on an enclosure." loading="lazy" decoding="async" />
       <span class="platform">News</span>
       <h3><a href="/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html">Claude Opus 5.6, 3D Builds, and What I Noticed</a></h3>
-      <p>Anthropic shipped Claude Opus 5.6 and the 3D Builds feature. My observations on what works.</p>
+      <p>I look at Claude&#x27;s 3D Builds feature and coding changes through the practical questions they raise for a solo developer.</p>
     </li>
     <li>
-      <img src="/blog/covers/gemini-helium-and-google-ai-year-in-review.webp" alt="" width="80" height="42" loading="lazy" style="border-radius: 4px; float: left; margin-right: 12px;" />
+      <img src="/assets/photos/coding-2-thumb.webp" width="720" height="450" alt="Close-up of programming code on screen." loading="lazy" decoding="async" />
       <span class="platform">News</span>
       <h3><a href="/blog/gemini-helium-and-google-ai-year-in-review.html">Gemini Helium and Google AI Year in Review</a></h3>
-      <p>Google released Gemini Helium along with agent tools in Firebase and Project Mariner.</p>
+      <p>Look at Gemini Helium, Firebase agent tools, and Project Mariner through the questions that matter to small developers.</p>
     </li>
   </ul>
 </section>
@@ -323,8 +316,8 @@
 
     <a class="explore-card" href="youtube.html">
       <h3>YouTube</h3>
-      <p>Channels are on the way. Project builds, light shows, and maker content.</p>
-      <span class="arrow">Coming soon ›</span>
+      <p>Moore Family Lights holiday shows and Free Flower Farm videos from Alabama.</p>
+      <span class="arrow">Watch the channels →</span>
     </a>
 
     <a class="explore-card" href="/ai-news/">
@@ -342,9 +335,38 @@
   </div>
 </section>
 
+<section class="page-faq" aria-labelledby="home-faq-heading">
+  <h2 id="home-faq-heading">Questions about MooreCode</h2>
+  <div class="faq-list">
+    <div>
+      <h3>What does MooreCode build?</h3>
+      <p>MooreCode builds focused iOS and web apps, supports product and software consulting through BrightPrompt Consulting LLC, and publishes practical maker resources.</p>
+    </div>
+    <div>
+      <h3>Who runs MooreCode?</h3>
+      <p>Logan Moore runs MooreCode as a solo developer and maker, building and supporting the products listed on this site.</p>
+    </div>
+    <div>
+      <h3>Which MooreCode guide fits my 3D printing project?</h3>
+      <p>Start with MooreCode's <a href="/blog/3d-printing-filament-pla-petg-tpu.html#basic-accessories">materials and basic accessories guide</a> for PLA, PETG, TPU, and setup tools, or use the <a href="/calculators/3d-printing-price-calculator.html#business-pricing">price calculator</a> to estimate direct costs and a selling price. For a rapid prototype, MooreCode's <a href="/blog/3d-printer-rapid-prototyping-in-house-or-outsource.html">in-house-or-outsource guide</a> explains when desktop FDM is enough and when material, tolerance, finish, size, or inspection requirements make an outside service the better fit. The <a href="/blog/when-resin-3d-printing-beats-fdm.html#dental-work">resin guide</a> explains fine-detail, dental, and jewelry workflows and their safety limits, while the <a href="/blog/3d-printing-metal-processes-compared.html#manufacturing">metal guide</a> compares additive manufacturing processes; MooreCode does not currently publish a guide specific to automotive parts.</p>
+    </div>
+    <div>
+      <h3>When does SLA make more sense than FDM?</h3>
+      <p>MooreCode's <a href="/blog/what-is-fdm-3d-printing.html">process guide</a> recommends SLA when fine surface detail, small features, or a smooth finish matters more than low material cost and simple cleanup. FDM is usually the better option for larger functional parts and quick, affordable revisions.</p>
+    </div>
+    <div>
+      <h3>When does SLS make more sense than FDM?</h3>
+      <p>MooreCode's <a href="/blog/what-is-fdm-3d-printing.html">process guide</a> recommends SLS when a part needs complex geometry, durable nylon behavior, or support-free nesting that would be difficult with FDM. Because SLS requires industrial equipment and powder handling, using a service bureau is often more practical than buying a machine.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
+  <div class="footer-brand"><a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a><p>Useful software and hands-on projects by Logan Moore, in Southside, Alabama.</p></div>
+  <nav class="footer-nav" aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/blog/">Blog</a><a href="/ai-news/">AI News</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/consulting.html">Consulting</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+ 
   <p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p>
   <div class="foot-links">
     <a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a>

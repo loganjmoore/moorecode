@@ -7,8 +7,7 @@
 <meta name="description" content="The hands-on hobbies Logan Moore loves: flower farming, light shows, 3D printing, ham radio, robotics, and landscaping." />
 <link rel="canonical" href="https://moorecode.com/hobbies.html" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
-<meta name="theme-color" content="#0b0c10" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="theme-color" content="#151715" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,14 +54,16 @@
 }
 </script>
 <script defer src="/posthog-web.js"></script>
+<meta property="og:image" content="https://moorecode.com/assets/brand/og-image.png" />
+<meta property="og:image:alt" content="moorecode, Logan Moore&#x27;s site for indie apps, software consulting, and hands-on projects." />
+<meta name="twitter:image" content="https://moorecode.com/assets/brand/og-image.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fold" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fold" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="/">
-    <span class="brand-mark">M</span>
-    <span class="brand-text">moorecode</span>
-  </a>
+  <a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a>
   <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -84,6 +85,7 @@
 <section class="page-head">
   <h1>Hobbies</h1>
   <p class="lead">The Hobbies page is a guide to the six hands-on hobbies Logan Moore keeps up away from the keyboard: flower farming, light shows, 3D printing, ham radio, robotics, and gardening.</p>
+<img class="page-head-visual" src="/assets/photos/printing-5.webp" width="1200" height="750" alt="A row of 3D printers creating blue plastic cylinders on a wooden workbench." loading="eager" decoding="async" />
 </section>
 
 <section class="hobby">
@@ -120,7 +122,7 @@
       <h3>3D Printing</h3>
       <p>My 3D printers rarely sit idle. I print functional parts for other projects, custom mounts and brackets, replacement pieces, and the occasional fun build. It is the fastest way I know to turn an idea into a real object.</p>
       <div class="hobby-thumbs">
-        <img src="/assets/illustrations/3d-printing.svg" alt="3D printing illustration" width="150" height="100" loading="lazy" />
+        <img src="/assets/photos/printing-5.webp" width="1200" height="750" alt="A row of 3D printers creating blue plastic cylinders on a wooden workbench." loading="lazy" decoding="async" />
       </div>
       <p>I use my <a href="/blog/what-is-fdm-3d-printing.html">FDM, SLA, and SLS process guide</a> to choose the machine, my <a href="/blog/3d-printing-filament-pla-petg-tpu.html">PLA, PETG, and TPU filament comparison</a> to choose material, and my <a href="/blog/3d-printing-metal-processes-compared.html">metal 3D-printing process comparison</a> when a project moves beyond desktop plastic.</p>
     </div>
@@ -139,6 +141,7 @@
     <div class="hobby-badge">🤖</div>
     <div class="hobby-body">
       <h3>Arduino &amp; Robotics</h3>
+<img class="hobby-photo" src="/assets/photos/workshop-2.webp" width="1200" height="750" alt="Tools on a desk in a workshop." loading="lazy" decoding="async" data-hobby="workshop-2" />
       <p>I tinker constantly with Arduino, microcontrollers, sensors, and small robotics builds. A lot of my other hobbies, from the light shows to the garden automation, lean on the electronics and code I get to play with here.</p>
     </div>
   </div>
@@ -147,6 +150,7 @@
     <div class="hobby-badge">🌿</div>
     <div class="hobby-body">
       <h3>Gardening, Landscaping &amp; Turf</h3>
+<img class="hobby-photo" src="/assets/photos/flowers-2.webp" width="1200" height="750" alt="Vibrant tulip fields in bloom during spring." loading="lazy" decoding="async" data-hobby="flowers-2" />
       <p>I spend a good amount of time on gardening, landscaping, and turf management around the property. Healthy soil, a sharp lawn, and a well planned landscape are their own kind of long running project, and I enjoy every part of it.</p>
     </div>
   </div>
@@ -166,6 +170,9 @@
 </main>
 
 <footer>
+  <div class="footer-brand"><a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a><p>Useful software and hands-on projects by Logan Moore, in Southside, Alabama.</p></div>
+  <nav class="footer-nav" aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/blog/">Blog</a><a href="/ai-news/">AI News</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/consulting.html">Consulting</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+ 
   <p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p>
   <div class="foot-links">
     <a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a>

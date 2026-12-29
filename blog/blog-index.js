@@ -9,11 +9,24 @@
   var empty = document.getElementById('blog-empty');
   var count = document.getElementById('blog-count');
   var PAGE = 18;
+  var aliases = {
+    "indie-app-building": "indie-apps",
+    "web-and-practical-tech": "web-publishing",
+    "maker-practice": "3d-printing",
+    "maker-workflows": "3d-printing",
+    "3d-printing-guides": "3d-printing",
+    "product-workflows": "indie-apps",
+    "business-workflows": "business",
+    "consulting-decisions": "business",
+    "product-notes": "business",
+    "software-and-product-notes": "indie-apps"
+  };
   var topic = 'all';
   var shown = PAGE;
 
   function matches(card) {
-    if (topic !== 'all' && card.getAttribute('data-topic') !== topic) return false;
+    var cardTopic = card.getAttribute('data-topic');
+    if (topic !== 'all' && (aliases[cardTopic] || cardTopic) !== topic) return false;
     var q = (search && search.value || '').trim().toLowerCase();
     if (!q) return true;
     var hay = card.getAttribute('data-search') || '';

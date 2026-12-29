@@ -85,10 +85,32 @@ function page({ title, description, path, body, lds, back }) {
   + '<main><article>\n<header class="post-head"><p class="post-meta">' + back + ' · Help center · Updated ' + UPDATED_LABEL + '</p><h1>' + esc(title) + '</h1></header>\n<section class="prose">' + body + '</section>\n</article></main>\n'
   + '<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="/help/">Help</a><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer><script>document.getElementById(\'year\').textContent=new Date().getFullYear();<\/script>\n</body></html>\n';
 }
+
+const originalPage = page;
+function designedPage(args) {
+  let output = originalPage(args);
+  output = output.replace('<a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-text">moorecode</span></a>', "<a class=\"brand\" href=\"/\" aria-label=\"moorecode home\"><img src=\"/assets/brand/moorecode-logo.svg\" alt=\"moorecode\" width=\"188\" height=\"39\" /></a>");
+  output = output.replace('<footer>', "<footer>\n  <div class=\"footer-brand\"><a class=\"brand\" href=\"/\" aria-label=\"moorecode home\"><img src=\"/assets/brand/moorecode-logo.svg\" alt=\"moorecode\" width=\"188\" height=\"39\" /></a><p>Useful software and hands-on projects by Logan Moore, in Southside, Alabama.</p></div>\n  <nav class=\"footer-nav\" aria-label=\"Footer navigation\"><a href=\"/projects.html\">Projects</a><a href=\"/blog/\">Blog</a><a href=\"/ai-news/\">AI News</a><a href=\"/hobbies.html\">Hobbies</a><a href=\"/youtube.html\">YouTube</a><a href=\"/consulting.html\">Consulting</a><a href=\"/about.html\">About</a><a href=\"/contact.html\">Contact</a></nav>\n ");
+  const head = "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg?v=fold\" />\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png?v=fold\" />\n<meta property=\"og:image\" content=\"https://moorecode.com/assets/brand/og-image.png\" />\n\n<meta property=\"og:image:alt\" content=\"moorecode, Logan Moore&#x27;s site for indie apps, software consulting, and hands-on projects.\" />\n<meta name=\"twitter:image\" content=\"https://moorecode.com/assets/brand/og-image.png\" />";
+  output = output.replace('<link rel="icon" type="image/svg+xml" href="/favicon.svg" />', head);
+  output = output.replace('<meta name="theme-color" content="#0b0c10" />', '<meta name="theme-color" content="#151715" />');
+  // Keep independently added analytics or protection scripts in the page head.
+  const relative = args.path.slice(1) + 'index.html';
+  const existingPath = join(WEB, relative);
+  if (existsSync(existingPath)) {
+    const existingHead = readFileSync(existingPath, 'utf8').split('</head>')[0];
+    for (const match of existingHead.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)) {
+      const tag = match[0];
+      if (/click[\s_-]*shield/i.test(tag) && !output.includes(tag)) output = output.replace('</head>', tag + '\n</head>');
+    }
+  }
+  return output;
+}
+
 validate();
 const out = new Map();
-out.set('help/index.html', page({ title: help.hubTitle, description: help.hubDescription, path: HELP + '/', body: hubBody(), lds: hubLd(), back: '<a href="/">Home</a>' }));
-for (const a of help.articles) out.set('help/' + a.slug + '/index.html', page({ title: a.title, description: a.description, path: HELP + '/' + a.slug + '/', body: articleBody(a), lds: articleLd(a), back: '<a href="/help/">All help articles</a>' }));
+out.set('help/index.html', designedPage({ title: help.hubTitle, description: help.hubDescription, path: HELP + '/', body: hubBody(), lds: hubLd(), back: '<a href="/">Home</a>' }));
+for (const a of help.articles) out.set('help/' + a.slug + '/index.html', designedPage({ title: a.title, description: a.description, path: HELP + '/' + a.slug + '/', body: articleBody(a), lds: articleLd(a), back: '<a href="/help/">All help articles</a>' }));
 const smPath = join(WEB, 'sitemap.xml');
 const sm = readFileSync(smPath, 'utf8').split('\n').filter((l) => !l.includes(SITE + HELP + '/'));
 const close = sm.findIndex((l) => l.trim() === '</urlset>');

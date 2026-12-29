@@ -99,8 +99,9 @@ for a in articles:
         breadcrumb_name = get_short_title(a['title'])
         breadcrumb['itemListElement'][2]['name'] = breadcrumb_name
     page = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(graph, indent=2, ensure_ascii=False).replace('<', '\\u003c') + '\n' + m[3], page)
-    page = page.replace('December 20, 2026 · By Logan Moore · Consulting decisions',
-                        'December 21, 2026 · By Logan Moore · ' + esc(a['category']))
+    page = re.sub(r'<p class="post-meta">.*?</p>',
+                  lambda _: '<p class="post-meta">December 21, 2026 · By Logan Moore · ' + esc(a['category']) + '</p>',
+                  page, count=1, flags=re.S)
     # Update visual breadcrumb (using same short title logic)
     visual_breadcrumb_name = get_short_title(a['title'])
     page = page.replace(f'<li aria-current="page">{old_breadcrumb_name}</li>',
@@ -178,6 +179,84 @@ assert '\n## Help center' in llms
 outputs['llms.txt'] = llms.replace('\n## Help center', section + lines + '\n\n## Help center', 1)
 manifest['articles'] = [{k: v for k, v in a.items() if k not in ('body', 'faq')} for a in articles]
 outputs[str(MANIFEST.relative_to(ROOT))] = json.dumps(manifest, indent=2, ensure_ascii=False) + '\n'
+
+def preserve_published_structure(generated, name):
+    """Keep the published article layout when regenerating a templated article."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('site_design', ROOT / 'scripts/apply-site-design.py')
+    design = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(design)
+    posts = design.collect()
+    result = {}
+    for filename, page in generated.items():
+        if not filename.startswith('blog/') or filename == 'blog/index.html':
+            result[filename] = page
+            continue
+        current_path = ROOT / filename
+        post = posts.get('/' + filename)
+        if current_path.exists():
+            current = current_path.read_text()
+            # Published pages can contain independently added protection scripts.
+            current_head = current.split('</head>')[0]
+            for tag in re.findall(r'<script\b[^>]*>[\s\S]*?<\/script>', current_head, re.I):
+                if re.search(r'click[\s_-]*shield', tag, re.I) and tag not in page:
+                    page = page.replace('</head>', tag + '\n</head>', 1)
+
+            old_prose = re.search(r'<section class="prose">[\s\S]*?</section>', current)
+            new_prose = re.search(r'<section class="prose">[\s\S]*?</section>', page)
+            if old_prose and new_prose:
+                plain_old = re.sub(r'<nav class="toc"[\s\S]*?</nav>', '', old_prose.group(0))
+                def normalized(value):
+                    value = re.sub(r'<h2\b[^>]*>', '<h2>', value)
+                    return re.sub(r'\s+', ' ', value).strip()
+                if normalized(plain_old) == normalized(new_prose.group(0)):
+                    page = page[:new_prose.start()] + old_prose.group(0) + page[new_prose.end():]
+                else:
+                    # Rebuild contents when the source article itself has changed.
+                    body = new_prose.group(0)
+                    entries = []
+                    def add_id(match):
+                        label = re.sub('<[^>]+>', '', match.group(1))
+                        identifier = re.sub(r'[^a-z0-9]+', '-', html.unescape(label).lower()).strip('-')
+                        base = identifier
+                        suffix = 2
+                        while any(identifier == entry[0] for entry in entries):
+                            identifier = base + '-' + str(suffix)
+                            suffix += 1
+                        entries.append((identifier, label))
+                        return '<h2 id="' + identifier + '">' + match.group(1) + '</h2>'
+                    body = re.sub(r'<h2(?:\s[^>]*)?>(.*?)</h2>', add_id, body, flags=re.S)
+                    if len(entries) >= 3:
+                        toc = '<nav class="toc" aria-label="Table of contents">\n  <h2>Contents</h2>\n  <ol>\n'
+                        toc += ''.join('    <li><a href="#' + identifier + '">' + label + '</a></li>\n' for identifier, label in entries)
+                        toc += '  </ol>\n</nav>\n\n'
+                        body = body.replace('<section class="prose">', '<section class="prose">\n' + toc, 1)
+                    page = page[:new_prose.start()] + body + page[new_prose.end():]
+
+            for pattern in [
+                r'<aside class="related-posts"[\s\S]*?</aside>',
+                r'<nav class="prev-next"[\s\S]*?</nav>',
+            ]:
+                old = re.search(pattern, current)
+                new = re.search(pattern, page)
+                if old and new:
+                    page = page[:new.start()] + old.group(0) + page[new.end():]
+
+            old_meta = re.search(r'<p class="post-meta">[\s\S]*?</p>', current)
+            new_meta = re.search(r'<p class="post-meta">[\s\S]*?</p>', page)
+            if old_meta and new_meta:
+                page = page[:new_meta.start()] + old_meta.group(0) + page[new_meta.end():]
+
+            page = design.common(page, filename, posts)
+        else:
+            page = design.common(page, filename, posts)
+        if post:
+            page = design.update_post(page, post, posts)
+        result[filename] = page
+    return result
+
+
+outputs = preserve_published_structure(outputs, 'blog')
 
 stale = [name for name, content in outputs.items() if not (ROOT / name).exists() or (ROOT / name).read_text() != content]
 if CHECK:

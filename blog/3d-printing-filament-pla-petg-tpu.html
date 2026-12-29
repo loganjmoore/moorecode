@@ -7,8 +7,7 @@
 <meta name="description" content="Start PLA 3D printing with a compatible profile, clean build surface, small first-layer test, practical uses, and a direct PLA versus PETG comparison." />
 <link rel="canonical" href="https://moorecode.com/blog/3d-printing-filament-pla-petg-tpu.html" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
-<meta name="theme-color" content="#0b0c10" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#151715" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -20,7 +19,7 @@
 <meta property="og:description" content="Start PLA 3D printing, then compare PLA with PETG and TPU by the finished part." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/3d-printing-filament-pla-petg-tpu.html" />
-<meta property="og:image" content="https://moorecode.com/blog/images/3d-printing-filament-pla-petg-tpu.svg" />
+<meta property="og:image" content="https://moorecode.com/assets/photos/printing-1.webp" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -133,14 +132,16 @@
 }
 </script>
 <script defer src="/posthog-web.js"></script>
+<meta property="og:image:alt" content="Close-up of 3D printer nozzle in action." />
+<meta name="twitter:image" content="https://moorecode.com/assets/photos/printing-1.webp" />
+<script src="/site-design.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fold" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fold" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="/">
-    <span class="brand-mark">M</span>
-    <span class="brand-text">moorecode</span>
-  </a>
+  <a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a>
   <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">
     <span></span><span></span><span></span>
   </button>
@@ -171,9 +172,12 @@
 <p class="post-meta">Published October 6, 2026 · Updated November 5, 2026 · By Logan Moore · 2 min read</p>
   <h1>PLA 3D printing: settings, uses, and PLA vs PETG</h1>
 </header>
+<img class="post-cover" src="/assets/photos/printing-1.webp" width="1200" height="750" alt="Close-up of 3D printer nozzle in action." loading="eager" decoding="async" />
+
+
 
 <section class="prose">
-  <img class="post-cover" src="/blog/images/3d-printing-filament-pla-petg-tpu.svg" width="1200" height="630" alt="Three filament spools labeled PLA, PETG, and TPU beside a heated 3D printer nozzle." />
+  
 
   <p class="lede">PLA 3D printing is a material-extrusion process in which an FDM printer melts PLA filament and deposits it layer by layer. PLA is the sensible first material for clean models, organizers, signs, and visual prototypes because it is approachable and holds detail well. Use the exact spool and printer profile for temperature and surface settings; move to PETG or TPU only when the finished part needs toughness, moderate heat resistance, or flexibility that PLA lacks.</p>
 
@@ -349,19 +353,19 @@
   <h2 id="related-heading">Related posts</h2>
   <ul>
   <li>
-    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html"<img class="related-cover" src="/assets/photos/workshop-3-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />>
       
       <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
     </a>
   </li>
   <li>
-    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html"<img class="related-cover" src="/assets/photos/filament-2-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />>
       
       <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
     </a>
   </li>
   <li>
-    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html"<img class="related-cover" src="/assets/photos/printing-1-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />>
       
       <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
     </a>
@@ -383,6 +387,9 @@
 </main>
 
 <footer>
+  <div class="footer-brand"><a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a><p>Useful software and hands-on projects by Logan Moore, in Southside, Alabama.</p></div>
+  <nav class="footer-nav" aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/blog/">Blog</a><a href="/ai-news/">AI News</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/consulting.html">Consulting</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+ 
   <p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p>
   <div class="foot-links">
     <a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a>

@@ -7,8 +7,7 @@
 <meta name="description" content="Logan Moore is the solo iOS and web developer behind MooreCode, runs BrightPrompt Consulting LLC, and documents hands-on maker projects." />
 <link rel="canonical" href="https://moorecode.com/about.html" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
-<meta name="theme-color" content="#0b0c10" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="theme-color" content="#151715" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,14 +54,16 @@
 }
 </script>
 <script defer src="/posthog-web.js"></script>
+<meta property="og:image" content="https://moorecode.com/assets/brand/og-image.png" />
+<meta property="og:image:alt" content="moorecode, Logan Moore&#x27;s site for indie apps, software consulting, and hands-on projects." />
+<meta name="twitter:image" content="https://moorecode.com/assets/brand/og-image.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fold" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fold" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="/">
-    <span class="brand-mark">M</span>
-    <span class="brand-text">moorecode</span>
-  </a>
+  <a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a>
   <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -84,10 +85,11 @@
 <section class="page-head">
   <h1>About Logan Moore</h1>
   <p class="lead">I’m Logan Moore, a solo iOS and web developer who builds and supports MooreCode products and runs BrightPrompt Consulting LLC.</p>
-  <img src="/assets/illustrations/about.svg" alt="Developer profile illustration" width="140" height="140" loading="lazy" style="margin-top: 24px;" />
+  <img class="page-head-visual" src="/assets/photos/printing-7.webp" width="1200" height="750" alt="A laptop sitting on a table beside 3D printing equipment." loading="eager" decoding="async" />
 </section>
 
-<section class="prose">
+<section class="prose about-body">
+<img class="about-photo" src="/assets/photos/flowers-2.webp" width="1200" height="750" alt="Vibrant tulip fields in bloom during spring." loading="lazy" decoding="async" />
   <p class="lede">First things first: I love Jesus, and I love my family. Everything else I build and tinker with sits underneath those two things. They are the reason I work the way I do and the measure I use for what is worth my time.</p>
 
   <p>I am a solo developer. That means one person designs, builds, ships, and supports every app with my name on it. I work across iOS with Swift and SwiftUI and across the web, and I like the freedom of being small. When you email about one of my apps, you are emailing me.</p>
@@ -100,6 +102,9 @@
 </main>
 
 <footer>
+  <div class="footer-brand"><a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a><p>Useful software and hands-on projects by Logan Moore, in Southside, Alabama.</p></div>
+  <nav class="footer-nav" aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/blog/">Blog</a><a href="/ai-news/">AI News</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/consulting.html">Consulting</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+ 
   <p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p>
   <div class="foot-links">
     <a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a>

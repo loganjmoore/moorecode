@@ -21,5 +21,13 @@ if (menuButton && menuLinks) {
   menuLinks.addEventListener('click', (event) => {
     if (event.target.closest('a')) setOpen(false);
   });
-  window.matchMedia('(max-width: 760px)').addEventListener('change', () => setOpen(false));
+  window.matchMedia('(max-width: 960px)').addEventListener('change', () => setOpen(false));
 }
+
+// Load the shared branding fallback used by automatically published pages.
+(function () {
+  if (document.querySelector('script[src="/site-design.js"]')) return;
+  var script = document.createElement('script');
+  script.src = '/site-design.js';
+  document.head.appendChild(script);
+})();

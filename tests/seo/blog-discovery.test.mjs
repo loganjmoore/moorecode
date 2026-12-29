@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 test('published blog cards remain discoverable through real search and topic controls', () => {
@@ -10,7 +10,10 @@ test('published blog cards remain discoverable through real search and topic con
     getAttribute(name) { return this.attrs.match(new RegExp(name + '="([^"]*)"'))?.[1] ?? null; },
     classList: { toggle() {} },
   }));
-  assert.equal(cards.length, 106);
+  const published = readdirSync(new URL('../../blog/', import.meta.url)).filter(name => name.endsWith('.html') && name !== 'index.html');
+  assert.equal(cards.length, published.length);
+  const filters = [...html.matchAll(/class="blog-chip" data-filter="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(filters, ['all', 'software-engineering', 'indie-apps', 'web-publishing', '3d-printing', 'business', 'ai-news']);
   for (const card of cards) {
     assert.ok(card.getAttribute('data-topic'), 'every displayed article needs a filter topic');
     assert.ok(card.getAttribute('data-search'), 'every displayed article needs searchable text');
