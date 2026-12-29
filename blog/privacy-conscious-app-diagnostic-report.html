@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/privacy-conscious-app-diagnostic-report.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What belongs in a privacy-conscious app diagnostic report?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start-with-the-question-support-must-answer">Start with the question support must answer</a></li>
+    <li><a href="#separate-technical-context-from-user-content">Separate technical context from user content</a></li>
+    <li><a href="#make-sharing-understandable">Make sharing understandable</a></li>
+    <li><a href="#investigate-a-fictional-attachment-failure">Investigate a fictional attachment failure</a></li>
+    <li><a href="#test-the-report-as-a-product-feature">Test the report as a product feature</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An app diagnostic report is a focused record of the technical conditions surrounding a problem. Include the app version, relevant device conditions, event timing, and sanitized failure details. Exclude private content unless it is necessary, clearly explained, and deliberately shared. The report should help investigate a failure without becoming an indiscriminate copy of the user&#39;s activity.</p>
 
-<h2>Start with the question support must answer</h2>
+<h2 id="start-with-the-question-support-must-answer">Start with the question support must answer</h2>
 
 <p>Decide which failures the report should help distinguish. A rendering problem may require screen dimensions and appearance settings. A failed attachment may require file type and approximate size. Neither automatically requires the full document, contact list, or contents of unrelated records.</p>
 
 <p>Write a purpose beside every field in the report. If a field has no plausible role in diagnosis, leave it out. This exercise reduces noise for the developer as well as unnecessary exposure for the user. Smaller reports are easier to inspect and less likely to hide the relevant event.</p>
 
-<h2>Separate technical context from user content</h2>
+<h2 id="separate-technical-context-from-user-content">Separate technical context from user content</h2>
 
 <p>Useful context often includes app version, operating environment, feature state, error category, and the sequence of relevant actions. User-entered titles, notes, addresses, and attachments deserve separate treatment. They may be sensitive even when they look harmless in a developer&#39;s test account.</p>
 
 <p>Avoid placing credentials, access tokens, or complete request payloads into support output. Redaction should happen before the report is assembled for sharing, and the result should be inspected. A field renamed &quot;safe data&quot; does not prove its contents are safe.</p>
 
-<h2>Make sharing understandable</h2>
+<h2 id="make-sharing-understandable">Make sharing understandable</h2>
 
 <p>Let people see what they are about to share, where it will go, and whether attachments are included. Explain the report in ordinary language rather than asking users to consent to an undefined &quot;debug bundle.&quot; If the report is saved locally, make that destination clear too.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Do not assume that a screenshot is harmless. It may show names, messages, financial details, or nearby notifications. Offer guidance to crop or conceal unrelated information, and request only what materially helps explain the issue.</p>
 
-<h2>Investigate a fictional attachment failure</h2>
+<h2 id="investigate-a-fictional-attachment-failure">Investigate a fictional attachment failure</h2>
 
 <p>A journal app sometimes fails to attach an image. Its diagnostic report includes the app version, image format, approximate size, available-storage category, and the recorded error category. It does not include the journal entry&#39;s text or the image itself by default.</p>
 
@@ -201,13 +213,13 @@
 
 <p>If the problem remains unresolved and an example file would help, support can explain that need separately. The user can choose a nonprivate example or decline. Expanding the investigation deliberately is better than collecting every attachment from the start.</p>
 
-<h2>Test the report as a product feature</h2>
+<h2 id="test-the-report-as-a-product-feature">Test the report as a product feature</h2>
 
 <p>Create test records containing obvious fake secrets and distinctive personal-looking text. Trigger the relevant failure, generate the report, and search the resulting file for those values. Verify that redaction works in both ordinary and error paths.</p>
 
 <p>Also test report size, readability, and cancellation. A user should be able to back out before sharing. Document how reports are handled after receipt and keep that explanation consistent with the actual process. Diagnostic convenience should not quietly create an unmanaged archive of customer content.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should diagnostic reports include the user&#39;s email address?</h3>
 
@@ -222,6 +234,35 @@
 <p>Sometimes. A clear sequence and screenshot may explain a simple interface defect. Technical reports are most useful when they answer a specific question that ordinary description cannot resolve.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/client-server-validation-boundary.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Which validation belongs in the browser and which belongs on the server?</span></a>
+  <a href="/blog/retry-background-jobs.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should a small app retry failed background jobs?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

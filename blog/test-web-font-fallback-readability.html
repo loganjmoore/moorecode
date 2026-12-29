@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/test-web-font-fallback-readability.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I check whether a website stays readable when its web font fails?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#inspect-the-font-stack-and-loading-path">Inspect the font stack and loading path</a></li>
+    <li><a href="#review-layout-with-the-fallback-active">Review layout with the fallback active</a></li>
+    <li><a href="#check-loading-transitions-as-well-as-failure">Check loading transitions as well as failure</a></li>
+    <li><a href="#use-a-practical-reading-checklist">Use a practical reading checklist</a></li>
+    <li><a href="#work-through-a-fictional-guide-layout">Work through a fictional guide layout</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A font fallback is the typeface the browser uses when a preferred font is unavailable or still loading. Test it by blocking the web font and reviewing real page content at several widths. The site should remain readable, with working controls and understandable headings, even when its preferred typography never arrives.</p>
 
-<h2>Inspect the font stack and loading path</h2>
+<h2 id="inspect-the-font-stack-and-loading-path">Inspect the font stack and loading path</h2>
 
 <p>Find the styles that declare the preferred font and its fallbacks. Check whether headings, body text, buttons, and code use different stacks. A fallback chosen for paragraphs may not suit a technical sample where character distinction matters. Make each choice intentional rather than relying on an accidental browser default.</p>
 
 <p>Confirm where the font file is requested and whether the built output includes it when locally hosted. A missing file, wrong path, or blocked external request can all trigger fallback behavior. Test the delivered page rather than assuming the font works because the stylesheet contains a valid-looking declaration.</p>
 
-<h2>Review layout with the fallback active</h2>
+<h2 id="review-layout-with-the-fallback-active">Review layout with the fallback active</h2>
 
 <p>Different fonts have different character widths, line heights, and weight distributions. A heading that fits on two lines in the preferred font may wrap to three in the fallback. Buttons can grow, cards can change height, and tightly constrained labels can clip.</p>
 
 <p>Let content drive height where practical. Fixed-height text containers are especially vulnerable. Check navigation labels, form controls, long article titles, and small captions instead of reviewing only a short sample paragraph. The longest real content often reveals the problem first.</p>
 
-<h2>Check loading transitions as well as failure</h2>
+<h2 id="check-loading-transitions-as-well-as-failure">Check loading transitions as well as failure</h2>
 
 <p>Throttle or delay the font request and observe what readers see before it completes. Text should not remain unusably invisible while an optional appearance asset loads. When the preferred font appears, inspect whether the layout shifts enough to move a link or interrupt reading.</p>
 
 <p>Use the project&#39;s existing font-loading approach and adjust it based on observed behavior. Avoid adding a complex loading script merely to solve a small typographic mismatch. A better fallback choice and flexible layout may address the actual problem with less machinery.</p>
 
-<h2>Use a practical reading checklist</h2>
+<h2 id="use-a-practical-reading-checklist">Use a practical reading checklist</h2>
 
 <ul>
   <li>Block font requests and reload a representative article.</li>
@@ -198,13 +210,13 @@
 
 <p>Icon fonts deserve particular care because their fallback may show meaningless symbols or empty boxes. Essential actions need understandable text or another reliable representation. A control that becomes an unlabeled square when a font fails is more than a cosmetic defect.</p>
 
-<h2>Work through a fictional guide layout</h2>
+<h2 id="work-through-a-fictional-guide-layout">Work through a fictional guide layout</h2>
 
 <p>A guide uses a narrow display font for headings and a fixed-height title area. When that font is blocked, the fallback heading wraps onto an extra line and overlaps the publication date. The body text remains readable, so a quick paragraph-only review would have missed the issue.</p>
 
 <p>The developer removes the unnecessary height constraint and chooses a fallback with more compatible proportions. They then delay the font request and verify that the title transition remains usable. A second test finds an icon-only print control, which receives a visible label so its purpose survives font failure too.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is font failure rare enough to ignore?</h3>
 
@@ -219,6 +231,35 @@
 <p>No. You still need to inspect contrast, wrapping, text size, and layout. A loaded font can look attractive while making long headings, dense tables, or small controls difficult to use.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/choose-relative-website-links.html">
+      <img src="/blog/covers/choose-relative-website-links.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Should a static website use relative or root-relative links?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/app-link-missing-content.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">What should happen when an app opens a link to missing content?</span></a>
+  <a href="/blog/write-alt-text-for-technical-images.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I write useful alt text for technical screenshots and diagrams?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -157,15 +157,26 @@
 <img class="post-cover" src="/blog/covers/custom-software-vs-spreadsheet-handoff-problems.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Custom software vs a spreadsheet: when do handoffs justify a change?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#separate-calculation-problems-from-coordination-problems">Separate calculation problems from coordination problems</a></li>
+    <li><a href="#gather-a-short-evidence-log">Gather a short evidence log</a></li>
+    <li><a href="#try-the-smallest-process-repair-first">Try the smallest process repair first</a></li>
+    <li><a href="#define-a-reversible-pilot">Define a reversible pilot</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Custom software becomes worth evaluating when spreadsheet handoffs repeatedly lose ownership, allow conflicting updates, or require people to reconstruct what happened. Keep the spreadsheet when it remains understandable and reliable. The decision should start with documented workflow failures and a testable improvement, not embarrassment about using a familiar tool. A handoff is the point where responsibility or information passes from one person to another.</p>
 
-<h2>Separate calculation problems from coordination problems</h2>
+<h2 id="separate-calculation-problems-from-coordination-problems">Separate calculation problems from coordination problems</h2>
 
 <p>A spreadsheet can be excellent for exploring assumptions and reviewing a small dataset. Trouble often begins when it also becomes a task queue, permission system, customer record, and approval log. A more elaborate formula does not necessarily solve uncertainty about who should act next.</p>
 
 <p>Follow one item from arrival to completion. Note every copy, status change, message, and approval. If the team spends more effort explaining the sheet than doing the work, identify the specific ambiguity. “We need an app” is too broad; “two people assign the same job because ownership is unclear” is actionable.</p>
 
-<h2>Gather a short evidence log</h2>
+<h2 id="gather-a-short-evidence-log">Gather a short evidence log</h2>
 
 <ul>
   <li>Record a recent missed handoff and what the next person could not see.</li>
@@ -177,19 +188,19 @@
 
 <p>Use a representative period of actual work. Do not inflate a rare inconvenience into a daily saving. Capture successful cases too: they show which parts of the existing process should survive a change.</p>
 
-<h2>Try the smallest process repair first</h2>
+<h2 id="try-the-smallest-process-repair-first">Try the smallest process repair first</h2>
 
 <p>You may be able to improve the sheet with a single owner column, a defined status list, and a shared meaning for completion. Test that change before commissioning a replacement. If the remaining problem is concurrent editing, restricted visibility, or reliable transitions, a dedicated tool may be a better fit.</p>
 
 <p>For example, a fictional repair shop could standardize “waiting for customer” before building an app. If staff still cannot identify which requests need action without opening multiple files, the pilot could be a shared work queue. Inventory, billing, and customer messaging can remain outside that first milestone.</p>
 
-<h2>Define a reversible pilot</h2>
+<h2 id="define-a-reversible-pilot">Define a reversible pilot</h2>
 
 <p>Choose one team and one workflow. Preserve an export of the original records, define which system is authoritative during the pilot, and agree how corrections are recorded. Compare completion time and handoff errors against the same type of work in the old process. Avoid running two unofficial sources of truth indefinitely.</p>
 
 <p><a href="/consulting.html">BrightPrompt&#39;s consulting scope</a> includes internal tooling and software platforms. A discussion can begin with a redacted example of the sheet, a process description, and the desired first result. Do not send private customer rows merely to explain a structural problem.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every shared spreadsheet become an app?</h3>
 
@@ -200,6 +211,35 @@
 <p>Include the minimum records, ownership, validation, and status transitions needed to demonstrate one improved handoff. Add reporting or automation only when the pilot establishes why it is needed.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/solo-developer-vs-agency-small-business-software.html">
+      <img src="/blog/covers/solo-developer-vs-agency-small-business-software.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Solo developer vs agency: which fits a small business software project?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-vendor-demo-script-small-business.html">
+      <img src="/blog/covers/software-vendor-demo-script-small-business.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">A software demo script for small business buyers</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-maintenance-budget-beyond-launch.html">
+      <img src="/blog/covers/software-maintenance-budget-beyond-launch.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to budget for software maintenance beyond launch</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/service-business-invoice-workflow-before-app.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How to organize an invoice workflow before choosing an app</span></a>
+  <a href="/blog/personalized-3d-printed-label-batch-proof.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How to proof a batch of personalized 3D-printed labels</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

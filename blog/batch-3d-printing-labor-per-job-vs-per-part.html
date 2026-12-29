@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/batch-3d-printing-labor-per-job-vs-per-part.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Batch 3D printing costs: separate per-job labor from per-part inputs" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#sort-the-work-before-entering-numbers">Sort the work before entering numbers</a></li>
+    <li><a href="#use-a-batch-worksheet">Use a batch worksheet</a></li>
+    <li><a href="#work-through-a-fictional-labor-example">Work through a fictional labor example</a></li>
+    <li><a href="#apply-the-calculator-39-s-actual-model">Apply the calculator&#39;s actual model</a></li>
+    <li><a href="#review-the-estimate-after-production">Review the estimate after production</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">For a batch of 3D prints, separate inputs that scale with each part from labor and costs entered once for the whole job. MooreCode&#39;s calculator multiplies quantity by material, print hours, and machine-related inputs. Hands-on labor and other direct costs are job totals, so multiplying them again can overstate the estimate. The cost basis is the unit to which an input applies: one part, one build, or the entire job.</p>
 
-<h2>Sort the work before entering numbers</h2>
+<h2 id="sort-the-work-before-entering-numbers">Sort the work before entering numbers</h2>
 
 <p>List preparation, slicing, machine setup, part removal, finishing, inspection, and packaging. Some tasks happen once; others repeat per part or per build. Convert that list into a total hands-on labor estimate for the job instead of assuming all work scales at the same rate.</p>
 
 <p>For example, preparing one approved file may happen once, while checking each finished part happens repeatedly. A batch with several build plates may also have repeated setup work. The correct total depends on the actual production plan, not merely the requested quantity.</p>
 
-<h2>Use a batch worksheet</h2>
+<h2 id="use-a-batch-worksheet">Use a batch worksheet</h2>
 
 <ul>
   <li>Quantity of accepted parts required.</li>
@@ -178,23 +190,23 @@
 
 <p>If a slicer gives total batch material and time, divide those totals consistently before entering per-part values. Do not enter the whole batch time as the time for each part and then multiply it by quantity again.</p>
 
-<h2>Work through a fictional labor example</h2>
+<h2 id="work-through-a-fictional-labor-example">Work through a fictional labor example</h2>
 
 <p>Suppose a ten-part job needs 20 minutes of preparation and three minutes of inspection per part. Total hands-on labor is 20 plus 30, or 50 minutes. That is 50 divided by 60 hours, approximately 0.8333 hours, entered once for the job.</p>
 
 <p>These are teaching inputs, not measured MooreCode production figures. If packaging adds another ten minutes, add that to the total labor rather than hiding it in material cost. Use your own observed times once the job is complete.</p>
 
-<h2>Apply the calculator&#39;s actual model</h2>
+<h2 id="apply-the-calculator-39-s-actual-model">Apply the calculator&#39;s actual model</h2>
 
 <p>The <a href="/calculators/3d-printing-price-calculator.html">MooreCode price calculator</a> documents quantity scaling and its formula. It also treats the failed-print allowance as a cost cushion rather than a failure probability. Read those assumptions before using the result to compare batch options.</p>
 
 <p>The calculator does not schedule multiple printers or infer the duration of simultaneous builds. If batch nesting changes actual machine hours, reflect that in the input calculation and keep a note explaining it. Elapsed delivery time and total printer-hours are different quantities.</p>
 
-<h2>Review the estimate after production</h2>
+<h2 id="review-the-estimate-after-production">Review the estimate after production</h2>
 
 <p>Record preparation and repeated labor separately during the first run. Compare estimated and observed totals. If the second batch uses an already-approved file, its preparation may differ, but do not assume setup disappears entirely. Check the current file revision, material, and required inspection each time.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should labor be entered per part?</h3>
 
@@ -205,6 +217,35 @@
 <p>No. Some inputs scale with quantity while shared preparation may not. Batch layout, handling, failures, and finishing can also change the real workflow.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/custom-3d-printed-organizer-measurement-checklist.html">
+      <img src="/blog/covers/custom-3d-printed-organizer-measurement-checklist.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Custom 3D-printed organizer checklist: measure before printing the full set</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/repeat-3d-print-order-production-record.html">
+      <img src="/blog/covers/repeat-3d-print-order-production-record.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">What to save for a repeat 3D print order</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/3d-printing-queue-promised-delivery-date.html">
+      <img src="/blog/covers/3d-printing-queue-promised-delivery-date.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to plan a 3D printing queue before promising a delivery date</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/software-vendor-demo-script-small-business.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">A software demo script for small business buyers</span></a>
+  <a href="/blog/customer-portal-vs-email-service-updates.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Customer portal vs email: when do service updates need a portal?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

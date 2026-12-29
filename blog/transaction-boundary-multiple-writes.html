@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/transaction-boundary-multiple-writes.svg" width="1200" height="630" alt="Cover art for the MooreCode post: When should several database writes be one transaction?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#name-the-invariant-in-ordinary-language">Name the invariant in ordinary language</a></li>
+    <li><a href="#keep-the-protected-work-focused">Keep the protected work focused</a></li>
+    <li><a href="#plan-external-effects-explicitly">Plan external effects explicitly</a></li>
+    <li><a href="#a-fictional-equipment-transfer">A fictional equipment transfer</a></li>
+    <li><a href="#test-failure-where-it-matters">Test failure where it matters</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Use a transaction when several database changes must succeed or fail together to preserve a valid state. A transaction is a unit of database work with defined commit and rollback behavior. Choose its boundary around a business invariant, then handle external effects separately because a database rollback cannot automatically unsend a message or reverse every remote action.</p>
 
-<h2>Name the invariant in ordinary language</h2>
+<h2 id="name-the-invariant-in-ordinary-language">Name the invariant in ordinary language</h2>
 
 <p>An invariant describes what must remain true. For example, assigning an item to one location should remove it from the previous location in the same logical change. If only one half succeeds, the application may claim that the item exists in two places or in neither.</p>
 
 <p>Write the expected final state and the unacceptable partial states. This gives the implementation a concrete target. Do not group writes merely because they happen to appear in the same function; group them because users rely on their relationship remaining consistent.</p>
 
-<h2>Keep the protected work focused</h2>
+<h2 id="keep-the-protected-work-focused">Keep the protected work focused</h2>
 
 <p>Perform the database operations needed to enforce the invariant within the transaction. Avoid holding it open while waiting for user input or an unpredictable external service. Long transactions can create contention and make failures harder to recover from.</p>
 
 <p>Consider concurrent operations as well as exceptions. Two requests can each look valid when checked independently and still violate a rule when both proceed. Use the database&#39;s established constraints and concurrency controls appropriate to the invariant rather than relying solely on an earlier application-level check.</p>
 
-<h2>Plan external effects explicitly</h2>
+<h2 id="plan-external-effects-explicitly">Plan external effects explicitly</h2>
 
 <ul>
   <li>Identify which writes must commit together.</li>
@@ -193,13 +205,13 @@
 
 <p>A common pattern is to save the business change and a record of pending follow-up work together. A worker can then perform the external action with its own retry and duplicate-handling rules. The details depend on the application, but the principle is to avoid losing the intent between saving data and starting follow-up work.</p>
 
-<h2>A fictional equipment transfer</h2>
+<h2 id="a-fictional-equipment-transfer">A fictional equipment transfer</h2>
 
 <p>A workshop tracks which cabinet holds each tool. Moving a tool updates its current location and creates a transfer history entry. The application requires those two changes to agree. If the history write fails, leaving the location changed would create an unexplained movement.</p>
 
 <p>The database transaction therefore covers both writes. A notification to the next shift happens afterward through recorded pending work. If notification delivery fails, the tool&#39;s location remains correct and the follow-up can retry without moving the tool again.</p>
 
-<h2>Test failure where it matters</h2>
+<h2 id="test-failure-where-it-matters">Test failure where it matters</h2>
 
 <p>Introduce a controlled failure after the first write and verify that no partial state remains. Test two simultaneous transfers of the same item and confirm the documented conflict behavior. Then simulate failure after commit but before notification delivery to verify that follow-up work is not lost.</p>
 
@@ -207,7 +219,7 @@
 
 <p>Document the transaction&#39;s purpose beside the operation or its tests. Future maintainers may otherwise move a write outside the boundary during refactoring without realizing that it protects a user-visible rule.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should an entire request always be one transaction?</h3>
 
@@ -222,6 +234,35 @@
 <p>No. A database rollback does not retract an external message. Coordinate external effects through an explicit workflow with durable intent, retries, and duplicate prevention where needed.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/stable-pagination-changing-list.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you paginate a list that changes while people browse?</span></a>
+  <a href="/blog/prevent-double-submit.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you prevent duplicate form submissions?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

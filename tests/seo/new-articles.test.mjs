@@ -89,11 +89,11 @@ for (const article of batch.articles) {
   assert.ok(html.includes('href="/feed.xml"'));
   const body = html.match(/<section class="prose">([\s\S]*?)<\/section>/)[1];
   // Author box may appear between prose section and article close
-  assert.match(html, /<section class="prose">[\s\S]*?<\/section>\s*(?:<aside class="author-box">[\s\S]*?<\/aside>\s*)?<\/article>/, `${slug}: all article content must stay inside its topic-specific prose section`);
+  assert.match(html, /<section class="prose">[\s\S]*?<\/section>\s*(?:<aside class="related-posts"[^>]*>[\s\S]*?<\/aside>\s*)?(?:<nav class="prev-next"[^>]*>[\s\S]*?<\/nav>\s*)?(?:<aside class="author-box"[^>]*>[\s\S]*?<\/aside>\s*)?<\/article>/, `${slug}: all article content must stay inside its topic-specific prose section`);
   assert.equal((html.match(/<section class="prose">/g) || []).length, 1);
   assert.equal((html.match(/<\/section>/g) || []).length, 1, `${slug}: unexpected appended section`);
-  assert.match(body.trim(), /^<p class="lede">/);
-  assert.ok((body.match(/<h2>/g) || []).length >= 4);
+  assert.match(body.trim(), /^(?:<nav class="toc"[^>]*>[\s\S]*?<\/nav>\s*)?(?:<img[^>]*>\s*)?<p class="lede">/);
+  assert.ok((body.match(/<h2[^>]*>/g) || []).length >= 4);
   assert.match(body, /<ul>[\s\S]*?<li>/);
   const wordCount = plain(body).match(/\b[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*\b/gu).length;
   assert.ok(wordCount >= 450 && wordCount <= 800, `${slug}: ${wordCount} words`);

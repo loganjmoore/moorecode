@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/feature-flag-removal-plan.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you keep feature flags from becoming permanent clutter?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#distinguish-release-controls-from-preferences">Distinguish release controls from preferences</a></li>
+    <li><a href="#define-behavior-on-both-sides">Define behavior on both sides</a></li>
+    <li><a href="#track-a-small-flag-inventory">Track a small flag inventory</a></li>
+    <li><a href="#work-through-a-fictional-report-rollout">Work through a fictional report rollout</a></li>
+    <li><a href="#test-meaningful-combinations">Test meaningful combinations</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Give each feature flag an owner, a purpose, a default, and a removal condition when you introduce it. A flag should support a specific release or operational decision. Without an exit plan, temporary branches accumulate into combinations that are difficult to test and harder to understand when something fails. A feature flag is a control that selects between supported behavior paths at runtime or deployment.</p>
 
-<h2>Distinguish release controls from preferences</h2>
+<h2 id="distinguish-release-controls-from-preferences">Distinguish release controls from preferences</h2>
 
 <p>A release flag controls whether a capability is available during rollout. A user preference represents a supported choice that may remain indefinitely. A permission determines whether a person is allowed to perform an action. These concepts can interact, but they should not be treated as interchangeable switches.</p>
 
 <p>Write a sentence explaining why the flag exists. For example, it might allow a new report renderer to be enabled for a limited group while preserving the previous renderer. If the reason is simply &quot;we might need it later,&quot; reconsider whether the additional branch is justified.</p>
 
-<h2>Define behavior on both sides</h2>
+<h2 id="define-behavior-on-both-sides">Define behavior on both sides</h2>
 
 <p>Specify what happens when the flag is on, off, unavailable, or changed during a session. A missing configuration value should not accidentally enable an unfinished feature. Choose a safe default based on the actual capability and document it near the flag definition.</p>
 
 <p>Consider data compatibility. Turning off a screen does not undo data written while it was enabled. If the new path produces a different record format, the old path must still handle those records or the flag cannot serve as a reliable rollback control.</p>
 
-<h2>Track a small flag inventory</h2>
+<h2 id="track-a-small-flag-inventory">Track a small flag inventory</h2>
 
 <ul>
   <li>Name the feature and the reason for the flag.</li>
@@ -193,13 +205,13 @@
 
 <p>Keep the inventory close to the code or operating documentation so it is discoverable during maintenance. A separate spreadsheet that nobody checks can become stale while the application continues accumulating branches.</p>
 
-<h2>Work through a fictional report rollout</h2>
+<h2 id="work-through-a-fictional-report-rollout">Work through a fictional report rollout</h2>
 
 <p>A solo developer introduces a new report layout behind a flag. The initial group sees the new layout, while everyone else keeps the old one. Both paths read the same saved report data, so disabling the new renderer does not make recent reports unreadable.</p>
 
 <p>After the new layout passes the agreed checks, the developer enables it for all users. The flag&#39;s retirement task removes the old renderer, deletes the obsolete configuration entry, and simplifies tests to the supported behavior. Leaving the old path dormant would preserve maintenance cost without a clear operational benefit.</p>
 
-<h2>Test meaningful combinations</h2>
+<h2 id="test-meaningful-combinations">Test meaningful combinations</h2>
 
 <p>Do not assume every possible combination of flags can be supported. Identify interactions and prevent combinations that make no sense. For independent flags, focused tests may be sufficient. For interacting changes, write explicit scenarios that cover the user journey affected by their combined state.</p>
 
@@ -207,7 +219,7 @@
 
 <p>Record what evidence justified removal. That note helps a future maintainer understand why the previous path disappeared without having to reconstruct the rollout from scattered comments or old messages.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every new feature use a flag?</h3>
 
@@ -222,6 +234,35 @@
 <p>Only for the behavior the flag actually controls. It does not reverse migrations, external effects, or incompatible data changes that already occurred.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/interlocking-printed-tile-registration.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you keep modular printed tiles aligned across a large layout?</span></a>
+  <a href="/blog/file-upload-limits-recovery.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What should a small app do when a file upload fails?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

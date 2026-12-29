@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/internal-dashboard-metrics-before-build.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What metrics belong in an internal dashboard before you build it?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#name-the-decision-and-its-cadence">Name the decision and its cadence</a></li>
+    <li><a href="#create-a-metric-definition-card">Create a metric definition card</a></li>
+    <li><a href="#compare-the-dashboard-with-source-records">Compare the dashboard with source records</a></li>
+    <li><a href="#plan-empty-and-stale-states">Plan empty and stale states</a></li>
+    <li><a href="#keep-the-first-dashboard-small">Keep the first dashboard small</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An internal dashboard should show metrics that support a specific recurring decision. Start with the person making that decision, the action they can take, and the data definition they trust. A chart that attracts attention but changes no action is a weak reason to commission a dashboard.</p>
 
-<h2>Name the decision and its cadence</h2>
+<h2 id="name-the-decision-and-its-cadence">Name the decision and its cadence</h2>
 
 <p>A daily dispatcher may need to identify unassigned work. A weekly operations review may need to understand overdue items and their causes. These users need different update frequencies and levels of detail. Combining every metric on one screen can make both tasks harder.</p>
 
 <p>Write a sentence for each proposed measure: “When this value changes, this person considers this action.” If you cannot complete the sentence, reconsider whether the number belongs on the first version. Historical context can be useful, but should still support interpretation.</p>
 
-<h2>Create a metric definition card</h2>
+<h2 id="create-a-metric-definition-card">Create a metric definition card</h2>
 
 <ul>
   <li>Name: use the term operators recognize.</li>
@@ -178,23 +190,23 @@
 
 <p>Define exclusions explicitly. For example, does an overdue count include canceled requests? Do reopened items count once or twice? These questions are business rules, not details to leave until a developer writes a query.</p>
 
-<h2>Compare the dashboard with source records</h2>
+<h2 id="compare-the-dashboard-with-source-records">Compare the dashboard with source records</h2>
 
 <p>Before polishing charts, reconcile a small sample manually. Select records that should be included and records that should be excluded. Confirm that totals and labels mean the same thing to operators and managers. A visually persuasive dashboard can make a definition error harder to notice.</p>
 
 <p>For a fictional service queue, “open requests” might include new, assigned, and waiting-for-customer states. A manager interested in staff workload may need to distinguish those states rather than see a single total. The correct display follows the decision being made.</p>
 
-<h2>Plan empty and stale states</h2>
+<h2 id="plan-empty-and-stale-states">Plan empty and stale states</h2>
 
 <p>Decide what appears when there are no records, an import fails, or an external source has not updated. Do not display an unexplained zero where the true state is unknown. Show enough context for users to distinguish no work from missing data.</p>
 
 <p>Give users a path to the underlying records when the task requires investigation. A summary can identify a problem, but a manager may need to see which items caused it. That drill-down should be scoped deliberately rather than assumed.</p>
 
-<h2>Keep the first dashboard small</h2>
+<h2 id="keep-the-first-dashboard-small">Keep the first dashboard small</h2>
 
 <p><a href="/consulting.html">MooreCode consulting</a> includes internal tooling and software platforms. Bring a sample decision, current report, and source definitions to a discussion. Do not assume a connection to an external system exists until its data access and permitted use are verified for the project.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>How many metrics should a first dashboard show?</h3>
 
@@ -205,6 +217,35 @@
 <p>No. Match freshness to the decision. A weekly planning task may work with a reviewed periodic export, while operational dispatch may require more current information.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/software-pilot-without-disrupting-operations.html">
+      <img src="/blog/covers/software-pilot-without-disrupting-operations.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to pilot new business software without disrupting daily work</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/customer-portal-vs-email-service-updates.html">
+      <img src="/blog/covers/customer-portal-vs-email-service-updates.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Customer portal vs email: when do service updates need a portal?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/custom-business-calculator-requirements.html">
+      <img src="/blog/covers/custom-business-calculator-requirements.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to brief a developer on a custom business calculator</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Mobile AI client vs hosted assistant: what does a mobile AI client provide?</span></a>
+  <a href="/blog/task-list-vs-calendar-daily-planning.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Task list vs calendar: where should daily work go?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -195,7 +195,7 @@
 
   <p>MooreCode is Logan Moore's site for practical 3D printing guides, software projects, and hands-on project notes.</p>
 
-  <h2>What is resin 3D printing?</h2>
+  <h2 id="what-is-resin-3d-printing">What is resin 3D printing?</h2>
   <p>Resin 3D printing is vat photopolymerization: a light source selectively hardens liquid resin into one layer, the build platform moves, and the machine repeats the exposure. Consumer machines often use a masked LCD, while stereolithography, or SLA, traditionally describes a laser-based system.</p>
 
   <p>The process can resolve small surface features because it does not have to trace them with a round extrusion nozzle. Formlabs' <a href="https://formlabs.com/blog/fdm-vs-sla-vs-sls-how-to-choose-the-right-3d-printing-technology/">technology comparison</a> lists a 0.1 mm minimum embossed detail for its SLA process, compared with a representative 0.6 mm width for FDM. Machine, resin, orientation, exposure, and geometry still control the result.</p>
@@ -262,14 +262,14 @@
 
   <p>If the process names are still fuzzy, my <a href="/blog/what-is-fdm-3d-printing.html">FDM explainer</a> compares fused filament printing with SLA and SLS. For a filament job, the <a href="/blog/3d-printing-filament-pla-petg-tpu.html">PLA, PETG, and TPU guide</a> narrows the material choice. Parts that must be metal belong in the separate <a href="/blog/3d-printing-metal-processes-compared.html">metal 3D printing process comparison</a>.</p>
 
-  <h2>When does FDM beat resin?</h2>
+  <h2 id="when-does-fdm-beat-resin">When does FDM beat resin?</h2>
   <p>FDM beats resin when size, cost, material handling, or quick iteration matters more than tiny detail. Filament stays on a spool, finished PLA or PETG parts usually come off the bed ready for support cleanup, and infill can reduce material use inside a large shell.</p>
 
   <p>Formlabs' own <a href="https://formlabs.com/blog/when-to-choose-sla-vs-fdm/">SLA versus FDM guide</a> puts common filament around $20-$50 per kilogram and says SLA resin can start around $50 per kilogram and rise from there. Prices change, but the structural point holds: a large hollow FDM prototype can use sparse infill, while a resin part needs deliberate hollowing and drain planning to avoid filling the volume.</p>
 
   <p>FDM is also easier to pause, inspect, and reprint after a dimensional change. That matters in the iterative building I write about on my <a href="/hobbies.html">hobbies page</a>. My second version often teaches me more than the first.</p>
 
-  <h2>What safety steps do resin users underestimate?</h2>
+  <h2 id="what-safety-steps-do-resin-users-underestimate">What safety steps do resin users underestimate?</h2>
   <p>Resin users often underestimate exposure during pouring, part removal, washing, curing, sanding, and spill cleanup. The printer's cover is one control, but it does not turn uncured resin or solvent into ordinary household material.</p>
 
   <p>The CDC's National Institute for Occupational Safety and Health says, “uncured resin contains acrylates and other chemicals that can cause asthma or dermatitis.” Its January 2025 <a href="https://www.cdc.gov/niosh/media/pdfs/2025/01/Safe-3D-Printing.pdf">vat photopolymerization safety guide</a> recommends ventilation, suitable gloves and eye protection, sealed wash containers, and prompt cleanup of drips and splashes. NIOSH also says curing with ultraviolet light and heat can generate particles and gases that should not be inhaled.</p>
@@ -296,7 +296,7 @@
 
   <p>Formlabs' <a href="https://formlabs.com/support/3d-printing-post-processing-faqs/">post-processing guidance</a> says washing removes excess liquid resin and post-curing is often needed for optimal mechanical properties. Its support documentation also recommends cutting supports with flush cutters rather than tearing them from critical surfaces.</p>
 
-  <h2>How much time comes after a resin print finishes?</h2>
+  <h2 id="how-much-time-comes-after-a-resin-print-finishes">How much time comes after a resin print finishes?</h2>
   <p>A documented Tough 2000 Resin V2 workflow adds at least 37 minutes before support cleanup: 15 minutes of washing, at least 10 minutes of air drying, and 12 minutes of curing. That sum comes from Formlabs' current wash guidance and the material data for a Form Cure V2 at 70°C.</p>
 
   <table>
@@ -312,7 +312,7 @@
 
   <p>This worked example applies only to one named material and set of Formlabs equipment. Other materials call for different wash cycles, dry times, cure temperatures, or no standard post-cure at all. Setup, draining, support removal, tool cleaning, and waste handling add more hands-on time.</p>
 
-  <h2>How do you choose between resin and FDM?</h2>
+  <h2 id="how-do-you-choose-between-resin-and-fdm">How do you choose between resin and FDM?</h2>
   <p>You should choose resin only after the part's detail advantage outweighs its workspace and cleanup cost. Run this checklist before buying a machine or slicing the model:</p>
 
   <ul>
@@ -325,7 +325,7 @@
 
   <p>If any workspace answer is no, send the detailed part to a printing service or redesign it for FDM. My <a href="/about.html">about page</a> explains the maker-and-developer context behind these guides. The practical rule here is narrower: budget for the whole workflow before buying the printer.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
   <h3>Is resin 3D printing better than FDM?</h3>
   <p>Resin is better for small detail, smooth surfaces, and compact batches of similarly tall parts. FDM is better for many larger functional parts, lower material cost, and simpler cleanup.</p>
@@ -345,6 +345,35 @@
   <h3>Can any resin 3D printer make dental appliances?</h3>
   <p>No. A general-purpose hobby printer and resin are not substitutes for a validated dental workflow. Patient-contact appliances require a material, printer, processing workflow, intended use, and professional oversight that meet the manufacturer's instructions and applicable regulatory requirements.</p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+      
+      <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+      
+      <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+      
+      <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/what-is-fdm-3d-printing.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">What Is FDM 3D Printing? How It Works</span></a>
+  <a href="/blog/3d-printing-filament-pla-petg-tpu.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">PLA 3D Printing: Settings, Uses, PLA vs PETG</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

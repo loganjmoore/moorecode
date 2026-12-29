@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/undo-versus-confirmation-dialog.svg" width="1200" height="630" alt="Cover art for the MooreCode post: When should an app offer Undo instead of a confirmation dialog?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-what-reversal-actually-restores">Define what reversal actually restores</a></li>
+    <li><a href="#reserve-interruption-for-meaningful-risk">Reserve interruption for meaningful risk</a></li>
+    <li><a href="#make-undo-available-where-attention-remains">Make Undo available where attention remains</a></li>
+    <li><a href="#work-through-a-fictional-reading-list">Work through a fictional reading list</a></li>
+    <li><a href="#test-timing-and-competing-changes">Test timing and competing changes</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Undo is a recovery action that restores the meaningful effects of a previous operation. Offer it when the operation is readily reversible and restoration meets the user&#39;s reasonable expectations. Use confirmation before actions with consequences that cannot reliably be reversed. The decision depends on the operation&#39;s effects, not simply on whether a button happens to be labeled Delete.</p>
 
-<h2>Define what reversal actually restores</h2>
+<h2 id="define-what-reversal-actually-restores">Define what reversal actually restores</h2>
 
 <p>Write down everything the action changes. Removing a local draft might affect only one item. Sending an invitation may affect another person immediately. Reversing a screen update is not the same as reversing all consequences of the underlying action.</p>
 
 <p>For Undo, specify the restored content, its location, any related settings, and what happens to changes made afterward. If restoring an item loses its attachments or returns it to an unexpected collection, the reversal is incomplete from the user&#39;s perspective even if a record reappears.</p>
 
-<h2>Reserve interruption for meaningful risk</h2>
+<h2 id="reserve-interruption-for-meaningful-risk">Reserve interruption for meaningful risk</h2>
 
 <p>Frequent confirmation dialogs train people to dismiss them without reading. A reversible archive action usually does not need the same interruption as permanently destroying a collection. Evaluate the cost of an accidental action and the clarity of recovery.</p>
 
 <p>When confirmation is appropriate, identify the object and consequence. &quot;Permanently delete Weekend sketches and its 8 drawings?&quot; is more informative than &quot;Are you sure?&quot; Keep the cancel choice clear and avoid emotional language that pressures the decision.</p>
 
-<h2>Make Undo available where attention remains</h2>
+<h2 id="make-undo-available-where-attention-remains">Make Undo available where attention remains</h2>
 
 <p>Present the Undo control near the result of the action and keep it accessible long enough to notice and operate. Do not require a precise gesture or rely solely on a disappearing visual toast. Consider whether a recent-actions area or recoverable archive better fits the task.</p>
 
@@ -193,7 +205,7 @@
 
 <p>If only the latest action can be undone, make that relationship understandable. Several rapid deletions followed by one ambiguous Undo button can restore the wrong item from the user&#39;s point of view. Grouped actions may need a grouped reversal.</p>
 
-<h2>Work through a fictional reading list</h2>
+<h2 id="work-through-a-fictional-reading-list">Work through a fictional reading list</h2>
 
 <p>In a reading-list app, swiping a saved article moves it to an archive. The screen says &quot;Archived Mountain trail notes&quot; and offers Undo. Reversal returns the item to its previous position and preserves its reading status. Because recovery is straightforward, a confirmation before every archive would add unnecessary friction.</p>
 
@@ -201,13 +213,13 @@
 
 <p>Now imagine selecting five articles and archiving them together. The message should name the count and Undo should restore all five. Reversing only the final item would violate the apparent scope of the action.</p>
 
-<h2>Test timing and competing changes</h2>
+<h2 id="test-timing-and-competing-changes">Test timing and competing changes</h2>
 
 <p>Try Undo immediately, after scrolling, after switching screens, and after another edit. Specify what should happen if the original position no longer exists. Restoring an item into a reasonable visible location with an explanation may be safer than silently failing.</p>
 
 <p>Also test failure. If reversal cannot complete, preserve the opportunity to retry and explain the current state accurately. Do not dismiss the recovery control before the app knows the reversal succeeded. A comforting message is not a substitute for restored content.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is Undo always better than confirmation?</h3>
 
@@ -222,6 +234,35 @@
 <p>Yes, when the action deserves deliberate consent and also supports recovery. Explain both honestly, and avoid adding two layers to low-risk actions merely because both controls are available.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/delete-record-dependent-data.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">What should happen to related data when a record is deleted?</span></a>
+  <a href="/blog/printed-desktop-bracket-orientation.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you choose print orientation for a lightly loaded desktop bracket?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

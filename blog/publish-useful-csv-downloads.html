@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/publish-useful-csv-downloads.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What should I check before offering a CSV download on a website?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-what-the-file-represents">Define what the file represents</a></li>
+    <li><a href="#make-the-column-contract-explicit">Make the column contract explicit</a></li>
+    <li><a href="#serialize-and-inspect-the-file">Serialize and inspect the file</a></li>
+    <li><a href="#use-a-publication-checklist">Use a publication checklist</a></li>
+    <li><a href="#work-through-a-fictional-materials-worksheet">Work through a fictional materials worksheet</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A useful CSV download is a clearly labeled data file whose columns, units, and example values make sense outside the webpage. Before publishing one, verify the delimiter, encoding, headers, and actual download behavior, then open the file in the tools readers are likely to use. A successful download alone does not prove the data remains understandable.</p>
 
-<h2>Define what the file represents</h2>
+<h2 id="define-what-the-file-represents">Define what the file represents</h2>
 
 <p>State whether the download is an empty template, fictional example, or real published dataset. Readers should not have to guess whether sample rows are instructions or actual records. Put that distinction beside the download link and in any accompanying documentation.</p>
 
 <p>Choose a descriptive filename that remains meaningful after it leaves the website. Include a version or date when it helps identify the data&#39;s scope. Avoid names such as export-final.csv that tell readers nothing about the contents once several files accumulate in a downloads folder.</p>
 
-<h2>Make the column contract explicit</h2>
+<h2 id="make-the-column-contract-explicit">Make the column contract explicit</h2>
 
 <p>Use one header row with stable, understandable names. Define units in the header or accompanying notes, and distinguish blank values from zero when that matters. Keep one kind of value per column rather than mixing notes, totals, and measurements in the same field.</p>
 
 <p>Consider identifiers that look like numbers. A spreadsheet may remove leading zeros or reinterpret long digit strings. Dates can also be interpreted differently across tools. Document the intended format and test representative values, rather than assuming every reader&#39;s spreadsheet settings match yours.</p>
 
-<h2>Serialize and inspect the file</h2>
+<h2 id="serialize-and-inspect-the-file">Serialize and inspect the file</h2>
 
 <p>Use a proper CSV writer or the project&#39;s existing export path so commas, quotation marks, and line breaks inside fields are represented correctly. Manually joining values with commas is fragile. A single descriptive field containing punctuation can shift columns if escaping is missing.</p>
 
 <p>Check the text encoding and line endings against the intended workflow. Open the result as plain text and through a CSV-aware application. These views answer different questions: the first exposes actual separators and escapes, while the second reveals how a common consumer interprets them.</p>
 
-<h2>Use a publication checklist</h2>
+<h2 id="use-a-publication-checklist">Use a publication checklist</h2>
 
 <ul>
   <li>Confirm that the link downloads the intended current file.</li>
@@ -198,13 +210,13 @@
 
 <p>If the file is a blank template, include examples in the article rather than leaving ambiguous fake records that a reader might accidentally retain. If examples belong inside the download, label the file clearly as an example and explain which rows should be replaced.</p>
 
-<h2>Work through a fictional materials worksheet</h2>
+<h2 id="work-through-a-fictional-materials-worksheet">Work through a fictional materials worksheet</h2>
 
 <p>A maker publishes a CSV worksheet with item, quantity, unit, and note columns. One note contains a comma, and one item code begins with zero. A plain-text review finds that the comma was not quoted, while a spreadsheet review shows the code losing its leading zero.</p>
 
 <p>The publisher regenerates the file with correct CSV serialization and explains how the identifier column should be treated on import. They also add units to the quantity documentation and rename the download to describe its purpose. The final check follows the public link and opens that exact downloaded copy.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is CSV the same as a formatted spreadsheet?</h3>
 
@@ -219,6 +231,35 @@
 <p>No. Also test the file reached by the published link or built preview. A stale asset, incorrect path, or unexpected response can mean visitors receive something different from the source you inspected.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/diagnose-static-site-404.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Why does a static page work locally but return 404 after deployment?</span></a>
+  <a href="/blog/preview-static-site-over-http.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Why should I preview a static website over HTTP instead of opening HTML files?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

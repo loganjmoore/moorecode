@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/large-text-app-layout-testing.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you test large text without breaking app layouts?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-the-screens-most-likely-to-fail">Identify the screens most likely to fail</a></li>
+    <li><a href="#decide-what-should-adapt">Decide what should adapt</a></li>
+    <li><a href="#build-a-practical-test-pass">Build a practical test pass</a></li>
+    <li><a href="#walk-through-a-fictional-reading-timer">Walk through a fictional reading timer</a></li>
+    <li><a href="#verify-meaning-after-the-layout-changes">Verify meaning after the layout changes</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Large-text testing is a task-based check that increased text size preserves readable content and usable controls. Test complete screens and workflows, not just isolated labels. Let layouts grow, wrap, and scroll where necessary, and prioritize essential information over preserving the exact proportions of a default-size screenshot.</p>
 
-<h2>Identify the screens most likely to fail</h2>
+<h2 id="identify-the-screens-most-likely-to-fail">Identify the screens most likely to fail</h2>
 
 <p>Start with dense toolbars, forms, cards with fixed heights, dialogs, and rows containing both text and several actions. These arrangements often assume that a label fits on one line. Long names and translated text can expose the same underlying limitation.</p>
 
 <p>Choose realistic content rather than short placeholders. A collection named &quot;Notes&quot; will not reveal the behavior of &quot;Spring community garden planning.&quot; Include errors and helper text, because these often appear only after the layout is already crowded.</p>
 
-<h2>Decide what should adapt</h2>
+<h2 id="decide-what-should-adapt">Decide what should adapt</h2>
 
 <p>A row can become a vertical stack. Secondary details can move below the title. A dialog can scroll while its primary action remains reachable. These are intentional layout decisions, not failures to preserve the original design.</p>
 
 <p>Avoid shrinking text to force it back into a fixed box. That defeats the person&#39;s chosen reading size. Similarly, truncating every important label may keep the screen tidy while making the task impossible to understand. Decide which text can be shortened and which must remain fully available.</p>
 
-<h2>Build a practical test pass</h2>
+<h2 id="build-a-practical-test-pass">Build a practical test pass</h2>
 
 <p>Run through the primary workflow at several supported sizes, including a large setting. Combine it with a compact screen and long content. Check that controls remain distinguishable and that reading order still matches the task.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Inspect touch targets separately from typography. Larger letters do not automatically make a small control easier to activate. Conversely, increasing a target should not overlap neighboring controls or intercept scrolling unexpectedly.</p>
 
-<h2>Walk through a fictional reading timer</h2>
+<h2 id="walk-through-a-fictional-reading-timer">Walk through a fictional reading timer</h2>
 
 <p>A reading timer shows a book title, elapsed time, and Pause and Finish buttons in one horizontal strip. At a larger text size, the title pushes Finish off the screen. Reducing the title size would preserve the strip but ignore the user&#39;s preference.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The test continues through Finish, where a summary dialog includes a note field. That dialog also needs room to grow and a reliable route to save. Fixing the timer screen alone would leave the same user blocked one step later.</p>
 
-<h2>Verify meaning after the layout changes</h2>
+<h2 id="verify-meaning-after-the-layout-changes">Verify meaning after the layout changes</h2>
 
 <p>Check that labels still appear near the values they explain. When columns collapse into a stack, a number can become detached from its unit or heading. Preserve those relationships in both visual layout and assistive reading order.</p>
 
 <p>Capture the problematic state before repair and repeat the same content afterward. Record the size, orientation, and screen used. This creates a reproducible check for future changes. A successful result is a completed task with readable information, not merely a screenshot without overlapping rectangles.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Must every screen fit without scrolling?</h3>
 
@@ -222,6 +234,35 @@
 <p>It may need a different arrangement, but it should remain the same coherent product. Define responsive behavior in shared components so every screen does not invent its own workaround.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/clearance-coupon-for-mating-parts.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you make a clearance coupon before printing mating parts?</span></a>
+  <a href="/blog/printed-hole-layout-template.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you verify a printed hole-layout template before marking a workpiece?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

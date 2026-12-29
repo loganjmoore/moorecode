@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/audit-log-useful-change-history.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What belongs in an app&#39;s useful change history?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start-with-questions-an-operator-must-answer">Start with questions an operator must answer</a></li>
+    <li><a href="#define-a-compact-event-contract">Define a compact event contract</a></li>
+    <li><a href="#keep-history-and-debug-logs-distinct">Keep history and debug logs distinct</a></li>
+    <li><a href="#a-fictional-deadline-dispute">A fictional deadline dispute</a></li>
+    <li><a href="#review-checklist">Review checklist</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A useful change history records who performed a meaningful action, what changed, when it happened, and which record was affected. It should help an authorized person explain the current state without exposing unnecessary private data. Design it around business events rather than copying every technical log message into a screen called an audit trail. Change history is a record of meaningful state transitions in the application.</p>
 
-<h2>Start with questions an operator must answer</h2>
+<h2 id="start-with-questions-an-operator-must-answer">Start with questions an operator must answer</h2>
 
 <p>Examples include who reassigned a request, why a due date moved, and whether an export was generated. These questions determine which events matter. A log full of page loads may be much less useful than a single clear record of an approval reversal.</p>
 
 <p>Distinguish a user action from automated work. If a scheduled process changes a record, identify the process and, where relevant, the user action that originally authorized it. Do not attribute every background change to the last person who happened to view the record.</p>
 
-<h2>Define a compact event contract</h2>
+<h2 id="define-a-compact-event-contract">Define a compact event contract</h2>
 
 <p>Include an event identity, affected record identity, event type, actor reference, recorded time, and a concise description of the change. For important field edits, preserve old and new values when appropriate. For sensitive fields, record that a change occurred without retaining the secret itself.</p>
 
 <p>Use stable references even when display names change. An operator can rename a project, but its historical events still need to point to the same project. Decide how the interface represents a deleted actor or an archived record rather than letting the history become a collection of broken links.</p>
 
-<h2>Keep history and debug logs distinct</h2>
+<h2 id="keep-history-and-debug-logs-distinct">Keep history and debug logs distinct</h2>
 
 <p>Debug logs explain execution details such as a failed network request. Change history explains user-relevant state transitions. They can share an operation identifier for investigation, but they serve different readers and may require different access and retention policies.</p>
 
 <p>Avoid storing entire request bodies simply because they are easy to serialize. That can collect personal information, tokens, or irrelevant data. Choose the minimum fields that answer the operational question and review those choices when the feature changes.</p>
 
-<h2>A fictional deadline dispute</h2>
+<h2 id="a-fictional-deadline-dispute">A fictional deadline dispute</h2>
 
 <p>In a project tracker, a task moves from Friday to Monday. A useful history entry identifies the task, the authorized editor, the old date, the new date, and the time of the change. If the workflow allows an explanation, it can include &quot;Waiting for the replacement part.&quot;</p>
 
 <p>An entry that says only &quot;record updated&quot; cannot resolve the question. An entry that stores every unrelated field on the task adds noise and unnecessary exposure. The useful middle ground captures the meaningful transition and its context.</p>
 
-<h2>Review checklist</h2>
+<h2 id="review-checklist">Review checklist</h2>
 
 <ul>
   <li>Confirm that important actions create exactly one understandable event.</li>
@@ -205,7 +217,7 @@
 
 <p>Test an edit that fails after validation, an automated action, and a repeated request. The history should describe actual persisted outcomes. If recording an important event fails, decide whether the main operation must fail too or whether a reconciliation path is required.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is change history the same as undo?</h3>
 
@@ -220,6 +232,35 @@
 <p>Ordinary history should not quietly rewrite itself. If corrections are needed, use a visible correction process that preserves what was originally recorded and explains the adjustment.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/trustworthy-app-progress-indicators.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you design a trustworthy progress indicator?</span></a>
+  <a href="/blog/mobile-selection-bulk-actions.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design selection and bulk actions on mobile?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

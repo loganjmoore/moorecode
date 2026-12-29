@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/cad-parameter-dependency-check.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you change a CAD parameter without breaking related features?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#name-the-dimension-by-its-role">Name the dimension by its role</a></li>
+    <li><a href="#decide-what-must-remain-constant">Decide what must remain constant</a></li>
+    <li><a href="#test-more-than-the-current-value">Test more than the current value</a></li>
+    <li><a href="#revise-a-fictional-storage-case">Revise a fictional storage case</a></li>
+    <li><a href="#use-a-parameter-change-checklist">Use a parameter-change checklist</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Change a CAD parameter by identifying the features that depend on it, deciding which relationships should stay fixed, and rebuilding the model through the intended range before exporting. A parameter dependency is a relationship in which one dimension or feature changes because another changes. Useful parameterization preserves design intent instead of merely making many dimensions editable.</p>
 
-<h2>Name the dimension by its role</h2>
+<h2 id="name-the-dimension-by-its-role">Name the dimension by its role</h2>
 
 <p>Use names that explain meaning, such as inner_width or lid_overlap, rather than a collection of unexplained numbers. Keep measured hardware dimensions distinct from design allowances. A screw diameter and the clearance around it are related inputs, but they should not become indistinguishable in the model.</p>
 
 <p>Record the reference for each important parameter. If box width means outside width in one expression and inside width in another, changing it can produce unexpected wall thickness. A short parameter note can prevent confusion long after the original modeling session.</p>
 
-<h2>Decide what must remain constant</h2>
+<h2 id="decide-what-must-remain-constant">Decide what must remain constant</h2>
 
 <p>Before editing, list the relationships that should survive. Increasing an enclosure&#39;s width might preserve wall thickness, centered display position, and fixed screw size while changing the distance between corner bosses. Another design may need the mounting holes to remain fixed because they match an existing bracket.</p>
 
 <p>This distinction is design intent. Do not let incidental sketch constraints decide it silently. Review dimensions and references that were attached to temporary edges or generated faces. A feature based on an unstable reference may fail when a seemingly unrelated dimension changes.</p>
 
-<h2>Test more than the current value</h2>
+<h2 id="test-more-than-the-current-value">Test more than the current value</h2>
 
 <p>Choose a reasonable small, middle, and large value within the intended design range. Rebuild at each value and inspect the result. A model that works only at its original size is not yet a dependable configurable design.</p>
 
 <p>Look for self-intersections, vanished walls, inverted offsets, and features that remain technically valid but become impractical. A boss may still exist while moving too close to a connector opening. Automated rebuild success is useful evidence, but it does not replace checking the functional geometry.</p>
 
-<h2>Revise a fictional storage case</h2>
+<h2 id="revise-a-fictional-storage-case">Revise a fictional storage case</h2>
 
 <p>A maker builds a case with configurable internal width. The first parameter change widens the cavity but leaves the lid&#39;s locating lip unchanged because that lip was dimensioned independently. The model rebuilds without an error, yet the two parts no longer mate.</p>
 
 <p>The maker introduces a shared cavity reference and derives the matching lid feature from it with a separate clearance parameter. Wall thickness remains independent. Small, medium, and large configurations are then checked together. The improvement is not simply fewer dimensions; it is a clearer relationship between the two mating parts.</p>
 
-<h2>Use a parameter-change checklist</h2>
+<h2 id="use-a-parameter-change-checklist">Use a parameter-change checklist</h2>
 
 <ul>
   <li>State why the parameter is changing and its intended range.</li>
@@ -204,7 +216,7 @@
 
 <p>Save the accepted parameter values with each exported revision. A mesh file may not reveal which configuration produced it. Keeping that record lets you reproduce a successful part or explain why a later copy differs without reconstructing the entire modeling history.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every dimension become a named parameter?</h3>
 
@@ -219,6 +231,35 @@
 <p>Scaling changes hardware openings, wall thicknesses, and clearances together. It may suit a purely decorative object, but parameter changes are usually more deliberate when the part must mate with fixed components.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/maintain-article-dates-correction-notes.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">When should an article show an updated date or a correction note?</span></a>
+  <a href="/blog/diagnose-slow-list-query.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you investigate a slow database-backed list?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

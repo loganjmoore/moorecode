@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/repeat-3d-print-order-production-record.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What to save for a repeat 3D print order" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-the-approved-result">Identify the approved result</a></li>
+    <li><a href="#maintain-a-production-record">Maintain a production record</a></li>
+    <li><a href="#check-what-changed-before-repeating">Check what changed before repeating</a></li>
+    <li><a href="#reuse-cost-evidence-carefully">Reuse cost evidence carefully</a></li>
+    <li><a href="#keep-the-next-operator-in-mind">Keep the next operator in mind</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">For a repeat 3D print order, save the approved file revision, production setup, material identity, acceptance checks, and relevant cost notes. A filename alone is not enough to reproduce a finished result. The next order should start from a reviewable record rather than someone&#39;s memory of which settings happened to work. A production record is the link between an approved result and the process used to make it.</p>
 
-<h2>Identify the approved result</h2>
+<h2 id="identify-the-approved-result">Identify the approved result</h2>
 
 <p>Record which version the customer or project owner accepted and what acceptance meant. A visual sample approval may cover shape and finish but not prove a functional load requirement. Preserve the scope of approval so a reorder does not quietly become a different promise.</p>
 
 <p>Keep the model and production notes connected through an identifiable revision. Avoid ambiguous names such as final-new-final. A simple consistent revision and date can be more useful than a complicated naming system nobody follows.</p>
 
-<h2>Maintain a production record</h2>
+<h2 id="maintain-a-production-record">Maintain a production record</h2>
 
 <ul>
   <li>Source file, approved revision, and relevant units.</li>
@@ -178,23 +190,23 @@
 
 <p>Preserve the evidence needed for the intended use. A decorative label and a functional prototype require different records. Do not claim that a basic job sheet establishes certification or suitability for a safety-critical application.</p>
 
-<h2>Check what changed before repeating</h2>
+<h2 id="check-what-changed-before-repeating">Check what changed before repeating</h2>
 
 <p>Compare the new request with the saved order: quantity, geometry, color, material, finish, and intended use. Also check the production environment. A new nozzle, profile, machine, or material can affect the result even when the model file is unchanged.</p>
 
 <p>For a fictional set of organizer trays, a customer may request the same outside dimensions but a different compartment arrangement. That is a new geometry revision, not a simple reorder. Update the approval and cost basis before sending it through the old production plan.</p>
 
-<h2>Reuse cost evidence carefully</h2>
+<h2 id="reuse-cost-evidence-carefully">Reuse cost evidence carefully</h2>
 
 <p>The <a href="/calculators/3d-printing-price-calculator.html">MooreCode calculator</a> can use the prior job&#39;s observed inputs as a starting point. Update actual material prices, quantity, labor, and other known costs for the new request. A prior selling price is not evidence that today&#39;s production assumptions are identical.</p>
 
 <p>Separate saved preparation from work that still repeats. An approved model may reduce design effort, but setup, inspection, and packaging remain. If the batch size changes, review whether per-part values and whole-job labor still make sense.</p>
 
-<h2>Keep the next operator in mind</h2>
+<h2 id="keep-the-next-operator-in-mind">Keep the next operator in mind</h2>
 
 <p>Write notes so another competent operator can understand the intent, not just copy unexplained numbers. Include a reference image when appearance matters and a measured criterion when fit matters. The <a href="/help/record-prototype-inspection/">prototype inspection guidance</a> provides a related checklist for recording test evidence.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Can I reuse the same print profile forever?</h3>
 
@@ -205,6 +217,35 @@
 <p>Not necessarily. Reusable preparation can reduce effort, while changed quantity, materials, inspection, or operating costs can offset that saving. Recalculate from the actual workflow.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/custom-3d-printed-organizer-measurement-checklist.html">
+      <img src="/blog/covers/custom-3d-printed-organizer-measurement-checklist.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Custom 3D-printed organizer checklist: measure before printing the full set</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/batch-3d-printing-labor-per-job-vs-per-part.html">
+      <img src="/blog/covers/batch-3d-printing-labor-per-job-vs-per-part.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Batch 3D printing costs: separate per-job labor from per-part inputs</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/3d-printing-queue-promised-delivery-date.html">
+      <img src="/blog/covers/3d-printing-queue-promised-delivery-date.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to plan a 3D printing queue before promising a delivery date</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/customer-portal-vs-email-service-updates.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Customer portal vs email: when do service updates need a portal?</span></a>
+  <a href="/blog/software-maintenance-budget-beyond-launch.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How to budget for software maintenance beyond launch</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

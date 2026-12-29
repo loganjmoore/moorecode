@@ -191,6 +191,7 @@
 
 <section class="prose">
   <img class="post-cover" src="/blog/images/what-is-fdm-3d-printing.svg" width="1200" height="630" alt="Cutaway diagram of an FDM nozzle laying stacked orange lines beside SLA resin and SLS powder symbols." />
+
   <p class="lede">FDM 3D printing is a material-extrusion process that melts solid thermoplastic filament and deposits it through a nozzle one layer at a time.</p>
 
   <section class="direct-answer" aria-labelledby="fdm-process-comparison">
@@ -213,7 +214,7 @@
 
   <p>For a route into materials, resin projects, pricing, and metal processes, use the <a href="/blog/#printing-guide-selector">3D printing guide selector</a>.</p>
 
-  <h2>How does FDM 3D printing work?</h2>
+  <h2 id="how-does-fdm-3d-printing-work">How does FDM 3D printing work?</h2>
   <p>FDM 3D printing turns a digital model into nozzle movements, temperatures, and extrusion commands. A slicer divides the model into horizontal layers and writes those instructions into machine code, usually G-code on a desktop printer.</p>
 
   <ol>
@@ -227,21 +228,21 @@
 
   <p>Use the <a href="/blog/desktop-3d-printing-setup-safe-workspace.html">safe desktop 3D printing setup guide</a> to plan the work surface, enclosure, ventilation, and fire-safety controls around the printer.</p>
 
-  <h2>What is FDM 3D printing used for?</h2>
+  <h2 id="what-is-fdm-3d-printing-used-for">What is FDM 3D printing used for?</h2>
   <p>FDM 3D printing is used for functional parts and fast revisions where cost, size, and material choice matter more than a perfectly smooth surface. Common jobs include brackets, enclosures, drill guides, electronics mounts, organizers, cosplay forms, and fit-check prototypes.</p>
 
   <p>FDM also lets a designer change how a part behaves without changing its outside shape. More perimeters strengthen the shell. Sparse infill cuts material and weight. Rotate the same model, and its layers meet the load differently. Those choices make the process useful for the physical tinkering shown on my <a href="/hobbies.html">hobbies page</a>.</p>
 
   <p>A desktop machine can switch among PLA, PETG, TPU, ABS, ASA, nylon, and filled blends if its hot end, nozzle, bed, and enclosure support them. My <a href="/blog/3d-printing-filament-pla-petg-tpu.html">PLA, PETG, and TPU guide</a> covers the beginner-friendly choices and their starting temperatures.</p>
 
-  <h2>What is FDM not suitable for?</h2>
+  <h2 id="what-is-fdm-not-suitable-for">What is FDM not suitable for?</h2>
   <p>FDM is not the best fit for tiny embossed text, jewelry-scale texture, optically smooth surfaces, or shapes whose supports would ruin the visible face. Layer lines remain part of the process, even on a well-tuned printer.</p>
 
   <p>Thin features also reach a practical limit. Formlabs' published comparison puts a typical FDM minimum supported wall near 0.8 mm and minimum embossed detail near 0.6 mm wide and 2 mm high. Those are design guidelines rather than promises for every machine, but they explain why a small miniature face usually reads better in resin.</p>
 
   <p>FDM parts are direction-dependent. A load that tries to separate layers can expose a weaker axis, and an apparently solid model can fail at a sharp corner or thin neck. Food contact, pressure, electrical insulation, medical use, and load-bearing safety parts need application-specific material and process validation.</p>
 
-  <h2>What is SLA 3D printing?</h2>
+  <h2 id="what-is-sla-3d-printing">What is SLA 3D printing?</h2>
   <p>SLA 3D printing is a vat-photopolymerization process that uses light to cure liquid resin into solid layers.</p>
 
   <table>
@@ -253,7 +254,7 @@
     </tbody>
   </table>
 
-  <h2>What is SLS 3D printing?</h2>
+  <h2 id="what-is-sls-3d-printing">What is SLS 3D printing?</h2>
   <p>SLS 3D printing is a powder-bed-fusion process that uses a laser to fuse polymer powder into solid layers.</p>
 
   <table>
@@ -269,7 +270,7 @@
 
   <p>The same Formlabs comparison lists budget FDM printers starting at about $200, professional desktop FDM printers from $2,000 to $8,000, and industrial systems from $15,000. Those are market examples rather than a buying recommendation, but they put “affordable” into concrete numbers.</p>
 
-  <h2>How much finer can SLA detail be than FDM detail?</h2>
+  <h2 id="how-much-finer-can-sla-detail-be-than-fdm-detail">How much finer can SLA detail be than FDM detail?</h2>
   <p>SLA's published minimum embossed detail can be six times smaller than the FDM comparison value. Formlabs lists 0.1 mm embossed detail for its SLA process and 0.6 mm width for the representative FDM guideline, so 0.6 divided by 0.1 equals 6.</p>
 
   <table>
@@ -284,7 +285,7 @@
 
   <p>Those two values are design guides, not finish-line guarantees. Resin chemistry, light source, nozzle diameter, calibration, orientation, and geometry all matter. The calculation still shows the scale of the choice before a brand-specification argument takes over.</p>
 
-  <h2>How should you choose a 3D printing process?</h2>
+  <h2 id="how-should-you-choose-a-3d-printing-process">How should you choose a 3D printing process?</h2>
   <p>Choose a 3D printing process by the hardest requirement in the part. FDM is the best fit when the part is large, functional, low-cost, or likely to go through several revisions; SLA is the best fit when visible finish or small detail controls success. SLS is the best fit when complex geometry, nylon behavior, and support-free nesting justify a service bureau or industrial machine.</p>
 
   <ul>
@@ -295,7 +296,7 @@
 
   <p>I use the same constraint-first approach across the work on my <a href="/projects.html">projects page</a>. I start with the requirement that could sink the result, and that requirement chooses the tool.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
   <h3>What does FDM mean in 3D printing?</h3>
   <p>FDM means fused deposition modeling. An FDM printer heats thermoplastic filament and deposits it in paths that join into layers and then a complete part.</p>
@@ -315,9 +316,38 @@
   <h3>Does SLS need support structures?</h3>
   <p>SLS usually does not need attached support structures because the surrounding loose powder supports each layer during printing. The finished parts still need cooling and depowdering.</p>
 
-  <h2>Next steps</h2>
+  <h2 id="next-steps">Next steps</h2>
   <p>Use the calculator to <a href="/calculators/3d-printing-price-calculator.html">estimate the cost of an FDM print</a>, or <a href="/resources/prototype-brief.html">write a prototype brief before you print</a>.</p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+      
+      <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+      
+      <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+      
+      <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/fused-deposition-modelling-mistakes-to-fix.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">7 Fused Deposition Modelling Mistakes to Fix</span></a>
+  <a href="/blog/when-resin-3d-printing-beats-fdm.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">When Resin 3D Printing Beats FDM</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

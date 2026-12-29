@@ -214,7 +214,7 @@
 
   <p>The <a href="https://www.nist.gov/additive-manufacturing/what-additive-manufacturing">National Institute of Standards and Technology</a> says additive manufacturing fabricates parts layer by layer from digital designs. That method makes revisions quick, but the printer doesn't define the test. My <a href="/hobbies.html">3D-printing notes</a> mention functional parts, custom mounts, and brackets because those are useful desktop jobs. Each one still needs a written reason for being printed.</p>
 
-  <h2>What makes in-house 3D printing the faster choice?</h2>
+  <h2 id="what-makes-in-house-3d-printing-the-faster-choice">What makes in-house 3D printing the faster choice?</h2>
   <p>In-house 3D printing is faster when the design will change several times and each print can answer a narrow question before the next revision.</p>
 
   <p>A small fit coupon can expose a misplaced hole without waiting for a polished full part. The useful loop is short: slice the smallest representative geometry, print it, measure the named feature, update the model, and repeat. Keep the material and orientation consistent when you want results to be comparable.</p>
@@ -223,14 +223,14 @@
 
   <p>FDM also makes sense when rough surfaces are harmless. A bracket used to check screw access doesn't need a cosmetic finish. A handheld shell used to judge reach and button position may only need the correct outer shape. The <a href="/blog/what-is-fdm-3d-printing.html">FDM 3D printing process guide</a> explains why filament printing usually fits affordable, repeatedly revised parts.</p>
 
-  <h2>What failure should force a prototype outside?</h2>
+  <h2 id="what-failure-should-force-a-prototype-outside">What failure should force a prototype outside?</h2>
   <p>A prototype should move outside when a measured failure survives a fair reprint or when the next requirement cannot be represented by the desktop process.</p>
 
   <p>First rule out setup mistakes. Confirm the file revision, machine profile, material, orientation, measurement method, and instrument. A failed dimension caused by the wrong model does not justify a new manufacturing process. A repeated miss on a critical feature, using a controlled setup, is useful evidence.</p>
 
   <p>The switch can happen without a broken part. A fit model may pass, then the next test may require flame behavior, optical clarity, a documented alloy, pressure tightness, or inspection data that the desktop material cannot supply. At that point another FDM reprint answers the old question again.</p>
 
-  <h2>How does one bracket failure trigger the handoff?</h2>
+  <h2 id="how-does-one-bracket-failure-trigger-the-handoff">How does one bracket failure trigger the handoff?</h2>
   <p>The bracket handoff begins with a failed critical dimension, then compares the requirement with a supplier's published process capability.</p>
 
   <p>The repository does not identify a measured real-world bracket failure, so I use the existing <a href="/blog/3d-printing-prototype-four-stage-test-plan.html">prototype test-plan page</a>'s labeled fictional case instead:</p>
@@ -245,7 +245,7 @@
 
   <p>That calculation does not promise a passing bracket. Protolabs also says geometry and orientation affect its tolerances. The example supports asking that supplier whether its SLA process can inspect this feature; it does not prove another service, another process, or the finished assembly will pass. The bracket values are a reproducible planning example, not a verified customer job or physical result from my printer.</p>
 
-  <h2>What should you send to an outside 3D-printing service?</h2>
+  <h2 id="what-should-you-send-to-an-outside-3d-printing-service">What should you send to an outside 3D-printing service?</h2>
   <p>An outside 3D-printing service needs the model, the few requirements that control success, and the evidence from the in-house failure.</p>
 
   <ul>
@@ -259,20 +259,20 @@
 
   <p>A supplier cannot infer the important surface from an STL alone. Mark the pin spacing, sealing face, thread, snap, load direction, or finish that decides the test. Ask for a revised quote if the supplier proposes a process or material change.</p>
 
-  <h2>How do cost and speed affect the print-or-outsource decision?</h2>
+  <h2 id="how-do-cost-and-speed-affect-the-print-or-outsource-decision">How do cost and speed affect the print-or-outsource decision?</h2>
   <p>Cost and speed favor the option that answers the current question with the least total delay, including operator time, failed attempts, shipping, and inspection.</p>
 
   <p>Filament price alone can make an in-house part look cheap. Count setup, machine occupancy, cleanup, measurement, and the time spent diagnosing misses. For the outside quote, count lead time, shipping, supplier communication, and the possibility of another revision. A service part that arrives later but closes the material or tolerance question can be faster than a week of local reprints.</p>
 
   <p>I use a simple gate: keep printing locally while each iteration produces new evidence the desktop process can represent. Send the part out when another local print would repeat a known limit. That keeps rapid prototyping focused on learning instead of keeping a printer busy.</p>
 
-  <h2>Worked example: from FDM fit check to outsourced functional part</h2>
+  <h2 id="worked-example-from-fdm-fit-check-to-outsourced-functional-part">Worked example: from FDM fit check to outsourced functional part</h2>
   <p>The downloadable brief uses a clearly fictional electronics enclosure. For the first pass, its revision A question is narrow: do the mounting tabs align and can a user reach the button? The team can print a PLA shell in-house, reuse the real board and fasteners, measure the named interfaces, and ignore presentation finish. Pass or fail is recorded against fit and access, not against strength.</p>
   <p>After fit passes, revision B changes the question to whether the enclosure survives its defined service load in the required material. The brief now names the material and finish requirement, quantity, load direction, critical dimensions and tolerances, pass/fail checks, and requested inspection record. If the desktop process cannot represent those requirements, the same brief becomes the basis for an outside quote. The route changes because the evidence changed, not because outsourcing is automatically better.</p>
 
   <p class="intent-cta"><a href="/consulting.html">Need help turning a product question into a testable prototype brief?</a></p>
 
-  <h2>What do people ask about 3D printer rapid prototyping?</h2>
+  <h2 id="what-do-people-ask-about-3d-printer-rapid-prototyping">What do people ask about 3D printer rapid prototyping?</h2>
 
   <p>People comparing rapid-prototyping options usually ask where 3D printing fits, which printer to use, when to outsource, and what an outside service needs.</p>
 
@@ -288,6 +288,35 @@
   <h3>What should you send with a 3D-printing quote request?</h3>
   <p>Send the revision-controlled 3D file, a drawing of critical dimensions and tolerances, material and finish requirements, quantity, needed date, intended test, and the inspection record you expect. Include the failed result when it explains why the process must change.</p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+      
+      <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+      
+      <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+      
+      <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/small-3d-printing-setup-measure-workbench-first.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Small 3D Printing Setup: Measure the Workbench First</span></a>
+  <a href="/blog/3d-printing-materials-after-pla-clamp-fails.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">3D Printing Materials: Types, Properties, and Uses</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,15 +165,27 @@
 <img class="post-cover" src="/blog/covers/useful-app-empty-states.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you design useful empty states in a small app?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#name-the-reason-for-the-empty-screen">Name the reason for the empty screen</a></li>
+    <li><a href="#match-the-action-to-the-situation">Match the action to the situation</a></li>
+    <li><a href="#preserve-context-around-the-message">Preserve context around the message</a></li>
+    <li><a href="#walk-through-a-fictional-recipe-collection">Walk through a fictional recipe collection</a></li>
+    <li><a href="#verify-every-route-to-zero">Verify every route to zero</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An empty state is a screen condition in which a collection has no visible items. Explain why nothing is visible and offer the next relevant action. Distinguish a new account, a search with no matches, a cleared list, and a loading failure. Those situations may all display zero items, but users need different explanations and different ways forward.</p>
 
-<h2>Name the reason for the empty screen</h2>
+<h2 id="name-the-reason-for-the-empty-screen">Name the reason for the empty screen</h2>
 
 <p>Before designing an illustration, list the conditions that can produce an empty collection. No records may exist yet. Existing records may be hidden by filters. Access may be limited. The app may not have finished loading. These are different states and should not share one generic &quot;Nothing here&quot; message.</p>
 
 <p>Use the facts the app knows. If loading failed, say that items could not be loaded instead of claiming there are no items. If the current filter removes all matches, show that the filter is active. Incorrect emptiness can make users believe their work disappeared.</p>
 
-<h2>Match the action to the situation</h2>
+<h2 id="match-the-action-to-the-situation">Match the action to the situation</h2>
 
 <p>A first-use screen can explain the purpose of the collection and offer a create action. An empty search should keep the query visible and offer a way to revise or clear it. A completed checklist might celebrate completion quietly without pushing the user to invent unnecessary work.</p>
 
@@ -187,13 +199,13 @@
   <li>Failed loading: offer a retry without implying deletion.</li>
 </ul>
 
-<h2>Preserve context around the message</h2>
+<h2 id="preserve-context-around-the-message">Preserve context around the message</h2>
 
 <p>Keep the page title, relevant navigation, and active controls visible. Replacing the whole screen with an illustration can hide the very filter the person needs to change. The empty message should sit inside the collection area rather than erase the surrounding task.</p>
 
 <p>If a user deletes the last item, avoid suddenly launching a full onboarding experience. They already understand the app. A simple &quot;No saved sketches&quot; message and the create action are enough. First-use education and ordinary zero-item states should be distinguishable.</p>
 
-<h2>Walk through a fictional recipe collection</h2>
+<h2 id="walk-through-a-fictional-recipe-collection">Walk through a fictional recipe collection</h2>
 
 <p>A recipe app has twelve saved recipes. The user searches for &quot;lentil&quot; while a &quot;Dessert&quot; filter is active. A generic empty message could suggest that no lentil recipes exist. A better screen says that no recipes match the current search and filter, shows both controls, and offers to clear the dessert filter.</p>
 
@@ -201,13 +213,13 @@
 
 <p>After the user removes their final recipe, the screen returns to the ordinary empty collection state. It does not repeat a welcome tour or treat deletion as an error. The wording follows the user&#39;s actual situation.</p>
 
-<h2>Verify every route to zero</h2>
+<h2 id="verify-every-route-to-zero">Verify every route to zero</h2>
 
 <p>Test each condition explicitly. Start fresh, apply restrictive filters, delete the final item, lose access to a shared collection if the app supports one, and interrupt loading. Confirm that each screen makes an accurate claim and offers a working action.</p>
 
 <p>Read messages at larger text sizes and with assistive navigation. A decorative image should not become the only explanation. If the next action is a link or button, its label should describe the result without depending on nearby visual positioning.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does an empty state need an illustration?</h3>
 
@@ -222,6 +234,35 @@
 <p>They can share layout code, but their meaning and wording must remain distinct. A loading placeholder should never assert that the collection contains no records before that is known.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/write-page-descriptions-from-article-content.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I write accurate page descriptions for technical articles?</span></a>
+  <a href="/blog/diagnose-static-site-404.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Why does a static page work locally but return 404 after deployment?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

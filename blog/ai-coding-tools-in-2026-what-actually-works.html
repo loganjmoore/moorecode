@@ -95,31 +95,45 @@
 <picture>
   <source srcset="/blog/covers/ai-coding-tools-in-2026-what-actually-works.webp" type="image/webp" />
   <img class="post-cover" src="/blog/covers/ai-coding-tools-in-2026-what-actually-works.jpg" width="1200" height="630" alt="Illustration of a code editor with AI suggestions highlighted, surrounded by symbols of different programming languages" loading="eager" decoding="async" />
+
 </picture>
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#the-tools-i-use">The tools I use</a></li>
+    <li><a href="#what-actually-helps">What actually helps</a></li>
+    <li><a href="#what-does-not-help">What does not help</a></li>
+    <li><a href="#the-reliability-question">The reliability question</a></li>
+    <li><a href="#my-workflow-adjustments">My workflow adjustments</a></li>
+    <li><a href="#looking-ahead">Looking ahead</a></li>
+    <li><a href="#tools-mentioned">Tools mentioned</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An AI coding tool is a software assistant for writing, reviewing, and explaining code. As 2026 wraps up, I wanted to share what has actually worked for me with AI coding tools. Not the hype, not the benchmarks, but the honest experience of a solo developer building real apps in Swift, TypeScript, and plain HTML.</p>
 
-<h2>The tools I use</h2>
+<h2 id="the-tools-i-use">The tools I use</h2>
 <p>My current stack includes Cursor (a VS Code fork with built-in AI), GitHub Copilot in Xcode, and direct API access to Claude and GPT models when I need something more conversational. I have tried various other tools and extensions over the year, but these are what stuck.</p>
 <p>Cursor became my primary editor for web development about six months ago. The inline chat and diff view make it easy to have a conversation about code and apply changes without context switching. For Swift and iOS work, Xcode's Copilot integration handles the autocomplete basics.</p>
 
-<h2>What actually helps</h2>
+<h2 id="what-actually-helps">What actually helps</h2>
 <p><strong>Autocomplete for boilerplate:</strong> This is where AI coding tools shine. Setting up a new SwiftUI view, writing test scaffolding, creating database migrations, filling out JSON schemas. Tasks that are more typing than thinking benefit the most.</p>
 <p><strong>Explaining unfamiliar code:</strong> When I open a third-party library to debug something, being able to highlight a function and ask "what does this do?" saves time compared to reading through it manually.</p>
 <p><strong>Generating test cases:</strong> AI is surprisingly good at imagining edge cases. I describe what a function should do, and it suggests tests I might not have thought of. I still write the actual logic, but the test coverage improves.</p>
 <p><strong>Documentation drafts:</strong> Writing README files, API docs, and code comments is tedious. Getting a first draft from AI and editing it down is faster than starting from blank.</p>
 
-<h2>What does not help</h2>
+<h2 id="what-does-not-help">What does not help</h2>
 <p><strong>Complex architecture decisions:</strong> AI tools can generate code, but they cannot reliably reason about system design. When I ask about how to structure a multi-service backend or manage state across an app, the suggestions are usually generic or miss the specific constraints of my situation.</p>
 <p><strong>Novel problem solving:</strong> If the problem is unusual enough that Stack Overflow does not have an answer, AI often struggles too. It will confidently suggest solutions that do not work, and debugging its wrong guesses can take longer than solving the problem yourself.</p>
 <p><strong>Overly eager suggestions:</strong> Sometimes the autocomplete tries to finish code that I am still thinking about. It guesses wrong, I delete it, and the interruption breaks my flow. I have learned to adjust the settings to be less aggressive.</p>
 
-<h2>The reliability question</h2>
+<h2 id="the-reliability-question">The reliability question</h2>
 <p>The biggest issue with AI coding tools is consistency. They work well 80% of the time, then produce something subtly wrong that takes 20 minutes to debug. The error might be a deprecated API call, a logic mistake in a conditional, or generated code that compiles but does the wrong thing.</p>
 <p>For experienced developers, this is manageable. You review the suggestions, spot the problems, and fix them. For newer developers, the wrong suggestions could be harder to catch. The tools are genuinely useful, but they require judgment about when to trust and when to verify.</p>
 
-<h2>My workflow adjustments</h2>
+<h2 id="my-workflow-adjustments">My workflow adjustments</h2>
 <p>Over the year, I have changed how I work with these tools:</p>
 <ol>
   <li><strong>Smaller requests:</strong> Instead of asking AI to build a whole feature, I ask for one function or one component at a time. Smaller scope means fewer compounding errors.</li>
@@ -128,11 +142,11 @@
   <li><strong>Know when to stop:</strong> If the AI suggestion is not working after one or two corrections, I write the code myself. Fighting with the tool is not more productive than doing the work directly.</li>
 </ol>
 
-<h2>Looking ahead</h2>
+<h2 id="looking-ahead">Looking ahead</h2>
 <p>AI coding tools in 2026 are good enough to make a real difference in productivity for specific tasks. They are not good enough to replace thinking carefully about software design. The gap will likely narrow, but it has not closed yet.</p>
 <p>For solo developers and small teams, these tools are worth using. The time savings on routine tasks adds up. Just keep your critical thinking engaged and do not trust the suggestions blindly.</p>
 
-<h2>Tools mentioned</h2>
+<h2 id="tools-mentioned">Tools mentioned</h2>
 <ul>
   <li><a href="https://cursor.sh" target="_blank" rel="noopener">Cursor</a> (VS Code fork with AI integration)</li>
   <li><a href="https://github.com/features/copilot" target="_blank" rel="noopener">GitHub Copilot</a> (available in Xcode since late 2025)</li>
@@ -142,6 +156,35 @@
 
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html">
+      <img src="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Claude Opus 5.6, 3D Builds, and What I Noticed</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/ai-automation-for-small-businesses-practical-examples.html">
+      <img src="/blog/covers/ai-automation-for-small-businesses-practical-examples.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">AI Automation for Small Businesses: Practical Examples</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/open-source-ai-models-you-can-run-locally-december-2026.html">
+      <img src="/blog/covers/open-source-ai-models-you-can-run-locally-december-2026.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Open Source AI Models You Can Run Locally (December 2026)</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Claude Opus 5.6, 3D Builds, and What I Noticed</span></a>
+  <a href="/blog/ai-automation-for-small-businesses-practical-examples.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">AI Automation for Small Businesses: Practical Examples</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

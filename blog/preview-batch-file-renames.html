@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/preview-batch-file-renames.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I batch rename project files without breaking references?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-transformation-precisely">Define the transformation precisely</a></li>
+    <li><a href="#produce-a-dry-run-mapping">Produce a dry-run mapping</a></li>
+    <li><a href="#locate-dependent-references">Locate dependent references</a></li>
+    <li><a href="#apply-and-verify-in-a-controlled-sequence">Apply and verify in a controlled sequence</a></li>
+    <li><a href="#work-through-a-fictional-screenshot-cleanup">Work through a fictional screenshot cleanup</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A safe batch rename is a reviewed mapping from each existing path to one intended new path, followed by reference updates and verification. Generate the proposed mapping before changing files. Check collisions, case-only differences, and public URL effects so a naming cleanup does not silently overwrite files or break the website that uses them.</p>
 
-<h2>Define the transformation precisely</h2>
+<h2 id="define-the-transformation-precisely">Define the transformation precisely</h2>
 
 <p>Write down what should change: a prefix, numbering format, capitalization convention, or a mistaken word. Limit the operation to the intended directory and file types. Broad rules such as replace every occurrence can affect source code, published URLs, and unrelated filenames in ways that are hard to undo.</p>
 
 <p>Keep content changes separate unless they are explicitly required. Renaming a screenshot does not mean changing its pixels. Renaming an article source may or may not change its public route. Understand the repository&#39;s publishing behavior before treating every path as an internal organizational detail.</p>
 
-<h2>Produce a dry-run mapping</h2>
+<h2 id="produce-a-dry-run-mapping">Produce a dry-run mapping</h2>
 
 <p>List old and new paths side by side. Reject mappings where two originals produce the same destination, a destination already exists unexpectedly, or the transformation produces an empty or invalid filename. Check names that differ only by case, especially when collaborators use different filesystems.</p>
 
 <p>Review a sample from the beginning, middle, and end of the set, then scan the complete mapping for exceptions. Numbered names can sort unexpectedly when padding changes. Files containing spaces or punctuation deserve deliberate handling rather than a shell loop that splits paths at whitespace.</p>
 
-<h2>Locate dependent references</h2>
+<h2 id="locate-dependent-references">Locate dependent references</h2>
 
 <p>Search article content, stylesheets, scripts, manifests, and build configuration for the old paths. Some references are assembled from data fields, so literal search alone may not find them. Use the existing build and link-checking workflow to catch generated references after the rename.</p>
 
 <p>Published page addresses need an explicit decision. If a rename changes a public URL, preserve the old address through the site&#39;s normal redirect policy where appropriate. Avoid turning a cosmetic source cleanup into an undocumented content migration.</p>
 
-<h2>Apply and verify in a controlled sequence</h2>
+<h2 id="apply-and-verify-in-a-controlled-sequence">Apply and verify in a controlled sequence</h2>
 
 <ul>
   <li>Save or review the current working-tree state before editing.</li>
@@ -198,13 +210,13 @@
 
 <p>Keep the mapping until verification is complete. It is useful for reversing the operation if a hidden assumption fails. Do not immediately delete intermediate evidence or combine the rename with a broad reformat, because that makes the final diff harder to understand.</p>
 
-<h2>Work through a fictional screenshot cleanup</h2>
+<h2 id="work-through-a-fictional-screenshot-cleanup">Work through a fictional screenshot cleanup</h2>
 
 <p>A guide folder contains screenshots named step1.png through step12.png. The maintainer wants descriptive names tied to each action. A dry run reveals that two files would both become open-settings.png because they show similar screens at different stages.</p>
 
 <p>The maintainer gives the two actions distinct names, updates the article references, and checks the built pages. One stylesheet still refers to a renamed background image outside the article content. The asset checker finds it, the source reference is corrected, and the final diff contains only the intended renames and path updates.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Can I just rename files in a file manager?</h3>
 
@@ -219,6 +231,35 @@
 <p>Inspect the diff and run the site&#39;s link and asset verification against generated output. Then open representative affected pages so a valid path does not conceal a mismatched or misleading image.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/software-keyboard-app-testing.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you test an app with the software keyboard open?</span></a>
+  <a href="/blog/small-app-permission-matrix.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you define permissions for a small team app?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

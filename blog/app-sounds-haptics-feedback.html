@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/app-sounds-haptics-feedback.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you choose sounds and haptics for app feedback?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#give-each-cue-a-clear-job">Give each cue a clear job</a></li>
+    <li><a href="#keep-meaning-consistent">Keep meaning consistent</a></li>
+    <li><a href="#respect-context-and-user-control">Respect context and user control</a></li>
+    <li><a href="#tune-a-fictional-focus-timer">Tune a fictional focus timer</a></li>
+    <li><a href="#test-real-interaction-sequences">Test real interaction sequences</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Sensory feedback is a sound or tactile cue that reinforces an interface event. Use it selectively for meaningful actions, keep essential information available visually and accessibly, and respect the user&#39;s feedback preferences. A cue should help someone understand what happened without becoming a repeated interruption or the only evidence of success.</p>
 
-<h2>Give each cue a clear job</h2>
+<h2 id="give-each-cue-a-clear-job">Give each cue a clear job</h2>
 
 <p>List the events that might deserve feedback: completing a task, reaching a timer endpoint, making an invalid selection, or confirming a deliberate control action. Then ask whether the cue adds useful information beyond what the screen already communicates.</p>
 
 <p>Not every tap needs sound or vibration. Frequent low-value cues become noise, especially in workflows involving many small actions. Reserve stronger feedback for events whose meaning is clear, and avoid using the same cue for success and failure.</p>
 
-<h2>Keep meaning consistent</h2>
+<h2 id="keep-meaning-consistent">Keep meaning consistent</h2>
 
 <p>Create a small vocabulary of feedback rather than choosing effects screen by screen. A completion cue should mean that the action actually completed, not merely that the user pressed the button. If saving later fails, an earlier celebratory sound may have conveyed a false result.</p>
 
 <p>Pair cues with visible state changes or readable messages. Some users will not hear sound, feel vibration, or want either enabled. The task must remain understandable without them. Feedback can reinforce information but should not carry an essential distinction alone.</p>
 
-<h2>Respect context and user control</h2>
+<h2 id="respect-context-and-user-control">Respect context and user control</h2>
 
 <p>Provide controls when sound or tactile feedback is a meaningful part of the product. Label the options by their effect, and make previews deliberate. Opening settings should not unexpectedly play every available sound.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Consider quiet environments and situations where users interact with one hand or cannot watch the screen continuously. The appropriate cue depends on the task, but the app should not assume that more intensity always improves usability.</p>
 
-<h2>Tune a fictional focus timer</h2>
+<h2 id="tune-a-fictional-focus-timer">Tune a fictional focus timer</h2>
 
 <p>A focus timer offers an optional sound at the end of a session and subtle tactile feedback when starting or pausing. The end sound occurs once when the session completes. Reopening the completed screen does not play it again.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer tests with sound disabled, tactile feedback disabled, and both disabled. They also finish a session while another screen is open. The resulting message and cue should describe the same event without duplication or disagreement about whether the session ended.</p>
 
-<h2>Test real interaction sequences</h2>
+<h2 id="test-real-interaction-sequences">Test real interaction sequences</h2>
 
 <p>Evaluate cues during a complete task rather than in isolation. An effect that sounds pleasant once may become irritating after twenty list selections. Ask testers what each cue means before explaining your intention. If the interpretation differs, simplify the vocabulary or change the pairing.</p>
 
 <p>Check failure and cancellation paths too. Canceling a task should not produce the same celebratory cue as completing it. Verify that feedback follows confirmed state changes and that repeated rendering or navigation does not replay old events. This keeps the sensory layer tied to the actual product behavior.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should sound be enabled by default?</h3>
 
@@ -222,6 +234,35 @@
 <p>Use only as many as users can meaningfully distinguish. A small, consistent set tied to clear events is easier to learn than a different effect for every control.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/prevent-double-submit.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you prevent duplicate form submissions?</span></a>
+  <a href="/blog/straightedge-alignment-jig.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you make an alignment jig that registers against a straightedge?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

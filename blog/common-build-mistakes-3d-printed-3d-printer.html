@@ -162,36 +162,36 @@
     </table>
   </section>
 
-  <h2>Why is mixing printer-part revisions a mistake?</h2>
+  <h2 id="why-is-mixing-printer-part-revisions-a-mistake">Why is mixing printer-part revisions a mistake?</h2>
   <p>Mixing printer-part revisions is a mistake because one changed interface can move a bearing, belt, fan, sensor, or cable while the surrounding parts still appear to fit. Download the complete printable set and assembly instructions from the same tagged release. Keep original file names and photograph revision marks before they disappear inside the machine.</p>
 
   <p>Keep each physical part traceable to its source release. Save the release identifier with the files and instructions instead of relying on a download folder or a third-party remix to preserve compatibility.</p>
 
   <p>I'll use a remix when it names the parent release, lists changed interfaces, and supplies installation instructions. A loose download with no compatibility statement leaves the fit check to the builder. Check it in CAD before the printer becomes an expensive gauge.</p>
 
-  <h2>Why does the wrong polymer fail inside a printer?</h2>
+  <h2 id="why-does-the-wrong-polymer-fail-inside-a-printer">Why does the wrong polymer fail inside a printer?</h2>
   <p>The wrong polymer fails inside a printer when the local heat, sustained load, vibration, or chemical exposure exceeds what the printed part can tolerate. A material that works for a display cover may creep in a tensioned motor mount or soften beside a hotend.</p>
 
   <p><a href="https://docs.vorondesign.com/materials.html">Voron's material guide names ABS as its primary recommended material because of its heat rating and moderate ductility.</a> That is guidance for Voron printed parts, not a universal rule for another printer design. Follow the current file set and material note for the machine you are building. The <a href="/blog/3d-printing-materials-after-pla-clamp-fails.html">MooreCode material guide starts with a failed PLA clamp</a> and shows why load, heat, and environment belong in the decision.</p>
 
   <p>Write the spool identity and its drying or storage history in the batch record. If a replacement survives after the polymer changes, you've narrowed the cause. You still haven't proved that the original material caused the failure by itself.</p>
 
-  <h2>How can print orientation weaken a machine part?</h2>
+  <h2 id="how-can-print-orientation-weaken-a-machine-part">How can print orientation weaken a machine part?</h2>
   <p>Print orientation can weaken a machine part when belt tension, screw wedging, or bending tries to separate layers instead of loading continuous roads. Use the orientation supplied with the official file when the maintainer provides one. If you rotate the part, trace the major loads and document why the new direction is better.</p>
 
   <p>Walls around holes and bearing seats often do more work than decorative infill deep inside the part. Changing infill without preserving perimeters, top and bottom shells, extrusion width, or temperature can produce a part that looks dense but fails at its interface. The <a href="/blog/what-is-fdm-3d-printing.html">FDM process guide explains the layer-by-layer construction</a> behind that directional behavior.</p>
 
-  <h2>Why should you measure holes and bores before assembly?</h2>
+  <h2 id="why-should-you-measure-holes-and-bores-before-assembly">Why should you measure holes and bores before assembly?</h2>
   <p>Measure holes and bores before assembly because screws, bearings, rods, and heat-set inserts can conceal a printing error until they crack or distort the part. Check roundness and spacing at several points, then compare the result with the project's stated fit and assembly method.</p>
 
   <p>Do not use a motor screw to pull a warped bracket flat. The screw can store stress in the plastic, tilt the motor, and make the belt appear to be the problem. Reprint the bracket after checking bed adhesion, cooling, material condition, and the slicing profile. Ream or drill only when the maintainer instructs that post-processing and gives the final size.</p>
 
-  <h2>How does overtightening damage printed printer parts?</h2>
+  <h2 id="how-does-overtightening-damage-printed-printer-parts">How does overtightening damage printed printer parts?</h2>
   <p>Overtightening damages printed printer parts by wedging undersized holes, crushing layers, spinning inserts, and keeping the plastic under constant stress. Use the specified fastener, washer, insert, and tightening method. Stop when the joint seats as designed; a longer hex key is not a calibration tool.</p>
 
   <p>Mark critical screws after commissioning so movement is visible. If a joint repeatedly loosens, inspect alignment, vibration, threads, and the documented retention method. Adding more torque can turn a serviceable looseness problem into a cracked carriage.</p>
 
-  <h2>What does a failure allowance add to the job estimate?</h2>
+  <h2 id="what-does-a-failure-allowance-add-to-the-job-estimate">What does a failure allowance add to the job estimate?</h2>
   <p>A failure allowance can account for more than filament because a reprint may also consume machine time, energy, setup, and inspection. In the tracked MooreCode calculator example, direct cost before the 10% failed-print allowance is $35.144 and direct cost after it is $38.6584. The difference is $38.6584 - $35.144 = $3.5144.</p>
 
   <table>
@@ -205,12 +205,12 @@
 
   <p>The subtraction is independently reproducible from the <a href="/calculators/3d-printing-price-calculator.html">MooreCode 3D print calculator example</a>. It supports the narrow claim that a stated allowance changes the estimate by $3.5144 under those inputs. It does not measure the failure rate of printed printer parts or predict the cost of your build.</p>
 
-  <h2>Why are trapped hardware and missing spares planning mistakes?</h2>
+  <h2 id="why-are-trapped-hardware-and-missing-spares-planning-mistakes">Why are trapped hardware and missing spares planning mistakes?</h2>
   <p>Trapped hardware and missing spares become planning mistakes when replacing a cheap printed part requires dismantling half the machine. Read the assembly sequence backward before final wiring. Keep connectors serviceable, preserve cable slack where the design calls for it, and avoid routing that blocks fasteners.</p>
 
   <p>Print spares for parts exposed to heat, repeated flexing, belt tension, or difficult access, but do not create an unlabeled box of obsolete plastic. Store each spare with its machine release, file name, material, profile, and print date. The <a href="/guides/start-a-3d-printing-business.html">3D printing business guide</a> treats repeatability and inspection as operating requirements; the same discipline helps a one-off machine stay repairable.</p>
 
-  <h2>How should you diagnose a failed printed printer part?</h2>
+  <h2 id="how-should-you-diagnose-a-failed-printed-printer-part">How should you diagnose a failed printed printer part?</h2>
   <p>Diagnose a failed printed printer part by preserving the fracture, configuration, and operating conditions before changing anything. Photograph the installed orientation, mark where the crack began, record the file revision and material, and note recent heat, jams, collisions, or tension changes.</p>
 
   <ol>
@@ -223,7 +223,7 @@
 
   <p>A successful spare proves that one replacement survived one test. It does not certify long-term strength, electrical safety, or unattended operation.</p>
 
-  <h2>What do people ask about 3D-printed printer mistakes?</h2>
+  <h2 id="what-do-people-ask-about-3d-printed-printer-mistakes">What do people ask about 3D-printed printer mistakes?</h2>
   <p>Builders usually ask about cracked screw holes, mixed revisions, infill, and the point at which a printed machine component should be retired.</p>
 
   <h3>Why do printed printer parts crack around screws?</h3>
@@ -238,6 +238,35 @@
   <h3>When should a printed printer part be replaced?</h3>
   <p>Replace a printed printer part when it cracks, creeps, melts, distorts, loosens a critical interface, or no longer holds alignment. Diagnose heat, load, fit, or assembly causes before fitting the spare.</p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+      
+      <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+      
+      <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/small-3d-printing-setup-measure-workbench-first.html">
+      
+      <span class="related-title">Small 3D Printing Setup: Measure the Workbench First</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">High-Speed 3D Printers: Compare the Numbers That Matter</span></a>
+  <a href="/blog/small-3d-printing-setup-measure-workbench-first.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Small 3D Printing Setup: Measure the Workbench First</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

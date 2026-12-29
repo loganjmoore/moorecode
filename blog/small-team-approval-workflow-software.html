@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/small-team-approval-workflow-software.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How to scope approval workflow software for a small team" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-object-being-approved">Define the object being approved</a></li>
+    <li><a href="#assign-transitions-to-people-and-rules">Assign transitions to people and rules</a></li>
+    <li><a href="#preserve-the-meaning-of-a-decision">Preserve the meaning of a decision</a></li>
+    <li><a href="#pilot-the-exception-paths">Pilot the exception paths</a></li>
+    <li><a href="#frame-the-first-delivery">Frame the first delivery</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Approval software for a small team should make the current decision, responsible person, and next action visible. Start by defining what needs approval and what an approval means. A status button alone does not solve a process where nobody knows who can decide or what evidence they should review. An approval workflow is a defined sequence for reviewing an item and authorizing its next state.</p>
 
-<h2>Define the object being approved</h2>
+<h2 id="define-the-object-being-approved">Define the object being approved</h2>
 
 <p>Choose a specific item such as a purchase request, customer quote, or content draft. List the information a reviewer needs and the consequences of approval. A quote approved for internal review is different from a quote authorized to send to a customer.</p>
 
 <p>Write a small state list. Draft, awaiting review, changes requested, approved, and withdrawn may be enough for a pilot. Each state should identify what can happen next. Avoid creating separate statuses for every person&#39;s preferred wording.</p>
 
-<h2>Assign transitions to people and rules</h2>
+<h2 id="assign-transitions-to-people-and-rules">Assign transitions to people and rules</h2>
 
 <ul>
   <li>Who can submit an item for review?</li>
@@ -177,23 +189,23 @@
 
 <p>Answer these questions before discussing automation. If approval depends on an amount, location, or category, provide representative examples. The tool should implement an agreed rule rather than force a developer to infer it from scattered messages.</p>
 
-<h2>Preserve the meaning of a decision</h2>
+<h2 id="preserve-the-meaning-of-a-decision">Preserve the meaning of a decision</h2>
 
 <p>Record the version or content that was approved. If the item changes afterward, the team should be able to distinguish the approved version from a new draft. Otherwise a visible approval label can falsely imply that a reviewer has seen the latest changes.</p>
 
 <p>For a fictional service quote, an approved description and amount should remain identifiable when staff revise the requested work. The next decision may require renewed review. This is a workflow requirement to discuss, not an assertion that a particular MooreCode product already supports approval history.</p>
 
-<h2>Pilot the exception paths</h2>
+<h2 id="pilot-the-exception-paths">Pilot the exception paths</h2>
 
 <p>Try a rejected request, an absent reviewer, a withdrawn item, and a correction after approval. Ask operators to explain the next action from the screen alone. If they must search old messages to understand the state, the tool is missing context or the process is still unclear.</p>
 
 <p>Measure the time spent waiting separately from time spent reviewing. A slow approval process may reflect an unavailable decision maker rather than a software problem. Better routing cannot create authority that the organization has not assigned.</p>
 
-<h2>Frame the first delivery</h2>
+<h2 id="frame-the-first-delivery">Frame the first delivery</h2>
 
 <p>A narrow pilot could cover one item type, one reviewer group, and a few defined states. Defer complex delegation and cross-department reporting until the basic workflow works. <a href="/consulting.html">MooreCode consulting</a> includes internal tooling; discuss your exact rules, operating owner, and acceptance examples before assuming a ready-made approval solution exists.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should approvals happen automatically?</h3>
 
@@ -204,6 +216,35 @@
 <p>A user should be able to identify what is awaiting a decision, who can decide, and what the approved result contains, including after a revision or exception.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/software-pilot-without-disrupting-operations.html">
+      <img src="/blog/covers/software-pilot-without-disrupting-operations.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to pilot new business software without disrupting daily work</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/customer-portal-vs-email-service-updates.html">
+      <img src="/blog/covers/customer-portal-vs-email-service-updates.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Customer portal vs email: when do service updates need a portal?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/internal-dashboard-metrics-before-build.html">
+      <img src="/blog/covers/internal-dashboard-metrics-before-build.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">What metrics belong in an internal dashboard before you build it?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/parent-curated-video-library-checklist.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How to plan a parent-curated video library for children</span></a>
+  <a href="/blog/best-first-software-project-small-service-team.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What is the best first software project for a small service team?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

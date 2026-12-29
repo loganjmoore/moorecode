@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/printed-hole-layout-template.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you verify a printed hole-layout template before marking a workpiece?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-template-39-s-limited-job">Define the template&#39;s limited job</a></li>
+    <li><a href="#check-dimensions-independently">Check dimensions independently</a></li>
+    <li><a href="#evaluate-how-the-template-seats">Evaluate how the template seats</a></li>
+    <li><a href="#rehearse-a-fictional-cabinet-label-pattern">Rehearse a fictional cabinet-label pattern</a></li>
+    <li><a href="#approve-the-transferred-marks">Approve the transferred marks</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Verify a printed hole-layout template by checking its scale, reference edges, and complete hole pattern against the intended drawing before it touches the final workpiece. A layout template is a guide for transferring positions, not proof that the positions are correct. Begin on scrap or paper and confirm the transferred pattern using an independent measurement.</p>
 
-<h2>Define the template&#39;s limited job</h2>
+<h2 id="define-the-template-39-s-limited-job">Define the template&#39;s limited job</h2>
 
 <p>A marking template and a drilling fixture are different tools. A printed template can help locate pencil marks or a suitable marking point without being intended to guide a rotating drill. Keep the planned use explicit so a convenient printed shape is not assigned loads or accuracy it has never demonstrated.</p>
 
 <p>Identify the workpiece&#39;s reference edge and face. Mark them on the drawing and template. If the workpiece is not symmetrical, include an orientation cue that prevents the template from being flipped into a plausible but incorrect position. An asymmetric outline or clearly placed text can help.</p>
 
-<h2>Check dimensions independently</h2>
+<h2 id="check-dimensions-independently">Check dimensions independently</h2>
 
 <p>Measure the distance between important hole centers and from those centers to the locating edges. Do not rely only on the template&#39;s outside dimensions. The perimeter can be correct while one feature was moved accidentally in the CAD model.</p>
 
 <p>Check the exported and sliced files for scale changes. Unit mistakes are easier to detect with a known reference dimension than by judging appearance. Keep the drawing or dimension list separate from the generated print so the verification is not merely comparing a file against another view of itself.</p>
 
-<h2>Evaluate how the template seats</h2>
+<h2 id="evaluate-how-the-template-seats">Evaluate how the template seats</h2>
 
 <p>Place the template on representative material and observe whether it rocks, catches on an edge, or rests on debris. A locating lip should contact the intended reference surface without lifting the marking face away from the workpiece.</p>
 
 <p>If the template must sit on a rounded or uneven edge, decide how position is established. A broad contact against an irregular surface can produce inconsistent seating. A few deliberate contact points may be easier to understand and check. Test repeated placement before evaluating the marks themselves.</p>
 
-<h2>Rehearse a fictional cabinet-label pattern</h2>
+<h2 id="rehearse-a-fictional-cabinet-label-pattern">Rehearse a fictional cabinet-label pattern</h2>
 
 <p>Suppose a maker wants to mark two attachment positions for a lightweight decorative label on several wooden boxes. The template has a lip that locates against the top edge. On paper, the two marks have the correct spacing, but repeated placement on a sample box shifts them vertically.</p>
 
 <p>Inspection shows that the lip bottoms against the rounded corner before the marking face sits flat. The maker relieves the corner and keeps the actual locating contact farther down the straight edge. A new trial produces consistent placement. The problem was seating geometry, not hole spacing.</p>
 
-<h2>Approve the transferred marks</h2>
+<h2 id="approve-the-transferred-marks">Approve the transferred marks</h2>
 
 <p>Use a repeatable check before marking the final work.</p>
 
@@ -206,7 +218,7 @@
 
 <p>Label the template with its purpose and reference side. Store the checked drawing with the editable model. If the hole pattern changes later, retire or clearly separate the old template so two nearly identical tools do not remain in circulation without explanation.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Can I drill directly through a printed marking template?</h3>
 
@@ -221,6 +233,35 @@
 <p>Use both. CAD establishes the intended geometry, while the printed template and transferred marks show what the process actually produced. Investigate a disagreement rather than choosing whichever result is more convenient.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/large-text-app-layout-testing.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you test large text without breaking app layouts?</span></a>
+  <a href="/blog/app-link-missing-content.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What should happen when an app opens a link to missing content?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/app-long-running-task-cancellation.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How should an app handle long-running tasks and cancellation?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-operation-39-s-stages">Define the operation&#39;s stages</a></li>
+    <li><a href="#explain-what-remains-after-stopping">Explain what remains after stopping</a></li>
+    <li><a href="#provide-a-stable-place-to-check-progress">Provide a stable place to check progress</a></li>
+    <li><a href="#rehearse-a-fictional-photo-contact-sheet">Rehearse a fictional photo contact sheet</a></li>
+    <li><a href="#verify-interruptions-and-repeated-actions">Verify interruptions and repeated actions</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Task cancellation is a request to stop ongoing work and leave the app in a defined state. Offer it when stopping is meaningful, explain what will be preserved or discarded, and distinguish stopping the work from merely closing its progress screen. Users should know whether the task continues after they leave.</p>
 
-<h2>Define the operation&#39;s stages</h2>
+<h2 id="define-the-operation-39-s-stages">Define the operation&#39;s stages</h2>
 
 <p>Break the task into meaningful stages, such as preparing files, processing them, and saving results. Identify where cancellation can take effect safely. Some operations can stop immediately; others need to finish a small unit before stopping without leaving confusing partial output.</p>
 
 <p>Describe that behavior in the product contract. Avoid showing an instant &quot;Canceled&quot; message if the app is still completing consequential work. A brief &quot;Stopping&quot; state is more honest when cancellation has been requested but not yet completed.</p>
 
-<h2>Explain what remains after stopping</h2>
+<h2 id="explain-what-remains-after-stopping">Explain what remains after stopping</h2>
 
 <p>Decide whether completed portions remain available. For a batch export, users may want files already produced. For a single composite document, a partial result may be misleading. State the policy in terms of the output, not technical cleanup operations.</p>
 
 <p>Keep dismissal and cancellation distinct. A Close button can reasonably hide a progress panel while work continues, but only if that behavior is clear. If closing actually stops the operation, label it accordingly. Ambiguity here can waste time or create duplicate attempts.</p>
 
-<h2>Provide a stable place to check progress</h2>
+<h2 id="provide-a-stable-place-to-check-progress">Provide a stable place to check progress</h2>
 
 <p>If users can continue using the app, leave an accessible indication of the running task. They should be able to return to its status without starting it again. Prevent competing actions only where they would conflict with the work in progress.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Do not erase the original inputs when cancellation occurs unless that is an explicit, understandable choice. Keeping selections and settings makes a later retry less frustrating and helps users correct the reason they stopped.</p>
 
-<h2>Rehearse a fictional photo contact sheet</h2>
+<h2 id="rehearse-a-fictional-photo-contact-sheet">Rehearse a fictional photo contact sheet</h2>
 
 <p>A photo utility is building a contact sheet from forty selected images. During preparation, the user notices the wrong album was selected. Cancel stops the operation, removes the incomplete sheet, and preserves the selection screen so the user can choose a different album.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer tests both moments because timing changes the outcome. A cancellation button that works during preparation may behave incorrectly when pressed at the exact transition to saving.</p>
 
-<h2>Verify interruptions and repeated actions</h2>
+<h2 id="verify-interruptions-and-repeated-actions">Verify interruptions and repeated actions</h2>
 
 <p>Cancel early, halfway through, and just before completion. Tap cancellation twice, leave the screen, and return. Confirm that the app does not create duplicate tasks, lose the input selection, or show a completed result as still running.</p>
 
 <p>Also test an ordinary failure during stopping. The message should distinguish an unsuccessful operation from a successful cancellation. Keep enough task context to explain the outcome, and avoid making users infer it from an empty destination folder or a vanished progress bar.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does every long task need cancellation?</h3>
 
@@ -222,6 +234,35 @@
 <p>It should not be the intended control. Define what happens when the app is interrupted, but provide an explicit in-app action when users reasonably need to stop a running task.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/split-oversized-print-model.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Where should you split a model that is larger than the print bed?</span></a>
+  <a href="/blog/removable-cable-pass-through.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design a cable opening without trapping the cable in a printed case?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

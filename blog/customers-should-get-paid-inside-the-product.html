@@ -165,14 +165,25 @@
 <img class="post-cover" src="/blog/covers/customers-should-get-paid-inside-the-product.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Customers Should Get Paid Inside the Product" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#the-work-and-the-payment-belong-together">The work and the payment belong together</a></li>
+    <li><a href="#direct-charges-give-the-payment-a-clear-home">Direct charges give the payment a clear home</a></li>
+    <li><a href="#keeping-the-workflow-inside-does-not-remove-requirements">Keeping the workflow inside does not remove requirements</a></li>
+    <li><a href="#paid-and-paid-out-are-different">Paid and paid out are different</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Getting paid inside the product is the workflow I want for the businesses that use my software. If someone uses my software to manage work and send an invoice, I want getting paid to feel like part of that same job. I do not want the next instruction to be a lesson in another dashboard. Payment processing has its own requirements, but the everyday experience should stay understandable inside the product.</p>
-<h2>The work and the payment belong together</h2>
+<h2 id="the-work-and-the-payment-belong-together">The work and the payment belong together</h2>
 <p>A business owner needs to know what was agreed, what was billed, and what has been paid. Those are connected questions. When the answers live in separate places, the person using the software has to keep track of the connections. I would rather have the product do as much of that organizing work as it reasonably can.</p>
 <p>This is the experience I care about when I think about business tools such as WaffleInvoice and VenueBill. The point is not simply to put a payment button on a screen. I want the surrounding record to help someone understand which customer, invoice, or job a payment belongs to and what still needs attention.</p>
-<h2>Direct charges give the payment a clear home</h2>
+<h2 id="direct-charges-give-the-payment-a-clear-home">Direct charges give the payment a clear home</h2>
 <p>I use Stripe Connect direct charges as the model for this kind of payment flow. With a direct charge, the charge is created on the connected business account. I think that distinction matters because the business accepting the payment and my software subscription are different parts of the arrangement. The interface should make those roles understandable.</p>
 <p>I do not want a business owner to need an explanation of the entire payment system before using the product. I do want to explain the parts that affect their decisions, including applicable fees, required account information, and the difference between accepting a payment and receiving a payout. Hiding those distinctions would make the screen simpler while making the service harder to understand.</p>
-<h2>Keeping the workflow inside does not remove requirements</h2>
+<h2 id="keeping-the-workflow-inside-does-not-remove-requirements">Keeping the workflow inside does not remove requirements</h2>
 <p>I cannot make payment verification disappear by designing a better screen. A business may need to provide information before it can accept payments or receive payouts. My responsibility is to make the next required action clear and guide the owner through it. An unexplained blocked state is frustrating, especially when money is involved.</p>
 <p>I want routine payment work presented in the product instead of telling merchants to learn a separate Stripe dashboard. That does not mean pretending Stripe is absent. It means giving the business owner useful information in the place where they already manage the related work. I judge the experience by whether the person can understand the situation and take the appropriate next step.</p>
 <ul>
@@ -180,10 +191,10 @@
 <li>A link to the related business record</li>
 <li>An understandable next step when action is needed</li>
 </ul>
-<h2>Paid and paid out are different</h2>
+<h2 id="paid-and-paid-out-are-different">Paid and paid out are different</h2>
 <p>One distinction I want to keep visible is the difference between a customer payment succeeding and funds reaching a bank account. Those events are related, but they are not interchangeable. If a screen uses one vague label for both, it can leave a business owner with the wrong expectation about where the money is.</p>
 <p>The same care applies when something fails or a payment needs attention. I want the product to explain what is known without claiming more than the payment system reports. Getting paid inside the product is a promise about making the work coherent. For me, that includes honest status information, useful records, and a clear explanation when the owner needs to do something next.</p>
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <h3>Do merchants need to learn a separate Stripe dashboard?</h3>
 <p>My approach is to keep routine payment work inside the product, with guided steps when payment setup or verification needs attention.</p>
 <h3>What do direct charges mean here?</h3>
@@ -192,6 +203,35 @@
 <p>No. I distinguish the payment result from payout status so the business owner can understand where things stand.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/what-i-am-doing-so-ai-search-can-find-my-websites.html">
+      <img src="/blog/covers/what-i-am-doing-so-ai-search-can-find-my-websites.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">What I Am Doing So AI Search Can Find My Websites</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/why-my-saas-trials-require-a-card.html">
+      <img src="/blog/covers/why-my-saas-trials-require-a-card.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Why My SaaS Trials Require a Card</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/directory-listings-are-boring-work-worth-doing-carefully.html">
+      <img src="/blog/covers/directory-listings-are-boring-work-worth-doing-carefully.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Directory Listings Are Boring Work Worth Doing Carefully</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/why-change-orders-deserve-their-own-tool.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Why Change Orders Deserve Their Own Tool</span></a>
+  <a href="/blog/a-small-software-tool-does-not-need-to-become-everything.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">A Small Software Tool Does Not Need to Become Everything</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

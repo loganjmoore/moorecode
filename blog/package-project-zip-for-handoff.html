@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/package-project-zip-for-handoff.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I package a small web project as a ZIP someone else can use?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-recipient-39-s-task">Define the recipient&#39;s task</a></li>
+    <li><a href="#include-deliberately-rather-than-archiving-everything">Include deliberately rather than archiving everything</a></li>
+    <li><a href="#keep-paths-and-names-portable">Keep paths and names portable</a></li>
+    <li><a href="#verify-the-archive-as-a-fresh-recipient">Verify the archive as a fresh recipient</a></li>
+    <li><a href="#work-through-a-fictional-static-site-handoff">Work through a fictional static-site handoff</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A useful project ZIP is a portable handoff: the intended files, clear startup instructions, and enough context to tell source from published output. Build the package from an explicit inclusion list, inspect its contents, and test it after extraction into a fresh folder. A ZIP that opens successfully can still be missing the files needed to run or maintain the project.</p>
 
-<h2>Define the recipient&#39;s task</h2>
+<h2 id="define-the-recipient-39-s-task">Define the recipient&#39;s task</h2>
 
 <p>Decide whether the recipient needs to view a finished static site, edit the source, or reproduce the build. Those tasks require different contents. A finished-site package may need only published files and viewing instructions. A source handoff needs configuration, dependency declarations, and the commands that produce the output.</p>
 
 <p>State the scope in a short readme. Identify the project, the included version or snapshot, the intended entry point, and any external services that are not part of the archive. Do not imply that a static snapshot includes server behavior or private service configuration that the recipient cannot access.</p>
 
-<h2>Include deliberately rather than archiving everything</h2>
+<h2 id="include-deliberately-rather-than-archiving-everything">Include deliberately rather than archiving everything</h2>
 
 <p>Start from a clean staging folder or an explicit packaging command. Include source files, necessary assets, project metadata, and documentation according to the handoff purpose. Avoid blindly archiving the entire working directory, which can contain temporary captures, caches, local credentials, or unrelated personal files.</p>
 
 <p>Inspect hidden files intentionally. Some are required configuration; others are local machine state. A rule that excludes all hidden files can break a project, while including all of them can expose information that does not belong in the handoff. Make the decision from file purpose, not appearance.</p>
 
-<h2>Keep paths and names portable</h2>
+<h2 id="keep-paths-and-names-portable">Keep paths and names portable</h2>
 
 <p>Use a single clearly named top-level folder so extraction does not scatter files into the recipient&#39;s current directory. Check filename case and avoid relying on absolute paths from your machine. An instruction pointing to your personal home directory is not a reproducible setup step.</p>
 
 <p>If the project requires installed dependencies, include the appropriate declarations and lockfile rather than assuming a copied dependency folder is portable. Follow the repository&#39;s documented workflow. Do not remove build inputs merely because the current generated output happens to work without them.</p>
 
-<h2>Verify the archive as a fresh recipient</h2>
+<h2 id="verify-the-archive-as-a-fresh-recipient">Verify the archive as a fresh recipient</h2>
 
 <ul>
   <li>List the archive contents before sharing.</li>
@@ -198,13 +210,13 @@
 
 <p>Record any prerequisite that the test reveals. If a particular runtime or tool is required, describe the project&#39;s supported requirement rather than guessing a version. Keep instructions concise but executable by someone who did not participate in creating the package.</p>
 
-<h2>Work through a fictional static-site handoff</h2>
+<h2 id="work-through-a-fictional-static-site-handoff">Work through a fictional static-site handoff</h2>
 
 <p>A developer packages a small documentation site for a collaborator. The first archive contains the source pages but omits a shared image folder because it sat outside the selected directory. The site looked correct in the original workspace, where that folder remained available.</p>
 
 <p>Fresh extraction exposes the missing images immediately. The developer adjusts the package boundary, includes the required assets, and adds an HTTP preview instruction. They then inspect the archive for local environment files and repeat the clean extraction test. The delivered package now matches its stated purpose and can be reviewed independently.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should I include the version-control history?</h3>
 
@@ -219,6 +231,35 @@
 <p>A fresh location reveals hidden dependencies on local paths, omitted assets, and existing caches. It checks the archive itself rather than the richer workspace from which it was created.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/shared-coordinate-exported-parts.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you keep separately exported parts in a shared coordinate system?</span></a>
+  <a href="/blog/csv-import-preview-validation.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What should a CSV import preview show before saving?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

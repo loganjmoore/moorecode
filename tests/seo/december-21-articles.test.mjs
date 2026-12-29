@@ -84,11 +84,11 @@ for (const [i, article] of batch.articles.entries()) {
   assert.doesNotMatch(html, /—|lorem ipsum|\bTODO\b|\bTBD\b|noindex/);
   const body = html.match(/<section class="prose">([\s\S]*?)<\/section>/)[1];
   assert.equal((html.match(/<section class="prose">/g) || []).length, 1);
-  assert.match(body.trim(), /^<p class="lede">/);
+  assert.match(body.trim(), /^(?:<nav class="toc"[^>]*>[\s\S]*?<\/nav>\s*)?(?:<img[^>]*>\s*)?<p class="lede">/);
   const count = plain(body).match(/\b[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*\b/gu).length;
   assert.ok(count >= 600 && count <= 1000, `${path}: ${count} words`);
   counts.push(count);
-  assert.ok((body.match(/<h2>/g) || []).length >= 4, path);
+  assert.ok((body.match(/<h2[^>]*>/g) || []).length >= 4, path);
   assert.match(body, /<ul>[\s\S]*?<li>/);
   for (const m of body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
     const paragraph = plain(m[1]);

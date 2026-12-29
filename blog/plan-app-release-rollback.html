@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/plan-app-release-rollback.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What makes an app release rollback plan usable?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-decision-before-release">Define the decision before release</a></li>
+    <li><a href="#preserve-a-concrete-recovery-target">Preserve a concrete recovery target</a></li>
+    <li><a href="#prepare-a-short-operational-checklist">Prepare a short operational checklist</a></li>
+    <li><a href="#a-fictional-export-regression">A fictional export regression</a></li>
+    <li><a href="#rehearse-without-an-incident">Rehearse without an incident</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again. It must account for data and configuration changes as well as application code. &quot;Deploy the previous version&quot; is incomplete when the new release has changed what that version expects to read. A rollback plan is a documented route back to a verified working state.</p>
 
-<h2>Define the decision before release</h2>
+<h2 id="define-the-decision-before-release">Define the decision before release</h2>
 
 <p>Name the person who can stop the rollout and the symptoms that justify doing so. Examples include failure of the primary save workflow or a new error affecting a critical integration. Avoid waiting for a vague consensus while users continue encountering a known severe problem.</p>
 
 <p>Distinguish a rollback from a forward repair. A small correction may be safer when data has already changed incompatibly. The plan should describe the conditions under which each option is reasonable, including what information the operator needs before acting.</p>
 
-<h2>Preserve a concrete recovery target</h2>
+<h2 id="preserve-a-concrete-recovery-target">Preserve a concrete recovery target</h2>
 
 <p>Record the exact release identifier and configuration version that last passed the relevant checks. Keep the artifact or source available through the normal release system. A branch name that has since moved is not a precise recovery target.</p>
 
 <p>Review migrations, queued jobs, generated files, and external effects. An older worker might not understand jobs created by the new release. An older application might not tolerate newly populated fields or changed values. Test compatibility before treating the old release as a safe destination.</p>
 
-<h2>Prepare a short operational checklist</h2>
+<h2 id="prepare-a-short-operational-checklist">Prepare a short operational checklist</h2>
 
 <ul>
   <li>Confirm the affected environment and current release identity.</li>
@@ -193,13 +205,13 @@
 
 <p>Avoid improvising destructive database reversals during an incident. If restoration is necessary, understand what newer data would be lost and who must authorize that consequence. A tested compatible migration strategy can reduce the need for that choice.</p>
 
-<h2>A fictional export regression</h2>
+<h2 id="a-fictional-export-regression">A fictional export regression</h2>
 
 <p>A release changes an export worker and the website that starts exports. Users can still browse records, but export jobs fail. The rollback plan notes that the older worker understands the queued job payloads because their format was preserved during the release.</p>
 
 <p>The operator pauses job intake, restores the known worker version, resumes processing, and requests a fictional export. The test is complete only after the file can be downloaded and its contents match the selected records. Seeing the old worker start successfully is useful evidence, but not the end of recovery.</p>
 
-<h2>Rehearse without an incident</h2>
+<h2 id="rehearse-without-an-incident">Rehearse without an incident</h2>
 
 <p>Practice on a nonproduction environment using the same release mechanism. Time the procedure and note every missing permission, unavailable artifact, or ambiguous instruction. Include a case where a queue contains work from both versions so compatibility is exercised rather than assumed.</p>
 
@@ -207,7 +219,7 @@
 
 <p>Update the plan when deployment structure changes. A recovery note written for one service is not automatically correct after the app adds a separate worker, storage destination, or scheduled process.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does every release need a long rollback document?</h3>
 
@@ -222,6 +234,35 @@
 <p>After the representative affected workflow succeeds and the recovered environment&#39;s identity is confirmed. Track residual cleanup separately instead of treating an initial health response as full recovery.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/environment-config-startup-checks.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">What configuration should an app check at startup?</span></a>
+  <a href="/blog/test-first-run-app-tutorial.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you test a first-run tutorial with new users?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

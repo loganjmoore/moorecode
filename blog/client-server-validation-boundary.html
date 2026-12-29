@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/client-server-validation-boundary.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Which validation belongs in the browser and which belongs on the server?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#separate-helpful-feedback-from-acceptance">Separate helpful feedback from acceptance</a></li>
+    <li><a href="#keep-business-rules-authoritative">Keep business rules authoritative</a></li>
+    <li><a href="#return-errors-the-interface-can-use">Return errors the interface can use</a></li>
+    <li><a href="#work-through-a-fictional-equipment-reservation">Work through a fictional equipment reservation</a></li>
+    <li><a href="#test-beyond-the-visible-form">Test beyond the visible form</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Use browser validation to help users correct input quickly, and enforce authoritative validation where the application accepts and saves the operation. Input validation is a check that submitted data meets the operation&#39;s rules. The server must not rely on a browser having performed that check, because requests can arrive through other clients or older interfaces.</p>
 
-<h2>Separate helpful feedback from acceptance</h2>
+<h2 id="separate-helpful-feedback-from-acceptance">Separate helpful feedback from acceptance</h2>
 
 <p>The interface can identify a missing field as soon as the user leaves it or submits the form. That reduces frustration and unnecessary requests. It can also explain units, examples, and allowed formats before the user makes a mistake.</p>
 
 <p>The trusted boundary must independently verify required fields, supported values, relationships, and authorization. A field that was valid when the screen loaded may no longer be valid when the request arrives. For example, a selectable project may have been archived or reassigned meanwhile.</p>
 
-<h2>Keep business rules authoritative</h2>
+<h2 id="keep-business-rules-authoritative">Keep business rules authoritative</h2>
 
 <p>Format validation asks whether a value has an acceptable shape. Business validation asks whether the requested action makes sense now. A date can be syntactically valid while falling outside the allowed scheduling window. A record identifier can be well formed while referring to a record the user cannot edit.</p>
 
 <p>Share pure validation logic when the architecture supports it, but do not let code reuse obscure responsibility. The server remains responsible for accepting the operation. If the browser and server use separate implementations, maintain representative examples that both must handle consistently.</p>
 
-<h2>Return errors the interface can use</h2>
+<h2 id="return-errors-the-interface-can-use">Return errors the interface can use</h2>
 
 <ul>
   <li>Associate field errors with stable field identifiers.</li>
@@ -193,13 +205,13 @@
 
 <p>Do not overload one generic &quot;invalid request&quot; message for every case. The user should know whether to correct a field, refresh stale information, or wait for a service to recover. The system can provide that guidance without exposing internal exception details.</p>
 
-<h2>Work through a fictional equipment reservation</h2>
+<h2 id="work-through-a-fictional-equipment-reservation">Work through a fictional equipment reservation</h2>
 
 <p>A reservation form requires an item and a return date. The browser checks that both are present and that the date has the expected format. The server also checks that the item exists, that the user may reserve it, and that it remains available for the requested interval.</p>
 
 <p>Another user reserves the item while the first form is open. The first user&#39;s submission is rejected with a clear availability message and their entered information remains on screen. The interface did its job, but only the server had current information at the acceptance boundary.</p>
 
-<h2>Test beyond the visible form</h2>
+<h2 id="test-beyond-the-visible-form">Test beyond the visible form</h2>
 
 <p>Send a request with omitted fields, unsupported values, stale record references, and data that bypasses the normal controls. Test the server directly as well as through the interface. Then verify that the interface displays each expected error in a useful place and supports correction without starting over.</p>
 
@@ -207,7 +219,7 @@
 
 <p>When requirements change, review both the acceptance rule and the explanatory copy. A form that still advertises an old limit can frustrate users even if the server correctly enforces the new one.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Can browser validation be skipped entirely?</h3>
 
@@ -222,6 +234,35 @@
 <p>No. Explain what prevents submission and enforce the same rules at acceptance. A disabled control alone can leave users guessing about what they need to fix.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/external-service-outage-behavior.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How should an app behave when an external service is unavailable?</span></a>
+  <a href="/blog/privacy-conscious-app-diagnostic-report.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What belongs in a privacy-conscious app diagnostic report?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/create-print-styles-for-guides.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I make a web guide print cleanly on paper?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#decide-what-the-printed-guide-must-accomplish">Decide what the printed guide must accomplish</a></li>
+    <li><a href="#remove-screen-only-layout-constraints">Remove screen-only layout constraints</a></li>
+    <li><a href="#control-breaks-without-fighting-the-browser">Control breaks without fighting the browser</a></li>
+    <li><a href="#review-a-practical-print-checklist">Review a practical print checklist</a></li>
+    <li><a href="#try-a-fictional-workshop-checklist">Try a fictional workshop checklist</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Make a web guide print cleanly by preserving its instructions, headings, and meaningful images while removing controls that have no use on paper. Add print-specific layout rules, then inspect the browser&#39;s print preview across several page lengths. A readable screen layout does not guarantee useful page breaks, visible text, or complete tables when printed. A print stylesheet is a set of presentation rules applied when the browser prepares paper or PDF output.</p>
 
-<h2>Decide what the printed guide must accomplish</h2>
+<h2 id="decide-what-the-printed-guide-must-accomplish">Decide what the printed guide must accomplish</h2>
 
 <p>Identify whether readers will use the printout as a checklist, a reference, or a worksheet. A checklist needs room to mark items. A reference needs recognizable headings and useful source information. A worksheet may need deliberate blank areas rather than a compact copy of the screen.</p>
 
 <p>Keep essential context, including units, warnings attached to relevant steps, and explanations of illustrations. Navigation menus, cookie controls, and floating feedback buttons usually add clutter on paper. Do not hide an entire sidebar if it contains instructions that the main article assumes readers have seen.</p>
 
-<h2>Remove screen-only layout constraints</h2>
+<h2 id="remove-screen-only-layout-constraints">Remove screen-only layout constraints</h2>
 
 <p>Fixed heights and scrolling containers are common causes of clipped printouts. Let article content expand naturally for print. Review sticky headers, positioned elements, and wide grids, because they may overlap text or leave large unused spaces when translated into pages.</p>
 
 <p>Use readable contrast without depending on background colors being printed. Many print settings omit backgrounds. A pale label on a colored box may therefore disappear. Convert important distinctions into text labels or borders where appropriate, and check that links remain recognizable even without their screen color.</p>
 
-<h2>Control breaks without fighting the browser</h2>
+<h2 id="control-breaks-without-fighting-the-browser">Control breaks without fighting the browser</h2>
 
 <p>Keep headings with the following paragraph when possible. Avoid splitting small figures from their captions. For long tables, make the header relationship clear and inspect whether header rows repeat in the printing environment you support. Some content is simply too large to fit together on one sheet.</p>
 
 <p>Applying a no-break rule to every section can create nearly blank pages. Use it selectively for compact units such as a short checklist item or small diagram. Let long sections flow. If a wide table cannot remain legible in the normal layout, consider a separate printable summary or a documented landscape option.</p>
 
-<h2>Review a practical print checklist</h2>
+<h2 id="review-a-practical-print-checklist">Review a practical print checklist</h2>
 
 <ul>
   <li>Preview a short article and a long article.</li>
@@ -198,13 +210,13 @@
 
 <p>For important external references, decide whether printed addresses are useful. Automatically printing every navigation URL can overwhelm the document. A short references section may serve paper readers better than dozens of repeated addresses scattered through the text.</p>
 
-<h2>Try a fictional workshop checklist</h2>
+<h2 id="try-a-fictional-workshop-checklist">Try a fictional workshop checklist</h2>
 
 <p>A workshop guide looks tidy online because its equipment list sits in a scrollable panel. In print preview, only the first few items appear. The author removes the panel&#39;s height limit for print and hides the floating navigation. The complete list now occupies two pages instead of being silently truncated.</p>
 
 <p>The next preview reveals a heading alone at the bottom of page one. A targeted break rule keeps it with the first instruction. The author also adds the guide title and revision date near the opening so an old workshop printout can be compared with the current page later.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is saving as PDF the same as testing a printer?</h3>
 
@@ -219,6 +231,35 @@
 <p>Only if the instructions remain complete without them. Diagrams, measurement examples, and annotated screenshots may carry essential information. Remove decorative imagery selectively and keep explanations that readers need.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/printed-magnet-pocket-retention.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you retain a magnet in a printed pocket without cracking the wall?</span></a>
+  <a href="/blog/optional-drag-and-drop-controls.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you make drag-and-drop optional in an app?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

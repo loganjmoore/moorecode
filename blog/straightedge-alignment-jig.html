@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/straightedge-alignment-jig.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you make an alignment jig that registers against a straightedge?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#choose-a-trustworthy-reference">Choose a trustworthy reference</a></li>
+    <li><a href="#avoid-unnecessary-contact">Avoid unnecessary contact</a></li>
+    <li><a href="#support-the-working-feature">Support the working feature</a></li>
+    <li><a href="#test-a-fictional-spacing-tool">Test a fictional spacing tool</a></li>
+    <li><a href="#verify-repeatability-before-batching">Verify repeatability before batching</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Make a straightedge alignment jig by defining a stable reference face, using clear contact points, and checking that the working feature stays square or parallel to that reference during placement. A registration face is the surface that establishes the jig&#39;s position. It should be easy to inspect and should not depend on decorative edges or flexible projections.</p>
 
-<h2>Choose a trustworthy reference</h2>
+<h2 id="choose-a-trustworthy-reference">Choose a trustworthy reference</h2>
 
 <p>Identify which edge in the workflow is actually straight and accessible. The outside of a workpiece may contain bumps, rounded corners, or finish buildup. A separate straightedge can provide a more consistent reference, but only if it is placed and held in a repeatable way.</p>
 
 <p>Define what the jig must align. It might position a label, hold a lightweight strip during assembly, or establish spacing between craft components. Write the relationship in plain language, such as &quot;the strip&#39;s edge remains parallel to the straightedge.&quot; That statement guides the geometry better than a vague goal of making things accurate.</p>
 
-<h2>Avoid unnecessary contact</h2>
+<h2 id="avoid-unnecessary-contact">Avoid unnecessary contact</h2>
 
 <p>A long printed face can look stable while contacting only at two accidental high spots. Deliberate contact pads can make seating easier to understand. Keep them far enough apart to resist unwanted rotation, while leaving relief where debris would otherwise lift the jig.</p>
 
 <p>Do not create a three-sided trap around a reference that varies in width. A jig intended to register against one edge generally needs that edge to establish position, not a tight channel that grips every surrounding surface. Extra constraints can introduce rocking or binding rather than improving alignment.</p>
 
-<h2>Support the working feature</h2>
+<h2 id="support-the-working-feature">Support the working feature</h2>
 
 <p>The feature that touches the workpiece should connect solidly to the reference region. A long thin arm may move under ordinary hand pressure. Check it in the intended holding position because the same jig can behave differently when pressed at its center or squeezed near one end.</p>
 
 <p>Inspect the printed reference pads for first-layer expansion, seams, and loose material. If cleanup is part of the workflow, specify which surfaces may be cleaned. Avoid hand trimming that makes the relationship between the reference and working feature unpredictable.</p>
 
-<h2>Test a fictional spacing tool</h2>
+<h2 id="test-a-fictional-spacing-tool">Test a fictional spacing tool</h2>
 
 <p>Imagine a maker assembling a decorative panel with several narrow strips. A printed jig rests against a straightedge and establishes a repeated gap. The initial design has a long contact face and a thin projecting arm.</p>
 
 <p>Repeated trials show the gap changes when the maker presses harder. A revised design uses two defined reference pads and a shorter, supported working projection. The maker checks several placements on scrap and measures the resulting gaps from an independent reference. The test connects the jig&#39;s usefulness to actual placement, not just its appearance in CAD.</p>
 
-<h2>Verify repeatability before batching</h2>
+<h2 id="verify-repeatability-before-batching">Verify repeatability before batching</h2>
 
 <ul>
   <li>Clean the reference edge and the jig&#39;s contact pads.</li>
@@ -204,7 +216,7 @@
 
 <p>If results vary, watch the entire placement process. The source may be the straightedge moving, the jig flexing, or the workpiece slipping after the jig is removed. Changing the jig dimensions will not fix every part of that sequence. Record the approved setup so another person can reproduce it.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does a longer reference face guarantee better alignment?</h3>
 
@@ -219,6 +231,35 @@
 <p>The design may depend on a particular pressure or placement habit. Observe different users and add physical guidance where practical. A useful jig should reduce sensitivity to handling rather than conceal it.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/app-sounds-haptics-feedback.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you choose sounds and haptics for app feedback?</span></a>
+  <a href="/blog/api-response-compatible-changes.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you change an API response without breaking clients?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

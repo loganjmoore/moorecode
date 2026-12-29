@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/realistic-fictional-test-data.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you create useful test data without real customer records?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#model-the-structure-before-the-names">Model the structure before the names</a></li>
+    <li><a href="#cover-variation-deliberately">Cover variation deliberately</a></li>
+    <li><a href="#build-a-fixture-checklist">Build a fixture checklist</a></li>
+    <li><a href="#a-fictional-project-dashboard">A fictional project dashboard</a></li>
+    <li><a href="#keep-demonstrations-separate-from-assertions">Keep demonstrations separate from assertions</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Create fictional test data that preserves the shapes, relationships, and edge cases your application needs to handle without copying real customer identities or private content. A test fixture is a repeatable set of data prepared for a specific scenario. Its value comes from the behavior it exercises, not from how closely its names resemble actual customers.</p>
 
-<h2>Model the structure before the names</h2>
+<h2 id="model-the-structure-before-the-names">Model the structure before the names</h2>
 
 <p>List the relationships the workflow depends on: organizations, members, projects, tasks, attachments, and statuses. Include the combinations that matter to the feature. A collection of unrelated rows may look realistic while failing to exercise the relationships that cause bugs.</p>
 
 <p>Give records stable identifiers when tests need to refer to them. Use clearly fictional names and harmless content. Keep a short description of each fixture&#39;s purpose so a maintainer understands why one project has no tasks while another has an archived owner or an unusually long title.</p>
 
-<h2>Cover variation deliberately</h2>
+<h2 id="cover-variation-deliberately">Cover variation deliberately</h2>
 
 <p>Include empty collections, optional fields, long text, repeated display names, unusual punctuation, and records near business-rule boundaries. Add volume separately from complexity. A large set of identical rows can test pagination, but it may not reveal problems caused by missing relationships or mixed statuses.</p>
 
 <p>Avoid generating every field randomly by default. Randomness can reveal useful combinations, but it also makes failures harder to reproduce. When generated data is appropriate, record the seed and preserve a small failing example after a defect is found.</p>
 
-<h2>Build a fixture checklist</h2>
+<h2 id="build-a-fixture-checklist">Build a fixture checklist</h2>
 
 <ul>
   <li>Name the user scenario each fixture supports.</li>
@@ -193,13 +205,13 @@
 
 <p>Do not make every fictional record perfect. If users can omit a phone number, the test data should contain that case. If the product supports duplicate display names, include them so the interface cannot accidentally depend on a name being unique.</p>
 
-<h2>A fictional project dashboard</h2>
+<h2 id="a-fictional-project-dashboard">A fictional project dashboard</h2>
 
 <p>A dashboard fixture contains three projects. The first has no tasks, the second has several completed tasks and one overdue task, and the third has a long title plus an unassigned task. Two team members share the same display name but have different stable identifiers.</p>
 
 <p>This small set tests empty states, summary counts, text wrapping, and correct identity handling. A thousand randomly named projects with one identical task each would exercise volume but miss those specific behaviors. Both kinds of data can be useful, but they answer different testing questions.</p>
 
-<h2>Keep demonstrations separate from assertions</h2>
+<h2 id="keep-demonstrations-separate-from-assertions">Keep demonstrations separate from assertions</h2>
 
 <p>Demo data helps a person explore an interface. Test fixtures establish predictable conditions for assertions. A visually attractive demo can change as the product evolves, while a regression fixture should remain stable unless the behavior under test changes intentionally.</p>
 
@@ -209,7 +221,7 @@
 
 <p>Before sharing screenshots or exported fixture files, inspect them for accidentally introduced real information. A fictional database can still acquire a real email address during a manual test, so verify the actual artifact rather than assuming its origin guarantees cleanliness.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should test data be completely random?</h3>
 
@@ -224,6 +236,35 @@
 <p>Enough to exercise the behavior and its important boundaries. Keep functional fixtures small and understandable, then add separate volume tests for performance or pagination requirements.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/mirrored-printed-parts-handedness.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you avoid left-right mistakes when mirroring a printed part?</span></a>
+  <a href="/blog/small-project-dependency-upgrade.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you review a dependency upgrade in a small project?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

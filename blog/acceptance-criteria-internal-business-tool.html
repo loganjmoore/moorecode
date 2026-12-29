@@ -157,15 +157,26 @@
 <img class="post-cover" src="/blog/covers/acceptance-criteria-internal-business-tool.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Acceptance criteria template for an internal business tool" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#use-a-compact-scenario-format">Use a compact scenario format</a></li>
+    <li><a href="#cover-more-than-the-happy-path">Cover more than the happy path</a></li>
+    <li><a href="#distinguish-defects-from-changes">Distinguish defects from changes</a></li>
+    <li><a href="#plan-the-review-session">Plan the review session</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Good acceptance criteria describe what a user can do, under which conditions, and how the result will be checked. For an internal business tool, cover the normal workflow, common mistakes, role boundaries, and the output another person depends on. Avoid criteria such as “intuitive” or “works correctly” unless you define observable evidence. An acceptance criterion is a specific condition used to judge whether agreed behavior has been delivered.</p>
 
-<h2>Use a compact scenario format</h2>
+<h2 id="use-a-compact-scenario-format">Use a compact scenario format</h2>
 
 <p>Write each criterion as context, action, and expected result. For example: “Given a request without an assigned owner, when a coordinator assigns it to Jordan, the request shows Jordan as owner and appears in Jordan&#39;s assigned list.” This can be tested without guessing what the buyer meant.</p>
 
 <p>Use fictional names and records in shared examples. Keep real customer details out of a requirements document unless they are necessary and handled through an agreed process. Realistic structure matters more than real personal information.</p>
 
-<h2>Cover more than the happy path</h2>
+<h2 id="cover-more-than-the-happy-path">Cover more than the happy path</h2>
 
 <ul>
   <li>Valid input produces one identifiable record with the expected status.</li>
@@ -178,13 +189,13 @@
 
 <p>Specify the actual fields and roles instead of copying this list unchanged. If the tool has no accounts or export, do not introduce those features merely because they appear in a generic checklist. Criteria should describe agreed scope.</p>
 
-<h2>Distinguish defects from changes</h2>
+<h2 id="distinguish-defects-from-changes">Distinguish defects from changes</h2>
 
 <p>A defect means the agreed behavior is not delivered. A change means the desired behavior has changed or expanded. If an approved request form requires a location and the delivered form accepts an empty location, that is a failed criterion. Adding multiple job sites later is a new requirement unless it was already agreed.</p>
 
 <p>This distinction is easier when examples are written before implementation. Keep a short decision log when a criterion changes, including the reason and any effect on timing or cost. Do not silently rewrite the acceptance target after a demonstration.</p>
 
-<h2>Plan the review session</h2>
+<h2 id="plan-the-review-session">Plan the review session</h2>
 
 <p>Give reviewers the scenarios and sample data before the meeting. Let a business user perform the task rather than watching only the developer&#39;s demonstration. Record each result as passed, failed, or blocked, with enough detail to reproduce a failure.</p>
 
@@ -192,7 +203,7 @@
 
 <p><a href="/consulting.html">MooreCode consulting</a> includes internal tooling. Bring a short set of these scenarios to a discussion so the desired first result is concrete. The <a href="/contact.html#project-inquiry">inquiry outline</a> asks for the goal and current workflow; acceptance examples give those answers practical detail.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Who should approve acceptance criteria?</h3>
 
@@ -203,6 +214,35 @@
 <p>Only when it matters to the agreed experience or requirement. Focus first on task completion, clarity, accessibility needs, and operational correctness rather than an exhaustive cosmetic inventory.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/solo-developer-vs-agency-small-business-software.html">
+      <img src="/blog/covers/solo-developer-vs-agency-small-business-software.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Solo developer vs agency: which fits a small business software project?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-vendor-demo-script-small-business.html">
+      <img src="/blog/covers/software-vendor-demo-script-small-business.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">A software demo script for small business buyers</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-maintenance-budget-beyond-launch.html">
+      <img src="/blog/covers/software-maintenance-budget-beyond-launch.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to budget for software maintenance beyond launch</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/weekly-task-reset-recurring-routines.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">A weekly task reset checklist for recurring routines</span></a>
+  <a href="/blog/legacy-tool-replace-or-improve.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Replace or improve a legacy internal tool? A decision checklist</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

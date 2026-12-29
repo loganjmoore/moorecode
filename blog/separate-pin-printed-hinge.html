@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/separate-pin-printed-hinge.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you design a printed hinge with a removable pin?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#establish-the-motion-envelope">Establish the motion envelope</a></li>
+    <li><a href="#plan-the-pin-route">Plan the pin route</a></li>
+    <li><a href="#test-knuckle-clearance-as-an-assembly">Test knuckle clearance as an assembly</a></li>
+    <li><a href="#build-a-fictional-small-display-lid">Build a fictional small display lid</a></li>
+    <li><a href="#evaluate-useful-motion">Evaluate useful motion</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Design a printed hinge with a removable pin by defining the rotation axis, alternating the hinge knuckles around that axis, and preserving a clear route for pin insertion and removal. Test both rotation and side clearance before adding the hinge to a large part. A pin that fits through separate knuckles may still bind when the complete hinge is assembled. A hinge knuckle is a segment around the pin that connects the moving or fixed side to the rotation axis.</p>
 
-<h2>Establish the motion envelope</h2>
+<h2 id="establish-the-motion-envelope">Establish the motion envelope</h2>
 
 <p>Sketch the lid or moving panel at its closed position, desired open position, and intermediate angles. The hinge axis must allow those positions without the edges colliding. Moving the axis slightly can change the useful opening angle more than changing the knuckle size.</p>
 
 <p>Include nearby walls, handles, and the surface beneath the object. A lid that opens freely in an isolated CAD view may strike the table or an adjacent case wall. Decide whether the hinge needs a separate stop rather than allowing a thin printed feature to take the entire opening force.</p>
 
-<h2>Plan the pin route</h2>
+<h2 id="plan-the-pin-route">Plan the pin route</h2>
 
 <p>A removable pin requires space beyond one end of the hinge. Check that space in the final assembly location. If the object is mounted against another surface, the pin may need to enter from the opposite side or be divided into a different mechanism.</p>
 
 <p>Decide what prevents the pin from sliding out during normal use. A head, accessible retainer, or separate end feature can serve that role. Keep retention understandable and removable. Do not make a supposedly serviceable pin depend on a hidden destructive step to release it.</p>
 
-<h2>Test knuckle clearance as an assembly</h2>
+<h2 id="test-knuckle-clearance-as-an-assembly">Test knuckle clearance as an assembly</h2>
 
 <p>Leave deliberate space between adjacent knuckles so their ends do not rub heavily. Keep the holes aligned from a shared axis in the CAD model. If the two hinge halves are modeled separately, reference the same axis rather than locating each set of holes by eye.</p>
 
 <p>Printing orientation affects both the bore and the knuckle connection to the panel. Inspect the sliced structure at the root of each knuckle. A beautifully shaped hinge can still have a narrow attachment region that becomes the first point of damage during handling.</p>
 
-<h2>Build a fictional small display lid</h2>
+<h2 id="build-a-fictional-small-display-lid">Build a fictional small display lid</h2>
 
 <p>Suppose a maker wants a clear opening motion on a printed display cover. The first hinge sample turns freely until the lid reaches halfway open, when its rear edge hits the base. Enlarging the pin hole will not fix that collision.</p>
 
 <p>The maker moves the hinge axis rearward, then prints a short section containing the hinge and both adjacent walls. A second check reveals that the pin cannot be removed while the box sits against its intended backing panel. The insertion direction is reversed before the full cover is printed. These are assembly decisions, not simply printer calibration issues.</p>
 
-<h2>Evaluate useful motion</h2>
+<h2 id="evaluate-useful-motion">Evaluate useful motion</h2>
 
 <p>Use the intended pin and representative panel geometry for the final sample.</p>
 
@@ -206,7 +218,7 @@
 
 <p>Keep the test scope modest. A desktop cover hinge is not evidence that the same shape can support a heavy door or hold a person. Record the panel size, pin, orientation, and observed behavior so future changes can be judged against the actual prototype.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is a separate pin better than a print-in-place hinge?</h3>
 
@@ -221,6 +233,35 @@
 <p>It can be designed that way, but accidental contact at a thin knuckle is not a deliberate stop. Define the contact surfaces and evaluate them under the intended gentle use before relying on that behavior.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/small-project-dependency-upgrade.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you review a dependency upgrade in a small project?</span></a>
+  <a href="/blog/keep-canonical-urls-consistent.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I keep canonical URLs consistent on a static website?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

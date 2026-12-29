@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/shared-coordinate-exported-parts.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you keep separately exported parts in a shared coordinate system?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-purpose-of-shared-placement">Define the purpose of shared placement</a></li>
+    <li><a href="#use-common-references-in-the-model">Use common references in the model</a></li>
+    <li><a href="#inspect-export-and-import-behavior">Inspect export and import behavior</a></li>
+    <li><a href="#check-a-fictional-two-piece-display-frame">Check a fictional two-piece display frame</a></li>
+    <li><a href="#build-a-file-boundary-check">Build a file-boundary check</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Keep separately exported parts aligned: model them against a shared origin, preserve placement during export, and check a combined import before printing. A coordinate system is the origin and axis directions used to describe position. If each file is independently recentered or rotated, their original assembly relationship may be lost even when every part remains correctly shaped.</p>
 
-<h2>Define the purpose of shared placement</h2>
+<h2 id="define-the-purpose-of-shared-placement">Define the purpose of shared placement</h2>
 
 <p>Decide whether the exported files need to reassemble automatically, support a multibody workflow, or simply preserve a reference for review. Not every printing task requires assembly coordinates because parts may be intentionally rearranged on the bed. The important point is to distinguish manufacturing placement from design placement.</p>
 
 <p>Keep a clear record of the original assembled relationship. A combined reference file or an assembly drawing can help, provided it identifies the same revision as the separate parts. Do not rely on filenames alone to explain which face belongs upward or where one body sits relative to another.</p>
 
-<h2>Use common references in the model</h2>
+<h2 id="use-common-references-in-the-model">Use common references in the model</h2>
 
 <p>Create bodies relative to a stable origin and shared axes when they belong to one assembly. If parts are created in separate documents, establish how each document maps to the assembly reference. Write down any intentional offset or rotation.</p>
 
 <p>Avoid using an arbitrary outer face as the only location reference when that face is expected to change. A later size adjustment can move the export origin unintentionally. Shared construction references are often easier to preserve than incidental geometry from an early revision.</p>
 
-<h2>Inspect export and import behavior</h2>
+<h2 id="inspect-export-and-import-behavior">Inspect export and import behavior</h2>
 
 <p>Applications can offer options that preserve placement, center each object, or apply transformations. Read the controls you are using and test their effect with a simple known assembly. Do not assume that two export formats or two applications interpret the workflow identically.</p>
 
 <p>After export, import all relevant parts into a fresh document or scene using the intended downstream method. Check their relative positions before arranging them for printing. This catches a lost transform at the file boundary instead of discovering it after the separate parts have been manually positioned by guesswork.</p>
 
-<h2>Check a fictional two-piece display frame</h2>
+<h2 id="check-a-fictional-two-piece-display-frame">Check a fictional two-piece display frame</h2>
 
 <p>A maker models a frame and removable backplate together. The parts align in CAD, but separate exports are centered independently. When a collaborator imports them, the backplate overlaps the frame incorrectly and appears to have the wrong dimensions.</p>
 
 <p>The maker confirms that the shapes are correct and repeats the export while preserving the shared placement. A fresh combined import reproduces the assembly. For printing, the collaborator then deliberately moves the parts onto the bed, keeping that manufacturing arrangement separate from the assembly reference. The revised handoff removes ambiguity without changing either part&#39;s geometry.</p>
 
-<h2>Build a file-boundary check</h2>
+<h2 id="build-a-file-boundary-check">Build a file-boundary check</h2>
 
 <ul>
   <li>Confirm the assembly origin and axis directions.</li>
@@ -204,7 +216,7 @@
 
 <p>Include a short note explaining whether the files preserve assembly placement or are already arranged for production. If the downstream tool discards transforms, provide another explicit way to reconstruct the relationship. A known limitation is easier to manage than an unexplained mismatch disguised as a fit problem.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does moving parts on the print bed damage the CAD assembly?</h3>
 
@@ -219,6 +231,35 @@
 <p>A combined file can preserve context, while separate files can simplify downstream handling. Choose the workflow that the next tool supports and verify it with a fresh import rather than relying on the format name alone.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/deterministic-time-dependent-tests.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you test code that depends on the current time?</span></a>
+  <a href="/blog/package-project-zip-for-handoff.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I package a small web project as a ZIP someone else can use?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

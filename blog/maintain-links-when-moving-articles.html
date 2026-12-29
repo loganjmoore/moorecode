@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/maintain-links-when-moving-articles.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I move an article without leaving broken internal links?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#inventory-references-before-the-move">Inventory references before the move</a></li>
+    <li><a href="#decide-whether-the-public-address-must-change">Decide whether the public address must change</a></li>
+    <li><a href="#update-outgoing-links-too">Update outgoing links too</a></li>
+    <li><a href="#use-a-controlled-move-checklist">Use a controlled move checklist</a></li>
+    <li><a href="#follow-a-fictional-guide-reorganization">Follow a fictional guide reorganization</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An article move is a change to a published address as well as a file location. Preserve the old route when appropriate, update references to the preferred new address, and verify both incoming and outgoing links. Moving the file alone leaves navigation, metadata, feeds, and section links vulnerable to inconsistent destinations.</p>
 
-<h2>Inventory references before the move</h2>
+<h2 id="inventory-references-before-the-move">Inventory references before the move</h2>
 
 <p>Search the repository for the full URL, relative path, filename, and important fragment identifiers. Shared indexes may build references from metadata rather than containing the complete address literally. Check the article catalog, navigation data, sitemap generator, feed source, and any related-content lists.</p>
 
 <p>Keep a short move record containing the old address, new address, reason, and expected redirect behavior. This is particularly useful when several articles move together. It also helps distinguish a deliberate replacement from an accidental deletion when someone later reviews a broken-link report.</p>
 
-<h2>Decide whether the public address must change</h2>
+<h2 id="decide-whether-the-public-address-must-change">Decide whether the public address must change</h2>
 
 <p>Sometimes a source file can move while its public URL stays stable. A generator may support a path field independent of source location. If the task is simply organizing the repository, retaining the published address can avoid unnecessary redirects and updates to external references.</p>
 
 <p>If the public address must change, use the hosting system&#39;s established redirect mechanism. The old address should lead to the relevant replacement, not automatically to the homepage. Check for existing redirects so the new rule does not create a chain or a loop.</p>
 
-<h2>Update outgoing links too</h2>
+<h2 id="update-outgoing-links-too">Update outgoing links too</h2>
 
 <p>Document-relative links are resolved from the article&#39;s location. Moving a page into another folder can change where its image, stylesheet, download, or sibling article references point. Review the moved page itself, even if every incoming link has been updated successfully.</p>
 
 <p>Fragments need separate attention. If the move also reorganizes headings, a reader&#39;s old deep link may arrive at the correct page but miss the intended section. Preserve durable section identifiers when the content still exists, and verify the behavior of old addresses containing fragments.</p>
 
-<h2>Use a controlled move checklist</h2>
+<h2 id="use-a-controlled-move-checklist">Use a controlled move checklist</h2>
 
 <ul>
   <li>Record old and new public URLs before editing.</li>
@@ -198,13 +210,13 @@
 
 <p>Use an internal-link checker against the built artifact, not only the source tree. Generated paths can differ from source paths. Also inspect the link labels: a technically valid destination can still be misleading if it points to a broader article that no longer answers the promised question.</p>
 
-<h2>Follow a fictional guide reorganization</h2>
+<h2 id="follow-a-fictional-guide-reorganization">Follow a fictional guide reorganization</h2>
 
 <p>A small site moves a maintenance article from a general blog folder into a guides section. The team updates its index card but overlooks a related link in an older article. They also leave a relative image reference pointing to the previous folder&#39;s asset location.</p>
 
 <p>The build inventory catches the missing image, while the link scan identifies the older reference. The team fixes both sources and adds a single redirect from the old article path. A direct visit confirms the new canonical and heading. A request to the old path reaches that same article without an extra intermediate redirect.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should internal links keep using the old redirected address?</h3>
 
@@ -219,6 +231,35 @@
 <p>No. A sitemap does not repair navigation or bookmarks. Check routing, links, metadata, and the moved page&#39;s own dependencies as separate parts of the migration.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/api-response-compatible-changes.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you change an API response without breaking clients?</span></a>
+  <a href="/blog/printed-kit-assembly-sequence.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you document the assembly sequence for a printed kit?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

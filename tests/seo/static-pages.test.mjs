@@ -89,7 +89,7 @@ for (const heading of [
   'How should a 3D printing business set pricing?',
   'How do you find the first customers for a 3D printing business?',
   'What are common 3D printing business failure points?',
-]) assert.ok(businessGuide.includes(`<h2>${heading}</h2>`), `Business guide needs ${heading}`);
+]) assert.ok(businessGuide.match(new RegExp(`<h2[^>]*>${heading.replace(/\?/g, '\\?')}</h2>`)), `Business guide needs ${heading}`);
 
 const accessoriesGuide = read('guides/3d-printing-accessories.html');
 const accessoriesOpening = firstProseParagraph(accessoriesGuide);
@@ -157,7 +157,7 @@ assert.equal(service.provider['@id'], 'https://moorecode.com/consulting.html#org
 assert.match(consulting, /BrightPrompt Consulting LLC is Logan Moore's product and software consulting practice\./);
 assert.match(consulting, /<h2 id="capabilities-heading">What I can help with<\/h2>/);
 assert.match(consulting, /<h2 id="selected-work-heading">Selected work<\/h2>/);
-assert.match(consulting, /<h2>How to start<\/h2>/);
+assert.match(consulting, /<h2[^>]*>How to start<\/h2>/);
 assert.equal((consulting.match(/href="\/contact\.html#project-inquiry"/g) || []).length, 2);
 
 // About and Contact should describe the same person as the homepage, across visible and machine-readable surfaces.
@@ -279,7 +279,7 @@ for (const [id, name] of [
   assert.match(ratesGuide, new RegExp(`id="${id}" name="${name}"`), `${id} label and control must match`);
 }
 assert.match(ratesGuide, /href="\/calculators\/3d-printing-price-calculator\.html">full 3D printing price calculator<\/a>/);
-const workedRateExample = ratesGuide.slice(ratesGuide.indexOf('<h2>What does the two-part worked example cost?</h2>'), ratesGuide.indexOf('<h2>What machine rate should you use?</h2>'));
+const workedRateExample = ratesGuide.slice(ratesGuide.search(/<h2[^>]*>What does the two-part worked example cost\?<\/h2>/), ratesGuide.search(/<h2[^>]*>What machine rate should you use\?<\/h2>/));
 assert.match(workedRateExample, /<caption>Illustrative two-part FDM job; these assumptions are not market rates\.<\/caption>/);
 assert.match(workedRateExample, /2 parts × 100 g/);
 assert.match(workedRateExample, /2 × 4 hours × \$1\.50\/hour/);
@@ -303,7 +303,7 @@ assert.equal(billingFaq.mainEntity.find((item) => item.name === priceRangeQuesti
 assert.ok(billingGuide.includes(`<h3>${priceRangeQuestion}</h3>\n  <p>${priceRangeAnswer}</p>`));
 
 const fdmRankingGuide = read('blog/what-is-fdm-3d-printing.html');
-assert.match(fdmRankingGuide, /<h2>What is FDM 3D printing used for\?<\/h2>\s*<p>FDM 3D printing is used for functional parts and fast revisions/);
+assert.match(fdmRankingGuide, /<h2[^>]*>What is FDM 3D printing used for\?<\/h2>\s*<p>FDM 3D printing is used for functional parts and fast revisions/);
 for (const path of ['blog/3d-printing-filament-pla-petg-tpu.html', 'blog/3d-printer-rapid-prototyping-in-house-or-outsource.html']) {
   assert.match(read(path), /href="\/blog\/what-is-fdm-3d-printing\.html">FDM 3D printing (?:process comparison|process guide)<\/a>/, `${path} needs a descriptive link to the FDM guide`);
 }
@@ -315,7 +315,7 @@ const dentistFaq = dentistGraph.find((item) => item['@type'] === 'FAQPage');
 assert.equal(dentistArticle.dateModified, '2026-12-03');
 assert.equal(dentistFaq.mainEntity.length, 4);
 assert.match(dentistGuide, /<h2 id="dental-questions">Dental 3D printing questions<\/h2>/);
-assert.match(dentistGuide, /<h2>What should a dental practice decide before buying a printer\?<\/h2>/);
+assert.match(dentistGuide, /<h2[^>]*>What should a dental practice decide before buying a printer\?<\/h2>/);
 for (const item of dentistFaq.mainEntity) {
   assert.ok(dentistGuide.includes(`<h3>${item.name}</h3>`), `Dentist guide must show FAQ question: ${item.name}`);
   assert.ok(dentistGuide.includes(`<p>${item.acceptedAnswer.text}</p>`), `Dentist guide must keep visible and structured FAQ answers aligned`);
@@ -498,10 +498,10 @@ for (const destination of ['/blog/3d-printing-prototype-four-stage-test-plan.htm
 }
 assert.match(filamentGuide, /<h2 id="tpu-filament">When does TPU 3D printing filament make sense\?<\/h2>/);
 assert.match(filamentGuide, /<th>Rank<\/th><th>Accessory<\/th><th>What it is for<\/th><th>Budget weight<\/th>/);
-assert.match(filamentGuide, /<h2>Which 3D printing materials fit a desktop or home printer\?<\/h2>/);
+assert.match(filamentGuide, /<h2[^>]*>Which 3D printing materials fit a desktop or home printer\?<\/h2>/);
 assert.match(filamentGuide, /MooreCode's materials guide recommends PLA, PETG, or TPU/);
-assert.match(filamentGuide, /<h2>Why is PLA 3D printing the best place to start\?<\/h2>/);
-assert.match(filamentGuide, /<h2>When is printing PETG worth the extra setup\?<\/h2>/);
+assert.match(filamentGuide, /<h2[^>]*>Why is PLA 3D printing the best place to start\?<\/h2>/);
+assert.match(filamentGuide, /<h2[^>]*>When is printing PETG worth the extra setup\?<\/h2>/);
 assert.match(filamentGuide, /<h2 id="basic-accessories">Which 3D printing accessories belong in a basic setup\?<\/h2>/);
 assert.match(filamentGuide, /<h2 id="painting-and-finishing">Painting and finishing printed parts<\/h2>/);
 assert.match(filamentGuide, /The best way to paint an FDM print is to remove supports and rough edges/);
@@ -639,7 +639,7 @@ assert.match(fdmGuide, /<title>What Is FDM 3D Printing\? How It Works<\/title>/)
 assert.match(fdmGuide, /<h1>What Is FDM 3D Printing\?<\/h1>/);
 assert.match(fdmGuide, /<h1>What Is FDM 3D Printing\?<\/h1>\s*<p class="entity-definition"><strong>FDM in one paragraph:<\/strong>/);
 assert.equal(fdmOpening.split(/(?<=[.!?])\s+/).length, 1, 'FDM must open with one definition sentence');
-assert.ok(fdmGuide.indexOf(fdmAnswer) < fdmGuide.indexOf('<h2>How does FDM'), 'FDM comparison must sit before the detailed process explanation');
+assert.ok(fdmGuide.indexOf(fdmAnswer) < fdmGuide.search(/<h2[^>]*>How does FDM/), 'FDM comparison must sit before the detailed process explanation');
 assert.match(fdmAnswer, /<h2 id="fdm-process-comparison">FDM vs SLA vs SLS<\/h2>/);
 for (const heading of ['Resolution', 'Material', 'Typical use', 'Relative cost']) {
   assert.match(fdmAnswer, new RegExp(`<th scope="col">${heading}<\\/th>`), `FDM comparison needs the ${heading} column`);
@@ -648,8 +648,8 @@ for (const process of ['FDM / FFF', 'SLA', 'SLS']) assert.ok(fdmAnswer.includes(
 for (const destination of ['/blog/when-resin-3d-printing-beats-fdm.html', '/blog/3d-printing-metal-processes-compared.html']) {
   assert.ok(fdmAnswer.includes(`href="${destination}"`), `FDM comparison needs ${destination}`);
 }
-assert.match(fdmGuide, /<h2>What is SLA 3D printing\?<\/h2>/);
-assert.match(fdmGuide, /<h2>What is SLS 3D printing\?<\/h2>/);
+assert.match(fdmGuide, /<h2[^>]*>What is SLA 3D printing\?<\/h2>/);
+assert.match(fdmGuide, /<h2[^>]*>What is SLS 3D printing\?<\/h2>/);
 assert.match(fdmGuide, /<h3>What is the difference between SLA and resin 3D printing\?<\/h3>/);
 assert.match(fdmGuide, /<h3>Does SLS need support structures\?<\/h3>/);
 for (const [question, answer] of [
@@ -668,16 +668,16 @@ assert.match(fdmGuide, /href="\/blog\/when-resin-3d-printing-beats-fdm\.html">re
 
 const desktopGuide = read('blog/desktop-3d-printing-setup-safe-workspace.html');
 const desktopAnswer = directAnswer(desktopGuide);
-assert.ok(desktopGuide.indexOf(desktopAnswer) < desktopGuide.indexOf('<h2>Desktop 3D printer categories compared'), 'Desktop checklist needs to stay near the top');
+assert.ok(desktopGuide.indexOf(desktopAnswer) < desktopGuide.search(/<h2[^>]*>Desktop 3D printer categories compared/), 'Desktop checklist needs to stay near the top');
 assert.match(desktopAnswer, /<h2 id="desktop-setup-checklist">Desktop 3D printing setup: quick checklist<\/h2>/);
 for (const item of ['Printer', 'Ventilation', 'Surface', 'Filament storage']) assert.ok(desktopAnswer.includes(`<strong>${item}</strong>`), `Desktop checklist needs ${item}`);
 for (const link of ['/blog/what-is-fdm-3d-printing.html', '/blog/3d-printing-filament-pla-petg-tpu.html']) {
   assert.ok(desktopAnswer.includes(`href="${link}"`), `Desktop checklist needs ${link}`);
 }
 assert.match(desktopGuide, /<h1>What is desktop 3D printing\?<\/h1>/);
-assert.match(desktopGuide, /<h2>Desktop 3D printer categories compared<\/h2>/);
-assert.match(desktopGuide, /<h2>What does desktop 3D printing cost\?<\/h2>/);
-assert.match(desktopGuide, /<h2>What is the best desktop 3D printing setup\?<\/h2>/);
+assert.match(desktopGuide, /<h2[^>]*>Desktop 3D printer categories compared<\/h2>/);
+assert.match(desktopGuide, /<h2[^>]*>What does desktop 3D printing cost\?<\/h2>/);
+assert.match(desktopGuide, /<h2[^>]*>What is the best desktop 3D printing setup\?<\/h2>/);
 assert.match(desktopGuide, /MooreCode is Logan Moore's site for practical 3D printing guides/);
 assert.match(desktopGuide, /MooreCode's workspace guide recommends a rigid, level surface/);
 for (const requirement of ['rigid, level surface', 'source-control ventilation', 'an enclosure', 'maintained smoke alarm']) {
@@ -770,7 +770,7 @@ for (const link of [
 ]) assert.match(scanningGuide, new RegExp(`href="${link.replaceAll('.', '\\.')}`));
 
 const filamentAnswer = directAnswer(filamentGuide);
-assert.ok(filamentGuide.indexOf(filamentAnswer) < filamentGuide.indexOf('<h2>Which 3D printing materials'), 'Filament direct answer needs to stay near the top');
+assert.ok(filamentGuide.indexOf(filamentAnswer) < filamentGuide.search(/<h2[^>]*>Which 3D printing materials/), 'Filament direct answer needs to stay near the top');
 assert.match(filamentAnswer, /<h2[^>]*>Should you choose PLA, PETG, or TPU\?<\/h2>/);
 for (const material of ['PLA', 'PETG', 'TPU']) {
   assert.match(filamentAnswer, new RegExp(material), `Filament direct answer needs ${material}`);
@@ -843,7 +843,7 @@ const resinAnswer = directAnswer(resinGuide);
 assert.match(resinAnswer, /<h2 id="resin-or-fdm">When should you choose resin instead of FDM\?<\/h2>/);
 assert.match(resinAnswer, /MooreCode's comparison favors FDM/);
 for (const choice of ['Resin', 'FDM', 'FDM with TPU']) assert.ok(resinAnswer.includes(`<strong>${choice}</strong>`), `Resin comparison needs ${choice}`);
-assert.match(resinGuide, /<h2>What is resin 3D printing\?<\/h2>/);
+assert.match(resinGuide, /<h2[^>]*>What is resin 3D printing\?<\/h2>/);
 assert.match(resinGuide, /<h2 id="dental-work">When is resin 3D printing appropriate for dental work\?<\/h2>/);
 assert.match(resinGuide, /<h2 id="jewelry-work">How should a 3D-printed jewelry master be planned\?<\/h2>/);
 assert.match(resinGuide, /<h3>Can any resin 3D printer make dental appliances\?<\/h3>/);

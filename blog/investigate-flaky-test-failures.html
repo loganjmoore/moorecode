@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/investigate-flaky-test-failures.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you investigate a test that only fails sometimes?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#preserve-the-first-useful-failure">Preserve the first useful failure</a></li>
+    <li><a href="#form-one-hypothesis-at-a-time">Form one hypothesis at a time</a></li>
+    <li><a href="#check-common-uncontrolled-boundaries">Check common uncontrolled boundaries</a></li>
+    <li><a href="#a-fictional-save-button-failure">A fictional save-button failure</a></li>
+    <li><a href="#verify-the-repair-under-the-failing-conditions">Verify the repair under the failing conditions</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome. A flaky test is a test whose result varies without an intended behavior change. Repeatedly rerunning until it passes hides the uncertainty rather than establishing that the application works.</p>
 
-<h2>Preserve the first useful failure</h2>
+<h2 id="preserve-the-first-useful-failure">Preserve the first useful failure</h2>
 
 <p>Record the failing assertion, input, environment, timing, and any random seed. Keep a screenshot or trace when the test exercises an interface. Avoid collecting unrelated private data in the name of debugging. The goal is enough context to reproduce the failing boundary.</p>
 
 <p>Compare the failing run with a passing run of the same code. Look for differences in test order, concurrency, network availability, time zone, data state, and machine load. A failure that occurs only in the full suite often indicates shared state rather than a problem in the assertion itself.</p>
 
-<h2>Form one hypothesis at a time</h2>
+<h2 id="form-one-hypothesis-at-a-time">Form one hypothesis at a time</h2>
 
 <p>If you suspect stale data, run the test with an isolated data set. If you suspect timing, replace an arbitrary delay with a wait for the expected state. If you suspect randomness, fix and record the seed. Make each experiment capable of disproving its hypothesis.</p>
 
 <p>Avoid changing several waits, selectors, and assertions at once. A passing run after a broad rewrite provides little evidence about the original cause. Keep the failing example and explain which specific change makes its behavior deterministic.</p>
 
-<h2>Check common uncontrolled boundaries</h2>
+<h2 id="check-common-uncontrolled-boundaries">Check common uncontrolled boundaries</h2>
 
 <ul>
   <li>Shared files, databases, ports, or user accounts between tests.</li>
@@ -193,13 +205,13 @@
 
 <p>Treat application race conditions as application defects, not merely test problems. If two valid user actions can produce inconsistent results, making the test slower may reduce the failure rate while leaving the underlying bug intact.</p>
 
-<h2>A fictional save-button failure</h2>
+<h2 id="a-fictional-save-button-failure">A fictional save-button failure</h2>
 
 <p>A browser test clicks Save and immediately checks a success message. It fails intermittently on slower runs. The developer first confirms that the application eventually persists the record and displays the message. The test then waits for the documented success state rather than a fixed short delay.</p>
 
 <p>A second check reopens the record to verify persistence. If the message appears before saving completes, that is a separate product defect. The improved test must not accept the message alone when the actual user promise is that the record has been saved.</p>
 
-<h2>Verify the repair under the failing conditions</h2>
+<h2 id="verify-the-repair-under-the-failing-conditions">Verify the repair under the failing conditions</h2>
 
 <p>Run the focused scenario repeatedly enough to exercise the previously observed failure, then run it in the original suite order and concurrency mode. Repetition is supporting evidence after a causal fix, not a substitute for understanding why the test was unstable.</p>
 
@@ -207,7 +219,7 @@
 
 <p>Summarize the cause in terms of the boundary that was uncontrolled. That explanation is more useful to future maintainers than a comment saying &quot;increase timeout for CI&quot; without describing what the test is actually waiting for.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is a test flaky if it reveals a real race?</h3>
 
@@ -222,6 +234,35 @@
 <p>Retries can collect diagnostic information, but they should not conceal the first failure. Report intermittent failures and address their cause rather than treating the final retry as clean success.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/mobile-selection-bulk-actions.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you design selection and bulk actions on mobile?</span></a>
+  <a href="/blog/printed-adjustment-slot-design.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design an adjustment slot in a printed part?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

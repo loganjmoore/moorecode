@@ -162,28 +162,28 @@
     </table>
   </section>
 
-  <h2>Why does maximum speed overstate real print performance?</h2>
+  <h2 id="why-does-maximum-speed-overstate-real-print-performance">Why does maximum speed overstate real print performance?</h2>
   <p>Maximum speed overstates real print performance when a model has short segments, corners, small perimeters, or flow-limited extrusion. The toolhead must accelerate toward the target, slow for direction changes, and stay within the hotend's ability to melt plastic.</p>
 
   <p><a href="https://www.creality.com/uk/products/creality-k1-3d-printer">Creality publishes</a> 600 mm/s maximum speed, 20,000 mm/s² acceleration, and 32 mm³/s maximum hotend flow for the K1. Its footnote says the 600 mm/s result was reached in Surface Mode at 0.1 mm layer height, and it lists 300 mm/s as typical speed. These are useful manufacturer specifications for that printer; they are not an independent guarantee for another model, filament, nozzle, or quality target.</p>
 
   <p>I copy the footnotes into the comparison table. A speed attached to travel, sparse infill, or a special surface test cannot stand in for every wall. If one maker discloses typical speed and another supplies only a peak, the missing value stays unknown.</p>
 
-  <h2>How do acceleration and model geometry change print time?</h2>
+  <h2 id="how-do-acceleration-and-model-geometry-change-print-time">How do acceleration and model geometry change print time?</h2>
   <p>Acceleration and model geometry change print time by deciding how often the toolhead reaches its commanded speed. A long straight line gives the machine room to accelerate; a small gear with constant direction changes may spend most of its time below the headline velocity.</p>
 
   <p><a href="https://www.klipper3d.org/Resonance_Compensation.html">Klipper's official resonance guide says its example's gap begins widening at 3,500 mm/s² and selects 3,000 mm/s² to avoid excessive smoothing.</a> The guide tells users to choose the lower acceleration allowed by ringing and smoothing tests. Those numbers describe that example print, not a safe default for another machine.</p>
 
   <p>Klipper also says input shaping by itself has “pretty much no impact on the print times”; the configured maximum acceleration does. Input shaping can make a higher tested limit usable, but the calibration result and visible detail set that limit. This is one reason a fast printer needs a rigid, correctly assembled motion system instead of only faster firmware.</p>
 
-  <h2>How does volumetric flow cap a high-speed printer?</h2>
+  <h2 id="how-does-volumetric-flow-cap-a-high-speed-printer">How does volumetric flow cap a high-speed printer?</h2>
   <p>Volumetric flow caps a high-speed printer when the requested line volume per second exceeds what the hotend can melt and push consistently. The slicer combines line width, layer height, and linear speed to produce that flow demand.</p>
 
   <p>A larger nozzle or thicker layer moves more plastic for every millimeter of travel, so the same hotend flow limit produces a lower linear speed. Material also matters: a flow test performed with one filament and temperature does not establish the same limit for PETG, filled material, or another supplier's PLA. The <a href="/blog/3d-printing-filament-pla-petg-tpu.html">MooreCode filament comparison covers the practical material differences</a> that a single speed figure omits.</p>
 
   <p>Keep the volumetric cap visible in the slicer profile. If a vendor supplies a high-speed profile, inspect nozzle size, line width, layer height, temperature, acceleration, cooling, walls, and infill before comparing its estimated time with your normal profile.</p>
 
-  <h2>What should a fair high-speed printer test hold constant?</h2>
+  <h2 id="what-should-a-fair-high-speed-printer-test-hold-constant">What should a fair high-speed printer test hold constant?</h2>
   <p>A fair high-speed printer test should hold the model, material family, dry condition, nozzle diameter, layer height, line width, wall count, top and bottom layers, infill, supports, and acceptance checks constant. Record every machine-specific change that remains necessary.</p>
 
   <ol>
@@ -197,7 +197,7 @@
 
   <p>The <a href="/blog/3d-printing-prototype-four-stage-test-plan.html">prototype test-plan guide separates visual, fit, functional, and pilot evidence</a>. Use the stage that matches the reason you need speed; a quick decorative draft and a quick loaded bracket have different pass criteria.</p>
 
-  <h2>How should energy be included in a speed comparison?</h2>
+  <h2 id="how-should-energy-be-included-in-a-speed-comparison">How should energy be included in a speed comparison?</h2>
   <p>Energy should be measured for the complete job because a faster print may draw a different average wattage while it runs. MooreCode's tracked calculator example uses 2 parts at 4 hours each and 120 W average power, so its source-backed batch workload is 2 × 4 × 120 = 960 watt-hours, or 0.96 kWh after dividing by 1,000.</p>
 
   <table>
@@ -212,17 +212,17 @@
 
   <p>This multiplication supports the measurement method, not a claim about a specific high-speed printer. Real power varies as heaters and motors cycle. Use a measured average and the complete job time in the <a href="/calculators/3d-printing-price-calculator.html">MooreCode print cost calculator</a>; do not assume that cutting time by a percentage cuts energy by the same percentage.</p>
 
-  <h2>When is a resin printer the faster choice?</h2>
+  <h2 id="when-is-a-resin-printer-the-faster-choice">When is a resin printer the faster choice?</h2>
   <p>A resin printer can be the faster choice when a build plate holds many short, detailed parts because each layer exposes across the plate rather than tracing every perimeter with a nozzle. Wash, dry, support removal, curing, ventilation, PPE, and waste handling remain part of the elapsed workflow.</p>
 
   <p>For one large solid object, a filament machine may finish sooner or require less post-processing. Compare the full batch and acceptance criteria instead of machine motion alone. The <a href="/blog/when-resin-3d-printing-beats-fdm.html">resin-versus-FDM guide maps detail, batch layout, handling, and safety</a> before speed becomes the deciding number.</p>
 
-  <h2>How do you choose a high-speed 3D printer?</h2>
+  <h2 id="how-do-you-choose-a-high-speed-3d-printer">How do you choose a high-speed 3D printer?</h2>
   <p>Choose a high-speed 3D printer by asking for the shortest repeatable time on your representative parts at an acceptable quality level. Shortlist machines whose build volume, materials, nozzle options, profiles, service access, and workspace needs fit the job, then compare disclosed acceleration and flow limits.</p>
 
   <p>Download the sample profiles and open them before buying. Check replacement-part availability, firmware support, calibration procedures, noise information, and the documented benchmark conditions. If you cannot reproduce the claim or define a passing part, the speed figure belongs in the marketing column.</p>
 
-  <h2>What do people ask about high-speed 3D printers?</h2>
+  <h2 id="what-do-people-ask-about-high-speed-3d-printers">What do people ask about high-speed 3D printers?</h2>
   <p>Buyers usually ask what qualifies as high speed, which specification matters, what input shaping changes, and how to run a fair benchmark.</p>
 
   <h3>What makes a 3D printer high speed?</h3>
@@ -237,6 +237,35 @@
   <h3>How should two fast 3D printers be benchmarked?</h3>
   <p>Slice the same model with disclosed material, nozzle, layer height, line width, walls, infill, acceleration, and flow limits. Compare total time, mass, dimensions, defects, noise, energy, and repeat results.</p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+      
+      <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+      
+      <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/small-3d-printing-setup-measure-workbench-first.html">
+      
+      <span class="related-title">Small 3D Printing Setup: Measure the Workbench First</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Can a 3D Printer Print Another 3D Printer? Checklist</span></a>
+  <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Common Build Mistakes in a 3D-Printed 3D Printer</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/reduce-app-notification-fatigue.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you reduce notification fatigue in a reminder app?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#separate-reminders-from-announcements">Separate reminders from announcements</a></li>
+    <li><a href="#start-with-a-manageable-default">Start with a manageable default</a></li>
+    <li><a href="#give-users-control-at-the-point-of-friction">Give users control at the point of friction</a></li>
+    <li><a href="#examine-a-fictional-practice-tracker">Examine a fictional practice tracker</a></li>
+    <li><a href="#measure-whether-alerts-remain-useful">Measure whether alerts remain useful</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Notification fatigue is a loss of attention caused by excessive or unhelpful alerts. Reduce it by tying each reminder to an explicit user intention, giving people control over timing, and stopping alerts when they no longer help. A useful reminder arrives when a person can act and clearly identifies the decision or task awaiting them.</p>
 
-<h2>Separate reminders from announcements</h2>
+<h2 id="separate-reminders-from-announcements">Separate reminders from announcements</h2>
 
 <p>Inventory the messages the app can send. User-requested reminders, important changes to existing work, product announcements, and promotional messages have different purposes. Combining them under one vague switch prevents people from keeping useful alerts while disabling distractions.</p>
 
 <p>For each category, write the reason it exists and what action the recipient can take. If no useful action or awareness follows, reconsider whether a notification is needed at all. An in-app update may communicate the information without interrupting someone&#39;s day.</p>
 
-<h2>Start with a manageable default</h2>
+<h2 id="start-with-a-manageable-default">Start with a manageable default</h2>
 
 <p>Let users choose reminders as part of setting up the relevant task. Show the actual schedule in understandable language. &quot;Every weekday at 8:30 AM&quot; is clearer than an unexplained recurrence code or a collection of unlabeled toggles.</p>
 
 <p>Avoid silently enabling several alerts for one event. If a task gets a morning reminder, a due-time reminder, and repeated overdue messages, explain that sequence before saving. The combined experience matters more than whether each individual alert seems reasonable.</p>
 
-<h2>Give users control at the point of friction</h2>
+<h2 id="give-users-control-at-the-point-of-friction">Give users control at the point of friction</h2>
 
 <p>Make it easy to change the reminder that just interrupted them. A useful destination opens the relevant item and exposes its schedule. Generic navigation to a crowded home screen creates work before the user can resolve the interruption.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Respect the user&#39;s language around postponement. A person who chooses &quot;Tomorrow&quot; expects a recognizable next-day time, not an unexplained interval that happens to cross midnight. State the resulting time before or immediately after the choice.</p>
 
-<h2>Examine a fictional practice tracker</h2>
+<h2 id="examine-a-fictional-practice-tracker">Examine a fictional practice tracker</h2>
 
 <p>A music practice app lets a user schedule practice on Monday, Wednesday, and Friday evenings. The user completes Monday&#39;s session early. Monday&#39;s reminder should no longer ask them to do the same session, unless they deliberately requested a separate preparation alert.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer tests the schedule using a written sequence of actions and expected messages. That sequence exposes contradictions that are easy to miss when testing one notification in isolation.</p>
 
-<h2>Measure whether alerts remain useful</h2>
+<h2 id="measure-whether-alerts-remain-useful">Measure whether alerts remain useful</h2>
 
 <p>Gather feedback about unwanted timing, duplicate alerts, and reminders that arrive after completion. Do not judge quality solely by whether users open a notification. A person may act without opening the app, or open it only to disable an irritating alert.</p>
 
 <p>During testing, review an entire simulated week. Include changes in routine, completion before the scheduled time, snoozing, pausing, and returning after an absence. Verify the schedule shown in the interface against what is actually planned. An accurate schedule preview gives users a chance to catch mistakes before interruptions occur.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should overdue tasks generate repeated notifications?</h3>
 
@@ -222,6 +234,35 @@
 <p>Keep the task and its schedule understandable inside the app. Explain the current limitation near reminder settings, and avoid claiming that a reminder will arrive when the app cannot establish that capability.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/clean-up-duplicate-project-files.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I clean up duplicate project files without losing the original?</span></a>
+  <a href="/blog/deterministic-time-dependent-tests.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you test code that depends on the current time?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/first-layer-mating-edge-clearance.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you keep first-layer expansion from blocking a printed mating edge?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#confirm-where-the-interference-occurs">Confirm where the interference occurs</a></li>
+    <li><a href="#protect-the-functional-reference">Protect the functional reference</a></li>
+    <li><a href="#keep-model-and-process-changes-traceable">Keep model and process changes traceable</a></li>
+    <li><a href="#fix-a-fictional-stacking-tray">Fix a fictional stacking tray</a></li>
+    <li><a href="#verify-more-than-initial-insertion">Verify more than initial insertion</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Keep first-layer expansion from blocking a joint by identifying which bed-facing edges participate in the fit, checking the actual printed profile, and providing a deliberate relief or verified process adjustment. First-layer expansion is an outward enlargement near the build surface. It can obstruct an otherwise correctly sized lid, tab, or locating shoulder.</p>
 
-<h2>Confirm where the interference occurs</h2>
+<h2 id="confirm-where-the-interference-occurs">Confirm where the interference occurs</h2>
 
 <p>Inspect the mating edge from the side and compare the lowest region with the layers above it. If the part enters after the bottom edge is lightly relieved, that is useful evidence, but do not immediately assume every fit issue has the same cause.</p>
 
 <p>Look for other sources of interference such as a seam, rough support contact, or incorrect dimensions throughout the part. A joint that is tight along its entire height may need a different correction from one blocked only at the first few layers. Record the location before changing the model or printer profile.</p>
 
-<h2>Protect the functional reference</h2>
+<h2 id="protect-the-functional-reference">Protect the functional reference</h2>
 
 <p>Decide which surface establishes position. A small chamfer or relief at a nonlocating entry edge can prevent the bed-facing region from controlling fit. Keep enough unchanged surface above it to perform the actual locating function.</p>
 
 <p>Do not remove material indiscriminately from a face that sets alignment or height. A relief should have a clear purpose and extent. If the part sits on the same surface that also locates the assembly, consider whether a separate reference shoulder would make the design less sensitive to the first layer.</p>
 
-<h2>Keep model and process changes traceable</h2>
+<h2 id="keep-model-and-process-changes-traceable">Keep model and process changes traceable</h2>
 
 <p>A slicer compensation and a CAD relief can both affect the same edge. Record which one is used so they do not accidentally combine into excessive clearance. When transferring the model to another printer or profile, recheck the physical result.</p>
 
 <p>Inspect the first layer and follow the printer&#39;s normal setup guidance if the process itself is visibly inconsistent. A geometry allowance should not become a way to ignore a poorly formed base. The goal is a repeatable joint with a documented printing method, not a single successful forced assembly.</p>
 
-<h2>Fix a fictional stacking tray</h2>
+<h2 id="fix-a-fictional-stacking-tray">Fix a fictional stacking tray</h2>
 
 <p>A maker prints trays that stack using a shallow locating rim. The upper tray stops at the lower tray&#39;s opening even though measurements higher on the rim appear correct. A side inspection shows the bed-facing edge is slightly wider than the rest.</p>
 
 <p>The maker prints a short corner sample with a small entry relief, leaving the upper locating surface unchanged. It seats without catching and still keeps the trays aligned. A full tray is then checked because large flat parts can introduce additional distortion that the small sample does not represent. The relief addresses the observed edge while preserving the intended reference.</p>
 
-<h2>Verify more than initial insertion</h2>
+<h2 id="verify-more-than-initial-insertion">Verify more than initial insertion</h2>
 
 <ul>
   <li>Identify the actual bed-facing mating surfaces.</li>
@@ -204,7 +216,7 @@
 
 <p>Save the successful sample and note how it was printed. If future parts begin catching again, compare the first-layer condition and settings before enlarging the entire joint. Otherwise repeated compensations can gradually remove the locating geometry that made the assembly useful.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is sanding the bottom edge an acceptable fix?</h3>
 
@@ -219,6 +231,35 @@
 <p>The larger part may have additional distortion or alignment differences. A coupon isolates a local edge question, while the full assembly confirms that the entire geometry works together.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/sliding-lid-binding-check.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Why does a printed sliding lid bind halfway through its travel?</span></a>
+  <a href="/blog/split-oversized-print-model.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Where should you split a model that is larger than the print bed?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

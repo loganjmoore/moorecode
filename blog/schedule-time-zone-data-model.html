@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/schedule-time-zone-data-model.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How should an app store a recurring event&#39;s time zone?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#ask-what-the-time-means">Ask what the time means</a></li>
+    <li><a href="#keep-the-schedule-ingredients-separate">Keep the schedule ingredients separate</a></li>
+    <li><a href="#define-ambiguous-time-behavior">Define ambiguous-time behavior</a></li>
+    <li><a href="#work-through-a-fictional-weekly-meeting">Work through a fictional weekly meeting</a></li>
+    <li><a href="#build-tests-around-boundaries">Build tests around boundaries</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Store a recurring event&#39;s intended local time and named time zone when the event is meant to follow a local clock. A single converted timestamp does not fully describe future repetitions. Distinguish the recurrence rule from each occurrence&#39;s actual instant, and specify how the app handles local times that are skipped or repeated during clock changes. A recurring local schedule is a rule tied to a calendar and a place, rather than one fixed offset.</p>
 
-<h2>Ask what the time means</h2>
+<h2 id="ask-what-the-time-means">Ask what the time means</h2>
 
 <p>&quot;Every Tuesday at nine in the morning in Chicago&quot; differs from &quot;every 168 hours.&quot; The first follows a local calendar and clock. The second describes an elapsed interval. Neither interpretation is universally correct, so ask which promise the user is making when they create the schedule.</p>
 
 <p>Also distinguish the event&#39;s time zone from the viewer&#39;s current time zone. A traveler might want to see an appointment in their current local time while the appointment itself remains anchored to its original location. Changing display preferences should not silently reschedule the event.</p>
 
-<h2>Keep the schedule ingredients separate</h2>
+<h2 id="keep-the-schedule-ingredients-separate">Keep the schedule ingredients separate</h2>
 
 <p>Store the recurrence pattern, local time, intended time zone, start boundary, and any end condition. Record exceptions such as a canceled occurrence or a one-time moved appointment without changing the entire recurring series unless the user chooses that action.</p>
 
 <p>Use established date and time facilities for conversion and recurrence calculations. Avoid implementing time zone rules as a fixed number of hours added to a timestamp. Offsets can vary, and a location&#39;s rules are distinct from its offset at one particular moment.</p>
 
-<h2>Define ambiguous-time behavior</h2>
+<h2 id="define-ambiguous-time-behavior">Define ambiguous-time behavior</h2>
 
 <ul>
   <li>Decide whether a nonexistent local time is skipped or moved.</li>
@@ -193,19 +205,19 @@
 
 <p>These choices should be part of the schedule contract, not accidental library defaults. The interface does not need a long technical explanation, but it should make consequential changes reviewable before saving.</p>
 
-<h2>Work through a fictional weekly meeting</h2>
+<h2 id="work-through-a-fictional-weekly-meeting">Work through a fictional weekly meeting</h2>
 
 <p>A small team schedules a weekly review for 9:00 a.m. in its office&#39;s time zone. A teammate visits another region and opens the app. The meeting should still belong to the office schedule, while the teammate can see its equivalent local time.</p>
 
 <p>If the teammate changes their device time zone, the schedule itself should not move. If an administrator deliberately relocates the recurring meeting, the app should preview which future occurrences will change. A confirmation can name the effective date and preserve completed meetings in the history.</p>
 
-<h2>Build tests around boundaries</h2>
+<h2 id="build-tests-around-boundaries">Build tests around boundaries</h2>
 
 <p>Test dates before and after a clock change, an event near midnight, a month boundary, and an exception to one occurrence. Include a user changing device time zones between creation and viewing. Verify both the displayed local time and the underlying occurrence instant.</p>
 
 <p>Use a controllable clock in tests rather than depending on the date the suite happens to run. Save representative expected outcomes with an explanation of the scheduling rule. If a date library or time zone data changes, review those expectations deliberately instead of automatically accepting every new output.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every time be stored as a universal timestamp?</h3>
 
@@ -220,6 +232,35 @@
 <p>It can simplify the main display, but provide enough context to resolve ambiguity. Show the schedule&#39;s zone when creating, editing, or comparing events across locations.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/optional-drag-and-drop-controls.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you make drag-and-drop optional in an app?</span></a>
+  <a href="/blog/make-article-data-tables-readable.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I make an article table readable on small screens and with assistive technology?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

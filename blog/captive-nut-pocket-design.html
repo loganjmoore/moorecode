@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/captive-nut-pocket-design.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you design a captive nut pocket in a 3D-printed part?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-what-the-nut-must-do">Identify what the nut must do</a></li>
+    <li><a href="#measure-the-hardware-you-will-actually-use">Measure the hardware you will actually use</a></li>
+    <li><a href="#support-the-walls-around-the-pocket">Support the walls around the pocket</a></li>
+    <li><a href="#try-a-fictional-adjustment-knob">Try a fictional adjustment knob</a></li>
+    <li><a href="#check-assembly-before-loading">Check assembly before loading</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Design a captive nut pocket by measuring the actual nut, providing an insertion route, and giving the surrounding plastic enough support to resist rotation without relying on a forced fit. The pocket must hold the nut in its useful position while still allowing the bolt to start straight. Test a small pocket sample before committing the feature to a larger part. A captive nut pocket is a shaped recess that keeps a nut positioned and resists its rotation during fastening.</p>
 
-<h2>Identify what the nut must do</h2>
+<h2 id="identify-what-the-nut-must-do">Identify what the nut must do</h2>
 
 <p>A captive nut can solve several different problems. It may provide a reusable thread, prevent a nut from turning where a wrench cannot reach, or keep hardware from falling out during assembly. Decide which problem matters because the best insertion route changes with the goal.</p>
 
 <p>A side-loading pocket is accessible after printing but needs a way to keep the nut from sliding out. A pocket loaded from an open face may be simpler, provided the face remains reachable until the bolt is installed. Do not bury the only insertion opening beneath a part that must already be attached.</p>
 
-<h2>Measure the hardware you will actually use</h2>
+<h2 id="measure-the-hardware-you-will-actually-use">Measure the hardware you will actually use</h2>
 
 <p>Measure across the nut&#39;s flats and its thickness. Inspect corners, coatings, and any flange or locking feature that affects the shape. Use those measurements as starting geometry, then add intentional clearance that will be evaluated with a printed sample.</p>
 
 <p>Keep the bolt passage separate from the nut pocket. The bolt should reach the thread without dragging the nut sideways or forcing it to tilt. Include a small lead-in where appropriate, but preserve enough flat contact area to stop rotation. A pocket that is merely a loose oversized hexagon may be easy to assemble yet fail at its intended holding task.</p>
 
-<h2>Support the walls around the pocket</h2>
+<h2 id="support-the-walls-around-the-pocket">Support the walls around the pocket</h2>
 
 <p>Look at the path from the bolt load through the nut and into the printed part. Thin walls beside the nut can spread apart, and a thin floor beneath it can deform. Increasing the outer dimensions near the pocket may be more effective than only changing the pocket clearance.</p>
 
 <p>Consider print orientation as well. A pocket roof may need bridging or support, while a side opening can affect wall continuity. Inspect the sliced layers around the entire feature. The CAD model can look solid even when the chosen settings leave a narrow section with little continuous material.</p>
 
-<h2>Try a fictional adjustment knob</h2>
+<h2 id="try-a-fictional-adjustment-knob">Try a fictional adjustment knob</h2>
 
 <p>Suppose a maker is building a hand-adjusted stop for a tabletop assembly fixture. A bolt passes through the stop and engages a nut hidden in the base. The first sample holds the nut tightly, but insertion requires squeezing the walls apart.</p>
 
 <p>Instead of forcing the nut into the full fixture, print three small pocket samples with slightly different clearances. Keep their wall thickness and orientation consistent with the planned base. Select the sample that accepts the nut by the intended method, prevents easy rotation, and allows the bolt to start by hand. This tests the actual joint instead of a measurement in isolation.</p>
 
-<h2>Check assembly before loading</h2>
+<h2 id="check-assembly-before-loading">Check assembly before loading</h2>
 
 <p>Perform the following checks with representative hardware and modest hand assembly appropriate to the prototype.</p>
 
@@ -205,7 +217,7 @@
 
 <p>If the nut must remain captive with no bolt installed, test that state explicitly. A removable cover or retaining lip may be useful, but it must not obstruct the bolt or become the primary load-bearing surface unintentionally. Record which nut and bolt were used so future reproductions can be checked against the same geometry.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should a captive nut be a press fit?</h3>
 
@@ -220,6 +232,35 @@
 <p>Possible causes include excessive clearance, rounded pocket corners, thin surrounding walls, or insufficient contact depth. Inspect the physical sample while gently assembling it to identify which surface is moving.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/diagnose-stale-css-static-website.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Why is my website still showing old CSS after I publish changes?</span></a>
+  <a href="/blog/consistent-money-rounding-code.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Where should an app round calculated amounts?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

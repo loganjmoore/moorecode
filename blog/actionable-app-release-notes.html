@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/actionable-app-release-notes.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you write app release notes users can act on?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start-from-verified-behavior">Start from verified behavior</a></li>
+    <li><a href="#describe-the-before-and-after">Describe the before and after</a></li>
+    <li><a href="#highlight-required-action-separately">Highlight required action separately</a></li>
+    <li><a href="#draft-notes-for-a-fictional-sketch-app">Draft notes for a fictional sketch app</a></li>
+    <li><a href="#keep-a-durable-change-history">Keep a durable change history</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A release note is a user-facing explanation of what changed in a particular app version. Describe what now works differently, who benefits, and whether any action is needed. Lead with the most useful change and describe fixes in the language of the task. Avoid vague claims such as &quot;many improvements&quot; when a concrete explanation is available.</p>
 
-<h2>Start from verified behavior</h2>
+<h2 id="start-from-verified-behavior">Start from verified behavior</h2>
 
 <p>Review the actual release contents and validation evidence before drafting. A merged change may not be included in the build being distributed. A feature behind a restricted rollout may not be available to everyone reading the notes. Match every statement to the audience and version receiving it.</p>
 
 <p>Separate visible improvements from internal maintenance. Internal work can matter, but users usually need to understand its effect rather than the name of a refactor. If there is no observable benefit worth describing, a short maintenance statement is better than an inflated promise.</p>
 
-<h2>Describe the before and after</h2>
+<h2 id="describe-the-before-and-after">Describe the before and after</h2>
 
 <p>A useful fix note identifies a recognizable trigger and outcome. &quot;Notes now keep their text when you return from another app&quot; is more informative than &quot;Fixed state handling.&quot; It lets affected users know that retrying their workflow may be worthwhile.</p>
 
 <p>Keep explanations proportionate. A minor spacing correction does not need a paragraph, while a changed navigation path may need a sentence explaining where the action moved. Avoid implying that every historical issue is resolved when the release fixes one specific condition.</p>
 
-<h2>Highlight required action separately</h2>
+<h2 id="highlight-required-action-separately">Highlight required action separately</h2>
 
 <p>If users must review a setting, complete a transition, or learn a changed workflow, make that visible. Do not bury important instructions among cosmetic updates. Explain the reason and provide the actual path using labels present in the shipped interface.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Do not invent support material to make a note look complete. If the workflow requires substantial explanation, prepare and verify that guidance before referring users to it.</p>
 
-<h2>Draft notes for a fictional sketch app</h2>
+<h2 id="draft-notes-for-a-fictional-sketch-app">Draft notes for a fictional sketch app</h2>
 
 <p>Suppose a sketch organizer adds collection sorting and fixes a problem where renaming a collection hid its current selection. The notes can say that collections may now be sorted by name or recent activity, then identify where the sorting control appears.</p>
 
@@ -201,13 +213,13 @@
 
 <p>If sorting defaults remain unchanged for existing users, the note should not suggest that everyone&#39;s library will rearrange itself. Read the text while following the actual update path to catch mismatches between a fresh installation and an upgraded one.</p>
 
-<h2>Keep a durable change history</h2>
+<h2 id="keep-a-durable-change-history">Keep a durable change history</h2>
 
 <p>Preserve version labels and publication dates wherever the project maintains its release history. Support conversations often depend on identifying when behavior changed. A durable record also helps avoid repeating the same generic wording every release.</p>
 
 <p>Before publishing, have someone unfamiliar with the implementation read the notes and locate the changed behavior. Remove jargon they cannot connect to a task. Check that promised actions are available and that examples use fictional information. The final text should set accurate expectations without becoming a miniature engineering report.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>How long should release notes be?</h3>
 
@@ -222,6 +234,35 @@
 <p>Yes, when the claim is supported by testing and scoped accurately. Describe the affected operation, and avoid unverified percentages or broad claims that the entire app is faster.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/small-app-permission-matrix.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you define permissions for a small team app?</span></a>
+  <a href="/blog/size-images-for-static-articles.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should I size images for a fast, readable blog article?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

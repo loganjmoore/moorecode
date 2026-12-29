@@ -95,17 +95,31 @@
 <picture>
   <source srcset="/blog/covers/open-source-ai-models-you-can-run-locally-december-2026.webp" type="image/webp" />
   <img class="post-cover" src="/blog/covers/open-source-ai-models-you-can-run-locally-december-2026.jpg" width="1200" height="630" alt="Illustration of a laptop running a local AI model with open source code symbols floating around it" loading="eager" decoding="async" />
+
 </picture>
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#muse-glimmer-1-5-from-meta">Muse Glimmer 1.5 from Meta</a></li>
+    <li><a href="#why-local-matters">Why local matters</a></li>
+    <li><a href="#mistral-5-flash-and-nano">Mistral 5 Flash and Nano</a></li>
+    <li><a href="#hardware-requirements">Hardware requirements</a></li>
+    <li><a href="#what-i-am-considering">What I am considering</a></li>
+    <li><a href="#the-open-source-distinction">The open source distinction</a></li>
+    <li><a href="#further-reading">Further reading</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A local AI model is a model that runs on hardware you control instead of a hosted provider API. December 2026 brought significant releases in the open source AI space. Meta shipped Muse Glimmer 1.5, and Mistral released Mistral 5 with Nano and Flash variants. As someone who values keeping data local when possible, these releases caught my attention.</p>
 
-<h2>Muse Glimmer 1.5 from Meta</h2>
+<h2 id="muse-glimmer-1-5-from-meta">Muse Glimmer 1.5 from Meta</h2>
 <p>On December 18, Meta released <a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Muse Glimmer 1.5</a>, a 30 billion parameter dense multimodal model designed to run on local hardware. The key detail: Meta says it runs on a Mac or PC with a single consumer GPU, and 32 GB of RAM is enough for a million tokens of context using 4-bit quantization.</p>
 <p>The model accepts text, images, and video input. Meta positioned it specifically for local agents and coding work, claiming "best-in-class agentic and coding performance" for a model that runs entirely on your machine.</p>
 <p>The license is Apache 2.0, which keeps the legal review simple for most developers and businesses.</p>
 
-<h2>Why local matters</h2>
+<h2 id="why-local-matters">Why local matters</h2>
 <p>Running AI locally has practical advantages for small businesses and indie developers:</p>
 <ul>
   <li><strong>Privacy:</strong> Sensitive data never leaves your machine. If you are working with client information or proprietary code, that matters.</li>
@@ -115,12 +129,12 @@
 </ul>
 <p>The tradeoff is capability. Cloud models from OpenAI and Anthropic are still ahead in raw intelligence. But the gap keeps narrowing, and for many everyday tasks, a good local model is plenty capable.</p>
 
-<h2>Mistral 5 Flash and Nano</h2>
+<h2 id="mistral-5-flash-and-nano">Mistral 5 Flash and Nano</h2>
 <p>Mistral released two models on December 17: Mistral 5 Flash (422B total parameters, 24B active) and Mistral 5 Nano (95B total, 6.7B active). Both are mixture-of-experts architectures with 1 million token context windows (vendor-reported specifications).</p>
 <p>These models are multimodal, accepting text and images. Mistral trained them jointly with NVIDIA, which suggests the hardware optimization is solid.</p>
 <p>The licensing is more complex than Meta's Apache 2.0 approach. Mistral 5 uses the "Mistral Ecosystem Open-Weight License" that requires a separate commercial agreement if your company has more than $1 billion in revenue, or if you are running a model-as-a-service business. For most small businesses and indie developers, this is not a barrier. But it is worth reading the terms before you build something commercial on top of it.</p>
 
-<h2>Hardware requirements</h2>
+<h2 id="hardware-requirements">Hardware requirements</h2>
 <p>The practical question is whether you can actually run these models:</p>
 <ul>
   <li><strong>Muse Glimmer 1.5:</strong> Meta says a consumer GPU with 32 GB RAM works with 4-bit quantization. That is within reach for a recent Mac Studio or a gaming PC with a high-end GPU.</li>
@@ -129,15 +143,15 @@
 </ul>
 <p>For most indie developers, Muse Glimmer 1.5 and Mistral 5 Nano are the realistic options. Flash is powerful but requires a serious server setup.</p>
 
-<h2>What I am considering</h2>
+<h2 id="what-i-am-considering">What I am considering</h2>
 <p>I already have 3D printers running in my workspace. Adding a local AI server is a similar kind of project: upfront hardware cost, then ongoing utility. The question is whether the capability justifies the investment.</p>
 <p>For coding assistance, I still reach for cloud models because the quality difference is noticeable. But for tasks like summarizing documents, drafting initial content, or working through problems offline, a local model could be useful.</p>
 <p>The privacy angle is real for consulting work. If a client's internal documents need to stay confidential, running analysis locally is cleaner than sending everything through a third-party API.</p>
 
-<h2>The open source distinction</h2>
+<h2 id="the-open-source-distinction">The open source distinction</h2>
 <p>It is worth noting that "open weights" is not the same as "open source." You can download the trained model files and run them, but the full training data and process are not always published. For most practical purposes this does not matter, but if you care about reproducibility or want to understand exactly how a model was built, the distinction is important.</p>
 
-<h2>Further reading</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
   <li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Meta's Muse Glimmer 1.5 announcement</a></li>
   <li><a href="https://beevr.ai/blog/open-source-ai-models-december-2026" target="_blank" rel="noopener">BeevR's December 2026 open model roundup</a></li>
@@ -145,6 +159,35 @@
 
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html">
+      <img src="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Claude Opus 5.6, 3D Builds, and What I Noticed</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/ai-coding-tools-in-2026-what-actually-works.html">
+      <img src="/blog/covers/ai-coding-tools-in-2026-what-actually-works.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">AI Coding Tools in 2026: What Actually Works</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/ai-automation-for-small-businesses-practical-examples.html">
+      <img src="/blog/covers/ai-automation-for-small-businesses-practical-examples.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">AI Automation for Small Businesses: Practical Examples</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/ai-automation-for-small-businesses-practical-examples.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">AI Automation for Small Businesses: Practical Examples</span></a>
+  <a href="/blog/gemini-helium-and-google-ai-year-in-review.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Gemini Helium and Google AI Year in Review</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

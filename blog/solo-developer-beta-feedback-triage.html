@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/solo-developer-beta-feedback-triage.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How should a solo developer triage beta feedback?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#capture-the-problem-before-proposing-a-fix">Capture the problem before proposing a fix</a></li>
+    <li><a href="#group-reports-around-the-same-failure">Group reports around the same failure</a></li>
+    <li><a href="#use-a-practical-priority-order">Use a practical priority order</a></li>
+    <li><a href="#sort-a-fictional-beta-session">Sort a fictional beta session</a></li>
+    <li><a href="#close-the-feedback-loop-clearly">Close the feedback loop clearly</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Beta feedback triage is the process of turning tester reports into clear investigation and release decisions. Separate observed failures from suggestions, group reports by the underlying problem, and prioritize blocked tasks before cosmetic preferences. Keep a small record of evidence, impact, and the next decision so the resulting release plan can be verified.</p>
 
-<h2>Capture the problem before proposing a fix</h2>
+<h2 id="capture-the-problem-before-proposing-a-fix">Capture the problem before proposing a fix</h2>
 
 <p>Record what the tester was trying to do, what happened, and what they expected. A request for a larger button may actually describe an obscured action, a confusing label, or a touch target problem. Accept the experience report without assuming that the proposed solution is the only answer.</p>
 
 <p>Preserve the app version and relevant conditions. Reports from an old build can remain useful, but they should not be mixed with current failures without checking. If evidence is incomplete, mark the uncertainty and identify the smallest follow-up needed to reproduce the issue.</p>
 
-<h2>Group reports around the same failure</h2>
+<h2 id="group-reports-around-the-same-failure">Group reports around the same failure</h2>
 
 <p>Several comments may describe one underlying problem in different language. &quot;My entry vanished,&quot; &quot;Save did nothing,&quot; and &quot;The list did not update&quot; might share a cause, or they might be separate defects. Compare the sequence and resulting state before merging them.</p>
 
 <p>Keep the original reports linked to the grouped issue so important differences remain available. Do not erase a minority case merely because most testers experienced a simpler version. A rare data-loss path may deserve more attention than a frequently mentioned visual preference.</p>
 
-<h2>Use a practical priority order</h2>
+<h2 id="use-a-practical-priority-order">Use a practical priority order</h2>
 
 <p>Assess consequence, reach, reproducibility, and the existence of a workaround. Avoid turning prioritization into a complicated score that hides judgment. A short explanation of why an issue blocks release is more useful than an unexplained number.</p>
 
@@ -193,7 +205,7 @@
 
 <p>When you defer an issue, record the reason and the condition that would change the decision. That prevents the same discussion from restarting whenever another similar comment arrives.</p>
 
-<h2>Sort a fictional beta session</h2>
+<h2 id="sort-a-fictional-beta-session">Sort a fictional beta session</h2>
 
 <p>Five testers try a small habit journal. Two report that the history screen looks sparse. One reports losing a note after switching apps. Another asks for twelve color themes. The fifth cannot find yesterday&#39;s entry because a date filter remains active.</p>
 
@@ -201,13 +213,13 @@
 
 <p>After fixing the note issue, the developer repeats the exact interruption sequence and asks the affected tester to try the new build. Closing the issue requires evidence that the work survives, not merely a successful compilation.</p>
 
-<h2>Close the feedback loop clearly</h2>
+<h2 id="close-the-feedback-loop-clearly">Close the feedback loop clearly</h2>
 
 <p>Use statuses that distinguish investigating, planned, fixed awaiting verification, and verified. A code change is not the same as a resolved user problem. Keep a concise release checklist of the specific journeys that must pass before sharing the next build.</p>
 
 <p>Tell testers what changed in terms they recognize. Avoid promising dates for ideas that have not been selected. A brief acknowledgment and honest status preserve trust better than marking every request as planned. Review recurring themes after each beta round to refine the product&#39;s next questions.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should the most requested feature always come first?</h3>
 
@@ -222,6 +234,35 @@
 <p>Reply where clarification or resolution needs a conversation. A concise shared update can cover repeated themes, while sensitive or account-specific reports should remain in an appropriate private support channel.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/find-text-encoding-damage.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I catch broken characters before publishing an article?</span></a>
+  <a href="/blog/curved-cad-mesh-export-quality.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you export curved CAD parts without visibly faceted surfaces?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

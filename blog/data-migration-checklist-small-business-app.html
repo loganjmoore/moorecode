@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/data-migration-checklist-small-business-app.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Data migration checklist for a small business app replacement" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#explain-what-each-field-means">Explain what each field means</a></li>
+    <li><a href="#build-a-representative-sample">Build a representative sample</a></li>
+    <li><a href="#reconcile-meaning-as-well-as-totals">Reconcile meaning as well as totals</a></li>
+    <li><a href="#plan-the-cutover-window">Plan the cutover window</a></li>
+    <li><a href="#include-migration-in-the-project-scope">Include migration in the project scope</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A reliable data migration starts with field meanings and sample records, not a bulk import button. Map the old data to the new system, test representative cases, reconcile the results, and define which system is authoritative during cutover. Treat migration as a distinct deliverable in a software project. Migration is the controlled transfer of records and their meaning between systems.</p>
 
-<h2>Explain what each field means</h2>
+<h2 id="explain-what-each-field-means">Explain what each field means</h2>
 
 <p>Create a mapping sheet containing the source field, destination field, format, required status, and transformation rule. Pay attention to blank values, date interpretation, identifiers, and status labels. Two columns with the same name can mean different things in different tools.</p>
 
 <p>For example, “closed” might mean a job is finished in one system and an account is inactive in another. Copying the word without mapping its meaning would preserve the text while damaging the workflow. Ask an operator to review the mapping, not only the technical implementer.</p>
 
-<h2>Build a representative sample</h2>
+<h2 id="build-a-representative-sample">Build a representative sample</h2>
 
 <ul>
   <li>An ordinary complete record.</li>
@@ -178,25 +190,25 @@
 
 <p>Use a controlled copy and limit access to what the migration team needs. For early scoping, redacted examples may explain the structure without sharing private customer information. Agree the handling process before transferring production data.</p>
 
-<h2>Reconcile meaning as well as totals</h2>
+<h2 id="reconcile-meaning-as-well-as-totals">Reconcile meaning as well as totals</h2>
 
 <p>Count source and destination records, but also compare a sample of field values and relationships. Confirm that customers still connect to the right jobs, dates preserve their intended meaning, and reports produce understandable results. Matching row counts alone will not reveal all mistakes.</p>
 
 <p>Define how rejected records are reported and corrected. A migration should not quietly discard rows because they fail validation. Keep a reviewable list of exceptions with a named decision maker for ambiguous values.</p>
 
-<h2>Plan the cutover window</h2>
+<h2 id="plan-the-cutover-window">Plan the cutover window</h2>
 
 <p>Decide when edits stop in the old system, how final changes are captured, and who approves the new system for use. If both systems remain active temporarily, specify which one receives updates. Otherwise staff can create conflicting versions while assuming synchronization exists.</p>
 
 <p>Write a recovery decision: what evidence would make you postpone cutover, who decides, and how work continues. A rehearsal with sample data is useful precisely because it exposes gaps before the business depends on the new workflow.</p>
 
-<h2>Include migration in the project scope</h2>
+<h2 id="include-migration-in-the-project-scope">Include migration in the project scope</h2>
 
 <p><a href="/consulting.html">BrightPrompt consulting</a> includes software platform and internal-tool work, but the public page does not imply a migration package for every external product. Bring the available export formats, approximate record types, known data problems, and access constraints to a scoping discussion.</p>
 
 <p>Ask for the mapping, reconciliation results, exception log, and final ownership instructions as handover materials. They explain what happened to the business&#39;s records and make future troubleshooting more grounded.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is a CSV export enough to plan a migration?</h3>
 
@@ -207,6 +219,35 @@
 <p>Resolve clear errors under an agreed rule, but do not silently rewrite uncertain history. Record decisions and preserve a controlled original so questionable transformations can be reviewed.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/solo-developer-vs-agency-small-business-software.html">
+      <img src="/blog/covers/solo-developer-vs-agency-small-business-software.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Solo developer vs agency: which fits a small business software project?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-vendor-demo-script-small-business.html">
+      <img src="/blog/covers/software-vendor-demo-script-small-business.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">A software demo script for small business buyers</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-maintenance-budget-beyond-launch.html">
+      <img src="/blog/covers/software-maintenance-budget-beyond-launch.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to budget for software maintenance beyond launch</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/software-maintenance-budget-beyond-launch.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How to budget for software maintenance beyond launch</span></a>
+  <a href="/blog/software-project-handover-checklist-owner.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Software project handover checklist for a business owner</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

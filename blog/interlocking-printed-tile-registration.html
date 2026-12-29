@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/interlocking-printed-tile-registration.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you keep modular printed tiles aligned across a large layout?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-what-alignment-means">Define what alignment means</a></li>
+    <li><a href="#separate-positioning-from-retention">Separate positioning from retention</a></li>
+    <li><a href="#test-a-group-rather-than-one-pair">Test a group rather than one pair</a></li>
+    <li><a href="#build-a-fictional-miniature-display-base">Build a fictional miniature display base</a></li>
+    <li><a href="#record-a-layout-check">Record a layout check</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Keep modular tiles aligned by defining a common edge reference, controlling connector clearance, and checking cumulative spacing across several tiles before expanding the layout. A registration feature is a shape that establishes the relative position of adjoining pieces. It should guide assembly without forcing every tile into an overconstrained grid.</p>
 
-<h2>Define what alignment means</h2>
+<h2 id="define-what-alignment-means">Define what alignment means</h2>
 
 <p>A tabletop display may need smooth visible seams, while a craft layout may care more about repeatable center spacing. Write down the required relationship. Distinguish lateral alignment, height alignment, and resistance to separation because one connector may not accomplish all three equally well.</p>
 
 <p>Choose an origin for the layout and identify which direction additional tiles extend. If tiles can rotate, decide whether all orientations are valid. A subtle asymmetric connector can prevent a wrong orientation, but it should be easy to understand rather than surprising during assembly.</p>
 
-<h2>Separate positioning from retention</h2>
+<h2 id="separate-positioning-from-retention">Separate positioning from retention</h2>
 
 <p>A tongue and groove, loose key, or edge tab can establish position. A different feature can keep the tiles together. Combining both roles in a very tight joint may make the layout difficult to assemble or disassemble as its size grows.</p>
 
 <p>Leave room for ordinary print variation and inspect the assembled edge. Avoid using a connector to pull a visibly warped tile flat unless that behavior is intentional and tested. A connector that holds two small samples together may be inadequate when several full tiles compete for position.</p>
 
-<h2>Test a group rather than one pair</h2>
+<h2 id="test-a-group-rather-than-one-pair">Test a group rather than one pair</h2>
 
 <p>A two-tile test reveals local fit but not cumulative error. Assemble a row and a small rectangular group. Check whether the final seams close naturally and whether the outer outline remains consistent with the intended dimensions.</p>
 
 <p>If each joint introduces a small spacing difference, that difference can accumulate across the layout. Record both the individual tile size and the assembled group size. Enlarging one end connector to hide accumulated mismatch does not correct the underlying spacing rule.</p>
 
-<h2>Build a fictional miniature display base</h2>
+<h2 id="build-a-fictional-miniature-display-base">Build a fictional miniature display base</h2>
 
 <p>A maker designs square tiles for a tabletop miniature scene. Two tiles fit well, but a larger rectangle develops a gap at the last corner. The design uses tight tabs on all four sides, so each tile must satisfy several neighboring positions at once.</p>
 
 <p>The maker revises the system to use loose connecting keys and a clear assembly order from one reference corner. A small group now assembles without forcing the final tile. The maker also checks top-surface height across seams because lateral alignment alone does not prevent a visible step between tiles.</p>
 
-<h2>Record a layout check</h2>
+<h2 id="record-a-layout-check">Record a layout check</h2>
 
 <ul>
   <li>Confirm that all tiles use compatible revisions and scale.</li>
@@ -204,7 +216,7 @@
 
 <p>Mark any directional parts on hidden faces. Keep keys or connectors identified if more than one size exists. Before printing a large batch, test tiles from the planned printing arrangement because variations across the bed or between runs can affect a system with many repeated joints.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every edge connector be tight?</h3>
 
@@ -219,6 +231,35 @@
 <p>Possibly, if they are designed to establish height and supported appropriately. Also inspect tile flatness and the underlying surface, since connectors cannot reliably conceal every source of vertical variation.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/database-change-compatible-release.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How can you change a database without breaking an older app?</span></a>
+  <a href="/blog/feature-flag-removal-plan.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you keep feature flags from becoming permanent clutter?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

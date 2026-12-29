@@ -157,15 +157,26 @@
 <img class="post-cover" src="/blog/covers/define-mvp-one-complete-workflow.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How to define an MVP around one complete customer workflow" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#write-the-result-in-ordinary-language">Write the result in ordinary language</a></li>
+    <li><a href="#draw-the-smallest-complete-path">Draw the smallest complete path</a></li>
+    <li><a href="#defer-features-by-naming-the-alternative">Defer features by naming the alternative</a></li>
+    <li><a href="#define-the-learning-and-acceptance-checks">Define the learning and acceptance checks</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Define an MVP by choosing one customer problem and delivering a complete path from its trigger to a useful result. A collection of unfinished features is not a useful minimum product. The first version should be small enough to learn from, but complete enough that a real user can finish the intended task. An MVP is a minimum viable product built to deliver value while testing an important product assumption.</p>
 
-<h2>Write the result in ordinary language</h2>
+<h2 id="write-the-result-in-ordinary-language">Write the result in ordinary language</h2>
 
 <p>Start with a sentence such as “A customer can request a service and receive confirmation that staff have the information needed to respond.” That statement identifies an outcome without requiring a mobile app, dashboard, or automated recommendation engine. Architecture comes after the workflow is understood.</p>
 
 <p>Identify the person who benefits and the person who operates the process. They may differ. A customer request tool still needs a staff member to review requests, resolve missing information, and keep the queue current. Omitting that operator can make an attractive front end operationally useless.</p>
 
-<h2>Draw the smallest complete path</h2>
+<h2 id="draw-the-smallest-complete-path">Draw the smallest complete path</h2>
 
 <ul>
   <li>Trigger: what makes the user start this task?</li>
@@ -177,13 +188,13 @@
 
 <p>Treat recovery as part of the core path when failure would strand the user. Elaborate personalization can wait; explaining why a submission did not succeed generally cannot. This distinction keeps “minimum” from becoming an excuse for ambiguity.</p>
 
-<h2>Defer features by naming the alternative</h2>
+<h2 id="defer-features-by-naming-the-alternative">Defer features by naming the alternative</h2>
 
 <p>For every deferred capability, explain how the work happens initially. If automated scheduling waits, perhaps staff confirm a time manually. If reporting waits, a reviewed export may be enough. A deferred feature without a workable substitute is often a hidden dependency.</p>
 
 <p>In a fictional equipment-request system, the first version could collect a request, let an operator approve it, and communicate the decision. Forecasting inventory demand can wait. The team should still know how to handle an unavailable item and how to close an abandoned request.</p>
 
-<h2>Define the learning and acceptance checks</h2>
+<h2 id="define-the-learning-and-acceptance-checks">Define the learning and acceptance checks</h2>
 
 <p>Choose a small group of representative users and observe whether they finish the task without coaching. Record where they hesitate, what information they lack, and whether the output supports the next real action. Separate a usability issue from a new feature request.</p>
 
@@ -191,7 +202,7 @@
 
 <p><a href="/projects.html">MooreCode&#39;s focused iOS and web products</a> provide context for discussing bounded software ideas. <a href="/consulting.html">BrightPrompt consulting</a> covers product and software design and build; a first-release scope and delivery terms still need an explicit project agreement.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does an MVP have to be public?</h3>
 
@@ -202,6 +213,35 @@
 <p>There is no universal count. Include what the chosen workflow needs to produce a meaningful result, and defer capabilities that do not support that first learning goal.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/solo-developer-vs-agency-small-business-software.html">
+      <img src="/blog/covers/solo-developer-vs-agency-small-business-software.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Solo developer vs agency: which fits a small business software project?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-vendor-demo-script-small-business.html">
+      <img src="/blog/covers/software-vendor-demo-script-small-business.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">A software demo script for small business buyers</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-maintenance-budget-beyond-launch.html">
+      <img src="/blog/covers/software-maintenance-budget-beyond-launch.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to budget for software maintenance beyond launch</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/paid-discovery-vs-full-software-build.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Software discovery vs a full build: what should you buy first?</span></a>
+  <a href="/blog/custom-business-calculator-requirements.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How to brief a developer on a custom business calculator</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

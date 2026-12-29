@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/app-device-permission-timing.svg" width="1200" height="630" alt="Cover art for the MooreCode post: When should an app ask for device permissions?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#map-each-permission-to-a-visible-action">Map each permission to a visible action</a></li>
+    <li><a href="#explain-the-immediate-consequence">Explain the immediate consequence</a></li>
+    <li><a href="#design-refusal-before-approval">Design refusal before approval</a></li>
+    <li><a href="#rehearse-a-fictional-receipt-organizer">Rehearse a fictional receipt organizer</a></li>
+    <li><a href="#keep-permission-state-out-of-guesswork">Keep permission state out of guesswork</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">The right permission moment is the point when a user starts an action that clearly needs device access. Explain the benefit in terms of that action and prepare a useful fallback for refusal. Permission requests work best as part of an understandable task, not as a collection of unexplained prompts immediately after installation.</p>
 
-<h2>Map each permission to a visible action</h2>
+<h2 id="map-each-permission-to-a-visible-action">Map each permission to a visible action</h2>
 
 <p>List every capability your app requests and the exact user action that requires it. &quot;Attach a picture&quot; provides context for photo access. &quot;Remind me tomorrow&quot; provides context for notification access. A generic welcome screen provides much less context for either request.</p>
 
 <p>Challenge permissions that lack a clear action. Sometimes an implementation asks for broad access because it was convenient during development, even though the user only needs to choose one item. Reconsider the experience before writing explanatory copy. An explanation cannot repair a request that is unnecessary for the intended task.</p>
 
-<h2>Explain the immediate consequence</h2>
+<h2 id="explain-the-immediate-consequence">Explain the immediate consequence</h2>
 
 <p>Keep any explanation short and specific. Describe what becomes possible after allowing access and what remains available after declining. Avoid promises about privacy that are not supported by the implementation. &quot;Choose a photo to attach to this entry&quot; is more useful than a vague claim that access improves the experience.</p>
 
 <p>The app should not imitate a system dialog or pressure users with repeated warnings. Its explanation and the actual permission request should agree. If the app says access is optional, the next screen must provide a usable route without it.</p>
 
-<h2>Design refusal before approval</h2>
+<h2 id="design-refusal-before-approval">Design refusal before approval</h2>
 
 <p>Treat refusal as an ordinary state in the product. Keep unrelated features working, preserve the user&#39;s current input, and explain the next available option. A person who declines camera access might still attach an existing file or save a text-only entry, depending on what the app actually supports.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Do not repeatedly present a request that the system will no longer show. Explain how users can reconsider through their device settings when appropriate, using guidance verified for the platforms you support. Keep those platform-specific instructions separate from the general product explanation.</p>
 
-<h2>Rehearse a fictional receipt organizer</h2>
+<h2 id="rehearse-a-fictional-receipt-organizer">Rehearse a fictional receipt organizer</h2>
 
 <p>A receipt organizer opens directly to its empty library. It does not request camera access on launch. When a person chooses &quot;Photograph a receipt,&quot; the app explains that the camera is needed for that capture, then follows the platform&#39;s permission flow.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer tests the entire sequence with a fresh installation and with an existing refusal. Testing only the approved state misses the branch most likely to produce confusion or abandonment.</p>
 
-<h2>Keep permission state out of guesswork</h2>
+<h2 id="keep-permission-state-out-of-guesswork">Keep permission state out of guesswork</h2>
 
 <p>Read the actual availability when entering the affected feature. Do not assume that an earlier approval remains valid forever, or that a failed operation always means refusal. A device capability may be unavailable for other reasons. Describe the condition the app can verify and provide a reasonable recovery action.</p>
 
 <p>Include permission transitions in release testing whenever the affected workflow changes. A new attachment screen can accidentally lose the text the user typed before a prompt, even when the permission handling itself is unchanged. Test the surrounding task, not just the dialog.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every permission have a custom explanation screen?</h3>
 
@@ -222,6 +234,35 @@
 <p>Explain that dependency before asking, including what the app can and cannot do without access. Do not describe a mandatory dependency as optional just to make the request sound friendlier.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/prepare-app-text-localization.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you prepare interface text for localization?</span></a>
+  <a href="/blog/clearance-coupon-for-mating-parts.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you make a clearance coupon before printing mating parts?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

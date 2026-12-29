@@ -95,27 +95,40 @@
 <picture>
   <source srcset="/blog/covers/gemini-helium-and-google-ai-year-in-review.webp" type="image/webp" />
   <img class="post-cover" src="/blog/covers/gemini-helium-and-google-ai-year-in-review.jpg" width="1200" height="630" alt="Illustration of a floating helium balloon with the Google Gemini star logo inside, over a year in review timeline" loading="eager" decoding="async" />
+
 </picture>
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#gemini-helium">Gemini Helium</a></li>
+    <li><a href="#firebase-genkit-agent-templates">Firebase GenKit agent templates</a></li>
+    <li><a href="#project-mariner">Project Mariner</a></li>
+    <li><a href="#google-s-2026-ai-year">Google's 2026 AI year</a></li>
+    <li><a href="#what-matters-for-small-developers">What matters for small developers</a></li>
+    <li><a href="#further-reading">Further reading</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Gemini Helium is a Google AI model. Google packed the last weeks of 2026 with AI announcements. Gemini Helium, Firebase GenKit agent templates, and Project Mariner all shipped in December. Here is what I think matters for developers building practical software.</p>
 
-<h2>Gemini Helium</h2>
+<h2 id="gemini-helium">Gemini Helium</h2>
 <p>Google released Gemini Helium on December 18, 2026, as a successor to Gemini Hydrogen. Google also dropped the generation numbering, so it is just "Gemini Helium" rather than "Gemini 4 Helium."</p>
 <p>The key numbers from Google's announcement (vendor-reported): 1 million token context window, 40% fewer output tokens compared to Hydrogen at the same intelligence level, and coding turns up to two times faster at the xhigh thinking setting. The API pricing is $1.50 per million input tokens and $7.50 per million output tokens.</p>
 <p>That pricing is competitive for the capability tier. For comparison, GPT-6.3 Astra runs $8/$40 and Claude Opus 5.6 is $4/$20. Helium sits at a lower price point for applications where its capabilities are sufficient.</p>
 
-<h2>Firebase GenKit agent templates</h2>
+<h2 id="firebase-genkit-agent-templates">Firebase GenKit agent templates</h2>
 <p>Alongside Helium, Google shipped agent templates in Firebase GenKit. The idea is to give developers ready-made starting points for building AI agents without assembling all the pieces themselves.</p>
 <p>For someone who builds mobile apps and web services, this is interesting. Firebase already handles authentication, database, hosting, and push notifications in my workflow. Adding AI agent capabilities to that stack keeps things simpler than stitching together separate services.</p>
 <p>I have not tested the templates yet, but the concept makes sense. If you are already in the Firebase ecosystem, being able to add an AI-powered feature with less glue code is a real productivity gain.</p>
 
-<h2>Project Mariner</h2>
+<h2 id="project-mariner">Project Mariner</h2>
 <p>Project Mariner is Google's research prototype for browser-based AI agents. It runs as a Chrome extension and can navigate websites, fill forms, and complete multi-step tasks.</p>
 <p>This is not a shipping product yet. Google positioned it as a research preview in "trusted tester" mode. But it shows where things are heading: AI that can actually do things on your behalf, not just answer questions about how to do them.</p>
 <p>For developers, this raises both opportunity and questions. If users can delegate tasks to AI agents, what does that mean for the web apps we build? The simple answer is that apps should expose clean, consistent interfaces that agents can interact with reliably. But the full implications will take time to work out.</p>
 
-<h2>Google's 2026 AI year</h2>
+<h2 id="google-s-2026-ai-year">Google's 2026 AI year</h2>
 <p>Looking back at Google's 2026 AI output, the pace has been steady:</p>
 <ul>
   <li><strong>February:</strong> Gemini 2.0 Flash and experimental Deep Research features</li>
@@ -126,7 +139,7 @@
 </ul>
 <p>The pattern is clear: Google is building AI into every part of its platform. If you are using Google Cloud, Firebase, or Workspace, AI capabilities keep appearing without you having to change vendors.</p>
 
-<h2>What matters for small developers</h2>
+<h2 id="what-matters-for-small-developers">What matters for small developers</h2>
 <p>For indie developers and small teams, the key questions are practical:</p>
 <ol>
   <li><strong>Does it work for my use case?</strong> Model capabilities vary. Test before committing.</li>
@@ -136,7 +149,7 @@
 </ol>
 <p>I try to pick tools that make the work easier without creating excessive dependencies. For specific projects, Gemini might be the right choice. For others, OpenAI or Anthropic might fit better. The good news is that having multiple competitive options keeps everyone improving.</p>
 
-<h2>Further reading</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
   <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Google's Gemini Helium announcement</a></li>
   <li><a href="https://firebase.google.com/docs/genkit" target="_blank" rel="noopener">Firebase GenKit documentation</a></li>
@@ -145,6 +158,35 @@
 
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html">
+      <img src="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Claude Opus 5.6, 3D Builds, and What I Noticed</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/ai-coding-tools-in-2026-what-actually-works.html">
+      <img src="/blog/covers/ai-coding-tools-in-2026-what-actually-works.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">AI Coding Tools in 2026: What Actually Works</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/ai-automation-for-small-businesses-practical-examples.html">
+      <img src="/blog/covers/ai-automation-for-small-businesses-practical-examples.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">AI Automation for Small Businesses: Practical Examples</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/open-source-ai-models-you-can-run-locally-december-2026.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Open Source AI Models You Can Run Locally (December 2026)</span></a>
+  <a href="/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">GPT-6.3 Astra: What It Means for Indie Developers</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

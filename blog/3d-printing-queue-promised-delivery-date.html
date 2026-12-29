@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/3d-printing-queue-promised-delivery-date.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How to plan a 3D printing queue before promising a delivery date" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#list-dependencies-before-arranging-jobs">List dependencies before arranging jobs</a></li>
+    <li><a href="#build-a-queue-card-for-each-job">Build a queue card for each job</a></li>
+    <li><a href="#distinguish-parallel-work-from-sequential-work">Distinguish parallel work from sequential work</a></li>
+    <li><a href="#define-contingency-decisions">Define contingency decisions</a></li>
+    <li><a href="#review-promised-and-actual-completion">Review promised and actual completion</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Plan a 3D printing delivery date from the complete workflow, not just the slicer&#39;s duration. Include file approval, machine availability, setup, printing, finishing, inspection, and the delivery handoff. A four-hour print does not establish a four-hour turnaround when other work occupies the machine or operator. Turnaround is the elapsed period from an agreed starting point to the completed handoff.</p>
 
-<h2>List dependencies before arranging jobs</h2>
+<h2 id="list-dependencies-before-arranging-jobs">List dependencies before arranging jobs</h2>
 
 <p>Mark which jobs have approved files and which still need clarification. A slot held for an unapproved model can disrupt the queue if changes arrive late. Define when the production clock starts and what information must be complete before the job is scheduled.</p>
 
 <p>Identify dependencies such as a required material, compatible setup, or outside finishing step. Do not treat inventory you intend to order as material already available. Use confirmed information when discussing dates with a customer.</p>
 
-<h2>Build a queue card for each job</h2>
+<h2 id="build-a-queue-card-for-each-job">Build a queue card for each job</h2>
 
 <ul>
   <li>Approved file revision and requested accepted quantity.</li>
@@ -178,25 +190,25 @@
 
 <p>Keep job duration and machine utilization separate. If a build finishes when no operator is available to remove and inspect it, the next job may not begin immediately. A theoretical sequence of back-to-back sliced durations can therefore overstate capacity.</p>
 
-<h2>Distinguish parallel work from sequential work</h2>
+<h2 id="distinguish-parallel-work-from-sequential-work">Distinguish parallel work from sequential work</h2>
 
 <p>Two machines may print simultaneously, but a single operator may still perform all setup and inspection. Check the bottleneck across the complete process. Adding printer capacity does not automatically reduce a finishing queue or speed up a customer&#39;s approval.</p>
 
 <p>For a fictional two-job day, one print might finish early but require a long manual cleanup, while another is ready to inspect immediately. The delivery plan should reflect the required finished result rather than assuming the first machine to stop produces the first completed order.</p>
 
-<h2>Define contingency decisions</h2>
+<h2 id="define-contingency-decisions">Define contingency decisions</h2>
 
 <p>Decide how a failed attempt, a changed file, or unavailable material affects the queue. Keep the customer informed through a process you can actually maintain. Avoid promising a universal recovery window when the response depends on the job and available capacity.</p>
 
 <p>The <a href="/calculators/3d-printing-price-calculator.html">MooreCode price calculator</a> estimates costs from your inputs; it is not a scheduling system. Its failed-print allowance is a cost cushion, not reserved calendar time. Add delivery planning separately rather than interpreting a pricing percentage as schedule protection.</p>
 
-<h2>Review promised and actual completion</h2>
+<h2 id="review-promised-and-actual-completion">Review promised and actual completion</h2>
 
 <p>After each job, record what caused waiting: approval, machine time, labor, supplies, or transport. Adjust the queue model based on repeated causes. If customers regularly change files after scheduling, an approval checkpoint may help more than buying another printer.</p>
 
 <p>Use the <a href="/blog/3d-printer-rapid-prototyping-in-house-or-outsource.html">prototype route guide</a> when local capacity or process limits make outsourcing worth evaluating. A supplier&#39;s availability and confirmed terms still need to be checked for the actual job.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is slicer time the same as turnaround time?</h3>
 
@@ -207,6 +219,35 @@
 <p>Not necessarily. File approval, operator work, finishing, and inspection may remain sequential or become the new bottleneck.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/custom-3d-printed-organizer-measurement-checklist.html">
+      <img src="/blog/covers/custom-3d-printed-organizer-measurement-checklist.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Custom 3D-printed organizer checklist: measure before printing the full set</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/batch-3d-printing-labor-per-job-vs-per-part.html">
+      <img src="/blog/covers/batch-3d-printing-labor-per-job-vs-per-part.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Batch 3D printing costs: separate per-job labor from per-part inputs</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/repeat-3d-print-order-production-record.html">
+      <img src="/blog/covers/repeat-3d-print-order-production-record.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">What to save for a repeat 3D print order</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/legacy-tool-replace-or-improve.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Replace or improve a legacy internal tool? A decision checklist</span></a>
+  <a href="/blog/voice-dictation-editing-workflow-short-drafts.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">A voice dictation editing workflow for short drafts on iPhone</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

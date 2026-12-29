@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/curved-cad-mesh-export-quality.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you export curved CAD parts without visibly faceted surfaces?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-the-curves-that-matter">Identify the curves that matter</a></li>
+    <li><a href="#understand-the-preview-you-are-seeing">Understand the preview you are seeing</a></li>
+    <li><a href="#balance-detail-with-the-downstream-process">Balance detail with the downstream process</a></li>
+    <li><a href="#compare-a-fictional-curved-desk-tray">Compare a fictional curved desk tray</a></li>
+    <li><a href="#verify-the-export-before-printing">Verify the export before printing</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Export curved CAD parts by choosing mesh detail that preserves the curves important to the object, then inspecting the exported mesh and sliced preview at the intended physical size. A mesh approximation is a surface represented by many flat elements. More elements can improve a curve&#39;s approximation, but an unnecessarily huge file does not automatically produce a better print.</p>
 
-<h2>Identify the curves that matter</h2>
+<h2 id="identify-the-curves-that-matter">Identify the curves that matter</h2>
 
 <p>A large visible arc, a small hidden fillet, and a round mating hole have different consequences when approximated coarsely. Mark the surfaces whose appearance or fit is important. Evaluate the export in relation to those surfaces rather than selecting the largest available file settings by habit.</p>
 
 <p>Keep the editable CAD model as the source of truth. The mesh is an output for the next stage, not a replacement for the original design. Save the export settings with the revision so later files can be compared on equal terms.</p>
 
-<h2>Understand the preview you are seeing</h2>
+<h2 id="understand-the-preview-you-are-seeing">Understand the preview you are seeing</h2>
 
 <p>A CAD application&#39;s shaded viewport may display a smooth representation even when the exported file is coarse. Open the actual exported mesh and inspect its edges or surface structure where the application allows it. Do not infer mesh quality solely from the original CAD view.</p>
 
 <p>Likewise, a rendered mesh can use shading that makes flat elements look smooth. Examine the silhouette and the geometry at critical curves. The outline often reveals faceting more clearly than a polished shaded face, especially on large circular profiles.</p>
 
-<h2>Balance detail with the downstream process</h2>
+<h2 id="balance-detail-with-the-downstream-process">Balance detail with the downstream process</h2>
 
 <p>Increase mesh detail where the current approximation changes the intended shape visibly or affects an interface. Then verify whether further refinement changes anything meaningful in the sliced result. The printing process has its own limitations, so extra mesh detail can eventually add handling cost without a practical benefit.</p>
 
 <p>Avoid a universal export number. Appropriate settings depend on the model&#39;s size, curves, export controls, and downstream workflow. Use a comparison method: produce two deliberate levels of detail, inspect both, and keep the lighter file if it preserves the features you need equally well.</p>
 
-<h2>Compare a fictional curved desk tray</h2>
+<h2 id="compare-a-fictional-curved-desk-tray">Compare a fictional curved desk tray</h2>
 
 <p>A maker designs a shallow tray with a broad rounded front edge. The CAD view looks smooth, but the first exported mesh shows visible straight segments along the outline. The slicer reproduces those segments, so adjusting layer height would not restore the missing curve.</p>
 
 <p>The maker exports a finer mesh and compares the outline at the actual tray size. A short section of the front edge is printed from each version. The finer export removes the objectionable shape change, while an even denser export shows no useful difference for this trial. The selected settings are saved with the CAD revision.</p>
 
-<h2>Verify the export before printing</h2>
+<h2 id="verify-the-export-before-printing">Verify the export before printing</h2>
 
 <ul>
   <li>Confirm the file contains the intended bodies and revision.</li>
@@ -204,7 +216,7 @@
 
 <p>If a faceted result appears, locate the stage where it first occurs. It may originate in the CAD geometry, export approximation, or another transformation. Changing an unrelated print setting can waste time while leaving the original shape unchanged. Keep the diagnosis tied to the actual file passed between stages.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Will a finer layer height fix a coarse mesh?</h3>
 
@@ -219,6 +231,35 @@
 <p>Yes, when their geometry affects fit. A hidden opening can be functionally important even if nobody sees it after assembly. Evaluate both appearance and interfaces when selecting export detail.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/solo-developer-beta-feedback-triage.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How should a solo developer triage beta feedback?</span></a>
+  <a href="/blog/app-first-launch-sample-data.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should an indie app use sample data on first launch?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

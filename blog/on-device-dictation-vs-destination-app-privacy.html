@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/on-device-dictation-vs-destination-app-privacy.svg" width="1200" height="630" alt="Cover art for the MooreCode post: On-device dictation vs the receiving app: where does your text go?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#follow-the-text-through-the-workflow">Follow the text through the workflow</a></li>
+    <li><a href="#check-these-boundaries-before-a-sensitive-draft">Check these boundaries before a sensitive draft</a></li>
+    <li><a href="#understand-setup-traffic-separately">Understand setup traffic separately</a></li>
+    <li><a href="#plan-removal-with-the-destination-in-mind">Plan removal with the destination in mind</a></li>
+    <li><a href="#use-the-published-support-route">Use the published support route</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">On-device dictation describes where speech recognition happens; it does not describe every later use of the resulting text. Some dictation tools keep recording and transcripts on the iPhone during recognition and cleanup. Once you insert or paste text into another app, that app&#39;s own privacy practices apply. The destination boundary is the point where recognized text enters another application&#39;s data-handling workflow.</p>
 
-<h2>Follow the text through the workflow</h2>
+<h2 id="follow-the-text-through-the-workflow">Follow the text through the workflow</h2>
 
 <p>Separate recording, recognition, local history, clipboard use, and the destination document. These are distinct stages. A privacy claim about one stage should not be stretched to cover all of them. This is especially relevant when the destination is an email client, shared document, or messaging application.</p>
 
 <p>A local history may keep recent transcripts, dictionary entries, and settings on the device. Tapping a history entry can copy it to the system clipboard. Those details help you understand recovery and reuse without assuming a cloud transcript account exists.</p>
 
-<h2>Check these boundaries before a sensitive draft</h2>
+<h2 id="check-these-boundaries-before-a-sensitive-draft">Check these boundaries before a sensitive draft</h2>
 
 <ul>
   <li>Is the intended destination the correct app and document?</li>
@@ -177,23 +189,23 @@
 
 <p>Answer these questions using the relevant app and device settings. Do not assume that a dictation app can control what every receiving application does with text. This checklist is about understanding ordinary data flow, not changing or bypassing any protection.</p>
 
-<h2>Understand setup traffic separately</h2>
+<h2 id="understand-setup-traffic-separately">Understand setup traffic separately</h2>
 
 <p>A speech model may be downloaded during setup, and that host can receive ordinary connection information. That is different from uploading dictation audio, transcripts, or keyboard input. Model-download traffic and speech-processing traffic are different claims.</p>
 
 <p>The policy also describes optional on-device cleanup using Apple&#39;s language model when available. That wording is a limit: it does not promise the cleanup capability on every device or configuration. Verify the current documented behavior instead of generalizing from another dictation product.</p>
 
-<h2>Plan removal with the destination in mind</h2>
+<h2 id="plan-removal-with-the-destination-in-mind">Plan removal with the destination in mind</h2>
 
 <p>Deleting a dictation app can remove its local data, but text already inserted elsewhere must be handled in the receiving app. Device backups and clipboard settings are managed by iOS. Removing one app should not be interpreted as retracting messages or deleting documents already created through another service.</p>
 
 <p>For a fictional meeting note, local recognition can produce the draft, while pasting it into a shared workspace changes who can access it. The meaningful decision is where the reviewed text should live, not only how it was transcribed.</p>
 
-<h2>Use the published support route</h2>
+<h2 id="use-the-published-support-route">Use the published support route</h2>
 
 <p>Check the dictation tool's own support notes for session behavior and text recovery. If asking for help, describe the steps and device context without sending a private transcript merely to prove that a problem occurred.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does local dictation mean no network connection is ever involved?</h3>
 
@@ -204,6 +216,35 @@
 <p>No. Text already inserted or sent through another app is governed by that app&#39;s storage and deletion behavior, not the dictation app&#39;s local-data removal.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/development-preview-vs-production-app-evaluation.html">
+      <img src="/blog/covers/development-preview-vs-production-app-evaluation.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Development preview vs production app: how to set evaluation expectations</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/drifta-daily-routine-too-many-tasks.html">
+      <img src="/blog/covers/drifta-daily-routine-too-many-tasks.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to build a manageable daily routine when your task list is too long</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html">
+      <img src="/blog/covers/mobile-ai-client-vs-hosted-assistant-mybutter.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Mobile AI client vs hosted assistant: what does a mobile AI client provide?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/budget-3d-print-prototype-revisions.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How to budget for several 3D-printed prototype revisions</span></a>
+  <a href="/blog/3d-print-estimate-vs-actual-job-review.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How to compare a 3D print estimate with actual job costs</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

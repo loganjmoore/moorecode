@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/write-page-descriptions-from-article-content.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I write accurate page descriptions for technical articles?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#extract-the-central-answer-first">Extract the central answer first</a></li>
+    <li><a href="#represent-the-article-39-s-boundaries">Represent the article&#39;s boundaries</a></li>
+    <li><a href="#keep-descriptions-distinct-across-related-pages">Keep descriptions distinct across related pages</a></li>
+    <li><a href="#use-a-source-based-review-checklist">Use a source-based review checklist</a></li>
+    <li><a href="#work-through-a-fictional-troubleshooting-description">Work through a fictional troubleshooting description</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A page description is a concise summary of the article&#39;s answer and practical scope. Write it after the article is complete, using claims the page actually supports. Explain what readers will learn or do without inventing outcomes, stuffing keywords, or promising a feature that appears only in a different product page.</p>
 
-<h2>Extract the central answer first</h2>
+<h2 id="extract-the-central-answer-first">Extract the central answer first</h2>
 
 <p>Read the title, opening paragraph, and final checklist. Identify the specific question the article resolves and the main action it recommends. If those parts disagree, fix the article before writing metadata. A description should summarize a coherent page rather than disguise a scattered draft.</p>
 
 <p>Choose concrete nouns and verbs. A description about checking image paths is more useful when it names filename case, build output, or nested-page references than when it promises expert insights and powerful solutions. Keep the language understandable outside the site&#39;s surrounding navigation.</p>
 
-<h2>Represent the article&#39;s boundaries</h2>
+<h2 id="represent-the-article-39-s-boundaries">Represent the article&#39;s boundaries</h2>
 
 <p>If the page provides a planning checklist, say so. Do not imply that it includes a downloadable tool, hands-on product test, or guaranteed result unless those things are actually present. When an example is hypothetical, the description should not turn it into a customer success claim.</p>
 
 <p>Avoid time-sensitive wording that the article does not maintain. Calling a guide the latest or definitive creates an ongoing claim that may become inaccurate. A precise description of the actual workflow generally ages better than an unsupported superlative.</p>
 
-<h2>Keep descriptions distinct across related pages</h2>
+<h2 id="keep-descriptions-distinct-across-related-pages">Keep descriptions distinct across related pages</h2>
 
 <p>Two articles can share a broad topic while answering different questions. One might diagnose a missing image; another might explain responsive image sizing. Their descriptions should expose that distinction rather than repeating the same generic statement about improving a website.</p>
 
 <p>Review descriptions as a collection. If several sound interchangeable, either the metadata is too vague or the articles themselves overlap. Resolve the underlying issue before publication. Unique wording alone does not make two pages meaningfully distinct if they answer the same question with the same advice.</p>
 
-<h2>Use a source-based review checklist</h2>
+<h2 id="use-a-source-based-review-checklist">Use a source-based review checklist</h2>
 
 <ul>
   <li>Confirm that every promise is fulfilled in the article.</li>
@@ -198,13 +210,13 @@
 
 <p>Search systems may display other text from the page instead of the supplied description. That makes the opening answer and headings important too. Do not put crucial context only in metadata while leaving the visible article vague or inconsistent.</p>
 
-<h2>Work through a fictional troubleshooting description</h2>
+<h2 id="work-through-a-fictional-troubleshooting-description">Work through a fictional troubleshooting description</h2>
 
 <p>A draft description says, Learn everything about perfect static websites. The article actually explains why a deployed page returns 404 despite working locally. The author replaces the vague promise with a summary of checking exact paths, build output, and hosting behavior.</p>
 
 <p>The revised description now attracts the reader who has that specific problem and accurately sets expectations. During review, the author notices that a copied social description still describes an older caching article. Updating both metadata sources prevents different previews from presenting contradictory summaries of the same page.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should I repeat the title word for word?</h3>
 
@@ -219,6 +231,35 @@
 <p>No. A search system may choose other page text. Keep the visible answer clear and accurate, and treat the description as a useful summary rather than control over every external preview.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/explain-app-unsaved-changes.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How should an app explain unsaved changes?</span></a>
+  <a href="/blog/useful-app-empty-states.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design useful empty states in a small app?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

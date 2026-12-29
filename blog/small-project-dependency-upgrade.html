@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/small-project-dependency-upgrade.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you review a dependency upgrade in a small project?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#find-the-actual-usage-surface">Find the actual usage surface</a></li>
+    <li><a href="#read-changes-with-a-question-in-mind">Read changes with a question in mind</a></li>
+    <li><a href="#keep-the-change-reviewable">Keep the change reviewable</a></li>
+    <li><a href="#work-through-a-fictional-date-library-update">Work through a fictional date-library update</a></li>
+    <li><a href="#investigate-failures-at-the-boundary">Investigate failures at the boundary</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary. A successful installation is only the first check. Keep the upgrade narrow enough that a failure can be connected to a specific change and reversed if necessary. A dependency upgrade is a change to software that your project relies on to build or run.</p>
 
-<h2>Find the actual usage surface</h2>
+<h2 id="find-the-actual-usage-surface">Find the actual usage surface</h2>
 
 <p>Search for imports, configuration, wrappers, build plugins, and generated output related to the dependency. Some packages affect runtime behavior directly, while others change compilation or development tooling. The appropriate verification depends on that role.</p>
 
 <p>Record the current and intended versions using the project&#39;s normal dependency files. Inspect the lockfile diff for unexpected changes. A small direct upgrade can alter transitive dependencies, so do not judge the scope only by the single line changed in the manifest.</p>
 
-<h2>Read changes with a question in mind</h2>
+<h2 id="read-changes-with-a-question-in-mind">Read changes with a question in mind</h2>
 
 <p>Focus on breaking changes, default changes, removed interfaces, and behavior the application actually uses. An extensive release note does not mean every item affects the project. Conversely, a short note about a changed default can matter even when the source code still compiles.</p>
 
 <p>Use the dependency&#39;s authoritative release notes and documentation when performing the real upgrade. This guide does not prescribe a current version or claim that any particular release is compatible. Record the sources and version-specific decisions in the upgrade review so they remain inspectable.</p>
 
-<h2>Keep the change reviewable</h2>
+<h2 id="keep-the-change-reviewable">Keep the change reviewable</h2>
 
 <ul>
   <li>Start from a known working baseline with clean relevant tests.</li>
@@ -193,13 +205,13 @@
 
 <p>Related packages sometimes need coordinated versions. Treat that as one coherent group and explain why the changes belong together. Do not split an inseparable upgrade merely to make the file count look smaller.</p>
 
-<h2>Work through a fictional date-library update</h2>
+<h2 id="work-through-a-fictional-date-library-update">Work through a fictional date-library update</h2>
 
 <p>An app uses a date library to format due dates and generate recurring reminders. A compilation check can verify that the imports still exist, but it cannot establish that recurrence behavior remains correct. The reviewer runs examples around month boundaries, time zones, and the application&#39;s documented recurrence rules.</p>
 
 <p>The upgrade also changes a transitive package in the lockfile. The reviewer checks whether that change is expected from the dependency graph rather than deleting it blindly. The final evidence includes the build result and the specific scheduling scenarios that passed.</p>
 
-<h2>Investigate failures at the boundary</h2>
+<h2 id="investigate-failures-at-the-boundary">Investigate failures at the boundary</h2>
 
 <p>If a test fails, reduce the problem to a representative input and output. Determine whether the application relied on unsupported behavior, whether the dependency changed intentionally, or whether the upgrade introduced a defect. Avoid immediately weakening the test to accept the new result.</p>
 
@@ -207,7 +219,7 @@
 
 <p>After merging an authorized upgrade in a real workflow, verify the deployed or packaged result through the project&#39;s normal release checks. Local success does not prove that a different build environment resolves or executes the same dependency tree.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should all dependencies be upgraded together?</h3>
 
@@ -222,6 +234,35 @@
 <p>No. Tests and builds exercise different boundaries. Run the relevant packaging or compilation step as well as tests that demonstrate the affected user behavior.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/realistic-fictional-test-data.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you create useful test data without real customer records?</span></a>
+  <a href="/blog/separate-pin-printed-hinge.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design a printed hinge with a removable pin?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
