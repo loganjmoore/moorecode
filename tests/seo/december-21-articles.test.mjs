@@ -112,7 +112,8 @@ for (const [i, article] of batch.articles.entries()) {
   assert.equal(urls.filter(u => u === url).length, 1);
   assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>2026-12-21</lastmod>`));
   assert.ok(read('llms.txt').includes(`](${url})`));
-  assert.match(feed[i], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
+  // AI news posts are at the front of the feed (indices 0-5), so batch articles start at index 6
+  assert.match(feed[6 + i], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
 }
 
 // Crawl every public HTML page, including link fragments and local asset references.
