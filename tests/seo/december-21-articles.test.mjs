@@ -21,7 +21,7 @@ const before = new Set(batch.existingInventory.filter(x => x.path.startsWith('bl
 assert.equal(before.size, 70);
 assert.equal(batch.articles.length, 100);
 const after = readdirSync(new URL('blog/', root)).filter(x => x.endsWith('.html') && x !== 'index.html').map(x => `blog/${x}`);
-assert.equal(after.length, 182);
+assert.equal(after.length, 188);
 const december27 = [
   'why-i-prefer-flat-monthly-pricing',
   'why-my-saas-trials-require-a-card',
@@ -38,9 +38,9 @@ const december27 = [
 ].map((slug) => 'blog/' + slug + '.html');
 assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27].sort());
 assert.equal(new Set(urls).size, urls.length);
-assert.equal(feed.length, 182);
+assert.equal(feed.length, 188);
 assert.deepEqual(feedUrls.slice(0, 100), newPaths.map(path => `https://moorecode.com/${path}`));
-assert.equal(posts.length, 182);
+assert.equal(posts.length, 188);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
 for (const { path } of batch.existingInventory) {
