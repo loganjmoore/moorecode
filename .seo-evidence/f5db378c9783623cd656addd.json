@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/3d-resin-printer-checklist-before-you-buy.html",
+  "artifact": ".seo-evidence/f5db378c9783623cd656addd.json",
+  "verifiedAt": "2026-12-28T09:38:11.719Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const example = {\n    quantity: 2, materialGrams: 100, printHours: 4, currency: 'USD', spoolPrice: 25,\n    spoolWeight: 1000, printerWatts: 120, energyRate: 0.15, laborHours: 0.5,\n    laborRate: 30, machineRate: 1.5, otherCost: 3, failureRate: 10,\n    pricingMode: 'markup', pricingPercentage: 25,\n  };"
+    }
+  ],
+  "example": {
+    "description": "Resin cost per gram from the calculator's example spool: package price divided by package grams.",
+    "operation": "quotient",
+    "inputs": [
+      25,
+      1000
+    ],
+    "result": 0.025,
+    "excerpt": "$25 ÷ 1,000 g = $0.025 per gram",
+    "reproducedBy": "worker arithmetic"
+  },
+  "references": [
+    {
+      "url": "https://formlabs.com/support/Resin-Care/",
+      "status": 200,
+      "sha256": "f1a689e5495fed278d12060712101b40e12deeba10923339e85f53077deccc3d",
+      "sourceExcerpt": "Wear chemically-resistant gloves like nitrile or neoprene (not latex) when handling liquid resin, printer components, or unwashed printed parts.",
+      "supportingClaim": "chemically-resistant gloves like nitrile or neoprene (not latex) when handling liquid resin, printer components, or unwashed printed parts",
+      "primarySourceRationale": "Formlabs is a resin printer and resin manufacturer and publishes this handling guidance in its own support center."
+    },
+    {
+      "url": "https://formlabs.com/compare/form-4-vs-elegoo-saturn/",
+      "status": 200,
+      "sha256": "2b03caadee04a27f82af9ff6e9d94eddc15532bdce6267ec5b7e45d3801b8821",
+      "sourceExcerpt": "The $2,625 starting price includes all the essential tools required to start printing and access to the powerful software and online Dashboard.",
+      "supportingClaim": "$2,625 starting price includes all the essential tools required to start printing",
+      "primarySourceRationale": "Formlabs is the maker and seller of the Form 4 and states its own list price on its product comparison page."
+    }
+  ],
+  "claimRationale": "The Formlabs pages support the glove guidance and the Form 4 starting price; nothing else in the post is sourced to a reference. The per-gram figure only restates the calculator's example inputs ($25 package, 1,000 g) and is not a market resin price. Vendor safety and price claims come from interested manufacturers, prices change, and the post does not test any printer."
+}

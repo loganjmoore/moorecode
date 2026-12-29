@@ -21,7 +21,7 @@ const before = new Set(batch.existingInventory.filter(x => x.path.startsWith('bl
 assert.equal(before.size, 70);
 assert.equal(batch.articles.length, 100);
 const after = readdirSync(new URL('blog/', root)).filter(x => x.endsWith('.html') && x !== 'index.html').map(x => `blog/${x}`);
-assert.equal(after.length, 191);
+assert.equal(after.length, 194);
 const december27 = [
   'why-i-prefer-flat-monthly-pricing',
   'why-my-saas-trials-require-a-card',
@@ -38,6 +38,9 @@ const december27 = [
   '3d-print-file-types-stl-3mf-step',
   '3d-printing-services-read-a-quote-line-by-line',
   '3d-printer-software-cad-slicer-firmware-host',
+  '3d-resin-printer-checklist-before-you-buy',
+  'how-much-are-3d-printers-pricing-mistakes',
+  '3d-printer-program-prusaslicer-cura-orcaslicer-compared',
 ].map((slug) => 'blog/' + slug + '.html');
 // AI news posts in feed order (newest first by publish date)
 const aiNewsFeedOrder = [
@@ -51,13 +54,13 @@ const aiNewsFeedOrder = [
 const aiNews = aiNewsFeedOrder.map((slug) => 'blog/' + slug + '.html');
 assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27, ...aiNews].sort());
 assert.equal(new Set(urls).size, urls.length);
-assert.equal(feed.length, 191);
+assert.equal(feed.length, 194);
 // AI news posts are newest (2026-12-29) so they come first in the feed
 const aiNewsUrls = aiNews.map(path => `https://moorecode.com/${path}`);
 const newPathUrls = newPaths.map(path => `https://moorecode.com/${path}`);
 assert.deepEqual(feedUrls.slice(0, 6), aiNewsUrls);
 assert.deepEqual(feedUrls.slice(6, 106), newPathUrls);
-assert.equal(posts.length, 191);
+assert.equal(posts.length, 194);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
 for (const { path: filePath } of batch.existingInventory) {
