@@ -36,7 +36,15 @@ const december27 = [
   'directory-listings-are-boring-work-worth-doing-carefully',
   'what-shipped-means-to-me-as-a-solo-developer',
 ].map((slug) => 'blog/' + slug + '.html');
-assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27].sort());
+const aiNews = [
+  'ai-automation-for-small-businesses-practical-examples',
+  'ai-coding-tools-in-2026-what-actually-works',
+  'claude-opus-5-6-3d-builds-and-what-i-noticed',
+  'gemini-helium-and-google-ai-year-in-review',
+  'gpt-6-3-astra-what-it-means-for-indie-developers',
+  'open-source-ai-models-you-can-run-locally-december-2026',
+].map((slug) => 'blog/' + slug + '.html');
+assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27, ...aiNews].sort());
 assert.equal(new Set(urls).size, urls.length);
 assert.equal(feed.length, 188);
 assert.deepEqual(feedUrls.slice(0, 100), newPaths.map(path => `https://moorecode.com/${path}`));
