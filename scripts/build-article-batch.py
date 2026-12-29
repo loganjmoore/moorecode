@@ -103,7 +103,7 @@ index = (ROOT / 'blog/index.html').read_text()
 index_graph = json.loads(re.search(graph_pattern, index)[2])
 blog = next(n for n in index_graph['@graph'] if n['@type'] == 'Blog')
 blog['blogPost'] = [{'@id': url + '#post'} for url in urls] + [x for x in blog['blogPost'] if x['@id'].removesuffix('#post') not in urls]
-assert len(blog['blogPost']) == 182
+assert len(blog['blogPost']) == 188
 index = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(index_graph, indent=2, ensure_ascii=False) + '\n' + m[3], index)
 cards = '\n\n'.join(f'''  <li class="post-card">
     <div>
