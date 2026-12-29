@@ -1468,5 +1468,26 @@
       <description>Which delivery miles count as business miles, the 2026 IRS rates, and what a mileage log needs.</description>
       <media:content url="https://moorecode.com/blog/images/mileage-tracker-delivery-drivers-tax-deduction.png" medium="image" type="image/png" />
     </item>
+      <item>
+      <title>3D Print File Types: STL, 3MF, or STEP?</title>
+      <link>https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A 3D print file is a model your slicer reads. Use STL for simple parts, 3MF to carry color and settings, and keep STEP as the editable original.</description>
+    </item>
+    <item>
+      <title>3D Printing Services: Read a Quote Line by Line</title>
+      <link>https://moorecode.com/blog/3d-printing-services-read-a-quote-line-by-line.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printing-services-read-a-quote-line-by-line.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>3D printing services price material, machine time, labor, and finishing. One 10-part job costs $61.34 to print at home; here is how to judge a quote.</description>
+    </item>
+    <item>
+      <title>3D Printer Software: The 4 Tools From Model to Print</title>
+      <link>https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>3D printer software is four jobs: CAD to design, a slicer to make G-code, firmware to run the machine, and a host to send and watch the print.</description>
+    </item>
   </channel>
 </rss>

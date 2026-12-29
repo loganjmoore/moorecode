@@ -27,10 +27,20 @@
       "image": "printing-1",
       "excerpt": "Compare the quote with what the print actually took, then use the differences to make your next estimate more useful."
     },
+    "3d-print-file-types-stl-3mf-step": {
+      "category": "3d-printing",
+      "image": "printing-1",
+      "excerpt": "A 3D print file is a model your slicer reads. Use STL for simple parts, 3MF to carry color and settings, and keep STEP as the editable original."
+    },
     "3d-printer-rapid-prototyping-in-house-or-outsource": {
       "category": "3d-printing",
       "image": "printing-3",
       "excerpt": "Before buying time on your own printer, check whether the prototype needs materials, tolerances, or finishing an outside shop can handle better."
+    },
+    "3d-printer-software-cad-slicer-firmware-host": {
+      "category": "3d-printing",
+      "image": "filament-1",
+      "excerpt": "3D printer software is four jobs: CAD to design, a slicer to make G-code, firmware to run the machine, and a host to send and watch the print."
     },
     "3d-printer-utilization-machine-hour-allowance": {
       "category": "3d-printing",
@@ -66,6 +76,11 @@
       "category": "3d-printing",
       "image": "printing-6",
       "excerpt": "Work through a small print job's material, labor, machine time, and margin before settling on a price."
+    },
+    "3d-printing-services-read-a-quote-line-by-line": {
+      "category": "3d-printing",
+      "image": "printing-3",
+      "excerpt": "3D printing services price material, machine time, labor, and finishing. One 10-part job costs $61.34 to print at home; here is how to judge a quote."
     },
     "3d-printmaking-checklist-mirrored-art-inked-proof": {
       "category": "3d-printing",
