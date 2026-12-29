@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the /help center from help/help.json-free source content/help.json and keeps sitemap.xml in sync.
 // Static output, no dependencies. Run: node scripts/build-help.mjs  (--check fails if output is stale)
-import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -107,6 +107,7 @@ if (process.argv.includes('--check')) {
   console.log('Verified ' + help.articles.length + ' help articles and sitemap.');
   process.exit(0);
 }
-rmSync(join(WEB, 'help'), { recursive: true, force: true });
+// Regenerating current help must preserve previously published or hand-written
+// routes. An accepted consolidation needs its own explicit migration.
 for (const [f, c] of out) { mkdirSync(dirname(join(WEB, f)), { recursive: true }); writeFileSync(join(WEB, f), c); }
 console.log('Built ' + help.articles.length + ' help articles, help hub, sitemap.');
