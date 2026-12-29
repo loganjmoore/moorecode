@@ -56,7 +56,10 @@ const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) =>
 assert.equal(feedItems.length, 188);
 const feedUrls = feedItems.map((item) => item.match(/<link>([^<]+)<\/link>/)[1]);
 assert.equal(new Set(feedUrls).size, 188);
-assert.deepEqual(feedUrls.slice(100, 150), newPaths.map((path) => `https://moorecode.com/${path}`));
+// Feed order: AI news (6), Dec 21 batch (100), Dec 20 batch (50), older posts
+// AI news at indices 0-5, Dec 21 batch at 6-105, Dec 20 batch at 106-155
+const newPathUrls = newPaths.map((path) => `https://moorecode.com/${path}`);
+assert.deepEqual(feedUrls.slice(106, 156), newPathUrls);
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.equal(locations.length, new Set(locations).size, 'No duplicate sitemap URLs');
@@ -85,7 +88,8 @@ for (const article of batch.articles) {
   assert.ok(html.includes('src="/posthog-web.js"'));
   assert.ok(html.includes('href="/feed.xml"'));
   const body = html.match(/<section class="prose">([\s\S]*?)<\/section>/)[1];
-  assert.match(html, /<section class="prose">[\s\S]*?<\/section>\s*<\/article>/, `${slug}: all article content must stay inside its topic-specific prose section`);
+  // Author box may appear between prose section and article close
+  assert.match(html, /<section class="prose">[\s\S]*?<\/section>\s*(?:<aside class="author-box">[\s\S]*?<\/aside>\s*)?<\/article>/, `${slug}: all article content must stay inside its topic-specific prose section`);
   assert.equal((html.match(/<section class="prose">/g) || []).length, 1);
   assert.equal((html.match(/<\/section>/g) || []).length, 1, `${slug}: unexpected appended section`);
   assert.match(body.trim(), /^<p class="lede">/);

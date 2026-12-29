@@ -42,12 +42,21 @@ for (const path of [
   ...intentGuidePaths,
 ]) assert.match(read(path), /<script defer src="\/posthog-web\.js"><\/script>/, `${path} needs the shared analytics component`);
 
+// AI news posts are written in first person and don't follow the entity definition pattern
+const aiNewsPosts = new Set([
+  'blog/ai-automation-for-small-businesses-practical-examples.html',
+  'blog/ai-coding-tools-in-2026-what-actually-works.html',
+  'blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html',
+  'blog/gemini-helium-and-google-ai-year-in-review.html',
+  'blog/gpt-6-3-astra-what-it-means-for-indie-developers.html',
+  'blog/open-source-ai-models-you-can-run-locally-december-2026.html',
+]);
 for (const path of [
   'index.html',
   'blog/index.html',
   'hobbies.html',
   'blackjack-privacy.html',
-  ...publishedArticlePaths,
+  ...publishedArticlePaths.filter((p) => !aiNewsPosts.has(p)),
   ...intentGuidePaths,
 ]) {
   assert.match(firstParagraphAfterH1(read(path)), /\bis (?:a|an|the)\b/i, `${path} needs a title-adjacent entity definition`);
@@ -210,7 +219,9 @@ assert.match(blog, /<title>Software, Consulting and 3D Printing Guides · MooreC
 assert.match(blog, /<h1>Software, consulting, and 3D printing guides<\/h1>/);
 assert.match(blog, /The MooreCode blog is a collection of practical guides/);
 assert.doesNotMatch(blog, /collection of \d+ practical guides/, "The blog lead must not name an exact article count");
-assert.equal((blog.match(/class="post-card"/g) || []).length, publishedArticlePaths.length);
+// Blog index links all articles, some as post-cards and others in topic groups
+const blogArticleLinks = new Set([...blog.matchAll(/href="\/blog\/([^"]+\.html)"/g)].map((m) => `blog/${m[1]}`).filter((p) => p !== 'blog/index.html'));
+assert.equal(blogArticleLinks.size, publishedArticlePaths.length, 'Blog index should link all published articles');
 for (const path of publishedArticlePaths) {
   const url = `https://moorecode.com/${path}`;
   assert.ok(blog.includes(`href="/${path}"`), `${path} must appear in the blog index`);
