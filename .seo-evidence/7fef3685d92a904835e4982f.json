@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/how-much-are-3d-printers-pricing-mistakes.html",
+  "artifact": ".seo-evidence/7fef3685d92a904835e4982f.json",
+  "verifiedAt": "2026-12-28T09:38:13.066Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const example = {\n    quantity: 2, materialGrams: 100, printHours: 4, currency: 'USD', spoolPrice: 25,\n    spoolWeight: 1000, printerWatts: 120, energyRate: 0.15, laborHours: 0.5,\n    laborRate: 30, machineRate: 1.5, otherCost: 3, failureRate: 10,\n    pricingMode: 'markup', pricingPercentage: 25,\n  };"
+    }
+  ],
+  "example": {
+    "description": "Machine-time cost for the calculator's example job: parts times print hours times machine rate.",
+    "operation": "product",
+    "inputs": [
+      2,
+      4,
+      1.5
+    ],
+    "result": 12,
+    "excerpt": "2 parts × 4 hours × $1.50 = $12.00",
+    "reproducedBy": "worker arithmetic"
+  },
+  "references": [
+    {
+      "url": "https://www.prusa3d.com/category/3d-printers/",
+      "status": 200,
+      "sha256": "86a5aa8c8d799f1f74ff1517499bc59ec00ab710e5c997e7c917da1737315aec",
+      "sourceExcerpt": "Original Prusa MK4S 3D Printer High Demand - Estimated leadtime 3–4 weeks. $925 Choose variant Original Prusa MK4S 3D Printer kit High Demand - Estimated leadtime 3–4 weeks. $657.40 Choose variant",
+      "supportingClaim": "Original Prusa MK4S 3D Printer kit at $657.40",
+      "primarySourceRationale": "Prusa Research manufactures and sells these printers and the shop page is its own price list."
+    }
+  ],
+  "claimRationale": "Prusa's shop supports the listed prices on the day fetched (2026-12-28); they vary with region and sales. The machine-time figure is arithmetic on the calculator's example inputs, and the 1,000 and 250 hour utilization figures are labeled assumptions, not manufacturer ratings. Only one vendor's range is shown, so it does not describe the whole market. The shop listing shows the Original Prusa MK4S 3D Printer kit at $657.40 (fetched 2026-12-28)."
+}

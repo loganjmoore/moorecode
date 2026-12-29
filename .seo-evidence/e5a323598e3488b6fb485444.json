@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html",
+  "artifact": ".seo-evidence/e5a323598e3488b6fb485444.json",
+  "verifiedAt": "2026-12-28T09:38:13.989Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const machine = quantity * number(values.printHours) * number(values.machineRate);"
+    }
+  ],
+  "example": {
+    "description": "Source walkthrough of how a slicer's print-hours estimate feeds the calculator's machine cost line.",
+    "operation": "source_walkthrough",
+    "inputs": [],
+    "result": null,
+    "excerpt": "const machine = quantity * number(values.printHours) * number(values.machineRate);",
+    "reproducedBy": "worker source inspection"
+  },
+  "references": [
+    {
+      "url": "https://github.com/prusa3d/PrusaSlicer",
+      "status": 200,
+      "sha256": "b946ee9a674783986f0532cb2c56e809c458443ecbb3dfe5523814b1e85a4804",
+      "sourceExcerpt": "PrusaSlicer enables you to take your 3D models, generate 3D printing instructions and send them to your 3D printer. It supports both FDM 3D printers and mSLA 3D printers.",
+      "supportingClaim": "It supports both FDM 3D printers and mSLA 3D printers",
+      "primarySourceRationale": "This is the project's own repository README, maintained by Prusa Research."
+    },
+    {
+      "url": "https://github.com/OrcaSlicer/OrcaSlicer",
+      "status": 200,
+      "sha256": "4da50e99b563992994baa7db9ed8e95fedc2823b6b58b11554b5e2571cef2aac",
+      "sourceExcerpt": "License OrcaSlicer is licensed under the GNU Affero General Public License, version 3.",
+      "supportingClaim": "licensed under the GNU Affero General Public License, version 3",
+      "primarySourceRationale": "This is the project's own repository README stating its license."
+    }
+  ],
+  "claimRationale": "The GitHub pages support the license and platform statements only as the maintainers describe them; I did not benchmark any slicer's output or accuracy. The walkthrough shows that the calculator multiplies print hours by machine rate; the 4.5 hour case is a hypothetical, not a measured slicer difference."
+}

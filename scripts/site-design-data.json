@@ -32,6 +32,11 @@
       "image": "printing-1",
       "excerpt": "A 3D print file is a model your slicer reads. Use STL for simple parts, 3MF to carry color and settings, and keep STEP as the editable original."
     },
+    "3d-printer-program-prusaslicer-cura-orcaslicer-compared": {
+      "category": "3d-printing",
+      "image": "workshop-2",
+      "excerpt": "Which 3D printer program should you use? PrusaSlicer, UltiMaker Cura, and OrcaSlicer compared by license, printer support, and how time estimates affect cost."
+    },
     "3d-printer-rapid-prototyping-in-house-or-outsource": {
       "category": "3d-printing",
       "image": "printing-3",
@@ -86,6 +91,11 @@
       "category": "3d-printing",
       "image": "workshop-2",
       "excerpt": "Take artwork through mirroring, slicing, inking, and proofing, with checks for the details that affect a printed relief plate."
+    },
+    "3d-resin-printer-checklist-before-you-buy": {
+      "category": "3d-printing",
+      "image": "printing-5",
+      "excerpt": "Buying a 3D resin printer? Check build volume, XY resolution, resin cost per gram, gloves, ventilation, wash and cure gear, and a failure allowance first."
     },
     "3d-scanning-to-printing-repair-scale-slice": {
       "category": "3d-printing",
@@ -498,6 +508,11 @@
       "category": "3d-printing",
       "image": "filament-2",
       "excerpt": "Compare printer speed using actual print time, flow, cooling, and repeatability instead of letting the largest advertised number decide."
+    },
+    "how-much-are-3d-printers-pricing-mistakes": {
+      "category": "3d-printing",
+      "image": "printing-7",
+      "excerpt": "How much are 3D printers? Real Prusa shop prices from $657.40 to $2,128.70, plus six mistakes that make the true cost of owning one much higher."
     },
     "interlocking-printed-tile-registration": {
       "category": "3d-printing",

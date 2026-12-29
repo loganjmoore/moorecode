@@ -38,6 +38,9 @@
 
 ## Blog
 
+- [3D Resin Printer Checklist: 7 Checks Before You Buy](https://moorecode.com/blog/3d-resin-printer-checklist-before-you-buy.html): Buying a 3D resin printer? Check build volume, XY resolution, resin cost per gram, gloves, ventilation, wash and cure gear, and a failure allowance first.
+- [How Much Are 3D Printers? 6 Pricing Mistakes to Avoid](https://moorecode.com/blog/how-much-are-3d-printers-pricing-mistakes.html): How much are 3D printers? Real Prusa shop prices from $657.40 to $2,128.70, plus six mistakes that make the true cost of owning one much higher.
+- [3D Printer Program Compared: PrusaSlicer, Cura, Orca](https://moorecode.com/blog/3d-printer-program-prusaslicer-cura-orcaslicer-compared.html): Which 3D printer program should you use? PrusaSlicer, UltiMaker Cura, and OrcaSlicer compared by license, printer support, and how time estimates affect cost.
 - [3D Print File Types: STL, 3MF, or STEP?](https://moorecode.com/blog/3d-print-file-types-stl-3mf-step.html): A 3D print file is a model your slicer reads. Use STL for simple parts, 3MF to carry color and settings, and keep STEP as the editable original.
 - [3D Printing Services: Read a Quote Line by Line](https://moorecode.com/blog/3d-printing-services-read-a-quote-line-by-line.html): 3D printing services price material, machine time, labor, and finishing. One 10-part job costs $61.34 to print at home; here is how to judge a quote.
 - [3D Printer Software: The 4 Tools From Model to Print](https://moorecode.com/blog/3d-printer-software-cad-slicer-firmware-host.html): 3D printer software is four jobs: CAD to design, a slicer to make G-code, firmware to run the machine, and a host to send and watch the print.
