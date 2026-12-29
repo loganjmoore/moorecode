@@ -58,8 +58,6 @@ assert.equal(posts.length, 188);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
 for (const { path: filePath } of batch.existingInventory) {
-  // Skip files that were removed (help pages may be deleted over time)
-  if (!existsSync(new URL(filePath, root))) continue;
   const html = read(filePath);
   titles.add(normalize(html.match(/<title>(.*?)<\/title>/s)?.[1] || ''));
   headings.add(normalize(html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] || ''));

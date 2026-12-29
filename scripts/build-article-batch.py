@@ -121,7 +121,8 @@ urls = [f"{SITE}/blog/{a['slug']}.html" for a in articles]
 index = (ROOT / 'blog/index.html').read_text()
 index_graph = json.loads(re.search(graph_pattern, index)[2])
 blog = next(n for n in index_graph['@graph'] if n['@type'] == 'Blog')
-blog['blogPost'] = [{'@id': url + '#post'} for url in urls] + [x for x in blog['blogPost'] if x['@id'].removesuffix('#post') not in urls]
+existing_post_ids = {post['@id'] for post in blog['blogPost']}
+blog['blogPost'] += [{'@id': url + '#post'} for url in urls if url + '#post' not in existing_post_ids]
 assert len(blog['blogPost']) == 188
 index = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(index_graph, indent=2, ensure_ascii=False) + '\n' + m[3], index)
 cards = '\n\n'.join(f'''  <li class="post-card">
@@ -131,14 +132,21 @@ cards = '\n\n'.join(f'''  <li class="post-card">
       <a class="arrow" href="/blog/{a['slug']}.html">Read the post ›</a>
     </div>
   </li>''' for a in articles)
-index = replace_region(index, 'articles-2026-12-21', cards, '<ul class="blog-list">')
+if '<!-- articles-2026-12-21:start -->' in index:
+    index = replace_region(index, 'articles-2026-12-21', cards, '<ul class="blog-list">')
+else:
+    # The current index presents these articles in crawlable topic groups.
+    # Do not insert a second hundred-card list into its featured-post layout.
+    for a in articles:
+        assert f'href="/blog/{a["slug"]}.html"' in index, a['slug']
 groups = []
 for category in dict.fromkeys(a['category'] for a in articles):
     identifier = re.sub(r'[^a-z0-9]+', '-', category.lower()).strip('-') + '-2026-12-21'
     links = '\n'.join(f'      <li><a href="/blog/{a["slug"]}.html">{esc(a["title"])}</a></li>' for a in articles if a['category'] == category)
     groups.append(f'  <section aria-labelledby="{identifier}">\n    <h2 id="{identifier}">{esc(category)}</h2>\n    <ul>\n{links}\n    </ul>\n  </section>')
 topic_anchor = re.search(r'<nav class="topic-groups"[^>]*>', index)[0]
-index = replace_region(index, 'article-topics-2026-12-21', '\n'.join(groups), topic_anchor)
+if '<!-- article-topics-2026-12-21:start -->' in index:
+    index = replace_region(index, 'article-topics-2026-12-21', '\n'.join(groups), topic_anchor)
 index = index.replace('collection of seventy practical guides', 'collection of 182 practical guides')
 outputs['blog/index.html'] = index
 
