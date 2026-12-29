@@ -382,7 +382,7 @@ const homepage = read('index.html');
 const homepageGraph = JSON.parse(homepage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 assert.match(homepage, /href="blog\/">Blog<\/a>/);
 assert.match(homepage, /MooreCode is a personal website by Logan Moore/);
-assert.match(homepage, /<title>Logan Moore — iOS &amp; Web Developer \| MooreCode<\/title>/);
+assert.match(homepage, /<title>Logan Moore \| iOS &amp; Web Developer \| MooreCode<\/title>/);
 assert.match(homepage, /<h2 id="products-heading">iOS and web products I build<\/h2>/);
 assert.match(homepage, /<h2 id="what-i-do-heading">What I do<\/h2>/);
 assert.ok(homepage.indexOf('id="products-heading"') < homepage.indexOf('id="coverage-heading"'));
