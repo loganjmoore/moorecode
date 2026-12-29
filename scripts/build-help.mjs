@@ -101,7 +101,10 @@ function designedPage(args) {
     const existingHead = readFileSync(existingPath, 'utf8').split('</head>')[0];
     for (const match of existingHead.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)) {
       const tag = match[0];
-      if (/click[\s_-]*shield/i.test(tag) && !output.includes(tag)) output = output.replace('</head>', tag + '\n</head>');
+      const retainedScript = /click[\s_-]*shield/i.test(tag)
+        || /\sid=(["'])moore-analytics-config\1/i.test(tag)
+        || /\ssrc=(["'])\/moore-product-analytics\.js\1/i.test(tag);
+      if (retainedScript && !output.includes(tag)) output = output.replace('</head>', tag + '\n</head>');
     }
   }
   return output;

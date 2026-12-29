@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Install article generator dependencies
+        run: python3 -m pip install --requirement requirements-site.txt
       - run: python3 scripts/build-article-batch.py --check
       - run: node scripts/build-help.mjs --check
       - run: node --test tests/posthog/*.test.mjs tests/seo/*.test.mjs
