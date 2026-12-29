@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/size-images-for-static-articles.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How should I size images for a fast, readable blog article?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start-with-the-image-39-s-job">Start with the image&#39;s job</a></li>
+    <li><a href="#match-variants-to-the-layout">Match variants to the layout</a></li>
+    <li><a href="#reserve-the-correct-shape">Reserve the correct shape</a></li>
+    <li><a href="#review-a-practical-image-checklist">Review a practical image checklist</a></li>
+    <li><a href="#work-through-a-fictional-setup-guide">Work through a fictional setup guide</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Size an article image for the space it occupies and the detail readers need, then provide suitable variants when the layout serves different screen sizes. Preserve intrinsic dimensions so the browser can reserve space before loading. The smallest file is not always the best result: a diagram that becomes unreadable has failed even if it downloads quickly. An image variant is a derivative prepared for a particular range of display sizes.</p>
 
-<h2>Start with the image&#39;s job</h2>
+<h2 id="start-with-the-image-39-s-job">Start with the image&#39;s job</h2>
 
 <p>Decide whether the image explains a step, shows a physical detail, or provides atmosphere. An explanatory screenshot needs legible interface text. A close-up of a printed joint needs visible edges. A decorative banner may tolerate more compression because readers do not need to inspect tiny features.</p>
 
 <p>Crop unnecessary margins before resizing. A full desktop screenshot reduced into a narrow article column often leaves the important dialog too small to read. A focused crop can preserve useful detail at a lower overall resolution. Keep an original outside the published asset set so future crops do not depend on an already degraded copy.</p>
 
-<h2>Match variants to the layout</h2>
+<h2 id="match-variants-to-the-layout">Match variants to the layout</h2>
 
 <p>Measure the article&#39;s rendered image width at narrow and wide viewports. Prepare variants that cover those realistic slots instead of publishing an enormous original everywhere. A responsive source selection should describe both the available files and the layout&#39;s expected display width accurately.</p>
 
 <p>Check the selected resource in the browser rather than assuming the largest or smallest file will be chosen. Device pixel density and viewport size affect selection. Avoid making a claim that a particular file size is universally correct; photos, interface captures, and line drawings compress differently and have different readability needs.</p>
 
-<h2>Reserve the correct shape</h2>
+<h2 id="reserve-the-correct-shape">Reserve the correct shape</h2>
 
 <p>Include dimensions or an equivalent aspect-ratio reservation that matches the image. This helps keep paragraphs and links from jumping when the file arrives. If different crops are served at different breakpoints, ensure the reserved shape changes consistently with the selected crop.</p>
 
 <p>Use layout styles that keep the image within its container while preserving its intended proportions. Stretching a small image to fill a huge slot can blur meaningful detail. Constraining width without controlling overflow can cause a narrow page to scroll sideways, particularly with screenshots or diagrams.</p>
 
-<h2>Review a practical image checklist</h2>
+<h2 id="review-a-practical-image-checklist">Review a practical image checklist</h2>
 
 <ul>
   <li>Remove unrelated browser chrome or empty margins when they distract from the lesson.</li>
@@ -198,13 +210,13 @@
 
 <p>Consider loading behavior in context. Images far below the opening content can often wait until they approach the viewport. The main image readers immediately need should not be delayed merely because every image shares a blanket setting. Measure the actual page behavior after applying the rule.</p>
 
-<h2>Work through a fictional setup guide</h2>
+<h2 id="work-through-a-fictional-setup-guide">Work through a fictional setup guide</h2>
 
 <p>A fictional guide includes a screenshot of a settings panel inside a large desktop capture. At article width, the setting names are unreadable. The author crops to the panel, removes unrelated notifications, and exports two appropriately sized versions. The caption explains which setting changed and why.</p>
 
 <p>The author then opens the article on a narrow viewport and discovers that one label is still too small. Instead of raising compression quality alone, the author adds the exact label in the surrounding instructions. Readers can now follow the step without zooming the image or relying on its pixels for essential text.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every article image have the same width?</h3>
 
@@ -219,6 +231,35 @@
 <p>No. Compression reduces bytes within an image, while responsive sizing avoids delivering unnecessary dimensions. Use both thoughtfully and inspect the final result for lost detail, artifacts, and layout problems.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/actionable-app-release-notes.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you write app release notes users can act on?</span></a>
+  <a href="/blog/explain-app-unsaved-changes.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should an app explain unsaved changes?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

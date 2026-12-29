@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1b1e"/>
+      <stop offset="100%" style="stop-color:#0d0e10"/>
+    </linearGradient>
+    <linearGradient id="accent4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f4a623"/>
+      <stop offset="100%" style="stop-color:#e8930c"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="200" fill="url(#bg4)"/>
+  <!-- 3D Printer frame -->
+  <rect x="80" y="40" width="140" height="120" rx="4" fill="none" stroke="#3a3b3e" stroke-width="2"/>
+  <rect x="90" y="50" width="120" height="100" rx="2" fill="#252628"/>
+  <!-- Build plate -->
+  <rect x="100" y="130" width="100" height="8" rx="1" fill="#3a3b3e"/>
+  <!-- Print head -->
+  <rect x="130" y="60" width="40" height="20" rx="4" fill="#4a4b4e"/>
+  <rect x="145" y="75" width="10" height="8" fill="url(#accent4)"/>
+  <!-- Printed object (layered effect) -->
+  <rect x="135" y="115" width="30" height="15" rx="2" fill="#6c8aff" opacity="0.9"/>
+  <rect x="137" y="105" width="26" height="10" rx="2" fill="#6c8aff" opacity="0.7"/>
+  <rect x="139" y="98" width="22" height="7" rx="2" fill="#6c8aff" opacity="0.5"/>
+  <!-- Filament spool -->
+  <circle cx="250" cy="80" r="25" fill="none" stroke="#3a3b3e" stroke-width="3"/>
+  <circle cx="250" cy="80" r="10" fill="#252628"/>
+  <path d="M250 55 Q 240 70, 165 65" stroke="url(#accent4)" stroke-width="2" fill="none"/>
+  <!-- Layer lines decoration -->
+  <line x1="60" y1="180" x2="80" y2="180" stroke="url(#accent4)" stroke-width="2" opacity="0.5"/>
+  <line x1="60" y1="185" x2="90" y2="185" stroke="url(#accent4)" stroke-width="2" opacity="0.3"/>
+  <line x1="60" y1="190" x2="70" y2="190" stroke="url(#accent4)" stroke-width="2" opacity="0.2"/>
+</svg>

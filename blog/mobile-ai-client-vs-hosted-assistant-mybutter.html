@@ -165,15 +165,26 @@
 <img class="post-cover" src="/blog/covers/mobile-ai-client-vs-hosted-assistant-mybutter.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Mobile AI client vs hosted assistant: what does a mobile AI client provide?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#separate-interface-from-service">Separate interface from service</a></li>
+    <li><a href="#write-a-responsibility-checklist">Write a responsibility checklist</a></li>
+    <li><a href="#compare-with-a-hosted-assistant-arrangement">Compare with a hosted assistant arrangement</a></li>
+    <li><a href="#evaluate-a-preview-realistically">Evaluate a preview realistically</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A self-hosted mobile client is an interface to a server you configure, not a hosted assistant subscription. The app organizes conversations and displays responses, while the server supplies the service behind them. A client is an interface to a service whose operation may remain a separate responsibility.</p>
 
-<h2>Separate interface from service</h2>
+<h2 id="separate-interface-from-service">Separate interface from service</h2>
 
 <p>A client is the interface through which you interact with a system. A server provides the underlying service and determines what is available. Installing a client does not automatically provide a running server, a model subscription, or a particular response capability.</p>
 
 <p>A client that connects to your own server can describe folders and sessions, streaming responses, and a slash-command palette. It states that you supply the Butter server and that features and responses depend on that server. Keep those documented boundaries in mind when evaluating whether the app matches your setup.</p>
 
-<h2>Write a responsibility checklist</h2>
+<h2 id="write-a-responsibility-checklist">Write a responsibility checklist</h2>
 
 <ul>
   <li>Who operates the Butter server the client will use?</li>
@@ -185,19 +196,19 @@
 
 <p>These questions are prerequisites for product fit. They are not instructions for exposing a server publicly or changing access controls. Follow the server&#39;s established deployment and access guidance rather than improvising network changes to make a client connect.</p>
 
-<h2>Compare with a hosted assistant arrangement</h2>
+<h2 id="compare-with-a-hosted-assistant-arrangement">Compare with a hosted assistant arrangement</h2>
 
 <p>A hosted assistant product typically bundles access to a provider-operated service with an interface under its own terms. A separate client may give you a different interface while leaving service operation with you. Compare the responsibilities and current terms of the actual options; do not assume similar screens imply similar service coverage.</p>
 
 <p>For a fictional user who already has a working Butter environment, a native client could be relevant to mobile conversation organization. For someone seeking a complete assistant service with no server to manage, the documented requirement is a reason to reconsider fit before spending time on setup.</p>
 
-<h2>Evaluate a preview realistically</h2>
+<h2 id="evaluate-a-preview-realistically">Evaluate a preview realistically</h2>
 
 <p>A development preview is not a promise of immediate public availability or a finalized feature set. Use the support page as the source for current status and ask about access through the listed contact route when needed. Do not infer a download destination or launch date that the page does not publish.</p>
 
 <p>If evaluating an available preview through an authorized route, choose a non-sensitive sample conversation. Check whether folders, sessions, and response display support the task you have in mind. Keep test expectations tied to documented behavior rather than imagined future features.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does a mobile AI client include a hosted assistant?</h3>
 
@@ -212,6 +223,35 @@
 <p>Include app and iOS versions and a description of the issue. The support page asks users not to email passwords, server tokens, or private conversation content.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/development-preview-vs-production-app-evaluation.html">
+      <img src="/blog/covers/development-preview-vs-production-app-evaluation.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Development preview vs production app: how to set evaluation expectations</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/drifta-daily-routine-too-many-tasks.html">
+      <img src="/blog/covers/drifta-daily-routine-too-many-tasks.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to build a manageable daily routine when your task list is too long</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/task-list-vs-calendar-daily-planning.html">
+      <img src="/blog/covers/task-list-vs-calendar-daily-planning.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Task list vs calendar: where should daily work go?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/software-project-handover-checklist-owner.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Software project handover checklist for a business owner</span></a>
+  <a href="/blog/internal-dashboard-metrics-before-build.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What metrics belong in an internal dashboard before you build it?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

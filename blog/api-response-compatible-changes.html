@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/api-response-compatible-changes.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you change an API response without breaking clients?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#inventory-the-assumptions-clients-make">Inventory the assumptions clients make</a></li>
+    <li><a href="#prefer-explicit-transitions">Prefer explicit transitions</a></li>
+    <li><a href="#build-representative-contract-checks">Build representative contract checks</a></li>
+    <li><a href="#a-fictional-status-field-change">A fictional status-field change</a></li>
+    <li><a href="#verify-rollout-conditions">Verify rollout conditions</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Change an API response by identifying its consumers, preserving their documented assumptions, and testing old and new clients against the proposed contract. An API contract is the agreement about request and response meaning, including fields, types, errors, and optional values. A change can break that agreement even when the endpoint still returns a successful status.</p>
 
-<h2>Inventory the assumptions clients make</h2>
+<h2 id="inventory-the-assumptions-clients-make">Inventory the assumptions clients make</h2>
 
 <p>List the fields each supported client reads, which values it treats as required, and how it handles unknown data. Include installed apps, scripts, exports, and background workers. A web frontend deployed with the server is not necessarily the only consumer.</p>
 
 <p>Check ordering, nullability, and error shapes as well as field names. Changing an empty list to a missing field can break a client that expects to iterate. Changing a numeric identifier to a string may be sensible, but it still requires a compatibility plan for existing consumers.</p>
 
-<h2>Prefer explicit transitions</h2>
+<h2 id="prefer-explicit-transitions">Prefer explicit transitions</h2>
 
 <p>Adding an optional field can be compatible when consumers tolerate unknown fields, but verify that assumption rather than declaring every addition harmless. Removing a field, changing its meaning, or narrowing accepted values needs more deliberate coordination.</p>
 
 <p>When replacing a field, keep the old representation during an agreed transition if practical. Define which representation is authoritative and ensure both remain consistent. If a versioned endpoint is necessary, document the supported versions and retirement conditions rather than allowing indefinite undocumented divergence.</p>
 
-<h2>Build representative contract checks</h2>
+<h2 id="build-representative-contract-checks">Build representative contract checks</h2>
 
 <ul>
   <li>Save examples for an ordinary result and an empty result.</li>
@@ -193,13 +205,13 @@
 
 <p>Avoid testing only serialization in isolation. A response can have the right shape while representing the wrong record or an unauthorized result. Pair structural checks with a small meaningful operation that demonstrates the intended behavior.</p>
 
-<h2>A fictional status-field change</h2>
+<h2 id="a-fictional-status-field-change">A fictional status-field change</h2>
 
 <p>A task API originally returns &quot;open&quot; or &quot;done.&quot; A new release adds &quot;waiting.&quot; An older client may assume that every value other than &quot;done&quot; is editable, or it may crash because its status parser accepts only the original two values. The new value therefore needs consumer review even though no field was removed.</p>
 
 <p>The team defines a safe unknown-status display for supported clients and checks the actions available for each state. It then introduces &quot;waiting&quot; with clear behavior. The important question is what old clients do with the new meaning, not merely whether the response remains valid JSON.</p>
 
-<h2>Verify rollout conditions</h2>
+<h2 id="verify-rollout-conditions">Verify rollout conditions</h2>
 
 <p>Test the overlap period when old and new consumers both exist. Confirm that server and client deployment order does not create an unsupported interval. For installed clients, decide how long older versions remain supported and what happens when they encounter a capability they cannot use.</p>
 
@@ -207,7 +219,7 @@
 
 <p>Keep examples and documentation synchronized with the final response. A technically compatible change can still cause integration mistakes when the published example shows obsolete fields or misleading semantics.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is adding a field always backward compatible?</h3>
 
@@ -222,6 +234,35 @@
 <p>Yes. Clients often use error categories and field details to guide recovery. Changing those responses can break a workflow even when successful requests continue to work.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/straightedge-alignment-jig.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you make an alignment jig that registers against a straightedge?</span></a>
+  <a href="/blog/maintain-links-when-moving-articles.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I move an article without leaving broken internal links?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

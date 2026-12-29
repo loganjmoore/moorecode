@@ -217,38 +217,38 @@
     </tbody>
   </table>
 
-  <h2>How do the main metal 3D printing processes compare?</h2>
+  <h2 id="how-do-the-main-metal-3d-printing-processes-compare">How do the main metal 3D printing processes compare?</h2>
   <p>MooreCode compares the main metal 3D printing processes by when the metal becomes dense. Powder bed fusion and directed energy deposition melt metal during the build, while binder jetting and metal FFF shape a fragile bound part that becomes metal in a furnace.</p>
 
   <p>The National Institute of Standards and Technology separates powder bed fusion, directed energy deposition, binder jetting, and material extrusion in its <a href="https://www.nist.gov/additive-manufacturing/research-areas/technologies">additive manufacturing technology overview</a>. Those category names are more useful than vendor acronyms because they describe what the machine actually does.</p>
 
-  <h2>When is laser powder bed fusion the right choice?</h2>
+  <h2 id="when-is-laser-powder-bed-fusion-the-right-choice">When is laser powder bed fusion the right choice?</h2>
   <p>Laser powder bed fusion is the right choice when a small or medium metal part needs intricate channels, consolidated geometry, or a high-density qualified process. A recoater spreads powder, a laser melts each cross-section, and the build repeats inside a controlled atmosphere.</p>
 
   <p>NIST describes the process as fusing powder until a “fully dense 3D metal part is formed.” That line captures the advantage, but the finished build still needs work. Supports anchor heat-sensitive geometry, residual stress may require treatment, and critical faces are often machined or inspected after printing.</p>
 
   <p>Published machine specifications show the scale of the process. The 3D Systems DMP Flex 350 Dual uses two 500 W lasers and offers 30, 60, and 90 micrometer layer options. In its <a href="https://www.3dsystems.com/blog/2022/2022-08/achieving-productivity-metal-3d-printing">2022 overview of the Dual printers</a>, 3D Systems reports 99.9% density for titanium and 99.7% for aluminum. Those are vendor results for a specific machine and parameter set, not universal guarantees for every powder bed part.</p>
 
-  <h2>When does metal binder jetting make sense?</h2>
+  <h2 id="when-does-metal-binder-jetting-make-sense">When does metal binder jetting make sense?</h2>
   <p>Metal binder jetting makes sense when many parts can share a powder bed and the production plan includes depowdering, debinding, sintering, and dimensional compensation. The print head places binder instead of tracing every section with a laser.</p>
 
   <p>The surrounding powder supports geometry during printing, so attached build supports are often unnecessary at that stage. Furnace work changes the design problem. Desktop Metal's <a href="https://www.desktopmetal.com/uploads/81-00239_Rev01_EN_Binder-Jet-Design-Guide.pdf#page=5" target="_blank" rel="noopener">binder-jet design guide (PDF, page 5)</a> says shrinkage may reach 20% depending on material, and long overhangs may need support during sintering because the hot part can sag.</p>
 
   <p>That shrinkage is large enough to make a simple worked example useful. If a process predicts 20% linear shrinkage and the desired final dimension is 80 mm, dividing 80 by 0.80 gives a nominal 100 mm green dimension. Real compensation depends on axis and geometry, and production software also predicts distortion. The calculation shows why the furnace belongs in the dimensional plan from the beginning.</p>
 
-  <h2>Can an FDM printer produce a metal part?</h2>
+  <h2 id="can-an-fdm-printer-produce-a-metal-part">Can an FDM printer produce a metal part?</h2>
   <p>An FDM printer can shape approved metal-filled feedstock into a green part, but controlled debinding and sintering are needed to produce the final metal component. Decorative PLA with metal particles remains mostly plastic and does not become structural metal after extrusion.</p>
 
   <p>Fraunhofer IFAM describes metal FFF as a sequence: extrusion makes a metal-and-polymer green part, debinding removes part of the polymer, and heat treatment burns out the rest while the component densifies. Its <a href="https://www.ifam.fraunhofer.de/de/Ueberuns/Standorte/Dresden/Zellulare_metallische_Werkstoffe/fused-filament-fabrication.html">published process data (German)</a> lists 0.5 mm resolution in the X/Y print plane and 0.05 mm in the Z print direction, with print accuracy dependent on geometry. It also lists green-part build rates of 5 to 12 cm³ per hour per €1,000 of printer technology and final relative density of 95% to 99%.</p>
 
   <p>The accessible printer is only one station in that chain. Feedstock compatibility, a wear-resistant nozzle, support strategy, qualified furnace cycle, setters, shrinkage compensation, and inspection still matter. For ordinary polymer parts, my <a href="/blog/3d-printing-filament-pla-petg-tpu.html">filament guide</a> covers the simpler PLA, PETG, and TPU route.</p>
 
-  <h2>What is directed energy deposition best at?</h2>
+  <h2 id="what-is-directed-energy-deposition-best-at">What is directed energy deposition best at?</h2>
   <p>Directed energy deposition is best at adding metal to an existing component, building large near-net shapes, or changing material as powder or wire enters a melt pool. The deposition head and energy source move together rather than working across a flat powder bed.</p>
 
   <p>NIST explains that DED feeds material into a laser or electron beam, where it melts and fuses to the target. The process can reach places a fixed powder bed cannot and can restore worn regions, but its deposited surface and broad bead usually need machining when tight dimensions or a smooth finish matter.</p>
 
-  <h2>How should a metal printing process be selected?</h2>
+  <h2 id="how-should-a-metal-printing-process-be-selected">How should a metal printing process be selected?</h2>
   <p>A metal printing process should be selected from the finished requirement backward. Confirm the alloy and material standard first, then test geometry, annual quantity, tolerance, surface, inspection, post-processing, and total delivered cost.</p>
 
   <ul>
@@ -262,7 +262,7 @@
 
   <p>You can also <a href="/resources/prototype-brief.html">draft a prototype brief to decide whether to print in-house or order metal parts</a>.</p>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
   <h3>Can a home 3D printer make a solid metal part?</h3>
   <p>A compatible FFF printer can shape some metal-filled feedstocks, but the printed green part still requires controlled debinding and sintering to become metal. Ordinary decorative metal-filled PLA remains a polymer composite.</p>
@@ -276,6 +276,35 @@
   <h3>Which metal 3D printing process is best for repair?</h3>
   <p>Directed energy deposition is a strong starting point for adding material to an existing metal component, although the alloy, geometry, qualification, machining, and economics still control the decision.</p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+      
+      <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+      
+      <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+      
+      <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/3d-printmaking-checklist-mirrored-art-inked-proof.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">3D Printmaking Checklist: Mirrored Art to Inked Proof</span></a>
+  <a href="/blog/fused-deposition-modelling-mistakes-to-fix.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">7 Fused Deposition Modelling Mistakes to Fix</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

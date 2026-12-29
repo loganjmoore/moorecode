@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/clean-up-duplicate-project-files.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I clean up duplicate project files without losing the original?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#classify-what-looks-duplicated">Classify what looks duplicated</a></li>
+    <li><a href="#compare-contents-and-ownership">Compare contents and ownership</a></li>
+    <li><a href="#trace-references-before-removal">Trace references before removal</a></li>
+    <li><a href="#stage-the-cleanup-for-recovery">Stage the cleanup for recovery</a></li>
+    <li><a href="#work-through-a-fictional-asset-folder">Work through a fictional asset folder</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A duplicate-file cleanup is a decision about which copies are redundant and which serve different roles. Compare contents, references, and provenance before deleting anything. Similar names do not prove duplication, and identical bytes do not prove that one path is unused. Start with a review inventory and preserve a recoverable copy until the project works without the removed files.</p>
 
-<h2>Classify what looks duplicated</h2>
+<h2 id="classify-what-looks-duplicated">Classify what looks duplicated</h2>
 
 <p>Separate exact copies from alternate versions, exported derivatives, and generated output. A full-resolution image and its compressed web version are not redundant if they support different tasks. A source template and generated HTML may contain similar text while both belong in the established workflow.</p>
 
 <p>Record each candidate&#39;s path, size, modification context, and apparent purpose. Modification times can help investigation but are not reliable proof of authorship or freshness. Copying or extracting files can change timestamps without changing the underlying content.</p>
 
-<h2>Compare contents and ownership</h2>
+<h2 id="compare-contents-and-ownership">Compare contents and ownership</h2>
 
 <p>Use an appropriate comparison tool for the file type. Text diffs can reveal a small correction hidden behind similar filenames. Image inspection can distinguish a crop from a lower-quality copy. Exact-content comparison can group identical files, but deciding which path to keep still requires understanding references.</p>
 
 <p>Look for original editing formats when media is involved. An editable diagram source may be much larger than its published image and still be the important master. Deleting it because the exported image looks the same removes future editing capability rather than harmless clutter.</p>
 
-<h2>Trace references before removal</h2>
+<h2 id="trace-references-before-removal">Trace references before removal</h2>
 
 <ul>
   <li>Search source files and configuration for each candidate path.</li>
@@ -192,19 +204,19 @@
 
 <p>An unreferenced file can still be a deliberate source asset or archived input. Conversely, a referenced duplicate may be removable after its consumers point to the retained copy. Keep the cleanup scoped to a clear purpose instead of trying to maximize the number of deleted files.</p>
 
-<h2>Stage the cleanup for recovery</h2>
+<h2 id="stage-the-cleanup-for-recovery">Stage the cleanup for recovery</h2>
 
 <p>Use version control or a deliberate backup appropriate to the project. Move uncertain candidates into a review location outside the published output rather than immediately destroying them. Make sure the review location itself does not accidentally ship as part of the website.</p>
 
 <p>After updating references, rebuild from the normal source and check affected pages or workflows. If generated output recreates the file, investigate the generator before repeatedly deleting it. A successful build is useful evidence, but inspect representative images and downloads to confirm the correct retained version is being used.</p>
 
-<h2>Work through a fictional asset folder</h2>
+<h2 id="work-through-a-fictional-asset-folder">Work through a fictional asset folder</h2>
 
 <p>A developer finds diagram.png, diagram-copy.png, and diagram-final.png. Two are identical exports, while the third includes corrected labels. A separate editable source file produces the corrected version. The developer identifies that source as the master and retains one published export with a descriptive name.</p>
 
 <p>The old article still references the uncorrected export. Updating that reference is part of the cleanup, not an optional finishing step. After rebuilding, the developer opens the article and verifies the corrected labels. The redundant exports remain recoverable until review confirms that no other pages need them.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does the newest timestamp identify the best copy?</h3>
 
@@ -219,6 +231,35 @@
 <p>Follow the repository&#39;s policy. Some generated files are intentionally tracked or deployed. Cleanup should remove unnecessary duplication without breaking the build or erasing authoritative editing sources.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/consistent-money-rounding-code.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Where should an app round calculated amounts?</span></a>
+  <a href="/blog/reduce-app-notification-fatigue.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you reduce notification fatigue in a reminder app?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

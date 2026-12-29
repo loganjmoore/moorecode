@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/alignment-pins-printed-halves.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you align two 3D-printed halves with locating pins?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#decide-which-movement-must-stop">Decide which movement must stop</a></li>
+    <li><a href="#choose-pins-you-can-replace-or-inspect">Choose pins you can replace or inspect</a></li>
+    <li><a href="#establish-a-consistent-reference">Establish a consistent reference</a></li>
+    <li><a href="#assemble-a-fictional-model-housing">Assemble a fictional model housing</a></li>
+    <li><a href="#inspect-the-whole-joint">Inspect the whole joint</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Align printed halves by using pins and matching holes to establish position before the joint is tightened or bonded. Choose a clear reference face, avoid making every pin an equally tight constraint, and test the mating features in the same print orientations as the final parts. Pins should guide assembly without forcing warped or mismatched halves together. A locating pin is a feature that establishes the relative position of mating parts.</p>
 
-<h2>Decide which movement must stop</h2>
+<h2 id="decide-which-movement-must-stop">Decide which movement must stop</h2>
 
 <p>Two flat faces can slide in two directions and rotate relative to each other. A locating arrangement should address those movements intentionally. The mating face itself establishes one reference, while a pin and additional locating feature can control position within that face.</p>
 
 <p>More pins are not automatically more accurate. Several tight round pins require all their matching hole positions to agree at once. Small printing differences can make assembly difficult even when each individual pin fits its individual hole. A second locating feature with clearance in one direction can reduce that conflict while still controlling rotation.</p>
 
-<h2>Choose pins you can replace or inspect</h2>
+<h2 id="choose-pins-you-can-replace-or-inspect">Choose pins you can replace or inspect</h2>
 
 <p>Separate pins can be useful because a broken pin does not require reprinting an entire half. Integral printed pins reduce the number of loose pieces, but their orientation and root geometry deserve attention. A long thin pin may bend or break during the first slightly crooked assembly attempt.</p>
 
 <p>Add a lead-in so the parts begin aligning before their full mating surfaces meet. Keep the lead-in distinct from the section that establishes position. If the entire pin is tapered, closing force can change how deeply the halves seat and how much stress reaches the surrounding walls.</p>
 
-<h2>Establish a consistent reference</h2>
+<h2 id="establish-a-consistent-reference">Establish a consistent reference</h2>
 
 <p>Dimension pin positions from a shared origin in the CAD model. Avoid creating each half independently and measuring its holes from different outer edges. Cosmetic edge changes should not accidentally move one half&#39;s locating features while leaving the other half unchanged.</p>
 
 <p>When exporting separate files, preserve the intended scale and orientation. Name the matching versions clearly. A pin from revision three paired with a hole from revision two can appear to be a printer tolerance problem when it is actually a file management problem. Check the revision before adjusting clearance.</p>
 
-<h2>Assemble a fictional model housing</h2>
+<h2 id="assemble-a-fictional-model-housing">Assemble a fictional model housing</h2>
 
 <p>Imagine a decorative housing split into front and back shells. The shells have a broad seam and two locating points. A first design uses two tightly fitting round pins spaced far apart. Each pin fits alone, but the shells cannot close with both installed.</p>
 
 <p>A useful revision keeps one round locating hole and gives the second feature room along the line between the pins. The first location sets position, while the second controls rotation without demanding an exact center-to-center distance. Print a narrow strip containing both locations rather than only a single-hole sample, because the spacing is part of the problem.</p>
 
-<h2>Inspect the whole joint</h2>
+<h2 id="inspect-the-whole-joint">Inspect the whole joint</h2>
 
 <p>Place the halves together without adhesive or final fasteners. Observe where resistance begins. Early resistance suggests a pin entry issue; resistance only near closure may indicate shoulder interference, debris, or a mismatched mating face.</p>
 
@@ -205,7 +217,7 @@
 
 <p>Measure the assembled result from the same reference surfaces used in the design. A visually closed seam can still conceal a step that matters to a later mounting operation. Save the test strip and its settings if the locating system will be reused in a family of parts.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Can alignment pins replace fasteners?</h3>
 
@@ -220,6 +232,35 @@
 <p>The distance or angle between their holes may differ across the two parts. Testing a sample containing the complete locating pattern reveals this issue more reliably than testing each hole separately.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/app-first-launch-sample-data.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How should an indie app use sample data on first launch?</span></a>
+  <a href="/blog/trustworthy-app-progress-indicators.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design a trustworthy progress indicator?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -103,36 +103,50 @@
 <picture>
   <source srcset="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" type="image/webp" />
   <img class="post-cover" src="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.jpg" width="1200" height="630" alt="Illustration of a 3D cube being constructed from code blocks with the Anthropic brand colors" loading="eager" decoding="async" />
+
 </picture>
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#the-upgrade-from-5-5">The upgrade from 5.5</a></li>
+    <li><a href="#what-is-claude-3d-builds">What is Claude 3D Builds?</a></li>
+    <li><a href="#the-safety-guardrails">The safety guardrails</a></li>
+    <li><a href="#sonnet-5-6-on-the-free-plan">Sonnet 5.6 on the free plan</a></li>
+    <li><a href="#pricing-stayed-flat">Pricing stayed flat</a></li>
+    <li><a href="#my-practical-view">My practical view</a></li>
+    <li><a href="#further-reading">Further reading</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Claude Opus 5.6 is an Anthropic AI model. Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026, just before the holidays. I have been using Claude for coding and documentation work, so I wanted to share my initial thoughts on what changed and what it means for people building software.</p>
 
-<h2>The upgrade from 5.5</h2>
+<h2 id="the-upgrade-from-5-5">The upgrade from 5.5</h2>
 <p>Both models improve on their September 2026 predecessors. According to <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic's announcement</a>, Opus 5.6 is "more conscientious than Opus 5.5, reading sources deeply and doing more to check its work." That phrasing stood out to me because it describes a behavior I actually want from an AI assistant.</p>
 <p>The improvements in vision and spatial awareness are significant. Anthropic specifically mentions building simulations and visualizations, front-end web work, reading dense charts and documents, and creating 3D models. For someone who does both iOS apps and web projects, that range of capabilities matters.</p>
 
-<h2>What is Claude 3D Builds?</h2>
+<h2 id="what-is-claude-3d-builds">What is Claude 3D Builds?</h2>
 <p>The headline feature is Claude 3D Builds, a new artifact type where Claude can create and refine 3D models from instructions. I do 3D printing as a hobby, so this caught my attention immediately.</p>
 <p>The idea is that you describe what you want, and Claude generates a 3D model you can iterate on. Anthropic shows examples of things like mechanical parts and simple objects. For someone who already knows CAD software, this might feel like a shortcut for quick prototypes. For someone who does not, it lowers the barrier to getting a rough 3D shape to start from.</p>
 <p>I have not tested this extensively yet, but the concept connects to real work I do. When I print custom brackets or mounts, I often start with a rough idea and refine it through several print iterations. If an AI can get me closer to the final shape in the first draft, that saves filament and time.</p>
 
-<h2>The safety guardrails</h2>
+<h2 id="the-safety-guardrails">The safety guardrails</h2>
 <p>Anthropic held back the Opus 5.6 release to strengthen safeguards around biology, cybersecurity, cryptography, and AI research. They note that the model meets their CB-2 threshold, which triggers additional protections under their Responsible Scaling Policy.</p>
 <p>For everyday development work, these guardrails are mostly invisible. But it is worth knowing they exist. If you work in areas that touch on those topics, some requests may get redirected to earlier models. Anthropic says they started conservative and will narrow the restrictions over time as they reduce false positives.</p>
 
-<h2>Sonnet 5.6 on the free plan</h2>
+<h2 id="sonnet-5-6-on-the-free-plan">Sonnet 5.6 on the free plan</h2>
 <p>Sonnet 5.6 is now the default model on Claude's free tier. That is a meaningful change for people who want to try the technology without committing to a subscription. The free plan getting "near-frontier intelligence" (Anthropic's words) makes it easier to experiment and decide if the paid features are worth it.</p>
 <p>For small businesses evaluating AI tools, being able to test real capabilities without a credit card is helpful. It lowers the risk of adopting something that does not fit your workflow.</p>
 
-<h2>Pricing stayed flat</h2>
+<h2 id="pricing-stayed-flat">Pricing stayed flat</h2>
 <p>The API pricing for both models matches the 5.5 versions: $4 per million input tokens and $20 per million output tokens for Opus, $2 and $10 for Sonnet. That consistency makes budget planning easier. If you are already using Claude in your workflow, the cost structure does not change when you upgrade.</p>
 
-<h2>My practical view</h2>
+<h2 id="my-practical-view">My practical view</h2>
 <p>Claude Opus 5.6 looks like a solid upgrade. The improved source reading and self-checking behavior could reduce the back-and-forth I sometimes have when the model misses context. The 3D Builds feature is genuinely interesting for anyone who does design or prototyping work.</p>
 <p>I will keep using Claude for coding assistance and documentation. The models have been reliable for my work, and this release seems to make them better at the things I already value: understanding what I am asking, reading code carefully, and generating useful responses without excessive hand-holding.</p>
 
-<h2>Further reading</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
   <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic's Claude Opus 5.6 and Sonnet 5.6 announcement</a></li>
   <li><a href="https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/" target="_blank" rel="noopener">TechCrunch coverage of the release</a></li>
@@ -140,6 +154,34 @@
 
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/ai-coding-tools-in-2026-what-actually-works.html">
+      <img src="/blog/covers/ai-coding-tools-in-2026-what-actually-works.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">AI Coding Tools in 2026: What Actually Works</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/ai-automation-for-small-businesses-practical-examples.html">
+      <img src="/blog/covers/ai-automation-for-small-businesses-practical-examples.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">AI Automation for Small Businesses: Practical Examples</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/open-source-ai-models-you-can-run-locally-december-2026.html">
+      <img src="/blog/covers/open-source-ai-models-you-can-run-locally-december-2026.webp" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Open Source AI Models You Can Run Locally (December 2026)</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/ai-coding-tools-in-2026-what-actually-works.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">AI Coding Tools in 2026: What Actually Works</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

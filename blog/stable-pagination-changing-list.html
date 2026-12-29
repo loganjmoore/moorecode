@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/stable-pagination-changing-list.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you paginate a list that changes while people browse?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start-with-the-browsing-promise">Start with the browsing promise</a></li>
+    <li><a href="#understand-position-and-continuation">Understand position and continuation</a></li>
+    <li><a href="#keep-filters-attached-to-the-sequence">Keep filters attached to the sequence</a></li>
+    <li><a href="#test-a-fictional-request-list">Test a fictional request list</a></li>
+    <li><a href="#verification-checklist">Verification checklist</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Paginate a changing list with a stable ordering and an explicit rule for where the next page begins. Include a unique tie-breaker when several records share the same sort value. Decide whether users should see a live collection or a fixed snapshot, because those experiences require different promises about missing, repeated, and newly added results. Pagination is a way of dividing a collection into smaller, navigable result sets.</p>
 
-<h2>Start with the browsing promise</h2>
+<h2 id="start-with-the-browsing-promise">Start with the browsing promise</h2>
 
 <p>An activity feed and a downloadable report do not need identical behavior. A feed can reasonably show new entries after refresh. A report may need a stable view of everything that matched when generation began. Write down which experience the feature provides before choosing a pagination technique.</p>
 
 <p>Sorting by a date alone is often incomplete. Two records can have the same timestamp. Add a unique record identifier as a secondary order so repeated requests have a deterministic result. Use the same complete ordering when selecting records and when calculating where the following page starts.</p>
 
-<h2>Understand position and continuation</h2>
+<h2 id="understand-position-and-continuation">Understand position and continuation</h2>
 
 <p>Position-based pagination asks for records after a certain number of earlier results. If records are inserted or removed before that position, the boundaries can shift. It can still be appropriate for small, mostly stable collections where direct page numbers matter and occasional movement is acceptable.</p>
 
 <p>A continuation cursor describes the boundary in the ordering, such as the last returned date and identifier. It avoids relying only on the number of earlier records. However, it does not automatically create a snapshot. If a record&#39;s sort value changes, it may still move across the browsing boundary.</p>
 
-<h2>Keep filters attached to the sequence</h2>
+<h2 id="keep-filters-attached-to-the-sequence">Keep filters attached to the sequence</h2>
 
 <p>Treat a changed filter or sort choice as a new browsing sequence. Do not reuse a continuation from &quot;open requests&quot; after the user switches to &quot;all requests.&quot; Preserve the active query with the continuation or validate that the continuation belongs to the same query.</p>
 
 <p>Check permissions on every request. A cursor is a navigation mechanism, not permission to read a record. If access changes between pages, the result must still respect the current access rules. Avoid exposing private data in a human-readable continuation value.</p>
 
-<h2>Test a fictional request list</h2>
+<h2 id="test-a-fictional-request-list">Test a fictional request list</h2>
 
 <p>Suppose the first page contains ten requests ordered by newest creation time, then identifier. While the operator reads them, another person creates two requests. With a position offset, the second page may begin with records already seen because the new requests displaced the old positions.</p>
 
 <p>With a boundary based on the last displayed creation time and identifier, the next request asks for older records beyond that boundary. The two new requests can appear when the operator refreshes the first page. Tell the user when new results are available rather than unexpectedly moving the row they are about to select.</p>
 
-<h2>Verification checklist</h2>
+<h2 id="verification-checklist">Verification checklist</h2>
 
 <ul>
   <li>Create multiple records with exactly the same visible date.</li>
@@ -205,7 +217,7 @@
 
 <p>For an export that must include every matching record exactly once, use a separately defined export strategy. Do not assume that scrolling through a live interface and collecting pages produces a consistent historical report.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Are page numbers always a bad idea?</h3>
 
@@ -220,6 +232,35 @@
 <p>Return a clear recovery path, usually restarting the list with the current filters. Avoid an unexplained empty page that looks like a valid search result.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/printed-desktop-bracket-orientation.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you choose print orientation for a lightly loaded desktop bracket?</span></a>
+  <a href="/blog/transaction-boundary-multiple-writes.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">When should several database writes be one transaction?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

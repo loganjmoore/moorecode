@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/app-export-checklist-before-switching-tools.svg" width="1200" height="630" alt="Cover art for the MooreCode post: App export checklist: what to verify before switching tools" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-destination-task">Define the destination task</a></li>
+    <li><a href="#test-a-representative-sample">Test a representative sample</a></li>
+    <li><a href="#distinguish-export-from-integration">Distinguish export from integration</a></li>
+    <li><a href="#apply-the-check-to-moorecode-products-carefully">Apply the check to MooreCode products carefully</a></li>
+    <li><a href="#preserve-context-with-the-file">Preserve context with the file</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Before switching tools, export a small set of representative records and inspect the result outside the app. Confirm that the data retains its meaning, not just that a download succeeds. A useful export should support the task you need next, whether that is review, archiving, or migration into another system. Export validation is a check that the downloaded records remain understandable and usable for their next purpose.</p>
 
-<h2>Define the destination task</h2>
+<h2 id="define-the-destination-task">Define the destination task</h2>
 
 <p>An export for a human-readable summary is different from an export intended for a new application. A PDF may be easy to review but awkward to import. A structured file may be easy to process but unclear without field definitions. Choose requirements based on the next use.</p>
 
 <p>Write down which values must survive: identifiers, dates, units, status, descriptions, and relationships. If attachments or comments matter, include them in the evaluation. Do not assume an “export” label covers every type of record in the product.</p>
 
-<h2>Test a representative sample</h2>
+<h2 id="test-a-representative-sample">Test a representative sample</h2>
 
 <ul>
   <li>One ordinary record with all expected fields.</li>
@@ -178,23 +190,23 @@
 
 <p>Open the file using the software you will actually use. Check that dates are interpreted correctly and that leading zeros or identifiers have not changed meaning. Keep an untouched copy while testing transformations so you can compare against the original.</p>
 
-<h2>Distinguish export from integration</h2>
+<h2 id="distinguish-export-from-integration">Distinguish export from integration</h2>
 
 <p>An export is a point-in-time output. It does not imply ongoing synchronization, a public API, or automatic import into another tool. If your workflow requires continuing updates, verify that separately and define how conflicting edits are resolved.</p>
 
 <p>For a fictional service business changing invoicing tools, an archive of old documents may be sufficient while new work starts in the new product. Another business may need structured migration. Both can be valid, but they require different evidence from the export trial.</p>
 
-<h2>Apply the check to MooreCode products carefully</h2>
+<h2 id="apply-the-check-to-moorecode-products-carefully">Apply the check to MooreCode products carefully</h2>
 
 <p>The <a href="/projects.html">portfolio</a> explicitly mentions tax-ready exports for NoTipper. It does not describe the export format there. WaffleInvoice and LoxaPM have their own product descriptions and public destinations, but those descriptions should not be treated as proof of identical export capabilities.</p>
 
 <p>Follow each product&#39;s current documentation or interface and inspect the actual output. Record unknowns before committing records you cannot easily recreate. This is a product-fit check, not a claim that a particular tool lacks a feature.</p>
 
-<h2>Preserve context with the file</h2>
+<h2 id="preserve-context-with-the-file">Preserve context with the file</h2>
 
 <p>Record the export date, source product, and any filters applied. A file that contains only part of the history can be misleading when revisited months later. If you rename columns or combine files, retain enough notes to explain those changes.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is a successful download enough evidence?</h3>
 
@@ -205,6 +217,35 @@
 <p>Only when the workflow requires continuing data exchange. A periodic reviewed export may be sufficient for a small, infrequent task and can be easier to operate.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/development-preview-vs-production-app-evaluation.html">
+      <img src="/blog/covers/development-preview-vs-production-app-evaluation.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Development preview vs production app: how to set evaluation expectations</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/drifta-daily-routine-too-many-tasks.html">
+      <img src="/blog/covers/drifta-daily-routine-too-many-tasks.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to build a manageable daily routine when your task list is too long</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/mobile-ai-client-vs-hosted-assistant-mybutter.html">
+      <img src="/blog/covers/mobile-ai-client-vs-hosted-assistant-mybutter.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Mobile AI client vs hosted assistant: what does a mobile AI client provide?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/app-evaluation-checklist-personal-access-needs.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">An app evaluation checklist for your everyday access needs</span></a>
+  <a href="/blog/parent-curated-video-library-checklist.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How to plan a parent-curated video library for children</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/distinguish-source-and-generated-files.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Should I edit a generated HTML file or the source that creates it?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#trace-the-file-39-s-ownership">Trace the file&#39;s ownership</a></li>
+    <li><a href="#separate-content-from-shared-presentation">Separate content from shared presentation</a></li>
+    <li><a href="#make-a-small-diagnostic-change">Make a small diagnostic change</a></li>
+    <li><a href="#follow-a-source-first-checklist">Follow a source-first checklist</a></li>
+    <li><a href="#work-through-a-fictional-canonical-repair">Work through a fictional canonical repair</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A generated file is an output produced from another source, so lasting edits usually belong in that source or its generator. First identify which files are authoritative and which are rebuilt. Editing generated HTML directly can fix today&#39;s preview while guaranteeing that the next build silently restores the problem.</p>
 
-<h2>Trace the file&#39;s ownership</h2>
+<h2 id="trace-the-file-39-s-ownership">Trace the file&#39;s ownership</h2>
 
 <p>Read the repository&#39;s build scripts, contributor notes, and file headers. A folder name alone is not proof: some static sites author HTML directly, while others generate it from Markdown, templates, or structured data. Follow the actual command that writes the file you want to change.</p>
 
 <p>Look for copy steps as well as transformations. A file may appear generated simply because it is copied unchanged into a distribution folder. In that case the authoritative source is the copied original. Record the relationship so future contributors do not have to rediscover it.</p>
 
-<h2>Separate content from shared presentation</h2>
+<h2 id="separate-content-from-shared-presentation">Separate content from shared presentation</h2>
 
 <p>An article typo belongs in its content source. A repeated navigation defect belongs in the shared template or component. A wrong canonical across many pages may originate in configuration or metadata generation. Fixing each output independently creates more places for the same error to return.</p>
 
 <p>Do not assume every repeated string comes from a shared template. Some older repositories maintain complete HTML pages manually. Follow their current pattern unless the task includes a broader refactor. A focused content addition should not accidentally replace the site&#39;s publishing architecture.</p>
 
-<h2>Make a small diagnostic change</h2>
+<h2 id="make-a-small-diagnostic-change">Make a small diagnostic change</h2>
 
 <p>When ownership is unclear, inspect a build in a clean or controlled output directory. Observe which files change and compare them with the inputs. Avoid overwriting unrelated working-tree edits while testing. A disposable output location can help reveal generation behavior without disturbing authored files.</p>
 
 <p>If the project checks generated files into version control, determine whether contributors are expected to regenerate and include them. Checked-in output can be intentional. The important distinction is that the source remains authoritative and the committed output matches it, rather than becoming an independently edited copy.</p>
 
-<h2>Follow a source-first checklist</h2>
+<h2 id="follow-a-source-first-checklist">Follow a source-first checklist</h2>
 
 <ul>
   <li>Identify the file writer or copy command.</li>
@@ -198,13 +210,13 @@
 
 <p>Unexpectedly broad changes deserve investigation. A generator might reorder content, update timestamps, or use an environment-dependent value. Do not accept a huge diff merely because the intended sentence appears somewhere inside it. Understand and narrow unrelated output changes before review.</p>
 
-<h2>Work through a fictional canonical repair</h2>
+<h2 id="work-through-a-fictional-canonical-repair">Work through a fictional canonical repair</h2>
 
 <p>A maintainer notices that one generated article has the wrong canonical URL. They initially patch the HTML in the distribution folder. The preview looks correct until the next build restores the old address. Tracing the writer reveals an incorrect path in the article metadata.</p>
 
 <p>The maintainer corrects that field, regenerates the page, and checks its sitemap and feed references too. The next build produces the same correct output. A short publishing note identifies the metadata file as authoritative, preventing another contributor from repeating the temporary output-only repair.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is editing HTML always editing generated output?</h3>
 
@@ -219,6 +231,35 @@
 <p>Fix the generator or its inputs, then regenerate representative outputs and run relevant checks. A temporary manual patch should be explicitly documented if unavoidable, because the next generation step may overwrite it.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/keep-canonical-urls-consistent.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I keep canonical URLs consistent on a static website?</span></a>
+  <a href="/blog/external-service-outage-behavior.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should an app behave when an external service is unavailable?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

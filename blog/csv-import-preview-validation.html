@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/csv-import-preview-validation.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What should a CSV import preview show before saving?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-the-meaning-of-each-column">Identify the meaning of each column</a></li>
+    <li><a href="#separate-validation-from-writing">Separate validation from writing</a></li>
+    <li><a href="#explain-matching-and-overwriting">Explain matching and overwriting</a></li>
+    <li><a href="#walk-through-a-fictional-contact-import">Walk through a fictional contact import</a></li>
+    <li><a href="#verify-the-preview-against-the-outcome">Verify the preview against the outcome</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A CSV import preview should show how source columns map to destination fields, which rows will be accepted, which will be rejected, and whether existing records will be changed. Let the user review those consequences before writing data. Showing the first few rows without explaining validation and update behavior is not enough to make an import safe to approve. An import preview is a review of proposed data changes before the application applies them.</p>
 
-<h2>Identify the meaning of each column</h2>
+<h2 id="identify-the-meaning-of-each-column">Identify the meaning of each column</h2>
 
 <p>Ask for explicit mappings when column names are ambiguous. &quot;Name&quot; might mean a person, company, or project. Preserve source row numbers in the preview so an error can be found in the original file. Distinguish an empty value from a missing column when those cases have different effects.</p>
 
 <p>Make parsing assumptions visible. Dates, decimal separators, leading zeros, and multiline cells can change meaning if interpreted incorrectly. An account code such as 0012 may be text even though it contains only digits. Avoid guessing conversions that cannot be reversed confidently.</p>
 
-<h2>Separate validation from writing</h2>
+<h2 id="separate-validation-from-writing">Separate validation from writing</h2>
 
 <p>Parse and validate the entire supported file before showing a final approval summary. If only a sample is inspected, label it as a sample and do not imply the rest passed. Put file size and row limits near the upload action so users understand the supported workload.</p>
 
 <p>Decide whether the import is all-or-nothing or allows partial success. Either model can work, but the preview and result must tell the same story. For partial imports, provide a useful rejected-row report and make retry behavior clear so accepted rows are not accidentally duplicated.</p>
 
-<h2>Explain matching and overwriting</h2>
+<h2 id="explain-matching-and-overwriting">Explain matching and overwriting</h2>
 
 <ul>
   <li>Name the field or combination used to match existing records.</li>
@@ -193,19 +205,19 @@
 
 <p>Do not use a person&#39;s display name as a unique key unless the workflow actually guarantees uniqueness. Two people can share a name. A preview that matches the wrong record confidently is more dangerous than one that asks for clarification.</p>
 
-<h2>Walk through a fictional contact import</h2>
+<h2 id="walk-through-a-fictional-contact-import">Walk through a fictional contact import</h2>
 
 <p>A team uploads a file with 120 contacts. The preview identifies 90 new entries, 20 proposed updates, and 10 rows needing correction. One source column called &quot;Code&quot; contains leading zeros, so the user maps it to a text identifier rather than a numeric field.</p>
 
 <p>Before approval, the team reviews whether empty phone cells should leave existing phone numbers untouched. After import, the result reports exactly which rows were saved. The ten rejected rows can be corrected and resubmitted without repeating the 110 successful operations.</p>
 
-<h2>Verify the preview against the outcome</h2>
+<h2 id="verify-the-preview-against-the-outcome">Verify the preview against the outcome</h2>
 
 <p>Test quoted commas, embedded line breaks, blank rows, repeated identifiers, unusual characters, and a file with headers only. Change existing data between preview and confirmation to test stale previews. The system should revalidate or detect the conflict rather than applying an outdated assumption without notice.</p>
 
 <p>Compare the approval summary with persisted records after completion. If the operation stops halfway through, the result must identify what happened and how to continue. A spinner disappearing should never be the only evidence that a large import finished.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should imports accept every spreadsheet format?</h3>
 
@@ -220,6 +232,35 @@
 <p>It is especially valuable when an import updates existing records. Even a two-row file can cause significant damage if its columns or overwrite rules are misunderstood.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/package-project-zip-for-handoff.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I package a small web project as a ZIP someone else can use?</span></a>
+  <a href="/blog/printed-enclosure-service-access.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design a printed enclosure that is easy to open for repairs?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

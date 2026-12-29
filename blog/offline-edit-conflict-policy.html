@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/offline-edit-conflict-policy.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What should an app do when two offline edits conflict?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#describe-the-conflict-precisely">Describe the conflict precisely</a></li>
+    <li><a href="#choose-rules-by-the-meaning-of-the-data">Choose rules by the meaning of the data</a></li>
+    <li><a href="#build-the-recovery-path-before-the-polish">Build the recovery path before the polish</a></li>
+    <li><a href="#walk-through-a-shared-packing-list">Walk through a shared packing list</a></li>
+    <li><a href="#test-reconnection-in-several-orders">Test reconnection in several orders</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">When two offline edits conflict, preserve enough information to recognize both versions and apply a documented rule for resolving them. Do not silently overwrite meaningful user work merely because one device reconnects later. Decide which fields can merge automatically, which changes require a choice, and how users can recover the version that did not become current. A synchronization conflict is a disagreement between changes based on different or outdated versions of the same data.</p>
 
-<h2>Describe the conflict precisely</h2>
+<h2 id="describe-the-conflict-precisely">Describe the conflict precisely</h2>
 
 <p>Two devices editing different records usually do not conflict. Two devices changing the same field from the same starting version do. Track the version a client originally edited so the server can distinguish an ordinary update from a change based on stale information.</p>
 
 <p>Some data can merge naturally. Adding separate checklist items is different from replacing a single note body. Treat the actual operation as part of the design. A whole-record overwrite can destroy an unrelated field change even when the users never edited the same field.</p>
 
-<h2>Choose rules by the meaning of the data</h2>
+<h2 id="choose-rules-by-the-meaning-of-the-data">Choose rules by the meaning of the data</h2>
 
 <p>For low-stakes preferences, a documented latest-change rule may be acceptable. For substantial notes or business records, show both versions or preserve a conflict copy. For quantities and ordered actions, consider whether the system should record operations rather than simply replacing a final value.</p>
 
 <p>Do not use device clock time as unquestioned proof of user intent. Devices can disagree about time, and the last arrival is not necessarily the most recent deliberate edit. Explain any automatic rule in terms the user can understand, including what information it preserves.</p>
 
-<h2>Build the recovery path before the polish</h2>
+<h2 id="build-the-recovery-path-before-the-polish">Build the recovery path before the polish</h2>
 
 <ul>
   <li>Save the local edit before attempting synchronization.</li>
@@ -193,19 +205,19 @@
 
 <p>A conflict message should identify the affected record and the available action. Avoid asking users to understand database terminology. &quot;This note changed on another device&quot; is more useful than a generic sync failure when the app already knows the cause.</p>
 
-<h2>Walk through a shared packing list</h2>
+<h2 id="walk-through-a-shared-packing-list">Walk through a shared packing list</h2>
 
 <p>In a fictional trip app, one device adds &quot;charger&quot; while offline and another adds &quot;rain jacket.&quot; If each addition has its own identity, the combined list can contain both. Replacing the entire list with whichever copy reconnects last would unnecessarily lose one addition.</p>
 
 <p>Now imagine both devices edit the trip&#39;s single meeting location. Combining the strings would not produce a sensible answer. Preserve both proposed locations and ask the user to choose. The appropriate policy depends on the field&#39;s meaning, even within one small app.</p>
 
-<h2>Test reconnection in several orders</h2>
+<h2 id="test-reconnection-in-several-orders">Test reconnection in several orders</h2>
 
 <p>Repeat the scenario with device A reconnecting first, then device B reconnecting first. Close the app before the sync response, reconnect with a weak connection, and reopen the conflict screen. Verify that retries do not create duplicate conflict copies or apply the same addition twice.</p>
 
 <p>Document the expected final state for each scenario before testing. A sync indicator disappearing is not enough evidence. Inspect the content on both devices and verify that the discarded or deferred version remains available exactly as promised.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is last-write-wins always wrong?</h3>
 
@@ -220,6 +232,35 @@
 <p>You can simulate two client states in automated tests, but also rehearse the supported device workflow. Persistence, reconnection, and app lifecycle behavior can reveal problems beyond the merge function.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/keep-tutorial-screenshots-current.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I maintain tutorial screenshots when an interface changes?</span></a>
+  <a href="/blog/mirrored-printed-parts-handedness.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you avoid left-right mistakes when mirroring a printed part?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/build-useful-article-table-of-contents.svg" width="1200" height="630" alt="Cover art for the MooreCode post: When does a long article need a table of contents, and how should it work?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#let-the-reader-39-s-task-set-the-threshold">Let the reader&#39;s task set the threshold</a></li>
+    <li><a href="#keep-labels-aligned-with-headings">Keep labels aligned with headings</a></li>
+    <li><a href="#make-the-links-dependable">Make the links dependable</a></li>
+    <li><a href="#check-the-contents-block-as-a-reader">Check the contents block as a reader</a></li>
+    <li><a href="#work-through-a-fictional-troubleshooting-article">Work through a fictional troubleshooting article</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A table of contents is a navigation aid that links the article&#39;s main sections in reading order. Add one when readers are likely to jump to a particular task or return to a reference section. It should reveal the article&#39;s structure without becoming a second, more complicated article at the top of the page.</p>
 
-<h2>Let the reader&#39;s task set the threshold</h2>
+<h2 id="let-the-reader-39-s-task-set-the-threshold">Let the reader&#39;s task set the threshold</h2>
 
 <p>Word count alone is not a complete rule. A compact troubleshooting guide with several independent branches may benefit from section navigation. A longer narrative with one continuous argument may not need a large contents block. Consider whether headings answer separate questions that readers might seek directly.</p>
 
 <p>Place the direct opening answer before navigation when possible. Readers arriving with a specific question should receive an immediate useful response rather than a large list of links before any explanation. The contents block can then help them choose the level of detail they need.</p>
 
-<h2>Keep labels aligned with headings</h2>
+<h2 id="keep-labels-aligned-with-headings">Keep labels aligned with headings</h2>
 
 <p>Use the article&#39;s actual section headings or concise equivalents that preserve their meaning. A link labeled Setup should not land on a broad theory section. If heading wording changes, update the contents source through the same workflow so labels and destinations remain consistent.</p>
 
 <p>Include the main levels that help navigation, usually without listing every tiny subsection. An overly detailed hierarchy makes a short article look difficult and forces readers to scan more structure than content. For large reference documents, grouping can help, but the grouping should reflect the page&#39;s real organization.</p>
 
-<h2>Make the links dependable</h2>
+<h2 id="make-the-links-dependable">Make the links dependable</h2>
 
 <p>Each destination needs a unique, stable identifier. Test direct fragment links as well as clicks from the contents block. Fixed headers should not cover the target heading. The jump should leave readers oriented with the destination title visible, not halfway through a paragraph.</p>
 
 <p>Use normal links so navigation works before optional scripts load. A JavaScript highlight indicating the current section can be a useful enhancement, but it should not be required to reach that section. Keep focus behavior predictable and avoid animated movement that makes the page difficult to follow.</p>
 
-<h2>Check the contents block as a reader</h2>
+<h2 id="check-the-contents-block-as-a-reader">Check the contents block as a reader</h2>
 
 <ul>
   <li>Scan the labels without reading the article and predict its organization.</li>
@@ -198,13 +210,13 @@
 
 <p>A sticky contents panel can be helpful on a wide screen but consume too much space on a narrow one. Let the layout adapt without hiding essential navigation behind a control that fails to initialize. Simple in-flow links are often a reliable foundation.</p>
 
-<h2>Work through a fictional troubleshooting article</h2>
+<h2 id="work-through-a-fictional-troubleshooting-article">Work through a fictional troubleshooting article</h2>
 
 <p>A guide covers missing files, broken image paths, and stale styles. Readers usually arrive with one symptom, so the author adds three clear section links after the opening answer. An initial draft also lists every FAQ and minor checklist, making the contents block nearly as long as the first section.</p>
 
 <p>The author removes the unnecessary detail and retains the main diagnostic branches plus the FAQ section. After a heading rewrite, an automated check catches a stale fragment. The corrected contents block now gives readers a useful map without duplicating the article&#39;s entire outline.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every blog post include a table of contents?</h3>
 
@@ -219,6 +231,35 @@
 <p>Not necessarily. Basic positioning can often be handled by layout styles. Add scripting only for behavior that improves the experience, and preserve ordinary fragment navigation when that enhancement is unavailable.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/make-article-data-tables-readable.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I make an article table readable on small screens and with assistive technology?</span></a>
+  <a href="/blog/app-dates-across-midnight.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should an app handle dates across midnight?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

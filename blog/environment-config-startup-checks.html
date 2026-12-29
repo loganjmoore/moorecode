@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/environment-config-startup-checks.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What configuration should an app check at startup?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#classify-settings-by-consequence">Classify settings by consequence</a></li>
+    <li><a href="#validate-combinations-as-well-as-values">Validate combinations as well as values</a></li>
+    <li><a href="#make-startup-failures-actionable">Make startup failures actionable</a></li>
+    <li><a href="#a-fictional-document-service">A fictional document service</a></li>
+    <li><a href="#test-without-leaking-values">Test without leaking values</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Check configuration that determines whether the application can operate safely and correctly before it begins serving its main workload. Startup validation is a check of required settings, their formats, and incompatible combinations. It should fail clearly for missing essentials while allowing intentionally optional features to remain unavailable without bringing down unrelated functionality.</p>
 
-<h2>Classify settings by consequence</h2>
+<h2 id="classify-settings-by-consequence">Classify settings by consequence</h2>
 
 <p>Separate required settings, optional feature settings, and tuning values with documented defaults. A missing database destination is different from an absent optional analytics setting. Treating every empty value the same can either hide a serious problem or make a useful partial service impossible to start.</p>
 
 <p>Record units and accepted ranges. A timeout value without a unit is an invitation to confusion between milliseconds and seconds. A count that permits zero may mean &quot;disabled&quot; in one component and &quot;no limit&quot; in another. Define those meanings explicitly.</p>
 
-<h2>Validate combinations as well as values</h2>
+<h2 id="validate-combinations-as-well-as-values">Validate combinations as well as values</h2>
 
 <p>Each individual setting can look valid while the combination is wrong. A feature may require both an endpoint and a credential. A storage mode may be incompatible with a selected background worker. A production environment should not accidentally point to a development destination merely because its address is syntactically valid.</p>
 
 <p>Use an explicit environment identity and check it where consequential operations begin. Avoid printing credential contents while reporting a missing or invalid setting. Name the setting and the expected category of value so the operator can correct it through the appropriate configuration system.</p>
 
-<h2>Make startup failures actionable</h2>
+<h2 id="make-startup-failures-actionable">Make startup failures actionable</h2>
 
 <ul>
   <li>List missing required setting names without exposing their values.</li>
@@ -193,13 +205,13 @@
 
 <p>A temporary network outage should not always be treated as a malformed configuration. Decide whether the application should start in a degraded state or stop, based on the dependency&#39;s role. That decision belongs in the operating contract, not in an accidental retry loop during startup.</p>
 
-<h2>A fictional document service</h2>
+<h2 id="a-fictional-document-service">A fictional document service</h2>
 
 <p>A small app can browse existing documents without its optional conversion worker. Its database configuration is required, while conversion requires an endpoint and a credential together. If only the endpoint is configured, startup reports an incomplete conversion setup and disables new conversion requests according to the documented policy.</p>
 
 <p>The interface then explains that conversion is unavailable instead of accepting work that cannot finish. Browsing remains usable. If the database destination is missing, the app refuses to claim readiness because its core record workflow cannot operate.</p>
 
-<h2>Test without leaking values</h2>
+<h2 id="test-without-leaking-values">Test without leaking values</h2>
 
 <p>Create tests for missing required settings, invalid numeric ranges, partial feature setup, and conflicting modes. Inspect the emitted error text to ensure it includes useful setting names but no secret values. Use clearly fictional credentials in fixtures.</p>
 
@@ -207,7 +219,7 @@
 
 <p>Keep a concise configuration reference beside the deployment instructions. Update it when settings are added or retired so a new maintainer can distinguish an obsolete variable from one whose absence will prevent startup.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should startup print the entire configuration?</h3>
 
@@ -222,6 +234,35 @@
 <p>Defaults are useful when their meaning is safe and clear. A default that silently selects the wrong environment or removes an important limit can be worse than an explicit startup failure.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/retry-background-jobs.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How should a small app retry failed background jobs?</span></a>
+  <a href="/blog/plan-app-release-rollback.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What makes an app release rollback plan usable?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

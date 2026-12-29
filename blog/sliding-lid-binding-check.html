@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/sliding-lid-binding-check.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Why does a printed sliding lid bind halfway through its travel?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#map-the-resistance-along-the-travel">Map the resistance along the travel</a></li>
+    <li><a href="#distinguish-local-interference-from-alignment">Distinguish local interference from alignment</a></li>
+    <li><a href="#examine-the-entry-and-end-stop-separately">Examine the entry and end stop separately</a></li>
+    <li><a href="#diagnose-a-fictional-storage-tray">Diagnose a fictional storage tray</a></li>
+    <li><a href="#use-a-controlled-revision-sequence">Use a controlled revision sequence</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A printed sliding lid often binds because its rails are not parallel, the lid or box is distorted, or a local surface defect narrows the running clearance. Diagnose where the resistance begins before increasing every dimension. A lid that enters easily has only demonstrated that its first few millimeters fit. Running clearance is the space that lets the lid move through its guides without interference.</p>
 
-<h2>Map the resistance along the travel</h2>
+<h2 id="map-the-resistance-along-the-travel">Map the resistance along the travel</h2>
 
 <p>Mark the approximate point where movement becomes difficult and repeat the insertion from the intended direction. Note whether resistance appears at the same location each time. If possible, try the lid in the opposite orientation as a diagnostic step, while keeping the intended final orientation clear.</p>
 
 <p>Inspect the contact surfaces for loose strands, rough seams, and visible ridges. Remove only the cleanup that belongs in the normal production process. Extensive sanding can make one sample work while hiding a geometry problem that will return in the next print.</p>
 
-<h2>Distinguish local interference from alignment</h2>
+<h2 id="distinguish-local-interference-from-alignment">Distinguish local interference from alignment</h2>
 
 <p>A single raised spot tends to create localized rubbing. Rails that converge can produce increasing resistance as the lid moves farther in. A bowed lid may contact opposite rails at different points. These patterns are clues, not automatic diagnoses, so verify them with physical inspection.</p>
 
 <p>Measure from consistent reference points along the rails. Check the lid&#39;s thickness where it actually runs, not only at an easy-to-reach outer edge. If the rails flex when the box is held, repeat the test with the box resting in its normal position. Hand pressure can change the result.</p>
 
-<h2>Examine the entry and end stop separately</h2>
+<h2 id="examine-the-entry-and-end-stop-separately">Examine the entry and end stop separately</h2>
 
 <p>A lead-in helps the lid find the rails, but it does not replace running clearance. If the entry is generous and the rest is tight, the lid can appear promising before it jams. Keep entry geometry and the main sliding surfaces distinct in the design.</p>
 
 <p>The end stop should establish the closed position without wedging the entire lid. Check whether a decorative front lip or handle contacts the box before the lid reaches its intended position. A stop mismatch can be mistaken for a rail problem when the motion is smooth until the final few millimeters.</p>
 
-<h2>Diagnose a fictional storage tray</h2>
+<h2 id="diagnose-a-fictional-storage-tray">Diagnose a fictional storage tray</h2>
 
 <p>A maker prints a shallow storage tray with a long sliding cover. The cover works when the empty tray rests on the desk but sticks when the tray is squeezed while being carried. Inspection shows that the sidewalls flex inward and narrow the rail spacing.</p>
 
 <p>Increasing clearance helps slightly but makes the closed cover rattle. A better revision reinforces the wall region that supports the rails and provides a carrying grip away from it. The maker prints a representative full-length rail section to confirm motion before producing another complete tray. The solution follows the observed use rather than only the unloaded dimensions.</p>
 
-<h2>Use a controlled revision sequence</h2>
+<h2 id="use-a-controlled-revision-sequence">Use a controlled revision sequence</h2>
 
 <ul>
   <li>Record where the lid begins to resist movement.</li>
@@ -204,7 +216,7 @@
 
 <p>Save a note about any required cleanup. If one sample needs substantial manual fitting, do not describe the design as repeatable until another print behaves similarly under the planned process. A working one-off and a dependable repeat design are different outcomes.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should I add lubricant first?</h3>
 
@@ -219,6 +231,35 @@
 <p>The contents or handling may distort the walls or push against the cover. Repeat the test with representative contents and the actual holding position to determine what changes the geometry.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/printed-kit-assembly-sequence.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you document the assembly sequence for a printed kit?</span></a>
+  <a href="/blog/first-layer-mating-edge-clearance.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you keep first-layer expansion from blocking a printed mating edge?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

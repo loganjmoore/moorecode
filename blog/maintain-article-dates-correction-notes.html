@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/maintain-article-dates-correction-notes.svg" width="1200" height="630" alt="Cover art for the MooreCode post: When should an article show an updated date or a correction note?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-editorial-events">Define the editorial events</a></li>
+    <li><a href="#explain-changes-that-affect-decisions">Explain changes that affect decisions</a></li>
+    <li><a href="#keep-metadata-and-visible-dates-aligned">Keep metadata and visible dates aligned</a></li>
+    <li><a href="#use-an-update-checklist">Use an update checklist</a></li>
+    <li><a href="#work-through-a-fictional-worksheet-correction">Work through a fictional worksheet correction</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An updated date is a record of a meaningful revision, while a correction note explains a substantive error or change that readers need to understand. Keep original publication dates distinct from later edits. Do not make an old article look newly researched merely because a build regenerated its files or a minor formatting adjustment occurred.</p>
 
-<h2>Define the editorial events</h2>
+<h2 id="define-the-editorial-events">Define the editorial events</h2>
 
 <p>Publication marks when the article first became available. Revision marks a change to its content. Review can indicate that someone checked the advice without changing it, if the site has a clear policy for displaying that event. These are different activities and should not be represented by one automatically refreshed date.</p>
 
 <p>Choose a practical rule for meaningful updates. Correcting a measurement, replacing a broken workflow, or adding a substantial section may justify an updated date. Fixing a typo usually does not require a prominent announcement. Apply the policy consistently so readers can interpret dates with confidence.</p>
 
-<h2>Explain changes that affect decisions</h2>
+<h2 id="explain-changes-that-affect-decisions">Explain changes that affect decisions</h2>
 
 <p>A correction note is useful when earlier wording could have led readers to a different action or understanding. State what was wrong, what is now correct, and when it changed. Keep the note proportionate and close enough to the affected material that returning readers can find it.</p>
 
 <p>Do not quietly replace a significant conclusion while leaving an old worked example that supports the previous version. Review related sections, FAQs, tables, captions, and downloadable files. A correction is complete only when the article&#39;s supporting material agrees with its revised answer.</p>
 
-<h2>Keep metadata and visible dates aligned</h2>
+<h2 id="keep-metadata-and-visible-dates-aligned">Keep metadata and visible dates aligned</h2>
 
 <p>The page, feed, sitemap metadata, and structured data may all carry dates. Follow the repository&#39;s established semantics for each field. A build timestamp is not automatically an editorial modification date. Rebuilding unchanged pages should not imply that their advice received a fresh review.</p>
 
 <p>Store dates in the authoritative content source rather than manually patching every output. If the site generates several formats, add a check that compares their relevant fields. Be clear about time zones when exact timestamps are used, especially for feeds that order entries chronologically.</p>
 
-<h2>Use an update checklist</h2>
+<h2 id="use-an-update-checklist">Use an update checklist</h2>
 
 <ul>
   <li>Classify the change as publication, review, revision, or correction.</li>
@@ -198,13 +210,13 @@
 
 <p>Avoid promising that an updated date means every external fact was rechecked unless that review actually happened. A narrow correction may affect only one section. A clear note can describe the scope more honestly than a date alone.</p>
 
-<h2>Work through a fictional worksheet correction</h2>
+<h2 id="work-through-a-fictional-worksheet-correction">Work through a fictional worksheet correction</h2>
 
 <p>A fictional article&#39;s example accidentally labels centimeters as millimeters. The calculation is internally consistent, but the unit label could mislead readers using the worksheet. The author corrects the label, reviews the downloadable file, and adds a short note explaining the unit correction.</p>
 
 <p>The article retains its original publication date and receives a revision date according to the site&#39;s policy. Its feed identifier stays stable because it remains the same article. A later punctuation fix does not reset the prominent date again, preserving the meaning of the documented substantive revision.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every deployment update every article date?</h3>
 
@@ -219,6 +231,35 @@
 <p>That depends on the publication policy, but routine corrections should not accidentally create duplicate identities. Keep identifiers stable and distinguish a revised article from an intentionally new publication.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/test-first-run-app-tutorial.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you test a first-run tutorial with new users?</span></a>
+  <a href="/blog/cad-parameter-dependency-check.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you change a CAD parameter without breaking related features?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

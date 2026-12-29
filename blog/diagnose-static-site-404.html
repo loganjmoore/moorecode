@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/diagnose-static-site-404.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Why does a static page work locally but return 404 after deployment?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#capture-the-failing-request-precisely">Capture the failing request precisely</a></li>
+    <li><a href="#follow-the-file-through-the-build">Follow the file through the build</a></li>
+    <li><a href="#separate-three-common-failure-classes">Separate three common failure classes</a></li>
+    <li><a href="#trace-a-hypothetical-nested-article">Trace a hypothetical nested article</a></li>
+    <li><a href="#verify-the-repaired-route-independently">Verify the repaired route independently</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A static page usually returns 404 after deployment because the requested path does not match a published file or an explicit routing rule. Compare the exact public URL with the build output before editing page content. Local development servers sometimes hide missing extensions, filename case differences, or fallback behavior that the production host does not provide. A 404 response is a signal that the requested resource was not found at that address.</p>
 
-<h2>Capture the failing request precisely</h2>
+<h2 id="capture-the-failing-request-precisely">Capture the failing request precisely</h2>
 
 <p>Copy the full address and record whether the failure happens after clicking a link, reloading, or opening the address directly. Include the path&#39;s letter case, extension, and trailing slash. A homepage that loads successfully does not establish that a nested page has been published.</p>
 
 <p>Check the response status rather than judging only the appearance. A custom error page may look like a normal site page while returning 404. The reverse is also possible: a missing path can return a friendly page with a success status. Both the body and the response metadata matter when diagnosing routing.</p>
 
-<h2>Follow the file through the build</h2>
+<h2 id="follow-the-file-through-the-build">Follow the file through the build</h2>
 
 <p>Locate the source, identify the command that publishes it, and inspect the resulting output directory. If the source exists but the output does not, investigate ignored files, copy rules, content manifests, and generation failures. Editing the hosting configuration cannot publish a file that the build omitted.</p>
 
 <p>If the output contains the file, compare its path character by character with the request. A filename ending in .html does not automatically guarantee that the extensionless path works. Directory indexes and clean URL handling depend on the site&#39;s actual publishing rules. Test the established pattern instead of assuming a framework convention.</p>
 
-<h2>Separate three common failure classes</h2>
+<h2 id="separate-three-common-failure-classes">Separate three common failure classes</h2>
 
 <ul>
   <li>Missing output: the page never reached the directory being deployed.</li>
@@ -191,19 +203,19 @@
 
 <p>Identify which class applies before changing several things. A broad rewrite rule can conceal a missing article by returning the homepage. That makes the error less obvious without delivering the promised content. Verify the article heading and canonical after any routing repair.</p>
 
-<h2>Trace a hypothetical nested article</h2>
+<h2 id="trace-a-hypothetical-nested-article">Trace a hypothetical nested article</h2>
 
 <p>A fictional site publishes a guide as guides/tool-care.html. Its homepage accidentally links to guide/tool-care.html. The local server falls back to the homepage for unknown routes, so a casual click appears to work. On the production host, the same request correctly returns 404.</p>
 
 <p>The fix is the incorrect directory name in the link. Adding a catch-all response would obscure the actual defect. The maintainer then checks the navigation source, generated index, sitemap, and any related article references for the same typo. Finally, a direct request confirms the expected heading at the corrected address.</p>
 
-<h2>Verify the repaired route independently</h2>
+<h2 id="verify-the-repaired-route-independently">Verify the repaired route independently</h2>
 
 <p>Rebuild from the intended source and serve the output directory with routing behavior close to production. Open the page directly, refresh it, and follow a link from another page. Confirm that its assets load from that location and that the URL does not unexpectedly redirect elsewhere.</p>
 
 <p>Preserve a short regression check for the failed path. Assert both the expected response and a page-specific marker, such as its title. Checking only that a server returns something can allow a fallback page to masquerade as success. Also request one deliberately nonexistent address to understand how missing pages behave.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does a successful build mean every page is published?</h3>
 
@@ -218,6 +230,35 @@
 <p>Filesystems and servers can treat case differently. A local environment may accept a mismatch that production rejects. Keep filenames and references consistent and test them against the built file inventory.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/useful-app-empty-states.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you design useful empty states in a small app?</span></a>
+  <a href="/blog/publish-useful-csv-downloads.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What should I check before offering a CSV download on a website?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

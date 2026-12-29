@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/customer-portal-vs-email-service-updates.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Customer portal vs email: when do service updates need a portal?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#count-the-repeated-questions">Count the repeated questions</a></li>
+    <li><a href="#compare-the-workflow-costs">Compare the workflow costs</a></li>
+    <li><a href="#test-a-simpler-alternative-first">Test a simpler alternative first</a></li>
+    <li><a href="#define-access-and-stale-data-behavior">Define access and stale-data behavior</a></li>
+    <li><a href="#discuss-a-bounded-first-release">Discuss a bounded first release</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A customer portal is worth evaluating when customers repeatedly need the same current records or status and email threads make that information difficult to find. Keep email when the interaction is infrequent and a clear message resolves it. A portal creates account and content responsibilities, so its benefit should be more specific than looking professional. A portal is a persistent customer-facing place to retrieve information or complete defined tasks.</p>
 
-<h2>Count the repeated questions</h2>
+<h2 id="count-the-repeated-questions">Count the repeated questions</h2>
 
 <p>Review recent inquiries for questions such as “What is the status?”, “Which version is approved?”, or “Where is the document?” Determine whether the problem is inaccessible information or information that staff have not updated. A portal cannot display a reliable status if nobody owns the update.</p>
 
 <p>Identify which customers return often enough to benefit from a persistent destination. A one-time customer may prefer a concise email with the relevant information. A recurring customer handling several active jobs may value a consolidated view.</p>
 
-<h2>Compare the workflow costs</h2>
+<h2 id="compare-the-workflow-costs">Compare the workflow costs</h2>
 
 <ul>
   <li>Email requires clear subjects, current attachments or links, and consistent replies.</li>
@@ -177,23 +189,23 @@
 
 <p>Treat these as operating tasks, not merely implementation features. The person who maintains the information after launch should participate in the decision.</p>
 
-<h2>Test a simpler alternative first</h2>
+<h2 id="test-a-simpler-alternative-first">Test a simpler alternative first</h2>
 
 <p>Standardize an update message with a job identifier, current status, next action, and owner. Use one consistent location for approved documents where appropriate. If this resolves most confusion, a portal may not be the next investment.</p>
 
 <p>For a fictional design service with several recurring clients, the remaining problem might be comparing multiple active approvals. A pilot portal could show only those items and their current state. Messaging, billing, and file editing can stay outside the first version unless they are necessary to the specific task.</p>
 
-<h2>Define access and stale-data behavior</h2>
+<h2 id="define-access-and-stale-data-behavior">Define access and stale-data behavior</h2>
 
 <p>Specify which records each customer can see and what happens when a contact leaves the customer organization. Decide how old or completed work appears. Also make clear when information was last updated if customers might otherwise mistake an old state for a live status.</p>
 
 <p>Test with fictional records for two customers and confirm that the experience reflects the intended visibility. This is a functional acceptance requirement. Do not ask a buyer to validate access controls by trying to break a live third-party system.</p>
 
-<h2>Discuss a bounded first release</h2>
+<h2 id="discuss-a-bounded-first-release">Discuss a bounded first release</h2>
 
 <p><a href="/consulting.html">BrightPrompt consulting</a> covers digital products, software platforms, and internal tooling. A portal discussion should start with the repeated customer question and the source of its answer. The public portfolio does not establish a prebuilt portal package or automatic integrations with your existing records.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does a portal replace customer communication?</h3>
 
@@ -204,6 +216,35 @@
 <p>One useful recurring task, reliable source information, clear customer visibility, and a support route. Expand only after customers can complete that task without repeated staff explanation.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/software-pilot-without-disrupting-operations.html">
+      <img src="/blog/covers/software-pilot-without-disrupting-operations.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to pilot new business software without disrupting daily work</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/internal-dashboard-metrics-before-build.html">
+      <img src="/blog/covers/internal-dashboard-metrics-before-build.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">What metrics belong in an internal dashboard before you build it?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/custom-business-calculator-requirements.html">
+      <img src="/blog/covers/custom-business-calculator-requirements.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to brief a developer on a custom business calculator</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/batch-3d-printing-labor-per-job-vs-per-part.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Batch 3D printing costs: separate per-job labor from per-part inputs</span></a>
+  <a href="/blog/repeat-3d-print-order-production-record.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What to save for a repeat 3D print order</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

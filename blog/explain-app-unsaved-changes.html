@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/explain-app-unsaved-changes.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How should an app explain unsaved changes?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#choose-a-consistent-saving-model">Choose a consistent saving model</a></li>
+    <li><a href="#detect-meaningful-edits">Detect meaningful edits</a></li>
+    <li><a href="#label-the-choices-by-their-outcome">Label the choices by their outcome</a></li>
+    <li><a href="#follow-a-fictional-equipment-checklist">Follow a fictional equipment checklist</a></li>
+    <li><a href="#test-every-exit-route">Test every exit route</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An unsaved-changes warning is a prompt that protects work when leaving a screen would discard edits. Show it only when meaningful changes would actually be lost, name the available choices clearly, and preserve the draft until the user deliberately decides. The message should resolve uncertainty about saving rather than introduce another ambiguous step.</p>
 
-<h2>Choose a consistent saving model</h2>
+<h2 id="choose-a-consistent-saving-model">Choose a consistent saving model</h2>
 
 <p>Decide whether a workflow saves automatically, uses an explicit Save action, or keeps a draft until completion. Explain that model through visible behavior. Mixing models without clear signals makes users unsure whether leaving a screen is safe.</p>
 
 <p>Automatic saving still needs status feedback when completion is uncertain. Explicit saving needs a clear difference between Save and Cancel. A draft workflow needs to distinguish unfinished work from a completed record. The warning should follow the chosen model instead of compensating for an unclear one.</p>
 
-<h2>Detect meaningful edits</h2>
+<h2 id="detect-meaningful-edits">Detect meaningful edits</h2>
 
 <p>Opening a form and closing it without changes should not trigger a loss warning. Neither should focusing a field or moving the cursor. Compare meaningful content and settings, accounting for normal formatting that the app applies consistently.</p>
 
 <p>Be careful with changes that are not visible in the first field. Added attachments, reordered items, and altered toggles can represent substantial work. A warning mechanism that checks only text fields may protect the easiest case while losing other edits silently.</p>
 
-<h2>Label the choices by their outcome</h2>
+<h2 id="label-the-choices-by-their-outcome">Label the choices by their outcome</h2>
 
 <p>Use labels such as &quot;Save changes,&quot; &quot;Discard changes,&quot; and &quot;Keep editing&quot; when those are the actual options. A dialog with Yes and No forces people to reread the question to infer what each button does. Avoid calling a destructive discard action simply &quot;Leave.&quot;</p>
 
@@ -193,7 +205,7 @@
 
 <p>If a form cannot be saved because required information is missing, offer a truthful alternative. Saving a draft may be possible if designed. Otherwise, return to editing and identify the missing information without erasing the existing work.</p>
 
-<h2>Follow a fictional equipment checklist</h2>
+<h2 id="follow-a-fictional-equipment-checklist">Follow a fictional equipment checklist</h2>
 
 <p>A user edits an equipment checklist, adds two items, and then taps Back. The app offers Save changes, Discard changes, and Keep editing. Choosing Keep editing returns to the same position with both additions intact.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer also tests a form opened and closed without edits. No warning appears. Finally, they change one checkbox, restore it to its original value, and leave. Whether that counts as a change should follow the final meaningful state rather than the mere fact that a control was touched.</p>
 
-<h2>Test every exit route</h2>
+<h2 id="test-every-exit-route">Test every exit route</h2>
 
 <p>Try the navigation back action, a close button, switching tabs, opening another record, and any supported gesture that dismisses the screen. The protection should not depend on one particular button. Also test interruption and relaunch according to the app&#39;s draft-restoration policy.</p>
 
 <p>Review the exact text at larger sizes and with a long item name. A warning that clips the action labels can make the risky choice hard to distinguish. Verify the stored record after each path so the test proves both the message and its consequence.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should automatic-save apps show unsaved warnings?</h3>
 
@@ -222,6 +234,35 @@
 <p>Usually not when the first dialog already names the loss clearly. Repeated confirmations add confusion. Improve the original choices or provide recovery where possible instead of stacking dialogs.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/size-images-for-static-articles.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How should I size images for a fast, readable blog article?</span></a>
+  <a href="/blog/write-page-descriptions-from-article-content.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I write accurate page descriptions for technical articles?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

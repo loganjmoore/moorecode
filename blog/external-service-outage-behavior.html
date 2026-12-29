@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/external-service-outage-behavior.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How should an app behave when an external service is unavailable?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#map-the-dependency-39-s-role">Map the dependency&#39;s role</a></li>
+    <li><a href="#bound-waiting-and-repetition">Bound waiting and repetition</a></li>
+    <li><a href="#communicate-the-actual-state">Communicate the actual state</a></li>
+    <li><a href="#a-fictional-report-conversion-outage">A fictional report conversion outage</a></li>
+    <li><a href="#rehearse-both-failure-and-return">Rehearse both failure and return</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior. Degraded operation is a deliberately limited mode in which some capabilities remain available. It should be designed and tested, not improvised by swallowing errors and showing success.</p>
 
-<h2>Map the dependency&#39;s role</h2>
+<h2 id="map-the-dependency-39-s-role">Map the dependency&#39;s role</h2>
 
 <p>Identify whether the service is essential to every request or only to a specific action. A document conversion service may affect exports while leaving browsing intact. An identity service may affect new sign-ins differently from already authenticated sessions. The appropriate response depends on the application&#39;s actual architecture and access rules.</p>
 
 <p>List what can be safely queued, what can use a known cached result, and what must stop. A cached value needs an age and a meaning. Showing an old inventory count as current can be more misleading than clearly stating that live availability cannot be checked.</p>
 
-<h2>Bound waiting and repetition</h2>
+<h2 id="bound-waiting-and-repetition">Bound waiting and repetition</h2>
 
 <p>Set timeouts appropriate to the user task and avoid leaving controls spinning indefinitely. Retry only when the operation can be repeated safely and the failure is likely temporary. Put limits on queued work so an outage does not create an unbounded backlog that overwhelms the service when it returns.</p>
 
 <p>Consider a temporary pause on repeated calls after a clear pattern of failure. Use established resilience mechanisms where suitable, and make the recovery behavior observable. A fallback that never attempts to recover can leave a feature disabled long after the dependency is healthy again.</p>
 
-<h2>Communicate the actual state</h2>
+<h2 id="communicate-the-actual-state">Communicate the actual state</h2>
 
 <ul>
   <li>Name the affected capability in user-facing language.</li>
@@ -193,13 +205,13 @@
 
 <p>Avoid claiming that a third-party outage is the cause until the evidence supports it. The problem might be the application&#39;s configuration, account permissions, or request format. Internally separate those causes so permanent errors are not treated as temporary availability problems.</p>
 
-<h2>A fictional report conversion outage</h2>
+<h2 id="a-fictional-report-conversion-outage">A fictional report conversion outage</h2>
 
 <p>A project app can display a report as HTML but uses an external service for a downloadable document. During an outage, the app continues to show the report and explains that document generation is unavailable. If queued generation is supported, it records a pending request with a visible status.</p>
 
 <p>After recovery, the worker checks that the request is still relevant and generates the document once. The app then shows a confirmed download. It does not claim the document was generated at the moment the request entered the queue.</p>
 
-<h2>Rehearse both failure and return</h2>
+<h2 id="rehearse-both-failure-and-return">Rehearse both failure and return</h2>
 
 <p>Simulate a connection timeout, a slow response, a rejected request, and a service that returns an unusable result. Verify that independent workflows still work and that dependent workflows fail with a useful explanation. Then restore the service and inspect how the backlog drains.</p>
 
@@ -207,7 +219,7 @@
 
 <p>Record the limits of degraded operation in the operating notes. A solo maintainer should be able to tell which capabilities are intentionally unavailable and which failures indicate a new problem beyond the original dependency outage.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should the whole app go offline?</h3>
 
@@ -222,6 +234,35 @@
 <p>No. Retries cannot fix invalid credentials, malformed requests, or unsupported operations. Classify failures and bound repetition so recovery efforts do not create additional load or duplicate work.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/distinguish-source-and-generated-files.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Should I edit a generated HTML file or the source that creates it?</span></a>
+  <a href="/blog/client-server-validation-boundary.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Which validation belongs in the browser and which belongs on the server?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

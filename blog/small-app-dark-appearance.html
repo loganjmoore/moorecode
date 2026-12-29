@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/small-app-dark-appearance.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you plan a small app&#39;s dark appearance?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-roles-before-choosing-colors">Define roles before choosing colors</a></li>
+    <li><a href="#check-hierarchy-without-relying-on-shadows">Check hierarchy without relying on shadows</a></li>
+    <li><a href="#inventory-content-that-does-not-recolor-itself">Inventory content that does not recolor itself</a></li>
+    <li><a href="#review-a-fictional-recipe-notebook">Review a fictional recipe notebook</a></li>
+    <li><a href="#verify-tasks-in-realistic-conditions">Verify tasks in realistic conditions</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A dark appearance is a coordinated set of surfaces, text colors, controls, and images designed for a darker interface. Plan it around readable hierarchy and recognizable states rather than simply inverting colors. Verify the app&#39;s real tasks in both appearances, including errors, disabled controls, illustrations, and user-provided content.</p>
 
-<h2>Define roles before choosing colors</h2>
+<h2 id="define-roles-before-choosing-colors">Define roles before choosing colors</h2>
 
 <p>Name the visual roles the app needs: main background, raised surface, primary text, secondary text, borders, accent, warning, and selection. Assign values to those roles for each appearance. This is easier to maintain than scattering literal colors through individual screens.</p>
 
 <p>Keep meaning consistent. A selected row should remain distinguishable, and a warning should not resemble a decorative accent. Dark appearance may require different relationships between surfaces, not merely darker versions of the same values.</p>
 
-<h2>Check hierarchy without relying on shadows</h2>
+<h2 id="check-hierarchy-without-relying-on-shadows">Check hierarchy without relying on shadows</h2>
 
 <p>Subtle shadows that separate cards on a light background may become difficult to perceive on a dark one. Use appropriate surface differences, borders, spacing, or other deliberate cues where separation matters. Avoid adding bright outlines everywhere as a blanket repair.</p>
 
 <p>Review disabled states carefully. Making text faint can communicate inactivity, but it can also make explanations unreadable. A disabled control may still need a legible label and a nearby reason describing how it becomes available.</p>
 
-<h2>Inventory content that does not recolor itself</h2>
+<h2 id="inventory-content-that-does-not-recolor-itself">Inventory content that does not recolor itself</h2>
 
 <p>Icons, logos, charts, screenshots, and user images may need separate treatment. A dark icon exported with a transparent background can disappear. A white rectangular image may be appropriate content, but it should not be mistaken for an unstyled panel.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Do not recolor user content indiscriminately. A photograph or drawing usually needs faithful presentation. Adapt its surrounding frame and controls while preserving the content&#39;s meaning and appearance unless the product explicitly provides an editing effect.</p>
 
-<h2>Review a fictional recipe notebook</h2>
+<h2 id="review-a-fictional-recipe-notebook">Review a fictional recipe notebook</h2>
 
 <p>A recipe notebook uses a pale card for ingredients in its light appearance. In the dark appearance, the card becomes a subtly raised surface, while headings and amounts remain clearly distinguishable. Checked ingredients use both a state indicator and text treatment, so completion is not communicated by color alone.</p>
 
@@ -201,13 +213,13 @@
 
 <p>Finally, they open an error dialog over the recipe. The dialog, its buttons, and the dimmed background must form a coherent hierarchy. Testing only the main screen would miss this layered state.</p>
 
-<h2>Verify tasks in realistic conditions</h2>
+<h2 id="verify-tasks-in-realistic-conditions">Verify tasks in realistic conditions</h2>
 
 <p>Walk through creation, editing, selection, errors, and settings in both appearances. Include larger text and a range of display brightness settings without claiming that one environment represents every user. Look for glare, indistinct boundaries, and status colors that become confusing.</p>
 
 <p>Record exceptions where content requires special handling. Keep those exceptions narrow and intentional so later screens can use the shared roles. The result should feel like the same product in a different appearance, with the same actions and information hierarchy still easy to understand.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should dark appearance use pure black everywhere?</h3>
 
@@ -222,6 +234,35 @@
 <p>No. Forms, dialogs, selected rows, errors, and images often contain independent styling. A complete task pass reveals failures that a polished landing screenshot cannot establish.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/organize-small-app-settings.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you organize app settings without creating a junk drawer?</span></a>
+  <a href="/blog/printable-internal-passages.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design an internal passage that does not trap print supports?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

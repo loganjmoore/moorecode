@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/split-oversized-print-model.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Where should you split a model that is larger than the print bed?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-surfaces-that-must-remain-continuous">Identify surfaces that must remain continuous</a></li>
+    <li><a href="#choose-the-assembly-method-before-cutting">Choose the assembly method before cutting</a></li>
+    <li><a href="#check-every-section-in-its-print-orientation">Check every section in its print orientation</a></li>
+    <li><a href="#work-through-a-fictional-display-arch">Work through a fictional display arch</a></li>
+    <li><a href="#make-an-assembly-map">Make an assembly map</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Split an oversized model where each resulting piece can print cleanly, the joint can be assembled with accessible tools, and the seam will not undermine the part&#39;s purpose. Start with the final assembly and its important surfaces, then work backward to printable sections. A cut that merely fits the bed may create a difficult or visibly misaligned joint. A split joint is the interface that reconnects separately printed sections into the intended object.</p>
 
-<h2>Identify surfaces that must remain continuous</h2>
+<h2 id="identify-surfaces-that-must-remain-continuous">Identify surfaces that must remain continuous</h2>
 
 <p>Mark surfaces that locate another part, display a continuous curve, or carry an intended load. Whenever practical, keep these surfaces within one printed section. Splitting directly through a critical mounting hole can turn one simple feature into two edges that must agree after assembly.</p>
 
 <p>Also mark hidden regions and natural visual boundaries. A seam beneath a decorative trim line may be easier to finish than one through the middle of a smooth face. This is a design choice, not a guarantee that the seam will disappear. The finishing process and access still need to be evaluated.</p>
 
-<h2>Choose the assembly method before cutting</h2>
+<h2 id="choose-the-assembly-method-before-cutting">Choose the assembly method before cutting</h2>
 
 <p>A flat butt joint is easy to model but provides little help with alignment. A stepped joint, separate connector, locating pins, or overlapping region can establish position more clearly. Each option changes the material around the seam and the space required for assembly.</p>
 
 <p>Do not add a joint feature that can only be assembled by passing one finished section through another solid section. Sketch the actual movement of the pieces. Consider whether adhesive, screws, or clamps can reach the joint after neighboring pieces are installed. Plan any required dry fit before final attachment.</p>
 
-<h2>Check every section in its print orientation</h2>
+<h2 id="check-every-section-in-its-print-orientation">Check every section in its print orientation</h2>
 
 <p>A good split can improve printing by giving each section a useful flat base and reducing inaccessible support. A poor split may create long thin edges, unstable contact with the bed, or cavities that trap support material. Review the sliced preview for all sections rather than assuming the first printable piece represents the rest.</p>
 
 <p>Keep orientation effects in mind at the mating faces. Two sections printed in different directions may show different edge quality and dimensional behavior. Provide enough room for a deliberate locating and finishing process without turning the joint into an uncontrolled gap.</p>
 
-<h2>Work through a fictional display arch</h2>
+<h2 id="work-through-a-fictional-display-arch">Work through a fictional display arch</h2>
 
 <p>Suppose a maker wants a freestanding decorative arch that is wider than the available bed. Dividing it at the visual center creates an obvious seam at the most visible point. Dividing it near each side creates three pieces and allows the central curve to remain continuous.</p>
 
 <p>The maker chooses hidden rear connector plates that can be attached while the arch lies face down. Before printing the whole object, they print short sections representing both joint types and one connector. This reveals whether the plates are reachable and whether the front surfaces align. The extra sample work tests the seam design rather than simply confirming that each file fits the printer.</p>
 
-<h2>Make an assembly map</h2>
+<h2 id="make-an-assembly-map">Make an assembly map</h2>
 
 <p>Give each section a clear identifier and orientation mark on a hidden surface or accompanying drawing. Record the correct sequence, especially when one connector becomes inaccessible later.</p>
 
@@ -205,7 +217,7 @@
 
 <p>Dry fit the complete object before irreversible finishing. Check for cumulative error across several seams, not only local seam quality. If the assembled outline is wrong, adjusting the first joint may be more useful than trimming the last piece to disguise the accumulated mismatch.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is the fewest possible pieces always best?</h3>
 
@@ -220,6 +232,35 @@
 <p>Only if its purpose allows that change. Scaling also changes holes, wall thicknesses, and mating features. A decorative miniature may tolerate it, while a part that fits existing hardware often will not.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/first-layer-mating-edge-clearance.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you keep first-layer expansion from blocking a printed mating edge?</span></a>
+  <a href="/blog/app-long-running-task-cancellation.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should an app handle long-running tasks and cancellation?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

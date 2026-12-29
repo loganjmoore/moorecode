@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/organize-small-app-settings.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you organize app settings without creating a junk drawer?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#decide-what-belongs-in-settings">Decide what belongs in settings</a></li>
+    <li><a href="#group-by-understandable-purpose">Group by understandable purpose</a></li>
+    <li><a href="#explain-scope-and-consequence">Explain scope and consequence</a></li>
+    <li><a href="#organize-a-fictional-interval-timer">Organize a fictional interval timer</a></li>
+    <li><a href="#test-findability-with-tasks">Test findability with tasks</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An app settings screen is a place for persistent preferences that shape future behavior. Group settings by the user&#39;s goal, use labels that explain their effect, and keep one-time actions near the task they belong to. A smaller, coherent settings screen is easier to understand than an alphabetical list of everything that lacked another home.</p>
 
-<h2>Decide what belongs in settings</h2>
+<h2 id="decide-what-belongs-in-settings">Decide what belongs in settings</h2>
 
 <p>A preference usually changes ongoing behavior, such as appearance, default sorting, or reminder timing. Creating a new project, exporting a particular record, or editing a current item is usually a task action. Putting those actions in settings makes them harder to find when needed.</p>
 
 <p>Some account and support actions may live near preferences for convenience, but distinguish them visually and conceptually. A destructive account action should not appear as an ordinary toggle beside a harmless display choice.</p>
 
-<h2>Group by understandable purpose</h2>
+<h2 id="group-by-understandable-purpose">Group by understandable purpose</h2>
 
 <p>Use categories people can predict, such as Appearance, Reminders, and Data, when those categories match the actual product. Avoid vague headings like Advanced unless the contents share a meaningful purpose. &quot;Advanced&quot; often becomes a hiding place for unrelated controls.</p>
 
 <p>Keep the hierarchy shallow in a small app. A separate screen for every toggle adds navigation without helping comprehension. Create a subgroup when it has enough related choices or explanation to justify the extra step.</p>
 
-<h2>Explain scope and consequence</h2>
+<h2 id="explain-scope-and-consequence">Explain scope and consequence</h2>
 
 <p>Tell users whether a preference affects the current device, the whole account, or only new items. A default duration may apply to future timers while existing timers remain unchanged. Without that explanation, people may assume the control failed.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Choose consistent save behavior. Immediate changes can work well for simple preferences, while a multi-field configuration may need explicit saving. Do not switch between these patterns without visible cues. If a change cannot take effect, show the actual state rather than leaving a misleading toggle position.</p>
 
-<h2>Organize a fictional interval timer</h2>
+<h2 id="organize-a-fictional-interval-timer">Organize a fictional interval timer</h2>
 
 <p>An interval timer has appearance choices, a default session length, sound feedback, and an action to export one session summary. Appearance and sound belong in settings. The export action belongs with the completed session because its target is specific.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer removes an &quot;Advanced&quot; section that previously mixed sound volume, deleting history, and a help link. Sound joins feedback preferences, history removal receives a clearly separated data action, and help remains a recognizable support destination.</p>
 
-<h2>Test findability with tasks</h2>
+<h2 id="test-findability-with-tasks">Test findability with tasks</h2>
 
 <p>Ask a tester to change a preference using a natural request, such as &quot;Make future sessions start at fifteen minutes.&quot; Observe where they look before giving hints. A settings architecture is successful when users can predict the destination from the task.</p>
 
 <p>Then verify the effect outside settings. Create a new session, inspect an existing one, and restart the app. Confirm that the stored preference and visible behavior agree. A well-organized screen still fails if its controls do not produce the described result.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should settings include a search box?</h3>
 
@@ -222,6 +234,35 @@
 <p>Place them near the preferences or data they affect, with a clear description of scope. Resetting appearance and deleting all content should never share an ambiguous generic Reset button.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/printed-adjustment-slot-design.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you design an adjustment slot in a printed part?</span></a>
+  <a href="/blog/small-app-dark-appearance.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you plan a small app's dark appearance?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

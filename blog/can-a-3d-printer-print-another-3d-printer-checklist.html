@@ -162,28 +162,28 @@
     </table>
   </section>
 
-  <h2>What can a 3D printer actually print for another printer?</h2>
+  <h2 id="what-can-a-3d-printer-actually-print-for-another-printer">What can a 3D printer actually print for another printer?</h2>
   <p>A 3D printer can produce brackets, carriages, ducts, belt clamps, covers, feet, cable guides, and other polymer parts that the chosen design marks as printable. It cannot produce stepper motors, controller boards, conductors, heater cartridges, temperature sensors, precision rods, bearings, or a suitable build plate with ordinary FDM equipment.</p>
 
   <p><a href="https://github.com/revarbat/snappy-reprap/wiki/">The Snappy designer's project wiki</a> gives a useful boundary. The Snappy designer describes the project as a nearly screw-less self-replicating printer that minimizes non-printed parts. That is evidence for one named design, not proof that every component can be printed or that the design is a current universal target.</p>
 
   <p>I use that split as the first stop on the checklist. “Printable” describes a meaningful fraction of the machine, but motors and control hardware still arrive in a box. If you want a conventional machine for fast fit iterations instead, the <a href="/blog/3d-printer-rapid-prototyping-in-house-or-outsource.html">rapid-prototyping guide separates in-house and outsourced jobs</a> by material, finish, tolerance, and inspection needs.</p>
 
-  <h2>How do you lock the design release before printing?</h2>
+  <h2 id="how-do-you-lock-the-design-release-before-printing">How do you lock the design release before printing?</h2>
   <p>Lock the printable printer to one release by saving its tagged source, exported print files, bill of materials, firmware configuration, and assembly instructions together. Record the download date and checksum if the project publishes one. A folder full of files called “latest” cannot tell you which carriage fits which belt path six months later.</p>
 
   <p>Check quantity suffixes and revision marks before slicing. Keep the naming convention from the project you chose instead of renaming everything for convenience, and record any required quantity separately when the source does not encode it in the file name.</p>
 
   <p>Keep editable source if you plan to modify the design. STL files describe printable surfaces; STEP, SCAD, or the project's native CAD files make a controlled dimension change easier to review and reproduce. I save an unchanged baseline before touching a dimension.</p>
 
-  <h2>How should you validate the printed parts?</h2>
+  <h2 id="how-should-you-validate-the-printed-parts">How should you validate the printed parts?</h2>
   <p>Validate printed printer parts against the project's material, orientation, layer, wall, infill, and support instructions, then inspect every interface that carries heat, belt tension, bearing alignment, or a fastener. Do not replace a specified polymer because another spool is already loaded.</p>
 
   <p>A project's settings apply to its own listed parts, not every RepRap. Record material and profile beside each part instead of turning one project's recommendation into a universal recipe.</p>
 
   <p>Measure bearing seats, rod spacing, screw holes, belt slots, and mating faces before installing electronics. Dry-fit repeated joints with the actual hardware. Reject cracks, layer separation, lifted corners, distorted bores, and parts that need force to hide a dimensional mismatch. The <a href="/blog/3d-printing-filament-pla-petg-tpu.html">MooreCode filament guide compares PLA, PETG, and TPU behavior</a>, but the selected printer's current specification decides the material.</p>
 
-  <h2>What does a small source-backed parts batch look like?</h2>
+  <h2 id="what-does-a-small-source-backed-parts-batch-look-like">What does a small source-backed parts batch look like?</h2>
   <p>A small parts batch should prove the profile and fit before consuming a whole spool. The MooreCode calculator's tracked example uses 2 parts at 100 g per part, so the batch uses 2 × 100 = 200 g of material. Entering those values in the <a href="/calculators/3d-printing-price-calculator.html">3D print cost and price calculator</a> also exposes print time, energy, labor, machine time, and failure allowance instead of treating filament as the whole job.</p>
 
   <table>
@@ -197,17 +197,17 @@
 
   <p>This example supports a reproducible multiplication and a trial-batch habit. It does not prove that any real printer bracket weighs 100 g, that two samples capture production variation, or that the resulting parts are safe under load. Replace the illustrative inputs with the chosen release's files and your slicer's estimates.</p>
 
-  <h2>How do you check hardware, wiring, and firmware?</h2>
+  <h2 id="how-do-you-check-hardware-wiring-and-firmware">How do you check hardware, wiring, and firmware?</h2>
   <p>Check hardware, wiring, and firmware as one matched system because a mechanically correct frame can still be electrically unsafe. Confirm motor current, supply voltage, heater wattage, thermistor type, fuse protection, wire gauge, strain relief, grounding, endstop logic, travel limits, and controller pin assignments against current documentation.</p>
 
   <p>Do the unpowered continuity and mechanical checks first. Power the controller without enabling heaters when the documented procedure permits it, verify sensor readings, then test one motor or output at a time. Stop on reversed motion, implausible temperatures, hot connectors, smoke, odor, or unexplained resets. A generic checklist cannot replace the controller, power-supply, and printer manuals.</p>
 
-  <h2>How do you commission the finished printer?</h2>
+  <h2 id="how-do-you-commission-the-finished-printer">How do you commission the finished printer?</h2>
   <p>Commission the finished printer in stages: square the frame, verify free motion, tension belts to the project's method, test endstops, validate temperature sensing and thermal protection, home each axis, set the nozzle-to-bed relationship, and run a short supervised print. Keep hands clear and make the power disconnect reachable.</p>
 
   <p>Record the firmware commit, configuration, slicer profile, measured offsets, and first successful file. Print a few release-matched spares for heat-exposed or hard-to-access components only after the machine produces consistent parts. This is also where the project's maintainer guidance outranks a general internet tuning value.</p>
 
-  <h2>What do people ask about 3D printable 3D printers?</h2>
+  <h2 id="what-do-people-ask-about-3d-printable-3d-printers">What do people ask about 3D printable 3D printers?</h2>
   <p>People comparing 3D printable 3D printers usually ask what remains unprintable, which material to load, which software is required, and when to make spares.</p>
 
   <h3>Can a 3D printer print every part of another 3D printer?</h3>
@@ -222,6 +222,35 @@
   <h3>Should you print spare parts before assembly?</h3>
   <p>Print a small, documented spare set for parts that face heat, belt tension, repeated fastener loads, or difficult access. Label each spare with the release and revision it matches.</p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+      
+      <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+      
+      <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/small-3d-printing-setup-measure-workbench-first.html">
+      
+      <span class="related-title">Small 3D Printing Setup: Measure the Workbench First</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/prioritize-internal-automation-time-savings.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How to prioritize internal automation by measurable time savings</span></a>
+  <a href="/blog/high-speed-3d-printer-numbers-compared.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">High-Speed 3D Printers: Compare the Numbers That Matter</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

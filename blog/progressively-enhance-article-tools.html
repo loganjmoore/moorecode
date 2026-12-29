@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/progressively-enhance-article-tools.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I add JavaScript to an article without making the article depend on it?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-page-39-s-noninteractive-value">Define the page&#39;s noninteractive value</a></li>
+    <li><a href="#start-with-native-document-structure">Start with native document structure</a></li>
+    <li><a href="#make-readiness-visible">Make readiness visible</a></li>
+    <li><a href="#test-the-reading-task-under-failures">Test the reading task under failures</a></li>
+    <li><a href="#work-through-a-fictional-cost-example">Work through a fictional cost example</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Add JavaScript as an enhancement to useful HTML: keep the content and navigation working before scripts run, then activate optional controls when ready. This makes an article more resilient to loading failures and simpler to understand. Interactive behavior should improve the reading task without replacing the basic information readers came to find. Progressive enhancement is a method of building optional behavior on top of an already useful document.</p>
 
-<h2>Define the page&#39;s noninteractive value</h2>
+<h2 id="define-the-page-39-s-noninteractive-value">Define the page&#39;s noninteractive value</h2>
 
 <p>Write down what a visitor should still learn if JavaScript never executes. For a calculator article, that might include the formula, input definitions, and a worked example. For a sortable comparison table, it includes the complete table in a sensible default order. For a copy button, it includes selectable text.</p>
 
 <p>The fallback does not need to reproduce every convenience. It needs to preserve the core answer honestly. If a function genuinely requires a server or script, explain that dependency near the control instead of leaving an apparently working button that does nothing.</p>
 
-<h2>Start with native document structure</h2>
+<h2 id="start-with-native-document-structure">Start with native document structure</h2>
 
 <p>Use real links for navigation and buttons for actions. Keep headings in a meaningful hierarchy. Put labels next to inputs and make initial table or list order useful. Native elements give the browser a clear starting point and reduce how much behavior your script must invent.</p>
 
 <p>Enhance only after locating the intended elements and attaching the required behavior. A script error elsewhere on the page should not erase the article. Avoid hiding all content until a large initialization routine completes. Readers should be able to begin reading while optional functionality becomes available.</p>
 
-<h2>Make readiness visible</h2>
+<h2 id="make-readiness-visible">Make readiness visible</h2>
 
 <p>If a control cannot work before initialization, reveal or enable it when ready. Avoid presenting a successful-looking interface before its event handlers exist. Show an understandable failure message if a requested operation cannot complete, while retaining the underlying information and the reader&#39;s input where feasible.</p>
 
 <p>Keep enhancement state local. A failed copy action should not disable the table of contents. A failed chart should leave the accompanying data summary available. This containment makes failures easier to test and prevents one optional feature from breaking an otherwise useful guide.</p>
 
-<h2>Test the reading task under failures</h2>
+<h2 id="test-the-reading-task-under-failures">Test the reading task under failures</h2>
 
 <ul>
   <li>Disable JavaScript and read the article from start to finish.</li>
@@ -198,13 +210,13 @@
 
 <p>These tests should follow the reader&#39;s task, not merely count console errors. An error-free page can still depend on an empty placeholder for its main answer. A page with a failed optional enhancement can remain fully useful if its foundation is sound.</p>
 
-<h2>Work through a fictional cost example</h2>
+<h2 id="work-through-a-fictional-cost-example">Work through a fictional cost example</h2>
 
 <p>A fictional article explains how to total material and labor inputs. Its HTML includes definitions, a sample calculation, and an editable form. JavaScript adds live recalculation and a copy-summary button. Without scripting, readers can still understand the method and work through the example manually.</p>
 
 <p>The developer tests a failed clipboard action and keeps the result text selectable with clear feedback. They also test a missing script and find that the copy button remains misleadingly visible. Moving its activation into the ready state fixes that mismatch without making the article itself conditional on JavaScript.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does progressive enhancement prohibit rich interaction?</h3>
 
@@ -219,6 +231,35 @@
 <p>Usually it is only part of the solution. Readers need useful content, not just a statement that scripting is required. Test whether the page still answers its main question before adding more fallback messaging.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/verify-backup-by-restoring.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you know whether an app backup can actually restore?</span></a>
+  <a href="/blog/database-change-compatible-release.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How can you change a database without breaking an older app?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

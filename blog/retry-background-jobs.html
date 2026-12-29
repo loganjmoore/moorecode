@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/retry-background-jobs.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How should a small app retry failed background jobs?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#classify-the-failure-before-retrying">Classify the failure before retrying</a></li>
+    <li><a href="#define-the-unit-of-work">Define the unit of work</a></li>
+    <li><a href="#write-a-bounded-retry-policy">Write a bounded retry policy</a></li>
+    <li><a href="#walk-through-a-delayed-export">Walk through a delayed export</a></li>
+    <li><a href="#inspect-recovery-rather-than-just-execution">Inspect recovery rather than just execution</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Retry background jobs only when the failure could reasonably be temporary, and make repeating the job safe. Set a maximum number of attempts, space them apart, preserve the original job identity, and provide a visible path for jobs that still fail. An unlimited retry loop can turn one unavailable dependency into a growing operational problem. A retry policy is a set of rules for repeating interrupted or unsuccessful work.</p>
 
-<h2>Classify the failure before retrying</h2>
+<h2 id="classify-the-failure-before-retrying">Classify the failure before retrying</h2>
 
 <p>Separate temporary failures from permanent input problems. A short connection interruption may succeed later. A missing required field will usually keep failing until someone corrects the data. Record a useful failure category rather than treating every exception as a reason to run again immediately.</p>
 
 <p>Avoid writing sensitive request contents into error messages. A job identifier, operation type, attempt count, and sanitized error category are often enough to begin investigation. Detailed records should follow the application&#39;s access and retention rules.</p>
 
-<h2>Define the unit of work</h2>
+<h2 id="define-the-unit-of-work">Define the unit of work</h2>
 
 <p>A job should have a clear result that can be checked after interruption. If it creates a report, record whether the report has already been generated and where it is stored. If it sends a message, distinguish preparing the message from handing it to the delivery service.</p>
 
 <p>Do not assume that an exception means no external action occurred. The remote service might accept a request before the connection closes. Use the service&#39;s established duplicate-prevention mechanism when available, or reconcile the outcome before repeating an action that could inconvenience users.</p>
 
-<h2>Write a bounded retry policy</h2>
+<h2 id="write-a-bounded-retry-policy">Write a bounded retry policy</h2>
 
 <ul>
   <li>Retry only the error categories your team has classified as temporary.</li>
@@ -193,19 +205,19 @@
 
 <p>A job can become obsolete while waiting. A reminder for an appointment that has already passed should not blindly send because its fifth attempt finally runs. Recheck relevant business state immediately before performing the final effect.</p>
 
-<h2>Walk through a delayed export</h2>
+<h2 id="walk-through-a-delayed-export">Walk through a delayed export</h2>
 
 <p>Imagine a fictional app that generates a weekly inventory file. Its storage destination is temporarily unavailable. The job records a failed upload attempt but retains the generated file and its reporting period. A later attempt uploads that same result rather than recalculating against a newer inventory snapshot without explanation.</p>
 
 <p>If the report is no longer needed, an operator can cancel it. If generation itself failed, the retry policy should make clear whether a new snapshot is acceptable. This distinction prevents a file labeled &quot;Monday inventory&quot; from quietly containing Wednesday&#39;s stock levels.</p>
 
-<h2>Inspect recovery rather than just execution</h2>
+<h2 id="inspect-recovery-rather-than-just-execution">Inspect recovery rather than just execution</h2>
 
 <p>Test a temporary dependency failure, an invalid payload, a worker restart, and a failure immediately after the external action. For each case, inspect the stored result and the user-visible effect. A green worker log is insufficient if the customer receives duplicate messages or cannot find the promised export.</p>
 
 <p>Keep the failed-job view small and actionable. Show the job type, age, error category, last attempt, and available recovery action. A queue full of opaque exception strings makes maintenance harder for a solo developer returning after several days away.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every failure retry three times?</h3>
 
@@ -220,6 +232,35 @@
 <p>Keep a visible failed state with enough context to diagnose and recover. Notify an appropriate operator when the failure affects a promised result, rather than silently discarding the work.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/privacy-conscious-app-diagnostic-report.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">What belongs in a privacy-conscious app diagnostic report?</span></a>
+  <a href="/blog/environment-config-startup-checks.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What configuration should an app check at startup?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/printed-desktop-bracket-orientation.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you choose print orientation for a lightly loaded desktop bracket?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#describe-the-real-use-first">Describe the real use first</a></li>
+    <li><a href="#trace-the-force-through-the-geometry">Trace the force through the geometry</a></li>
+    <li><a href="#compare-complete-printing-tradeoffs">Compare complete printing tradeoffs</a></li>
+    <li><a href="#try-a-fictional-tabletop-sign-holder">Try a fictional tabletop sign holder</a></li>
+    <li><a href="#validate-the-chosen-arrangement">Validate the chosen arrangement</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Choose print orientation by tracing the expected force through the bracket, examining narrow attachment regions, and comparing how each orientation prints those regions and its mating surfaces. A load path is the route force follows through the part to its supports. For a modest desktop prototype, use representative testing and keep the stated use within what you actually evaluated.</p>
 
-<h2>Describe the real use first</h2>
+<h2 id="describe-the-real-use-first">Describe the real use first</h2>
 
 <p>Write down what the bracket holds, where it is supported, and how it might be bumped during ordinary handling. A lightweight sign holder, cable support, and camera-shaped mockup can impose different leverage even when their masses are similar.</p>
 
 <p>Keep safety-critical or heavy-load applications outside the assumptions of a casual printed prototype. This workflow helps compare modest desktop designs; it does not establish a rated capacity. If failure would injure someone or damage valuable equipment, the requirements and validation need a more rigorous approach.</p>
 
-<h2>Trace the force through the geometry</h2>
+<h2 id="trace-the-force-through-the-geometry">Trace the force through the geometry</h2>
 
 <p>Identify where the supported object contacts the bracket and where the bracket transfers that force to the desk or mounting surface. Look for abrupt changes in section, long thin arms, and small roots that connect larger regions.</p>
 
 <p>Consider how the chosen orientation places printed layers through these regions. Also inspect the sliced preview for continuous walls and internal structure. Changing orientation may alter more than visible surface texture: it can change how critical sections are built and where support removal affects the finished geometry.</p>
 
-<h2>Compare complete printing tradeoffs</h2>
+<h2 id="compare-complete-printing-tradeoffs">Compare complete printing tradeoffs</h2>
 
 <p>An orientation that favors one attachment region may create poor support contact on a locating face. Another may produce a clean mounting surface but require a tall, unstable print. List the important requirements and compare a small number of deliberate options.</p>
 
 <p>Do not treat orientation as a substitute for geometry. A larger transition at an arm root, shorter reach, or additional support can reduce a problem more directly. Test a representative section when possible, but preserve the geometry that produces the actual leverage.</p>
 
-<h2>Try a fictional tabletop sign holder</h2>
+<h2 id="try-a-fictional-tabletop-sign-holder">Try a fictional tabletop sign holder</h2>
 
 <p>Suppose a maker designs a bracket for a small paper sign at a craft display. The sign sits far forward of the base, and the first bracket flexes at the narrow upright-to-base connection. Rotating the model changes its printed structure, but the long reach remains.</p>
 
 <p>The maker shortens the reach and broadens the transition before comparing two orientations. Each sample is tested with the same sign and the same gentle placement and removal actions. The result is recorded for that display use, without converting the observation into an unsupported general load rating.</p>
 
-<h2>Validate the chosen arrangement</h2>
+<h2 id="validate-the-chosen-arrangement">Validate the chosen arrangement</h2>
 
 <ul>
   <li>Use the actual mounting and contact conditions.</li>
@@ -204,7 +216,7 @@
 
 <p>A bracket that survives one placement has not demonstrated long-term behavior. If the object stays installed for extended periods, inspect it over a representative period and under the intended environment. Stop using a sample that shows damage rather than treating repeated survival as proof that the damage does not matter.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is printing the bracket on its side always stronger?</h3>
 
@@ -219,6 +231,35 @@
 <p>A single informal test does not establish a dependable rating. Describe the specific prototype and conditions evaluated, and avoid broader claims that the evidence does not support.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/undo-versus-confirmation-dialog.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">When should an app offer Undo instead of a confirmation dialog?</span></a>
+  <a href="/blog/stable-pagination-changing-list.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you paginate a list that changes while people browse?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

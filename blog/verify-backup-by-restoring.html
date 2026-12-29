@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/verify-backup-by-restoring.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you know whether an app backup can actually restore?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-what-recovery-means">Define what recovery means</a></li>
+    <li><a href="#restore-somewhere-that-cannot-act-on-customers">Restore somewhere that cannot act on customers</a></li>
+    <li><a href="#check-relationships-and-real-tasks">Check relationships and real tasks</a></li>
+    <li><a href="#a-fictional-recovery-rehearsal">A fictional recovery rehearsal</a></li>
+    <li><a href="#keep-the-procedure-usable">Keep the procedure usable</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Verify an app backup by restoring it into an isolated environment and completing representative user tasks against the restored data. A successful backup job proves that a process ran, not that the application can recover. Check the recovery time, the newest recoverable data, attached files, configuration requirements, and the consistency of related records. A restore rehearsal is a controlled recovery exercise using an actual backup.</p>
 
-<h2>Define what recovery means</h2>
+<h2 id="define-what-recovery-means">Define what recovery means</h2>
 
 <p>Start with two practical questions: how much recent work could be lost, and how long could the service be unavailable? These targets determine whether the backup schedule and restore procedure are adequate. Give them explicit values for your own project rather than borrowing arbitrary targets from another app.</p>
 
 <p>List the components needed for a useful recovery. A database dump may omit uploaded images, generated documents, environment configuration, or account ownership information. Keep credentials in their established secure storage and document how an authorized operator obtains them without copying them into a general recovery guide.</p>
 
-<h2>Restore somewhere that cannot act on customers</h2>
+<h2 id="restore-somewhere-that-cannot-act-on-customers">Restore somewhere that cannot act on customers</h2>
 
 <p>Use an isolated destination with outbound messages, payments, and scheduled production work disabled. Confirm its identity before running destructive restore commands. A recovery rehearsal should not accidentally send old reminders or overwrite a working database.</p>
 
 <p>Choose a specific backup and record its timestamp, source, and restore start time. Follow the written procedure as if you were returning to the project after a long absence. Note missing instructions instead of relying on undocumented knowledge to make the test appear successful.</p>
 
-<h2>Check relationships and real tasks</h2>
+<h2 id="check-relationships-and-real-tasks">Check relationships and real tasks</h2>
 
 <ul>
   <li>Compare counts for important record types with expected backup-time counts.</li>
@@ -193,19 +205,19 @@
 
 <p>Counts alone are not enough. A restored collection can have the expected number of records while its attachment references point to missing files. Select examples that exercise different relationships and older records, not only the newest simple item.</p>
 
-<h2>A fictional recovery rehearsal</h2>
+<h2 id="a-fictional-recovery-rehearsal">A fictional recovery rehearsal</h2>
 
 <p>Imagine a project tracker whose database restores in twelve minutes. The team initially marks the backup successful. Opening a project then reveals that its uploaded drawings are unavailable because those files lived in a separate storage location that was never included in the procedure.</p>
 
 <p>The useful result of the rehearsal is identifying that gap before an outage. Add the file recovery step, restore again, and open the same drawings. Record the full time until the representative project is usable. The twelve-minute database restore is only one component of that recovery time.</p>
 
-<h2>Keep the procedure usable</h2>
+<h2 id="keep-the-procedure-usable">Keep the procedure usable</h2>
 
 <p>Store the recovery checklist where an authorized operator can reach it during a service outage. Avoid making the failed application itself the only place that holds its recovery instructions. Rehearse after meaningful changes to storage, deployment, or the data model, and track unresolved findings with owners.</p>
 
 <p>Keep rehearsal evidence concise: backup identity, restore destination, start and finish times, tested tasks, failures, and cleanup confirmation. Delete temporary restored data according to the project&#39;s handling rules once the test is complete.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is opening the backup file a sufficient test?</h3>
 
@@ -220,6 +232,35 @@
 <p>Choose a schedule based on recovery requirements and change frequency. Repeat the rehearsal after changes that could invalidate the instructions, even if the next calendar-based test is not yet due.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/app-dates-across-midnight.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How should an app handle dates across midnight?</span></a>
+  <a href="/blog/progressively-enhance-article-tools.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I add JavaScript to an article without making the article depend on it?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

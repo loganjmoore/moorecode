@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/trustworthy-app-progress-indicators.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you design a trustworthy progress indicator?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#decide-what-can-be-measured">Decide what can be measured</a></li>
+    <li><a href="#describe-stages-in-user-language">Describe stages in user language</a></li>
+    <li><a href="#connect-completion-to-a-usable-result">Connect completion to a usable result</a></li>
+    <li><a href="#review-a-fictional-booklet-export">Review a fictional booklet export</a></li>
+    <li><a href="#check-slow-and-failed-paths">Check slow and failed paths</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A progress indicator is a statement about ongoing work, so it should show only what the app can actually determine. Use a measured percentage when the total is known, stage descriptions when it is not, and a clear completion state when the result is ready. Avoid fabricated precision that makes uncertain work appear predictable.</p>
 
-<h2>Decide what can be measured</h2>
+<h2 id="decide-what-can-be-measured">Decide what can be measured</h2>
 
 <p>Countable work, such as processing a known set of files, can support a numeric indicator. Open-ended discovery or waiting for an unknown response may not. A percentage based on elapsed time alone can reach nearly complete while substantial work remains.</p>
 
 <p>Define the unit behind the indicator. &quot;12 of 20 images processed&quot; is understandable when each image is a meaningful unit, even if processing times differ. If the final assembly step is substantial, include it as a separate stage rather than allowing the count to imply that the entire task is finished.</p>
 
-<h2>Describe stages in user language</h2>
+<h2 id="describe-stages-in-user-language">Describe stages in user language</h2>
 
 <p>Stage labels can explain what the app is doing without exposing internal machinery. &quot;Preparing images,&quot; &quot;Creating the document,&quot; and &quot;Saving the file&quot; describe observable outcomes. Technical labels that only developers understand add detail without increasing clarity.</p>
 
 <p>Keep stages stable enough to follow. Rapidly cycling messages can look busy while conveying little. When the app is waiting, say so honestly and provide a relevant action if the wait becomes unusual. Do not promise a completion time unless the estimate is supported and appropriately qualified.</p>
 
-<h2>Connect completion to a usable result</h2>
+<h2 id="connect-completion-to-a-usable-result">Connect completion to a usable result</h2>
 
 <p>The operation is complete when the result is available for the user&#39;s next step, not merely when one internal phase ends. A progress bar that reaches 100 percent and then waits indefinitely teaches users to distrust it.</p>
 
@@ -193,7 +205,7 @@
 
 <p>If a task has multiple outputs, distinguish partial completion from total completion. Some files may be ready while others failed. Present that mixed result explicitly rather than using one green success message that hides the exceptions.</p>
 
-<h2>Review a fictional booklet export</h2>
+<h2 id="review-a-fictional-booklet-export">Review a fictional booklet export</h2>
 
 <p>A maker app exports a booklet containing ten project photos. It first prepares the photos, then assembles the pages, then saves the file. The preparation count reaches ten, but the overall indicator continues with &quot;Creating booklet&quot; instead of claiming that everything is done.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer tests with one unusually large image. The count pauses while that image processes, but the message remains accurate. A smooth fake animation would look more active while offering less useful information about the actual work.</p>
 
-<h2>Check slow and failed paths</h2>
+<h2 id="check-slow-and-failed-paths">Check slow and failed paths</h2>
 
 <p>Test the operation with small, large, and problematic inputs. Interrupt the task at different stages and verify that the indicator reflects the final state. An error should not leave a completed-looking bar behind it.</p>
 
 <p>Ask a tester what they think is happening and what they expect next. If they interpret a stage count as a total percentage, revise the label. Trust comes from consistent correspondence between the indicator and the result, not from visual motion alone.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is an indeterminate spinner acceptable?</h3>
 
@@ -222,6 +234,35 @@
 <p>Sometimes new work is discovered, but unexplained backward movement is confusing. Prefer stage-based messaging or explain the revised total when the underlying task genuinely changes.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/alignment-pins-printed-halves.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you align two 3D-printed halves with locating pins?</span></a>
+  <a href="/blog/audit-log-useful-change-history.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What belongs in an app's useful change history?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

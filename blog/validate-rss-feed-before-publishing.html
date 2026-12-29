@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/validate-rss-feed-before-publishing.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I validate an RSS feed before publishing new articles?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#begin-with-the-publisher-39-s-source-of-truth">Begin with the publisher&#39;s source of truth</a></li>
+    <li><a href="#check-syntax-and-escaping">Check syntax and escaping</a></li>
+    <li><a href="#verify-item-identity-and-chronology">Verify item identity and chronology</a></li>
+    <li><a href="#follow-every-new-public-link">Follow every new public link</a></li>
+    <li><a href="#walk-through-a-fictional-publishing-batch">Walk through a fictional publishing batch</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Validate an RSS feed by checking its XML structure, item identities, public links, dates, and rendered content against the article inventory. A file that parses is only the first checkpoint. The feed must also describe the correct pages without duplicating old entries or pointing readers at local preview addresses. An RSS feed is a structured publication stream whose items need dependable identities as well as valid markup.</p>
 
-<h2>Begin with the publisher&#39;s source of truth</h2>
+<h2 id="begin-with-the-publisher-39-s-source-of-truth">Begin with the publisher&#39;s source of truth</h2>
 
 <p>Identify how the feed is produced. Some sites generate it from article metadata; others maintain a checked-in XML file. Find the command or editing rule that owns the output before making changes. Editing generated XML directly can appear to work until the next build replaces it.</p>
 
 <p>Create a small expected list for the publishing batch: title, public URL, publication date, and stable identifier. Compare the feed against that list. This makes missing entries visible and keeps feed validation tied to actual publication rather than to the presence of an XML file alone.</p>
 
-<h2>Check syntax and escaping</h2>
+<h2 id="check-syntax-and-escaping">Check syntax and escaping</h2>
 
 <p>Run the feed through an XML parser. Titles and descriptions containing ampersands or angle brackets need valid representation in XML. If the description contains markup, verify that the chosen encoding method produces the intended content rather than broken tags or visible escape sequences.</p>
 
 <p>Do not repair parsing errors by deleting useful punctuation from article titles. Correct the serialization layer. A feed generator should handle ordinary editorial text reliably. Include a test title with punctuation in a local fixture if the same error has happened more than once.</p>
 
-<h2>Verify item identity and chronology</h2>
+<h2 id="verify-item-identity-and-chronology">Verify item identity and chronology</h2>
 
 <p>An item&#39;s stable identifier should continue to identify that item when its wording is corrected. Replacing identifiers on every build can make readers interpret old articles as new. Conversely, reusing one identifier for several articles can cause distinct entries to collapse together.</p>
 
 <p>Check date formats, time zones, and ordering against the site&#39;s existing convention. Publication and modification are different events. A correction should not automatically look like a newly published article unless that is an intentional editorial decision. Keep the feed&#39;s behavior consistent with the dates shown on the page.</p>
 
-<h2>Follow every new public link</h2>
+<h2 id="follow-every-new-public-link">Follow every new public link</h2>
 
 <ul>
   <li>Confirm each new item points to the expected article path.</li>
@@ -198,13 +210,13 @@
 
 <p>A link can resolve successfully while landing on the wrong page. Verify a page-specific heading or canonical as well as availability. If the site limits feed length, distinguish deliberate retention policy from accidentally omitted new items. A finite feed does not have to contain the entire archive.</p>
 
-<h2>Walk through a fictional publishing batch</h2>
+<h2 id="walk-through-a-fictional-publishing-batch">Walk through a fictional publishing batch</h2>
 
 <p>A maintainer adds four articles and regenerates the feed. The XML parser succeeds, but the comparison finds only three new URLs. One article was missing a publication flag in the source metadata. Another entry&#39;s description contains a relative image reference that points somewhere different when opened in a reader.</p>
 
 <p>The maintainer fixes the metadata and converts feed content references according to the project&#39;s established public-URL rule. After regeneration, all four expected items appear once. An existing article keeps its original identifier even though its description was corrected. The final review checks the delivered feed, not just the local source file.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is valid XML enough to call a feed correct?</h3>
 
@@ -219,6 +231,35 @@
 <p>No. A feed can publish summaries or full content according to the site&#39;s policy. Whatever it provides should be readable, accurately labeled, and linked to the correct public article.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/preview-static-site-over-http.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Why should I preview a static website over HTTP instead of opening HTML files?</span></a>
+  <a href="/blog/replaceable-wear-pad-design.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you add replaceable wear pads to a printed fixture?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

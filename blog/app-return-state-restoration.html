@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/app-return-state-restoration.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What should an app restore when users return?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#separate-work-from-temporary-presentation">Separate work from temporary presentation</a></li>
+    <li><a href="#define-the-return-situations">Define the return situations</a></li>
+    <li><a href="#build-a-small-restoration-contract">Build a small restoration contract</a></li>
+    <li><a href="#follow-a-fictional-field-notes-session">Follow a fictional field-notes session</a></li>
+    <li><a href="#test-interruptions-at-inconvenient-moments">Test interruptions at inconvenient moments</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">State restoration is the process of rebuilding useful task context when a person returns to an app. Restore the current item, relevant navigation, useful scroll position, and recoverable drafts. Recheck information that may have changed while the app was away. Good restoration resumes a task without presenting outdated assumptions as current truth.</p>
 
-<h2>Separate work from temporary presentation</h2>
+<h2 id="separate-work-from-temporary-presentation">Separate work from temporary presentation</h2>
 
 <p>List the state on a typical screen and classify it. A paragraph being drafted represents work. A selected tab represents navigation. An open tooltip is temporary presentation. These states do not deserve identical persistence rules.</p>
 
 <p>Prioritize information that would cost effort to recreate. Preserve entered text and meaningful selections when practical. Avoid restoring transient alerts or menus that no longer make sense. Returning to an old confirmation dialog can be confusing when the affected item has changed or disappeared.</p>
 
-<h2>Define the return situations</h2>
+<h2 id="define-the-return-situations">Define the return situations</h2>
 
 <p>Leaving the app for ten seconds differs from opening it the next morning. A process restart differs from switching away while the app remains active. Write expected behavior for both short interruptions and fresh launches rather than relying on one accidental lifecycle path.</p>
 
 <p>Consider the sensitivity of the content too. Resuming a private detail screen may be appropriate only after any required access check. Restoration should not bypass the app&#39;s established access boundaries or reveal information merely because it was visible earlier.</p>
 
-<h2>Build a small restoration contract</h2>
+<h2 id="build-a-small-restoration-contract">Build a small restoration contract</h2>
 
 <p>For each important workflow, specify the destination, saved work, refreshed information, and fallback. The contract can be short enough to review alongside the screen design.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Do not store navigation as an opaque stack without considering its meaning. A restored route may contain an item identifier that is no longer valid. The app should recognize that condition and explain it instead of repeatedly failing to open.</p>
 
-<h2>Follow a fictional field-notes session</h2>
+<h2 id="follow-a-fictional-field-notes-session">Follow a fictional field-notes session</h2>
 
 <p>A user opens a field note, scrolls to the observations section, and starts writing a paragraph. They switch to another app to check a reference, then return. The draft and editing position should remain. Sending them to the home screen would interrupt the work even if the draft survived somewhere else.</p>
 
@@ -201,13 +213,13 @@
 
 <p>If the note has been removed, the app should explain that it is unavailable and offer the collection or recovered draft as appropriate. It should not silently create a replacement note with the old title unless that behavior was explicitly designed and explained.</p>
 
-<h2>Test interruptions at inconvenient moments</h2>
+<h2 id="test-interruptions-at-inconvenient-moments">Test interruptions at inconvenient moments</h2>
 
 <p>Interrupt the app while typing, while changing a filter, immediately after saving, and while a detail screen is opening. Reopen it and inspect the actual text and destination. A screen that merely looks similar can still have lost the last sentence.</p>
 
 <p>Test with a long collection, because restoring the wrong scroll position is harder to notice in a short sample. Repeat after changing the underlying content. Record which states intentionally reset so the test does not mistake a deliberate fresh start for a regression.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every app reopen exactly where it closed?</h3>
 
@@ -222,6 +234,35 @@
 <p>No. Restoration concerns resuming the interface and unfinished task. Synchronization concerns reconciling data between places. They interact, but each needs its own explicit behavior and verification.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/printed-panel-flatness-check.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you check whether a printed panel is flat enough for its job?</span></a>
+  <a href="/blog/find-text-encoding-damage.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I catch broken characters before publishing an article?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

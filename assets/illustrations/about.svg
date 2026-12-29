@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#252628"/>
+      <stop offset="100%" style="stop-color:#1a1b1e"/>
+    </linearGradient>
+    <linearGradient id="accent3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f4a623"/>
+      <stop offset="100%" style="stop-color:#e8930c"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg3)" rx="16"/>
+  <!-- Abstract person/developer icon -->
+  <circle cx="100" cy="70" r="30" fill="#3a3b3e"/>
+  <circle cx="100" cy="70" r="22" fill="url(#accent3)" opacity="0.8"/>
+  <rect x="60" y="110" width="80" height="60" rx="12" fill="#3a3b3e"/>
+  <rect x="70" y="120" width="60" height="8" rx="2" fill="#6c8aff" opacity="0.7"/>
+  <rect x="70" y="134" width="40" height="8" rx="2" fill="#9ca3af" opacity="0.5"/>
+  <rect x="70" y="148" width="50" height="8" rx="2" fill="#9ca3af" opacity="0.5"/>
+  <!-- Code brackets decoration -->
+  <text x="30" y="100" font-family="monospace" font-size="40" fill="url(#accent3)" opacity="0.3">{</text>
+  <text x="155" y="100" font-family="monospace" font-size="40" fill="url(#accent3)" opacity="0.3">}</text>
+</svg>

@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/diagnose-slow-list-query.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you investigate a slow database-backed list?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#separate-the-visible-delay-into-stages">Separate the visible delay into stages</a></li>
+    <li><a href="#inspect-the-amount-of-work">Inspect the amount of work</a></li>
+    <li><a href="#keep-the-experiment-controlled">Keep the experiment controlled</a></li>
+    <li><a href="#a-fictional-work-order-list">A fictional work-order list</a></li>
+    <li><a href="#check-behavior-under-realistic-use">Check behavior under realistic use</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform. A query plan is a description of how the database intends to retrieve results. Use it alongside observed timings rather than assuming that every slow screen needs another index.</p>
 
-<h2>Separate the visible delay into stages</h2>
+<h2 id="separate-the-visible-delay-into-stages">Separate the visible delay into stages</h2>
 
 <p>Measure request handling, database execution, data transfer, and rendering separately where practical. A database query may finish quickly while the application spends time formatting thousands of records or making additional requests for each row. Optimizing the wrong stage can produce a complicated change with little visible benefit.</p>
 
 <p>Capture the active filters, sort order, page size, and approximate data volume. A query that is fast on a tiny development database may behave differently with years of records. Use representative fictional or appropriately handled test data, and avoid copying private production contents into casual debugging output.</p>
 
-<h2>Inspect the amount of work</h2>
+<h2 id="inspect-the-amount-of-work">Inspect the amount of work</h2>
 
 <p>Check whether the query retrieves more columns or rows than the screen needs. Look for repeated per-row queries that could be replaced by a deliberate combined retrieval. Count the requests as well as measuring their individual duration, because many short queries can still create a long overall wait.</p>
 
 <p>Review the database&#39;s execution information using its established tools. Compare the filters and ordering with existing indexes. Indexes have maintenance and storage costs, so add one to support a demonstrated access pattern rather than applying them to every column that appears in a form.</p>
 
-<h2>Keep the experiment controlled</h2>
+<h2 id="keep-the-experiment-controlled">Keep the experiment controlled</h2>
 
 <ul>
   <li>Save the slow query and its representative parameters.</li>
@@ -193,13 +205,13 @@
 
 <p>Do not remove a permission filter or a required relationship simply because it makes the query faster. Performance work must preserve the application&#39;s data boundaries and the meaning of the result.</p>
 
-<h2>A fictional work-order list</h2>
+<h2 id="a-fictional-work-order-list">A fictional work-order list</h2>
 
 <p>A team list displays twenty work orders, each with its assigned person&#39;s name. The main query is quick, but the application performs one additional lookup for every displayed row. A page therefore triggers many small database requests before it can render.</p>
 
 <p>The developer changes retrieval so the required names arrive with the page&#39;s work-order data. The test checks that unassigned orders still appear and that users see only permitted projects. The useful improvement is demonstrated by the complete page timing, not merely by reducing one query&#39;s duration.</p>
 
-<h2>Check behavior under realistic use</h2>
+<h2 id="check-behavior-under-realistic-use">Check behavior under realistic use</h2>
 
 <p>Repeat the measurement with the largest supported page size and the filters users actually choose. Include empty results, ties in the sort order, and records with missing optional relationships. Compare repeated runs rather than treating one unusually fast result as the new normal.</p>
 
@@ -207,7 +219,7 @@
 
 <p>Write down the access pattern the change supports. That helps a future maintainer understand why an index or retrieval shape exists and recognize when a later feature changes the assumptions behind it.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should I add an index before measuring?</h3>
 
@@ -222,6 +234,35 @@
 <p>Only within their tested conditions. Data size, concurrency, hardware, and caching can differ. Report those limits and verify the relevant environment before making broader claims.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/small-app-permission-matrix.html">
+      <img src="/blog/covers/small-app-permission-matrix.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you define permissions for a small team app?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/cad-parameter-dependency-check.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you change a CAD parameter without breaking related features?</span></a>
+  <a href="/blog/solo-developer-vs-agency-small-business-software.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Solo developer vs agency: which fits a small business software project?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

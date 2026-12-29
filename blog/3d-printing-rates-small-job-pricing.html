@@ -244,7 +244,7 @@
     <p>These inputs produce an estimate. The quote may still change for taxes, shipping, marketplace fees, overhead, design work, or unusual order risk.</p>
   </section>
 
-  <h2>How does the MooreCode calculator turn inputs into cost?</h2>
+  <h2 id="how-does-the-moorecode-calculator-turn-inputs-into-cost">How does the MooreCode calculator turn inputs into cost?</h2>
   <p>The <a href="/calculators/3d-printing-price-calculator.html">MooreCode 3D printing price calculator</a> adds material, electricity, labor, machine time, and other direct costs before applying the failed-print allowance to the subtotal. The formulas are visible on the page and implemented in the repository, which makes the arithmetic easy to check.</p>
 
   <p><strong>Material cost</strong> = quantity × grams per part ÷ package grams × material price.</p>
@@ -253,7 +253,7 @@
 
   <p>The U.S. Energy Information Administration defines one watt-hour as one watt used for one hour and gives 200 Wh as 0.2 kWh. See the <a href="https://www.eia.gov/energyexplained/electricity/measuring-electricity.php">EIA electricity measurement guide</a>. That published example supports converting watts × hours to watt-hours and dividing by 1,000 for kWh; the printer's average draw and electricity rate still come from your equipment and bill. <a href="https://blog.prusa3d.com/3d-printing-price-calculator_38905/">Prusa Research's calculator</a> also separates power, labor, and machine or upkeep costs. Prusa says simpler calculators can overlook “important steps (such as print preparation).”</p>
 
-  <h2>What does the two-part worked example cost?</h2>
+  <h2 id="what-does-the-two-part-worked-example-cost">What does the two-part worked example cost?</h2>
   <p>The two-part worked example produces $38.6584 in direct cost, a $48.323 price with 25% markup, or a $51.5445 price at a 25% target gross margin before display rounding. Its inputs come from the checked calculator example in this repository. I use them here so anyone can reproduce the method; they are fictional assumptions rather than a MooreCode shop rate or customer quote. Open the <a href="/calculators/3d-printing-price-calculator.html">MooreCode 3D printing price calculator</a> to replace them with evidence from a real job.</p>
 
   <table>
@@ -279,17 +279,17 @@
 
   <p>The example supports the formula and the displayed result. It says nothing about another printer's running cost, a buyer's budget, or adequate profit. Replace every assumption with evidence from the job before putting the result on a quote.</p>
 
-  <h2>What machine rate should you use?</h2>
+  <h2 id="what-machine-rate-should-you-use">What machine rate should you use?</h2>
   <p>The machine rate should be your hourly allowance for depreciation, maintenance, and occupied printer capacity. Start with the machine cost and the productive hours over which you expect to recover it, then add upkeep supported by your records. A printer that sits idle most of the week will look artificially cheap if the rate assumes 24-hour utilization.</p>
 
   <p>Keep machine time separate from labor. An eight-hour print may need 15 minutes of setup and another 20 minutes of cleanup, so charging eight labor hours would misstate the operator's work. Setting labor to zero also misses the time spent preparing and finishing the job.</p>
 
-  <h2>Should you use markup or target gross margin?</h2>
+  <h2 id="should-you-use-markup-or-target-gross-margin">Should you use markup or target gross margin?</h2>
   <p>Use markup to add a percentage to direct cost. Use target gross margin when gross profit must be a percentage of the selling price. The difference shows up quickly: a 25% markup on $100 costs gives $125, while a 25% target gross margin requires $133.33.</p>
 
   <p>The formula explains the gap: markup price = cost × (1 + percentage), while margin price = cost ÷ (1 - percentage). Both settings apply a pricing rule consistently. You still have to check overhead and demand.</p>
 
-  <h2>How should you quote a small 3D printing job?</h2>
+  <h2 id="how-should-you-quote-a-small-3d-printing-job">How should you quote a small 3D printing job?</h2>
   <p>A small 3D printing quote should name the deliverable, quantity, material, finish, timing, price, and assumptions that could change the price. Keep the full cost breakdown with your records unless the customer needs it. Put exclusions such as shipping, tax, design changes, or supplied hardware on the quote itself.</p>
 
   <ol>
@@ -302,7 +302,7 @@
 
   <p>This method is built around a filament job. For a resin quote, price the washing, consumables, waste handling, and any post-curing required by the specific material’s manufacturer using the <a href="/blog/when-resin-3d-printing-beats-fdm.html">resin workflow</a>. Post-curing is not universal: <a href="https://formlabs.com/products/castable-wax-resin/" target="_blank" rel="noopener noreferrer">Formlabs states that Castable Wax Resin does not require it</a>. A production metal part needs process-specific finishing and supplier evidence from the <a href="/blog/3d-printing-metal-processes-compared.html">metal process comparison</a>. Changing only the material price would leave either quote incomplete.</p>
 
-  <h2>What do people ask about 3D printing rates?</h2>
+  <h2 id="what-do-people-ask-about-3d-printing-rates">What do people ask about 3D printing rates?</h2>
 
   <h3>What is an average 3D printing rate?</h3>
   <p>There is no reliable universal 3D printing rate. A useful rate comes from the actual material, print time, power, labor, machine allowance, failure allowance, and job-specific costs, followed by the pricing method the shop chooses.</p>
@@ -316,6 +316,35 @@
   <h3>Is markup the same as gross margin?</h3>
   <p>Markup and gross margin use different denominators. A 25% markup on $100 of direct cost gives a $125 price, while a 25% target gross margin requires a $133.33 price because the profit must equal 25% of the selling price.</p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/can-a-3d-printer-print-another-3d-printer-checklist.html">
+      
+      <span class="related-title">Can a 3D Printer Print Another 3D Printer? Checklist</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/high-speed-3d-printer-numbers-compared.html">
+      
+      <span class="related-title">High-Speed 3D Printers: Compare the Numbers That Matter</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/common-build-mistakes-3d-printed-3d-printer.html">
+      
+      <span class="related-title">Common Build Mistakes in a 3D-Printed 3D Printer</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/3d-printing-materials-after-pla-clamp-fails.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">3D Printing Materials: Types, Properties, and Uses</span></a>
+  <a href="/blog/3d-scanning-to-printing-repair-scale-slice.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">3D Scanning to Printing: Repair, Scale, Slice</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

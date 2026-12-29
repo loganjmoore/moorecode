@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/optional-drag-and-drop-controls.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you make drag-and-drop optional in an app?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-what-the-gesture-means">Identify what the gesture means</a></li>
+    <li><a href="#put-the-alternative-near-the-item">Put the alternative near the item</a></li>
+    <li><a href="#keep-results-consistent">Keep results consistent</a></li>
+    <li><a href="#work-through-a-fictional-trip-itinerary">Work through a fictional trip itinerary</a></li>
+    <li><a href="#test-without-using-the-gesture">Test without using the gesture</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A drag-and-drop alternative is a visible control that performs the same move or reorder operation without requiring a precise dragging gesture. Offer actions such as Move to, Move up, or Choose position, and preserve the same result and feedback across interaction methods. Dragging can remain convenient without becoming the only route through the task.</p>
 
-<h2>Identify what the gesture means</h2>
+<h2 id="identify-what-the-gesture-means">Identify what the gesture means</h2>
 
 <p>Dragging can reorder an item, move it into a folder, attach it to another object, or copy it elsewhere. Define the intended operation before choosing an alternative. A generic Move button will not explain whether the original remains or disappears.</p>
 
 <p>Separate reorder from relocation when both exist. Reordering changes position within a collection. Relocation changes the collection itself. Users need clear labels because the consequences differ, even when the visual gesture looks similar.</p>
 
-<h2>Put the alternative near the item</h2>
+<h2 id="put-the-alternative-near-the-item">Put the alternative near the item</h2>
 
 <p>An item menu can expose &quot;Move to collection&quot; or &quot;Change position.&quot; For a short ordered list, explicit up and down controls may be sufficient. For a long list, choosing a destination or position can be less tedious than tapping an arrow repeatedly.</p>
 
 <p>Make the controls discoverable without requiring a hover state or a long press that is never explained. The exact presentation depends on available space, but the user should be able to learn that the operation exists through visible interface structure.</p>
 
-<h2>Keep results consistent</h2>
+<h2 id="keep-results-consistent">Keep results consistent</h2>
 
 <p>The alternative should obey the same placement rules as dragging. If certain destinations are unavailable, explain why rather than silently ignoring the selection. After moving an item, keep it visible or provide an understandable way to find its new location.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Preserve focus or selection after the change where practical. A keyboard user who moves an item should not unexpectedly lose their place at the top of the screen. A touch user should receive equally clear feedback about the new position.</p>
 
-<h2>Work through a fictional trip itinerary</h2>
+<h2 id="work-through-a-fictional-trip-itinerary">Work through a fictional trip itinerary</h2>
 
 <p>A trip-planning app lets users drag activities into the day&#39;s order. One person finds the gesture difficult on a small screen. The app also provides &quot;Change order&quot; in each activity&#39;s menu, followed by a list of positions described by neighboring activities.</p>
 
@@ -201,13 +213,13 @@
 
 <p>Moving Lunch to another day uses a separate &quot;Move to day&quot; action. That distinction prevents the reorder control from becoming a complicated picker with several unrelated meanings. Both routes preserve the activity&#39;s notes and other associated information.</p>
 
-<h2>Test without using the gesture</h2>
+<h2 id="test-without-using-the-gesture">Test without using the gesture</h2>
 
 <p>Complete the full organization task using only the alternative controls. Include the first and last positions, repeated moves, long lists, and a destination that becomes unavailable. Confirm the final order by reading the list rather than trusting the animation.</p>
 
 <p>Then compare the result with drag-and-drop. If one method duplicates an item while another moves it, the experience is inconsistent. Shared operation logic can help, but rendered testing is still necessary to verify labels, focus, and feedback. The alternative should feel like a supported workflow, not an emergency workaround.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should drag-and-drop be removed entirely?</h3>
 
@@ -222,6 +234,35 @@
 <p>Usually a clear result and easy recovery are enough for reversible organization changes. Use confirmation when moving content has additional consequences that users need to understand before proceeding.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/create-print-styles-for-guides.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I make a web guide print cleanly on paper?</span></a>
+  <a href="/blog/schedule-time-zone-data-model.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should an app store a recurring event's time zone?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

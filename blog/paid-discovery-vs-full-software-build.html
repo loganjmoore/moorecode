@@ -157,15 +157,26 @@
 <img class="post-cover" src="/blog/covers/paid-discovery-vs-full-software-build.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Software discovery vs a full build: what should you buy first?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-the-uncertainty-that-blocks-commitment">Identify the uncertainty that blocks commitment</a></li>
+    <li><a href="#specify-concrete-discovery-outputs">Specify concrete discovery outputs</a></li>
+    <li><a href="#keep-research-separate-from-production-readiness">Keep research separate from production readiness</a></li>
+    <li><a href="#set-a-decision-gate">Set a decision gate</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A paid discovery phase is a bounded investigation before a full software build. It is useful when important workflow rules, technical constraints, or acceptance criteria remain unresolved, but unnecessary when the scope is already clear enough to price and test. Discovery should produce decisions and usable evidence, not merely restate the original idea.</p>
 
-<h2>Identify the uncertainty that blocks commitment</h2>
+<h2 id="identify-the-uncertainty-that-blocks-commitment">Identify the uncertainty that blocks commitment</h2>
 
 <p>Some unknowns concern users: who performs the work, where they get stuck, and which result matters. Others concern systems: whether existing data can be exported or whether a required interface is available. Different uncertainties need different evidence. Interviews will not prove an integration works; a technical experiment will not prove anyone needs it.</p>
 
 <p>Write down the decision you cannot yet make. For example: “Can our existing records support a reliable customer lookup?” is a bounded question. “Explore digital transformation” gives neither the buyer nor the consultant a useful stopping point.</p>
 
-<h2>Specify concrete discovery outputs</h2>
+<h2 id="specify-concrete-discovery-outputs">Specify concrete discovery outputs</h2>
 
 <ul>
   <li>A map of the current workflow and the proposed first improvement.</li>
@@ -177,19 +188,19 @@
 
 <p>Agree which outputs you can reuse if you choose another implementation partner. Ask for editable files or written explanations where they are necessary for continuation. A discovery deliverable should remain understandable after the meeting ends.</p>
 
-<h2>Keep research separate from production readiness</h2>
+<h2 id="keep-research-separate-from-production-readiness">Keep research separate from production readiness</h2>
 
 <p>A prototype can answer whether a sequence makes sense without providing production security, accessibility, data recovery, or operational monitoring. Label its purpose. Do not treat a convincing demo as evidence that the remaining work is mostly cosmetic.</p>
 
 <p>For a fictional scheduling tool, discovery might demonstrate how a dispatcher assigns a job and resolves a conflict. It may leave notifications and external calendar connections untested. The final report should name those boundaries so the build estimate does not quietly assume they are solved.</p>
 
-<h2>Set a decision gate</h2>
+<h2 id="set-a-decision-gate">Set a decision gate</h2>
 
 <p>At the end, choose among proceeding, narrowing the project, investigating a remaining blocker, or stopping. Stopping can be a useful outcome if an existing product solves the problem or the proposed benefit does not justify the effort. Define this possibility before starting so discovery is not automatically treated as a sales step.</p>
 
 <p><a href="/consulting.html">MooreCode&#39;s consulting page</a> describes product and software design and build. It does not publish a standardized discovery package or price. If you want an exploratory engagement, discuss the exact question, expected evidence, deliverables, and commercial terms through the <a href="/contact.html#project-inquiry">project inquiry</a>.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Must discovery include working code?</h3>
 
@@ -200,6 +211,35 @@
 <p>It is finished when the agreed questions have documented answers or clearly identified blockers, and you can make the next investment decision without pretending unresolved issues disappeared.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/solo-developer-vs-agency-small-business-software.html">
+      <img src="/blog/covers/solo-developer-vs-agency-small-business-software.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Solo developer vs agency: which fits a small business software project?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-vendor-demo-script-small-business.html">
+      <img src="/blog/covers/software-vendor-demo-script-small-business.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">A software demo script for small business buyers</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-maintenance-budget-beyond-launch.html">
+      <img src="/blog/covers/software-maintenance-budget-beyond-launch.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to budget for software maintenance beyond launch</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/task-list-vs-calendar-daily-planning.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Task list vs calendar: where should daily work go?</span></a>
+  <a href="/blog/define-mvp-one-complete-workflow.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How to define an MVP around one complete customer workflow</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

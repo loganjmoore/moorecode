@@ -165,27 +165,39 @@
 <img class="post-cover" src="/blog/covers/make-article-data-tables-readable.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do I make an article table readable on small screens and with assistive technology?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#decide-whether-the-information-needs-a-table">Decide whether the information needs a table</a></li>
+    <li><a href="#preserve-header-relationships">Preserve header relationships</a></li>
+    <li><a href="#design-the-narrow-layout-intentionally">Design the narrow layout intentionally</a></li>
+    <li><a href="#check-practical-readability">Check practical readability</a></li>
+    <li><a href="#work-through-a-fictional-material-inventory">Work through a fictional material inventory</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A data table is a structured relationship between rows, columns, and their headings. Make it readable by preserving those relationships in the markup, limiting unnecessary columns, and testing how the table behaves at narrow widths. Do not solve overflow by shrinking every word until the content fits but becomes difficult to read.</p>
 
-<h2>Decide whether the information needs a table</h2>
+<h2 id="decide-whether-the-information-needs-a-table">Decide whether the information needs a table</h2>
 
 <p>Use a table when readers need to compare values along consistent dimensions. A list may be clearer for a few unrelated recommendations. If each row requires several paragraphs to explain, the table may be trying to summarize content that deserves separate sections.</p>
 
 <p>Write a short caption or introduction that tells readers what comparison they are seeing. Define units and abbreviations before they become obstacles. A table of measurements without a shared unit forces readers to infer meaning that should be explicit in the content.</p>
 
-<h2>Preserve header relationships</h2>
+<h2 id="preserve-header-relationships">Preserve header relationships</h2>
 
 <p>Use actual table markup for tabular data, with appropriate header cells and clear associations. A visually bold first row is not the same as a programmatically identified header. Simple tables with one header row and meaningful row labels are easier to maintain than complex merged arrangements.</p>
 
 <p>If a table needs several levels of headers, verify the relationships carefully and consider whether splitting it into smaller tables would make the comparison clearer. Do not simplify by discarding information the reader needs to interpret a value. The goal is less cognitive effort without losing meaning.</p>
 
-<h2>Design the narrow layout intentionally</h2>
+<h2 id="design-the-narrow-layout-intentionally">Design the narrow layout intentionally</h2>
 
 <p>A contained horizontal scrolling area can preserve a genuine table when its columns cannot fit. Make the availability of additional columns apparent and avoid causing the entire page to overflow sideways. Keep surrounding instructions and headings within the normal reading width.</p>
 
 <p>Another option is presenting each record as a labeled block on small screens, but every value still needs its label. Test the resulting reading order and document structure rather than relying only on how the blocks look. Do not duplicate two full copies of the table in a way that exposes both to readers unnecessarily.</p>
 
-<h2>Check practical readability</h2>
+<h2 id="check-practical-readability">Check practical readability</h2>
 
 <ul>
   <li>Read the table at the smallest supported viewport.</li>
@@ -198,13 +210,13 @@
 
 <p>Alignment can help readers scan. Numeric values with shared units often benefit from consistent alignment, while prose needs enough width to avoid tall, fragmented cells. Avoid decorative stripes or icons that compete with the actual comparison.</p>
 
-<h2>Work through a fictional material inventory</h2>
+<h2 id="work-through-a-fictional-material-inventory">Work through a fictional material inventory</h2>
 
 <p>A fictional article compares four storage bins using width, depth, height, and intended contents. On a phone-sized viewport, the five columns overflow the entire page. The author first removes an unnecessary notes column and moves its explanation into the paragraph below.</p>
 
 <p>The remaining table still needs more width than the viewport, so it gets a contained scrolling region. The author verifies that its caption explains the dimensions and that headers remain associated with values. A text-size check reveals one fixed-height row clipping a long item name, which is corrected before publication.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should every table turn into cards on a phone?</h3>
 
@@ -219,6 +231,35 @@
 <p>No. Add a text label or another understandable cue. Also explain the criterion for calling a value best, since different readers may prioritize different dimensions of the comparison.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/schedule-time-zone-data-model.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How should an app store a recurring event's time zone?</span></a>
+  <a href="/blog/build-useful-article-table-of-contents.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">When does a long article need a table of contents, and how should it work?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -157,15 +157,26 @@
 <img class="post-cover" src="/blog/covers/native-ios-vs-mobile-web-first-release.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Native iOS app vs mobile web: choosing a first release" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start-with-how-people-arrive">Start with how people arrive</a></li>
+    <li><a href="#test-the-core-device-interaction">Test the core device interaction</a></li>
+    <li><a href="#compare-ongoing-delivery-work">Compare ongoing delivery work</a></li>
+    <li><a href="#avoid-building-both-before-learning">Avoid building both before learning</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Choose a native iOS first release when the intended audience uses Apple devices and the core task benefits from a device-focused app experience. Choose mobile web when easy access through a link and broad device reach matter more. Test the critical interaction before deciding; neither route is universally faster or cheaper. A first-release platform choice is a decision about reaching the initial audience with the required interaction.</p>
 
-<h2>Start with how people arrive</h2>
+<h2 id="start-with-how-people-arrive">Start with how people arrive</h2>
 
 <p>A prospect who discovers a service through search may need an answer immediately, without installing anything. An existing user who performs a frequent personal task may accept an app as part of a daily routine. Distribution and task frequency should shape the decision alongside technical requirements.</p>
 
 <p>Describe the first encounter, the repeated use, and the point at which someone gets value. If users must complete a long setup before seeing a benefit, changing platforms will not fix that product problem. Reduce the initial task before choosing its delivery format.</p>
 
-<h2>Test the core device interaction</h2>
+<h2 id="test-the-core-device-interaction">Test the core device interaction</h2>
 
 <ul>
   <li>Identify any required camera, microphone, motion, or local-file interaction.</li>
@@ -177,13 +188,13 @@
 
 <p>Do not infer a capability from a broad label such as “web app” or “native.” Exact behavior depends on implementation and platform constraints. A trial should use the real interaction and target devices rather than a desktop mockup standing in for mobile use.</p>
 
-<h2>Compare ongoing delivery work</h2>
+<h2 id="compare-ongoing-delivery-work">Compare ongoing delivery work</h2>
 
 <p>A native product introduces app distribution and release management responsibilities. A web product introduces browser compatibility and hosting responsibilities. Both require testing, accessible interaction, support, and a way to correct errors after launch.</p>
 
 <p>Consider a fictional field checklist. If operators open it once from a link and submit a simple report, mobile web may deserve the first trial. If the central experience depends on repeated device interactions under constrained connectivity, investigate that requirement directly before promising either route.</p>
 
-<h2>Avoid building both before learning</h2>
+<h2 id="avoid-building-both-before-learning">Avoid building both before learning</h2>
 
 <p>Supporting two implementations can multiply coordination before the product&#39;s workflow is proven. Pick the smallest route that reaches the initial audience and answers the main question. Record which users are excluded from the pilot so the decision is deliberate rather than accidental.</p>
 
@@ -191,7 +202,7 @@
 
 <p>Discuss the audience, core interaction, distribution path, and operating owner through <a href="/consulting.html">consulting</a>. Keep a second platform as an explicit later decision unless it is essential to the first release.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is a native app always better for repeat use?</h3>
 
@@ -202,6 +213,35 @@
 <p>A focused prototype can test a critical capability or interaction. It does not by itself establish production reliability, distribution readiness, or the full operating cost.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/solo-developer-vs-agency-small-business-software.html">
+      <img src="/blog/covers/solo-developer-vs-agency-small-business-software.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Solo developer vs agency: which fits a small business software project?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-vendor-demo-script-small-business.html">
+      <img src="/blog/covers/software-vendor-demo-script-small-business.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">A software demo script for small business buyers</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/software-maintenance-budget-beyond-launch.html">
+      <img src="/blog/covers/software-maintenance-budget-beyond-launch.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to budget for software maintenance beyond launch</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/delivery-driver-trip-record-review-workflow.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">A delivery driver's end-of-shift trip record review checklist</span></a>
+  <a href="/blog/service-business-intake-tool-requirements.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What should a service business intake tool collect?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

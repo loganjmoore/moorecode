@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/test-first-run-app-tutorial.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you test a first-run tutorial with new users?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#pick-one-learning-outcome">Pick one learning outcome</a></li>
+    <li><a href="#recruit-genuinely-unfamiliar-testers">Recruit genuinely unfamiliar testers</a></li>
+    <li><a href="#observe-without-taking-over">Observe without taking over</a></li>
+    <li><a href="#try-a-fictional-sketch-organizer">Try a fictional sketch organizer</a></li>
+    <li><a href="#turn-observations-into-narrow-changes">Turn observations into narrow changes</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A first-run tutorial test is a check of whether someone unfamiliar with the app can understand its purpose and complete an initial task. Observe the person using the tutorial, then ask them to repeat the task independently. Completion of a slide sequence is not evidence that the underlying workflow was learned.</p>
 
-<h2>Pick one learning outcome</h2>
+<h2 id="pick-one-learning-outcome">Pick one learning outcome</h2>
 
 <p>Define the specific behavior the tutorial should teach. &quot;Create and find a first collection&quot; is testable. &quot;Understand the app&quot; is too broad. Limit the session to a meaningful first success rather than trying to introduce every feature.</p>
 
 <p>Write the task in user language without borrowing interface labels that reveal the answer. Asking someone to &quot;tap Add Collection&quot; tests reading and compliance. Asking them to organize two sketches into a group tests whether the interface and tutorial communicate the model.</p>
 
-<h2>Recruit genuinely unfamiliar testers</h2>
+<h2 id="recruit-genuinely-unfamiliar-testers">Recruit genuinely unfamiliar testers</h2>
 
 <p>People who watched development may already know the terminology and hidden assumptions. Choose testers who have not been coached through the app. They do not need to represent every future audience for the session to reveal obvious confusion, but record who they are and what context they bring.</p>
 
 <p>Use a fresh app state. Old records, saved permissions, or dismissed prompts can remove the very conditions the tutorial must handle. Reset only the test environment, and verify that the screen sequence matches a real first launch.</p>
 
-<h2>Observe without taking over</h2>
+<h2 id="observe-without-taking-over">Observe without taking over</h2>
 
 <p>Explain that the app is being tested, not the person. Ask them to describe what they expect before important actions, then let them proceed. Avoid correcting every hesitation. The hesitation is useful evidence about where the experience needs improvement.</p>
 
@@ -193,7 +205,7 @@
 
 <p>If they become completely blocked, provide the smallest hint needed to continue and mark that assistance in the notes. A task completed with repeated coaching should not be reported as an independent success.</p>
 
-<h2>Try a fictional sketch organizer</h2>
+<h2 id="try-a-fictional-sketch-organizer">Try a fictional sketch organizer</h2>
 
 <p>A tutorial explains that drawings belong to collections. The tester creates a collection during the guided steps, then reaches the main screen. The evaluator asks them to add a second drawing to the same collection without instructions.</p>
 
@@ -201,13 +213,13 @@
 
 <p>After revising the experience, the developer tests with a new person. Reusing only the original tester would introduce learning from the previous session. The new session checks whether the product improved rather than whether the first tester remembered the explanation.</p>
 
-<h2>Turn observations into narrow changes</h2>
+<h2 id="turn-observations-into-narrow-changes">Turn observations into narrow changes</h2>
 
 <p>Separate misunderstandings about the concept from problems with wording, navigation, or interaction. Fix the smallest cause supported by the observation. A missed button may need better placement, while a misunderstood object model may require changing the workflow itself.</p>
 
 <p>Keep a short record of the task, independent completion, hints required, and unresolved questions. Compare later sessions using the same outcome without treating a tiny sample as a broad statistical claim. The goal is practical evidence that the first-use experience is becoming more understandable.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should the tutorial be mandatory?</h3>
 
@@ -222,6 +234,35 @@
 <p>No. People may finish the tutorial and still be unable to perform the task. Check independent action afterward and whether they can find the result they created.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/plan-app-release-rollback.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">What makes an app release rollback plan usable?</span></a>
+  <a href="/blog/maintain-article-dates-correction-notes.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">When should an article show an updated date or a correction note?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

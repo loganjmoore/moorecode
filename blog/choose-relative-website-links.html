@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/choose-relative-website-links.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Should a static website use relative or root-relative links?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#understand-what-the-browser-resolves">Understand what the browser resolves</a></li>
+    <li><a href="#write-down-the-publishing-shape">Write down the publishing shape</a></li>
+    <li><a href="#test-four-representative-locations">Test four representative locations</a></li>
+    <li><a href="#work-through-a-fictional-documentation-folder">Work through a fictional documentation folder</a></li>
+    <li><a href="#prevent-mixed-conventions-from-spreading">Prevent mixed conventions from spreading</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Use root-relative links when a website always lives at the domain root, and document-relative links when pages must travel together under different base paths. Neither style is universally safer. The right choice depends on where the published files will live and whether your preview reproduces that location. Choose one intentional convention, then test links from nested pages rather than only from the homepage. A root-relative link is a path resolved from the website origin rather than the current document directory.</p>
 
-<h2>Understand what the browser resolves</h2>
+<h2 id="understand-what-the-browser-resolves">Understand what the browser resolves</h2>
 
 <p>A document-relative link starts from the current page&#39;s directory. From a page inside a guides folder, a sibling filename points into that folder. A path beginning with a slash starts from the origin&#39;s root instead. A full URL includes an origin and therefore selects a particular website rather than inheriting the current one.</p>
 
 <p>This distinction matters when a preview runs under a project subdirectory. A root-relative stylesheet can escape that subdirectory and request a file that does not exist. Conversely, a document-relative navigation link copied from the homepage into a nested article may accidentally point inside the article folder.</p>
 
-<h2>Write down the publishing shape</h2>
+<h2 id="write-down-the-publishing-shape">Write down the publishing shape</h2>
 
 <p>Before changing link syntax, record whether the site is published at the domain root, inside a subdirectory, or in both configurations. Include assets, downloadable files, navigation, and article links. Decide whether local previews must support the same configuration or whether a build step supplies a different base path.</p>
 
 <p>Keep canonical URLs separate from ordinary navigation decisions. Canonicals identify the preferred public URL and generally need the published origin. A local preview should not become the canonical destination merely because navigation works there. Likewise, an external reference should remain a full URL when it intentionally leaves the site.</p>
 
-<h2>Test four representative locations</h2>
+<h2 id="test-four-representative-locations">Test four representative locations</h2>
 
 <ul>
   <li>Open the homepage and follow a navigation link.</li>
@@ -191,19 +203,19 @@
 
 <p>Inspect the final requested address when something fails. The literal link text is only part of the evidence. Browser resolution, redirects, and a base element can change where the request goes. An unexpected base element can affect many otherwise correct relative links at once.</p>
 
-<h2>Work through a fictional documentation folder</h2>
+<h2 id="work-through-a-fictional-documentation-folder">Work through a fictional documentation folder</h2>
 
 <p>Imagine a small documentation site with a homepage, a guides folder, and an images folder. Its guide uses a sibling reference to another guide and a parent-directory reference to the shared images. This package can move beneath a new project directory without rewriting every internal link.</p>
 
 <p>Now imagine the same team adds a root-relative logo link. That single reference works on the public root deployment but fails when the package is previewed under a project path. The repair is not to replace every slash mechanically. The team first decides whether subdirectory portability is a requirement, then makes its shared template follow that decision.</p>
 
-<h2>Prevent mixed conventions from spreading</h2>
+<h2 id="prevent-mixed-conventions-from-spreading">Prevent mixed conventions from spreading</h2>
 
 <p>Put link rules beside the publishing instructions. Include an example for a nested article, an asset, an external page, and a canonical. A small link checker should resolve links against each source page or served URL, not simply search the repository for the raw path string.</p>
 
 <p>When moving a page, examine its outgoing links as well as links pointing to it. A move changes the starting directory for document-relative paths. Reusing a shared navigation component or generator reduces the number of places that need manual correction, but generated output still needs inspection.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Are full URLs better for every internal link?</h3>
 
@@ -218,6 +230,35 @@
 <p>It can catch many missing destinations, but it must model the deployment path correctly. Combine automated checking with direct visits to representative nested pages in a production-like preview.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/keep-heading-anchor-links-stable.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I keep heading links from breaking when I edit an article?</span></a>
+  <a href="/blog/prevent-filename-case-deployment-errors.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">Why do image and page filenames break after moving from Mac to a server?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

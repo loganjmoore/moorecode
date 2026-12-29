@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/printed-screw-boss-cracking.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you keep a printed screw boss from cracking during assembly?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#identify-the-fastening-method">Identify the fastening method</a></li>
+    <li><a href="#inspect-the-force-path">Inspect the force path</a></li>
+    <li><a href="#separate-fit-problems-from-assembly-habits">Separate fit problems from assembly habits</a></li>
+    <li><a href="#examine-a-fictional-cover-mount">Examine a fictional cover mount</a></li>
+    <li><a href="#use-a-focused-inspection-checklist">Use a focused inspection checklist</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Reduce cracking around a printed screw boss by matching the hole to the intended fastener, supporting the boss at its base, and checking how the screw applies force during assembly. Do not assume a thicker outer cylinder alone solves the problem. An undersized hole, bottomed screw, poorly supported root, or angled insertion can each damage an otherwise substantial feature. A screw boss is a raised region that supports a fastener and transfers its force into the surrounding part.</p>
 
-<h2>Identify the fastening method</h2>
+<h2 id="identify-the-fastening-method">Identify the fastening method</h2>
 
 <p>A screw engaging plastic directly behaves differently from a bolt passing through to a nut or a screw engaging a separate insert. Decide which method the design actually uses before changing dimensions. A clearance hole should not accidentally become a thread-forming hole because its printed opening is too small.</p>
 
 <p>Check the hardware instructions where available and measure the fastener you intend to use. Record the required engagement and available depth. If the screw reaches the bottom of a blind hole before the lid seats, further turning can load the boss without improving closure.</p>
 
-<h2>Inspect the force path</h2>
+<h2 id="inspect-the-force-path">Inspect the force path</h2>
 
 <p>Look at how the lid or attached part contacts the boss. A gap beneath the attached piece can cause the screw to bend it toward the boss. An uneven mating surface can concentrate force on one edge. Correcting those surfaces may matter more than adding material to the outside.</p>
 
 <p>The boss also needs a supported connection to its surrounding structure. A smooth transition or connecting ribs can distribute load into a wall or floor, provided they do not interfere with components or printing. Inspect the sliced preview to see whether the modeled transition becomes continuous printed material.</p>
 
-<h2>Separate fit problems from assembly habits</h2>
+<h2 id="separate-fit-problems-from-assembly-habits">Separate fit problems from assembly habits</h2>
 
 <p>Print a sample that includes the full boss height and its actual base connection. A short cylinder on a thick test plate may hide a weakness that appears in the thinner final enclosure. Use representative screws and the same intended assembly access.</p>
 
 <p>Start the screw straight. If hand access forces an angled approach, change the layout instead of treating careful assembly as the only safeguard. Do not use a powered driver to compensate for uncertain fit during initial testing. Observe when resistance rises and whether the attached surfaces have already seated.</p>
 
-<h2>Examine a fictional cover mount</h2>
+<h2 id="examine-a-fictional-cover-mount">Examine a fictional cover mount</h2>
 
 <p>A maker builds a low-voltage project box with four corner bosses. One corner repeatedly splits even though all four holes have the same diameter. Inspection shows that the cover rocks on an internal ledge, leaving that corner above its boss.</p>
 
 <p>The screw is being used to pull the cover down across the mismatch. The maker corrects the ledge height, adds a more gradual boss-to-floor transition, and checks screw length. A new corner sample closes with the surfaces already aligned. The successful change addresses the assembly geometry rather than assuming all cracking comes from weak material.</p>
 
-<h2>Use a focused inspection checklist</h2>
+<h2 id="use-a-focused-inspection-checklist">Use a focused inspection checklist</h2>
 
 <ul>
   <li>Confirm the screw type matches the intended hole function.</li>
@@ -204,7 +216,7 @@
 
 <p>If a crack appears, preserve the damaged sample long enough to identify where it began. The location can distinguish a split around the hole from failure at the root. Change one likely cause at a time when practical so the next result teaches something useful.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Will making the boss wider always fix cracking?</h3>
 
@@ -219,6 +231,35 @@
 <p>It proves only that the first assembly succeeded. If the enclosure will be opened repeatedly, rehearse that use and inspect the boss afterward. Keep claims limited to the conditions actually evaluated.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-hole-layout-template.html">
+      <img src="/blog/covers/printed-hole-layout-template.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you verify a printed hole-layout template before marking a workpiece?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/a-small-software-tool-does-not-need-to-become-everything.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">A Small Software Tool Does Not Need to Become Everything</span></a>
+  <a href="/blog/app-archived-items-design.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How should an app show archived items?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

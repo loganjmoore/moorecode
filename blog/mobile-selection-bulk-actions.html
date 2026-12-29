@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/mobile-selection-bulk-actions.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you design selection and bulk actions on mobile?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#make-entering-and-leaving-selection-obvious">Make entering and leaving selection obvious</a></li>
+    <li><a href="#define-what-select-all-means">Define what Select all means</a></li>
+    <li><a href="#keep-action-labels-specific">Keep action labels specific</a></li>
+    <li><a href="#rehearse-a-fictional-photo-reference-library">Rehearse a fictional photo reference library</a></li>
+    <li><a href="#test-scale-and-interruption">Test scale and interruption</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A bulk action is a single operation applied to an explicitly selected set of items. Make selection mode visible, show the selected count, and state the action&#39;s scope before applying it. Users should be able to inspect and change the selection without confusing ordinary navigation with actions on many records.</p>
 
-<h2>Make entering and leaving selection obvious</h2>
+<h2 id="make-entering-and-leaving-selection-obvious">Make entering and leaving selection obvious</h2>
 
 <p>Provide a visible way to enter selection mode when bulk operations matter. A hidden gesture can remain a shortcut, but it should not be the only discoverable entry. Once selection begins, change the screen enough to make the mode clear without obscuring the items being selected.</p>
 
 <p>Include an obvious way to leave selection without applying an action. Deselecting every item should not strand the user in an ambiguous state. Decide whether an empty selection returns to ordinary browsing or remains in selection mode, and make that behavior consistent.</p>
 
-<h2>Define what Select all means</h2>
+<h2 id="define-what-select-all-means">Define what Select all means</h2>
 
 <p>Select all can mean all visible rows, all loaded rows, all filtered results, or the entire collection. Those scopes are not interchangeable. Label the action or provide context so the user can predict what will be affected.</p>
 
 <p>When filters change, decide whether hidden selected items remain selected. If they do, show their presence clearly. A count that includes invisible items without explanation can lead to accidental changes outside the current view. For a small app, clearing or reviewing selection on scope changes may be easier to understand.</p>
 
-<h2>Keep action labels specific</h2>
+<h2 id="keep-action-labels-specific">Keep action labels specific</h2>
 
 <p>Show the selected count near the available actions. If an operation is unavailable for some selected items, explain the limitation before proceeding. Avoid silently applying it only to a subset unless the result makes that partial outcome unmistakable.</p>
 
@@ -193,7 +205,7 @@
 
 <p>For destructive actions, include the count and consequence in any confirmation. For reversible organization changes, clear feedback and an appropriate recovery route may be more useful than repeated interruption.</p>
 
-<h2>Rehearse a fictional photo reference library</h2>
+<h2 id="rehearse-a-fictional-photo-reference-library">Rehearse a fictional photo reference library</h2>
 
 <p>A reference app contains fifty images, with ten matching a &quot;Woodworking&quot; filter. The user enters selection mode and chooses Select all. The control explicitly selects the ten filtered images, and the action bar shows &quot;10 selected.&quot;</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer then tests changing the filter while selection is active. If selection persists, the interface explains that some selected images are outside the current results. If selection resets, it communicates that change rather than leaving a stale count in the action bar.</p>
 
-<h2>Test scale and interruption</h2>
+<h2 id="test-scale-and-interruption">Test scale and interruption</h2>
 
 <p>Use one item, several items, and a selection larger than the visible screen. Scroll away from selected rows and back. Verify that visual state matches the actual set. Then navigate away, cancel an action, and return to confirm the chosen persistence behavior.</p>
 
 <p>Test partial failure using a controlled scenario where one item cannot be changed. The outcome should identify what succeeded and what still needs attention. A generic success toast is insufficient when only part of the intended selection was processed.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should tapping a selected item open it?</h3>
 
@@ -222,6 +234,35 @@
 <p>No. A count tells users how many items are selected, but they also need to understand which collection or filtered set those items came from.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/audit-log-useful-change-history.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">What belongs in an app's useful change history?</span></a>
+  <a href="/blog/investigate-flaky-test-failures.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you investigate a test that only fails sometimes?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -157,15 +157,27 @@
 <img class="post-cover" src="/blog/covers/custom-business-calculator-requirements.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How to brief a developer on a custom business calculator" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-decision-before-the-formula">Define the decision before the formula</a></li>
+    <li><a href="#specify-the-calculation-contract">Specify the calculation contract</a></li>
+    <li><a href="#use-moorecode-39-s-calculator-as-a-concrete-reference">Use MooreCode&#39;s calculator as a concrete reference</a></li>
+    <li><a href="#plan-errors-and-explanation-together">Plan errors and explanation together</a></li>
+    <li><a href="#scope-the-implementation-and-review">Scope the implementation and review</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">A custom business calculator brief should define the decision, inputs, units, formulas, output, and limits of the estimate. Include worked examples that a developer can reproduce independently. A calculator is useful when its assumptions are visible and its result helps someone act; a polished number without context can be misleading. The calculation contract is the agreed relationship between inputs, assumptions, and outputs.</p>
 
-<h2>Define the decision before the formula</h2>
+<h2 id="define-the-decision-before-the-formula">Define the decision before the formula</h2>
 
 <p>Explain whether the tool estimates cost, compares options, checks capacity, or prepares a quote for review. These are different promises. If the result is only a planning estimate, say so near the output instead of letting users interpret it as a binding offer.</p>
 
 <p>Identify who supplies each input and how reliable it is. A measured value, a supplier quote, and a rough assumption should not appear equally authoritative. Consider whether users need to save the assumptions alongside the result for later review.</p>
 
-<h2>Specify the calculation contract</h2>
+<h2 id="specify-the-calculation-contract">Specify the calculation contract</h2>
 
 <ul>
   <li>Input name, unit, allowed range, and whether zero is meaningful.</li>
@@ -177,23 +189,23 @@
 
 <p>Create at least one ordinary example, one boundary example, and one invalid example. If two stakeholders calculate different answers by hand, resolve the disagreement before implementation. Software will otherwise encode an unresolved business rule.</p>
 
-<h2>Use MooreCode&#39;s calculator as a concrete reference</h2>
+<h2 id="use-moorecode-39-s-calculator-as-a-concrete-reference">Use MooreCode&#39;s calculator as a concrete reference</h2>
 
 <p>The <a href="/calculators/3d-printing-price-calculator.html">3D printing price calculator</a> separates material, electricity, labor, machine time, other direct costs, and a failed-print allowance. It offers markup or target gross margin and makes clear that currency selection does not convert exchange rates.</p>
 
 <p>That structure illustrates why units and assumptions matter. Quantity scales some costs, while labor and other direct costs are entered for the whole job. A custom calculator for another business should define its own rules rather than copy those relationships automatically.</p>
 
-<h2>Plan errors and explanation together</h2>
+<h2 id="plan-errors-and-explanation-together">Plan errors and explanation together</h2>
 
 <p>If an input is missing or impossible, show what needs correcting and avoid presenting a stale result as current. Label percentages by their base: a percentage of cost differs from a percentage of price. Explain exclusions such as shipping or unentered overhead when they affect interpretation.</p>
 
 <p>Ask whether printing or downloading a summary is required. If so, include the assumptions and units, not only the final number. An estimate shared without its inputs is difficult to audit or update when requirements change.</p>
 
-<h2>Scope the implementation and review</h2>
+<h2 id="scope-the-implementation-and-review">Scope the implementation and review</h2>
 
 <p><a href="/consulting.html">MooreCode consulting</a> covers product and software work. A useful brief includes the formula, a sample worksheet, the target user, and the intended first result. The public site does not publish a fixed price for custom calculators or guarantee a particular delivery timeline.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should a calculator supply default prices?</h3>
 
@@ -204,6 +216,35 @@
 <p>Matching independently calculated examples, rejecting invalid inputs, preserving units, and producing understandable outputs provide meaningful evidence. Attractive formatting alone does not verify the formula.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/software-pilot-without-disrupting-operations.html">
+      <img src="/blog/covers/software-pilot-without-disrupting-operations.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How to pilot new business software without disrupting daily work</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/customer-portal-vs-email-service-updates.html">
+      <img src="/blog/covers/customer-portal-vs-email-service-updates.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Customer portal vs email: when do service updates need a portal?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/internal-dashboard-metrics-before-build.html">
+      <img src="/blog/covers/internal-dashboard-metrics-before-build.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">What metrics belong in an internal dashboard before you build it?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/define-mvp-one-complete-workflow.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How to define an MVP around one complete customer workflow</span></a>
+  <a href="/blog/weekly-task-reset-recurring-routines.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">A weekly task reset checklist for recurring routines</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

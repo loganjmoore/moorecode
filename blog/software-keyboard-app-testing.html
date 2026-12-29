@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/software-keyboard-app-testing.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you test an app with the software keyboard open?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#begin-with-a-complete-task">Begin with a complete task</a></li>
+    <li><a href="#inspect-focus-and-movement">Inspect focus and movement</a></li>
+    <li><a href="#exercise-the-awkward-cases">Exercise the awkward cases</a></li>
+    <li><a href="#rehearse-a-fictional-event-form">Rehearse a fictional event form</a></li>
+    <li><a href="#include-input-methods-beyond-typing-letters">Include input methods beyond typing letters</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Keyboard-aware testing is a check that forms remain usable while the software keyboard occupies screen space. Complete real input tasks on every important form, including the lowest field, validation errors, and the final action. Verify that the active field remains visible, users can move between inputs, and dismissing the keyboard does not discard work or leave the layout broken.</p>
 
-<h2>Begin with a complete task</h2>
+<h2 id="begin-with-a-complete-task">Begin with a complete task</h2>
 
 <p>A screenshot of the first field is not enough. Choose a realistic form and enter information from beginning to end. Use long names, several lines of notes, and fields near the bottom of the screen. The keyboard changes the available space throughout that journey.</p>
 
 <p>Record the device size, orientation, text size, and input method used. These conditions help reproduce a problem without implying that one successful device proves every supported layout. Include the smallest layout your app intentionally supports.</p>
 
-<h2>Inspect focus and movement</h2>
+<h2 id="inspect-focus-and-movement">Inspect focus and movement</h2>
 
 <p>Focus should follow a sensible sequence. When a user advances from one field to another, the destination should become visible without an abrupt jump that loses context. Labels and error messages should remain associated with the correct input.</p>
 
 <p>Check what the keyboard&#39;s action key does. A key that suggests advancing should not unexpectedly submit an incomplete form. A submission action should use the same validation and saving behavior as the visible button, so users do not encounter two conflicting paths.</p>
 
-<h2>Exercise the awkward cases</h2>
+<h2 id="exercise-the-awkward-cases">Exercise the awkward cases</h2>
 
 <p>The most revealing tests involve changes while editing. Trigger an error, expand a section, rotate the device if supported, and switch between short and multiline fields. Inspect both the focused field and the controls needed to finish.</p>
 
@@ -193,7 +205,7 @@
 
 <p>Test scrolling inside multiline input separately from scrolling the form. Nested scrolling can make it difficult to reach either the end of the note or the form&#39;s final button. Users should not need an undocumented gesture to escape the field.</p>
 
-<h2>Rehearse a fictional event form</h2>
+<h2 id="rehearse-a-fictional-event-form">Rehearse a fictional event form</h2>
 
 <p>A small event-planning app asks for a title, location, date, and notes. On a compact phone, the notes field sits near the bottom. When focused, the keyboard covers the Save button and the final lines of the note.</p>
 
@@ -201,13 +213,13 @@
 
 <p>Next, they use the keyboard action to finish. It should not create a second save path with different behavior. The same record should result whether the user taps the screen button or uses an available keyboard action.</p>
 
-<h2>Include input methods beyond typing letters</h2>
+<h2 id="include-input-methods-beyond-typing-letters">Include input methods beyond typing letters</h2>
 
 <p>Try dictation, pasted text, composition where relevant to supported languages, and an external keyboard if the app supports that usage. These methods can introduce text in larger chunks or change focus differently from ordinary tapping.</p>
 
 <p>Watch for content moving beneath sticky toolbars, buttons obscured by suggestions, and screens retaining an empty gap after dismissal. Review the final saved values as well as the layout. A visually successful form can still trim, reorder, or omit input unexpectedly.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should tapping outside a field dismiss the keyboard?</h3>
 
@@ -222,6 +234,35 @@
 <p>Not necessarily, but it must remain easy to reach. The user should be able to finish without guessing how to dismiss the keyboard or losing their place in the form.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/app-archived-items-design.html">
+      <img src="/blog/covers/app-archived-items-design.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How should an app show archived items?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/prevent-filename-case-deployment-errors.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">Why do image and page filenames break after moving from Mac to a server?</span></a>
+  <a href="/blog/preview-batch-file-renames.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I batch rename project files without breaking references?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

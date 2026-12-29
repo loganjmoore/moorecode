@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/small-app-permission-matrix.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you define permissions for a small team app?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#separate-role-from-record-scope">Separate role from record scope</a></li>
+    <li><a href="#build-the-matrix-from-verbs">Build the matrix from verbs</a></li>
+    <li><a href="#verify-the-trusted-boundary">Verify the trusted boundary</a></li>
+    <li><a href="#a-fictional-workshop-team">A fictional workshop team</a></li>
+    <li><a href="#test-the-matrix-with-paired-records">Test the matrix with paired records</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Define permissions by listing meaningful actions and the records each role may act on, then enforce those rules at the application&#39;s trusted boundary. A role name such as &quot;manager&quot; is not a complete permission specification. Write examples for viewing, editing, exporting, assigning, and deleting so the interface and server agree on what each user can do. A permission matrix is a compact map of roles, actions, and access conditions.</p>
 
-<h2>Separate role from record scope</h2>
+<h2 id="separate-role-from-record-scope">Separate role from record scope</h2>
 
 <p>Two people with the same role may have access to different projects or organizations. Represent both the allowed action and the relevant scope. &quot;Can edit tasks&quot; is incomplete if the actual rule is &quot;can edit tasks in assigned projects.&quot;</p>
 
 <p>Begin with the roles the workflow actually needs. Too many finely divided roles create administrative work and make behavior difficult to explain. Too few roles may grant broad access simply because the app cannot express a narrower responsibility. Use realistic tasks to find the appropriate distinction.</p>
 
-<h2>Build the matrix from verbs</h2>
+<h2 id="build-the-matrix-from-verbs">Build the matrix from verbs</h2>
 
 <p>Create rows for actions such as view, create, edit, assign, approve, export, and delete. Create columns for roles. In each cell, include any scope condition rather than writing only yes or no. Note whether a user can act on their own records, team records, or all records in an organization.</p>
 
 <p>Also consider transitions. A person might be allowed to edit a draft but not an approved record. The permission depends on both identity and current state. Put that rule in the same policy model instead of scattering special cases across individual screens.</p>
 
-<h2>Verify the trusted boundary</h2>
+<h2 id="verify-the-trusted-boundary">Verify the trusted boundary</h2>
 
 <ul>
   <li>Check authorization whenever protected data is read or changed.</li>
@@ -193,19 +205,19 @@
 
 <p>Hiding a button improves the experience but does not enforce access. The application must reject an unauthorized operation even if someone sends the same request outside the ordinary screen. Use established framework authorization facilities where they fit the project.</p>
 
-<h2>A fictional workshop team</h2>
+<h2 id="a-fictional-workshop-team">A fictional workshop team</h2>
 
 <p>A workshop coordinator can assign jobs, while a technician can update progress only on assigned jobs. Both can view the instructions for those jobs. Only the owner can export the full customer list. These are separate decisions even though all three users belong to one small business.</p>
 
 <p>Now reassign a job while the technician has its edit screen open. When the technician saves, the system should evaluate current authorization and explain any change. Trusting the permission check from the moment the page loaded would allow a stale screen to bypass the new assignment.</p>
 
-<h2>Test the matrix with paired records</h2>
+<h2 id="test-the-matrix-with-paired-records">Test the matrix with paired records</h2>
 
 <p>Create two fictional organizations, two projects, and users with each role. For every protected action, test an allowed record and a similarly shaped disallowed record. This makes it harder for a test to pass merely because the application recognizes the role name while ignoring record ownership.</p>
 
 <p>Include bulk actions, search results, counts, and background exports. A screen can correctly deny a detail page while still exposing a private title through search or an attachment URL. Keep the matrix as a maintained contract when new features add new actions.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Does a small app need a permissions document?</h3>
 
@@ -220,6 +232,35 @@
 <p>Define the scope, expiration, and revocation behavior explicitly. Test what happens to open sessions and queued work after access ends, and provide an understandable administrative record.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/consistent-money-rounding-code.html">
+      <img src="/blog/covers/consistent-money-rounding-code.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">Where should an app round calculated amounts?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/deterministic-time-dependent-tests.html">
+      <img src="/blog/covers/deterministic-time-dependent-tests.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you test code that depends on the current time?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/csv-import-preview-validation.html">
+      <img src="/blog/covers/csv-import-preview-validation.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">What should a CSV import preview show before saving?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/preview-batch-file-renames.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do I batch rename project files without breaking references?</span></a>
+  <a href="/blog/actionable-app-release-notes.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you write app release notes users can act on?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/clearance-coupon-for-mating-parts.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you make a clearance coupon before printing mating parts?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-what-a-good-fit-means">Define what a good fit means</a></li>
+    <li><a href="#preserve-the-important-geometry">Preserve the important geometry</a></li>
+    <li><a href="#change-one-dimension-at-a-time">Change one dimension at a time</a></li>
+    <li><a href="#test-a-fictional-sliding-cover">Test a fictional sliding cover</a></li>
+    <li><a href="#record-observations-you-can-use">Record observations you can use</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Make a clearance coupon by isolating the actual mating feature and printing several clearly labeled fit variations in the same orientation and settings intended for the final parts. Evaluate the movement the joint needs, not just whether the pieces can be forced together. A useful coupon reduces uncertainty about one specific interface without pretending to calibrate every shape your printer can produce. A clearance coupon is a small test part that represents a specific mating interface.</p>
 
-<h2>Define what a good fit means</h2>
+<h2 id="define-what-a-good-fit-means">Define what a good fit means</h2>
 
 <p>Write a short functional statement before choosing dimensions. A removable lid should slide without scraping heavily. A locating pin should establish position without excessive play. A snap feature needs a different test from either of those. The word &quot;fits&quot; is too vague to guide a meaningful selection.</p>
 
 <p>Specify whether the part will be assembled once or repeatedly. Include the relevant direction of movement and how the user will hold it. A coupon that can be pulled apart with two hands may still be unsuitable when the finished part offers only a small finger tab.</p>
 
-<h2>Preserve the important geometry</h2>
+<h2 id="preserve-the-important-geometry">Preserve the important geometry</h2>
 
 <p>Copy the real feature into a smaller model instead of drawing a generic hole-and-peg test unrelated to the project. Preserve wall thickness, engagement length, entry shape, and the surface that touches the build plate when those details affect fit.</p>
 
 <p>Do not shrink the engagement length simply to make the coupon faster if that removes the source of friction or binding. A short sliding tab can move freely while a much longer version jams. The smallest useful sample is the one that still represents the behavior being decided.</p>
 
-<h2>Change one dimension at a time</h2>
+<h2 id="change-one-dimension-at-a-time">Change one dimension at a time</h2>
 
 <p>Choose a small range of clearances around the current design and label each sample unambiguously. The numbers are trial values, not universal recommendations. Keep every other relevant setting stable so you can connect the observed difference to the design change.</p>
 
 <p>Separate design clearance from any slicer compensation already applied. If both are changing, record both. Otherwise, the selected CAD value may not reproduce the result when someone prints it with a different profile. Keep the coupon file, printer settings, material identification, and observations together.</p>
 
-<h2>Test a fictional sliding cover</h2>
+<h2 id="test-a-fictional-sliding-cover">Test a fictional sliding cover</h2>
 
 <p>Imagine a small parts box whose cover moves through two rails. The maker prints three rail samples with different gaps but keeps the full planned rail length. The tightest version starts easily, then sticks halfway. The loosest moves freely but rattles enough to feel unfinished.</p>
 
 <p>The middle version works after loose debris is removed, yet becomes harder to slide when the sample is held at one end. That observation suggests rail alignment or wall flex may matter as much as nominal clearance. The maker revises the support around the rails and repeats the middle sample before printing the complete box.</p>
 
-<h2>Record observations you can use</h2>
+<h2 id="record-observations-you-can-use">Record observations you can use</h2>
 
 <p>Use simple descriptions tied to the intended action. &quot;Slides with one hand through its full travel&quot; is more useful than &quot;pretty good.&quot; Do not use unexplained numeric scores that cannot be reproduced by another person.</p>
 
@@ -206,7 +218,7 @@
 
 <p>A coupon informs a decision, but the larger part may warp or flex differently. Treat the first full assembly as confirmation rather than skipping it. If the final result differs, compare engagement length, support, orientation, and cleanup before assuming the coupon measurements were wrong.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Can one clearance coupon work for every material?</h3>
 
@@ -221,6 +233,35 @@
 <p>Use enough to bracket a useful fit without producing a large set of nearly identical samples. If every sample is too tight or too loose, move the range and test again rather than guessing from a single unsuccessful group.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-hole-layout-template.html">
+      <img src="/blog/covers/printed-hole-layout-template.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you verify a printed hole-layout template before marking a workpiece?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/app-device-permission-timing.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">When should an app ask for device permissions?</span></a>
+  <a href="/blog/large-text-app-layout-testing.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you test large text without breaking app layouts?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

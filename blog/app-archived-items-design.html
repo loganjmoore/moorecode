@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/app-archived-items-design.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How should an app show archived items?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-the-purpose-of-archiving">Define the purpose of archiving</a></li>
+    <li><a href="#make-the-destination-easy-to-find">Make the destination easy to find</a></li>
+    <li><a href="#specify-related-behavior">Specify related behavior</a></li>
+    <li><a href="#follow-a-fictional-project-notebook">Follow a fictional project notebook</a></li>
+    <li><a href="#test-the-entire-lifecycle">Test the entire lifecycle</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">An archive is a retained collection of items removed from ordinary active views. Explain that distinction from deletion, provide a discoverable archive destination, and define how archived items behave in search, reminders, and totals. Archiving should reduce everyday clutter without making users uncertain about whether their work still exists.</p>
 
-<h2>Define the purpose of archiving</h2>
+<h2 id="define-the-purpose-of-archiving">Define the purpose of archiving</h2>
 
 <p>Decide why users would archive an item. They might finish a project, pause a collection, or retain a record for reference. Those purposes influence whether archived items remain editable and whether they continue contributing to summaries.</p>
 
 <p>Avoid using Archive as a softer label for permanent deletion. If content is discarded, the interface must say so. Likewise, do not imply that archived content is a backup or a separate protected copy unless that is actually true. Archive describes a product state, not a guarantee against every kind of loss.</p>
 
-<h2>Make the destination easy to find</h2>
+<h2 id="make-the-destination-easy-to-find">Make the destination easy to find</h2>
 
 <p>Place the archive where users reasonably look for older work, such as a collection filter or a clearly named navigation destination. It should not require remembering a special gesture. After archiving, tell the user where the item went.</p>
 
 <p>Keep the archived state visible in detail views. A person may arrive from search or a saved link without passing through the archive screen. A label prevents confusion when an older item lacks the active controls or reminders they expect.</p>
 
-<h2>Specify related behavior</h2>
+<h2 id="specify-related-behavior">Specify related behavior</h2>
 
 <p>Archiving often interacts with more than list visibility. Decide whether reminders stop, whether the item appears in search by default, and whether summary totals include it. These choices should follow the meaning of the product and be explained where they matter.</p>
 
@@ -193,7 +205,7 @@
 
 <p>When restoring, consider what happens to old schedules or settings. Automatically restarting a stale reminder may surprise the user. A restoration step can show the relevant settings for review rather than silently reviving every behavior associated with the item.</p>
 
-<h2>Follow a fictional project notebook</h2>
+<h2 id="follow-a-fictional-project-notebook">Follow a fictional project notebook</h2>
 
 <p>A maker finishes a bookshelf project and archives its notebook. The project disappears from the active list but remains in the archive with its measurements and photos. Search includes active projects by default and offers a clearly labeled option to include archived ones.</p>
 
@@ -201,13 +213,13 @@
 
 <p>The developer verifies that restoring preserves the notebook&#39;s identity and associated content. Creating an accidental duplicate would complicate later searches and make it unclear which notebook contains the final measurements.</p>
 
-<h2>Test the entire lifecycle</h2>
+<h2 id="test-the-entire-lifecycle">Test the entire lifecycle</h2>
 
 <p>Create an item, add meaningful content, archive it, find it again, restore it, and archive it a second time. Check related summaries and search results after each transition. An archive button that hides a row is only the first part of the workflow.</p>
 
 <p>Include an item with attachments and one with scheduled behavior if those features exist. Test the archive destination when it is empty and when it contains many similarly named records. Users need enough context to distinguish old items without restoring each one merely to inspect it.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Is archive the same as a trash folder?</h3>
 
@@ -222,6 +234,35 @@
 <p>Only according to the meaning of each total. An active-project count should change, while a historical activity summary may not. Label the scope so users can interpret the numbers correctly.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/understandable-app-search-filters.html">
+      <img src="/blog/covers/understandable-app-search-filters.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you design search with filters that users can understand?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/prepare-app-text-localization.html">
+      <img src="/blog/covers/prepare-app-text-localization.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you prepare interface text for localization?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/app-device-permission-timing.html">
+      <img src="/blog/covers/app-device-permission-timing.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">When should an app ask for device permissions?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/printed-screw-boss-cracking.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you keep a printed screw boss from cracking during assembly?</span></a>
+  <a href="/blog/printed-mount-irregular-surface.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you fit a printed mount to an uneven surface?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

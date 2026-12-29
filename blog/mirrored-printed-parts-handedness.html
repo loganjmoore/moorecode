@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/mirrored-printed-parts-handedness.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you avoid left-right mistakes when mirroring a printed part?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#define-left-and-right-from-one-viewpoint">Define left and right from one viewpoint</a></li>
+    <li><a href="#classify-features-before-mirroring">Classify features before mirroring</a></li>
+    <li><a href="#make-identification-survive-printing">Make identification survive printing</a></li>
+    <li><a href="#check-a-fictional-paired-stand">Check a fictional paired stand</a></li>
+    <li><a href="#inspect-the-pair-as-an-assembly">Inspect the pair as an assembly</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Avoid left-right mistakes by defining the assembly&#39;s viewing direction, mirroring only the features that should change sides, and checking labels, fasteners, and interfaces in the assembled context. A handed part is a component whose left and right versions are not interchangeable. A mirrored outline does not guarantee that every functional detail belongs in the mirrored position.</p>
 
-<h2>Define left and right from one viewpoint</h2>
+<h2 id="define-left-and-right-from-one-viewpoint">Define left and right from one viewpoint</h2>
 
 <p>Write down the viewpoint used to name the parts. &quot;Left when facing the front of the assembled stand&quot; is clearer than an unexplained L in a filename. Include a simple assembly sketch if the object can be approached from several directions.</p>
 
 <p>Identify the plane across which the part is mirrored. Use a stable assembly reference rather than a temporary face that may move during editing. If the reference changes, both the original and mirrored component should remain related to the intended assembly, not to an obsolete modeling shortcut.</p>
 
-<h2>Classify features before mirroring</h2>
+<h2 id="classify-features-before-mirroring">Classify features before mirroring</h2>
 
 <p>Some features should mirror, such as an outward-facing mounting ear. Others may need to remain readable or keep a fixed orientation. Text, connector openings, access slots, and interfaces to asymmetric purchased components deserve separate inspection.</p>
 
 <p>Threads and directional mechanisms require particular care because a geometric mirror may change their functional handedness. Do not assume mirrored thread geometry accepts the same hardware. For a simple hobby assembly, keeping the hardware interface as a separately checked feature can be easier than mirroring a finished part wholesale.</p>
 
-<h2>Make identification survive printing</h2>
+<h2 id="make-identification-survive-printing">Make identification survive printing</h2>
 
 <p>Use a hidden but accessible identifier or keep a clear packaging and assembly note. If adding text to the model, ensure the text itself is readable in each version. Do not mirror the entire identifier and leave backward lettering as the only clue.</p>
 
 <p>Give exported files names that include the viewpoint-defined side and revision. Avoid names such as final-new-other that require the creator to remember their meaning. Keep the left and right files together with the assembly reference so future printing does not accidentally combine incompatible versions.</p>
 
-<h2>Check a fictional paired stand</h2>
+<h2 id="check-a-fictional-paired-stand">Check a fictional paired stand</h2>
 
 <p>A maker designs two side brackets for a lightweight tabletop display. Mirroring the complete left bracket produces a plausible right bracket, but its cable opening faces inward and its small label reads backward. The mounting outline is correct while two secondary features are wrong.</p>
 
 <p>The maker mirrors the main support geometry, then creates the cable opening and identifier from assembly-level references. A simplified pair is printed and placed around a dummy display panel. This confirms spacing, outside access, and the correct side designation before the finished brackets are produced.</p>
 
-<h2>Inspect the pair as an assembly</h2>
+<h2 id="inspect-the-pair-as-an-assembly">Inspect the pair as an assembly</h2>
 
 <ul>
   <li>Confirm the naming viewpoint and mirror plane.</li>
@@ -204,7 +216,7 @@
 
 <p>Do not approve the pair by looking at two separate thumbnails. Place them in their real relationship and perform the intended assembly movements. A mirrored opening can look harmless until the surrounding component blocks access to it. Save an assembled reference image alongside the files to make later review easier.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Can I mirror the entire finished model?</h3>
 
@@ -219,6 +231,35 @@
 <p>Their assembly spacing, inward-facing features, or references may differ from what the individual views suggest. Test the pair around the actual or representative mating component and verify the shared dimensions.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/offline-edit-conflict-policy.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">What should an app do when two offline edits conflict?</span></a>
+  <a href="/blog/realistic-fictional-test-data.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you create useful test data without real customer records?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

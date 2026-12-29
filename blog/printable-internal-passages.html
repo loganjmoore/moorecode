@@ -165,33 +165,45 @@
 <img class="post-cover" src="/blog/covers/printable-internal-passages.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you design an internal passage that does not trap print supports?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start-with-the-passage-39-s-purpose">Start with the passage&#39;s purpose</a></li>
+    <li><a href="#inspect-the-sliced-interior">Inspect the sliced interior</a></li>
+    <li><a href="#compare-geometry-changes">Compare geometry changes</a></li>
+    <li><a href="#evaluate-a-fictional-cable-routing-stand">Evaluate a fictional cable-routing stand</a></li>
+    <li><a href="#verify-the-finished-route">Verify the finished route</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Design an internal passage by checking whether it can print in the chosen orientation and whether every required support can be reached and removed afterward. A trapped support is an internal obstruction with no practical removal path. Changing the passage shape, splitting the part, or adding planned access may be more effective than trying to clean an inaccessible cavity.</p>
 
-<h2>Start with the passage&#39;s purpose</h2>
+<h2 id="start-with-the-passage-39-s-purpose">Start with the passage&#39;s purpose</h2>
 
 <p>A cable route, decorative opening, and airflow path have different functional needs. Define what must pass through the opening and whether its internal surface quality matters. A passage that only needs to carry a loose cord may tolerate a different shape from one that must guide a rigid component.</p>
 
 <p>Do not assume a round cross section is required just because it is easy to sketch. A different upper profile may suit the printing orientation while preserving the necessary clear space. Keep the actual functional envelope visible in the model so a print-friendly revision does not accidentally block its purpose.</p>
 
-<h2>Inspect the sliced interior</h2>
+<h2 id="inspect-the-sliced-interior">Inspect the sliced interior</h2>
 
 <p>Review the layers that form the passage roof and sidewalls. Look for unsupported regions, unexpected internal fill, and support structures placed inside the cavity. The outside preview can look complete while the passage itself is obstructed.</p>
 
 <p>If supports are generated, trace their removal route. Ask which tool can reach them, where detached material exits, and how you will verify that the passage is clear. A small access opening may admit a tool but still be too small to remove a broken support cluster.</p>
 
-<h2>Compare geometry changes</h2>
+<h2 id="compare-geometry-changes">Compare geometry changes</h2>
 
 <p>Changing print orientation can make a difficult roof into an easier wall, but it may create problems elsewhere. Splitting the part can expose the passage for printing and inspection, though it adds a seam and assembly method. An access cover can preserve a one-piece main body while allowing cleanup.</p>
 
 <p>Evaluate these choices across the complete object. A passage that prints cleanly is not a success if the chosen orientation weakens a needed attachment or makes a critical exterior surface unusable. Use a short representative section to test the interior before producing the full part.</p>
 
-<h2>Evaluate a fictional cable-routing stand</h2>
+<h2 id="evaluate-a-fictional-cable-routing-stand">Evaluate a fictional cable-routing stand</h2>
 
 <p>Suppose a maker designs a desktop stand with a curved internal route for a charging cable. The initial round passage runs horizontally through a thick base. The slicer fills part of it with supports that cannot be reached from either end.</p>
 
 <p>The maker changes the route to an open channel covered by a separate underside plate. The cable can now be laid into place, and the channel can be inspected before closure. A sample confirms that the connector fits the assembly route and that the plate does not pinch the cable. The design solves both printing access and future cable replacement.</p>
 
-<h2>Verify the finished route</h2>
+<h2 id="verify-the-finished-route">Verify the finished route</h2>
 
 <ul>
   <li>Inspect the entire passage in the sliced layer view.</li>
@@ -204,7 +216,7 @@
 
 <p>Record the orientation and support strategy with the model. If a later profile automatically adds supports, the same geometry may produce a different internal result. Preserve evidence of the actual open passage rather than assuming a successful exterior print proves the interior is usable.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Can I simply turn supports off?</h3>
 
@@ -219,6 +231,35 @@
 <p>Design an inspection method before printing. A representative object, visible access points, or a removable cover may help. If the required condition cannot be checked, reconsider the geometry rather than declaring it clear from the outside.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/printed-screw-boss-cracking.html">
+      <img src="/blog/covers/printed-screw-boss-cracking.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you keep a printed screw boss from cracking during assembly?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/printed-mount-irregular-surface.html">
+      <img src="/blog/covers/printed-mount-irregular-surface.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you fit a printed mount to an uneven surface?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/clearance-coupon-for-mating-parts.html">
+      <img src="/blog/covers/clearance-coupon-for-mating-parts.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do you make a clearance coupon before printing mating parts?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/small-app-dark-appearance.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you plan a small app's dark appearance?</span></a>
+  <a href="/blog/keep-tutorial-screenshots-current.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do I maintain tutorial screenshots when an interface changes?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>

@@ -165,21 +165,33 @@
 <img class="post-cover" src="/blog/covers/diagnose-stale-css-static-website.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Why is my website still showing old CSS after I publish changes?" decoding="async" />
 
 <section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#confirm-which-file-the-page-requests">Confirm which file the page requests</a></li>
+    <li><a href="#compare-source-output-and-served-response">Compare source, output, and served response</a></li>
+    <li><a href="#inspect-caching-one-layer-at-a-time">Inspect caching one layer at a time</a></li>
+    <li><a href="#use-asset-versions-deliberately">Use asset versions deliberately</a></li>
+    <li><a href="#follow-a-fictional-header-color-change">Follow a fictional header-color change</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+  </ol>
+</nav>
+
 <p class="lede">Old styling after publishing usually means the browser got an older stylesheet, an older HTML reference, or a different deployment than the one you edited. Inspect the requested stylesheet and its response before repeatedly clearing caches. A hard refresh is a useful diagnostic step, but it does not explain why returning visitors might continue receiving stale assets. A stale stylesheet is a previously served version that no longer matches the intended published design.</p>
 
-<h2>Confirm which file the page requests</h2>
+<h2 id="confirm-which-file-the-page-requests">Confirm which file the page requests</h2>
 
 <p>Open the browser&#39;s network tools and reload the affected page. Find the stylesheet request, inspect its complete URL, and search the response for a distinctive rule from your change. If that rule is absent, the problem is delivery or selection. If it is present, investigate the cascade, selector specificity, or an overriding rule instead.</p>
 
 <p>A page can request more than one stylesheet. Shared navigation, page-specific styles, and inline rules may interact. Record which rule actually supplies the visible property in the computed-style view. This avoids treating a perfectly current file as stale merely because another declaration wins.</p>
 
-<h2>Compare source, output, and served response</h2>
+<h2 id="compare-source-output-and-served-response">Compare source, output, and served response</h2>
 
 <p>Check the source file you changed, the file in the build output, and the stylesheet returned by the deployed URL. These are separate stages. A build script might copy a different directory, or an HTML page might still reference an obsolete asset name after a rename.</p>
 
 <p>Also verify the deployment identity. If a preview and production site use similar addresses, it is easy to inspect one while editing the other. Write down the origin and the expected build version before clearing anything. A cache purge cannot correct publication to the wrong destination.</p>
 
-<h2>Inspect caching one layer at a time</h2>
+<h2 id="inspect-caching-one-layer-at-a-time">Inspect caching one layer at a time</h2>
 
 <ul>
   <li>Reload with browser caching disabled in developer tools.</li>
@@ -191,19 +203,19 @@
 
 <p>Browser storage, intermediary caches, and deployment systems can all retain content. Change one layer at a time and record the result. Clearing every layer immediately may hide the cause and leave the same publishing defect waiting for the next release.</p>
 
-<h2>Use asset versions deliberately</h2>
+<h2 id="use-asset-versions-deliberately">Use asset versions deliberately</h2>
 
 <p>Content-based asset filenames let changed files receive new addresses while unchanged files remain reusable. The HTML must be published with the matching new references. This approach works best when the build owns both the filename and the reference, so editors cannot accidentally update one without the other.</p>
 
 <p>For a simple site using stable asset names, choose caching rules that permit timely revalidation. Do not add arbitrary changing query strings to every request as a substitute for understanding the cache policy. The goal is predictable freshness with useful caching, not forcing every visitor to download everything repeatedly.</p>
 
-<h2>Follow a fictional header-color change</h2>
+<h2 id="follow-a-fictional-header-color-change">Follow a fictional header-color change</h2>
 
 <p>A maintainer changes a header color from blue to green. The output stylesheet contains green, but the public page requests an older filename that still contains blue. Disabling the browser cache does not help because the browser is correctly fetching the old address named by the HTML.</p>
 
 <p>The repair updates the page&#39;s generated asset reference and republishes the matching files together. The maintainer verifies a direct page load and a return visit from an already open tab. If the new rule had been present all along, the next step would instead be inspecting which competing selector controlled the header.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3>Should I tell every visitor to hard refresh?</h3>
 
@@ -218,6 +230,35 @@
 <p>No. If the expected rule appears in the served response, inspect the cascade, media conditions, and selected elements. A fresh stylesheet can still contain a rule that never applies to the current page.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/test-web-font-fallback-readability.html">
+      <img src="/blog/covers/test-web-font-fallback-readability.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I check whether a website stays readable when its web font fails?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/write-alt-text-for-technical-images.html">
+      <img src="/blog/covers/write-alt-text-for-technical-images.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I write useful alt text for technical screenshots and diagrams?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/keep-heading-anchor-links-stable.html">
+      <img src="/blog/covers/keep-heading-anchor-links-stable.svg" alt="" width="120" height="63" loading="lazy" class="related-cover" />
+      <span class="related-title">How do I keep heading links from breaking when I edit an article?</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/replaceable-wear-pad-design.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">How do you add replaceable wear pads to a printed fixture?</span></a>
+  <a href="/blog/captive-nut-pocket-design.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">How do you design a captive nut pocket in a 3D-printed part?</span></a>
+</nav>
 
 <aside class="author-box">
   <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
