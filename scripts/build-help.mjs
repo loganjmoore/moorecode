@@ -72,6 +72,15 @@ const fullTitle = (t) => {
   // Drop the help suffix when it would push the title past 60 characters.
   return full.length <= 60 || t.length > 60 ? full : t;
 };
+const PAGE_PHOTOS = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'page-photos.json'), 'utf8'));
+function pagePhoto(path) {
+  let key = path;
+  while (key.length > 1 && key.endsWith('/')) key = key.slice(0, -1);
+  const index = PAGE_PHOTOS.pages[key];
+  if (index === undefined) return '';
+  const p = PAGE_PHOTOS.images[index];
+  return '<figure class="page-photo" style="margin:1.75rem auto;width:100%;max-width:48rem"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" width="' + p.width + '" height="' + p.height + '" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;margin:0" /></figure>';
+}
 function page({ title, description, path, body, lds, back }) {
   return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />\n'
   + '<title>' + esc(fullTitle(title)) + '</title>\n'
@@ -82,7 +91,7 @@ function page({ title, description, path, body, lds, back }) {
   + lds.map(ld).join('\n') + '\n'
   + '<script src="/navigation.js" defer><\/script><script defer src="/posthog-web.js"><\/script>\n</head>\n<body>\n'
   + '<header class="nav"><a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-text">moorecode</span></a><button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" id="navlinks"><a href="/">Home</a><a href="/projects.html">Projects</a><a href="/consulting.html">Consulting</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/about.html">About</a><a href="/blog/">Blog</a><a href="/contact.html">Contact</a></nav></header>\n'
-  + '<main><article>\n<header class="post-head"><p class="post-meta">' + back + ' · Help center · Updated ' + UPDATED_LABEL + '</p><h1>' + esc(title) + '</h1></header>\n<section class="prose">' + body + '</section>\n</article></main>\n'
+  + '<main><article>\n<header class="post-head"><p class="post-meta">' + back + ' · Help center · Updated ' + UPDATED_LABEL + '</p><h1>' + esc(title) + '</h1></header>\n<section class="prose">' + pagePhoto(path) + body + '</section>\n</article></main>\n'
   + '<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="/help/">Help</a><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer><script>document.getElementById(\'year\').textContent=new Date().getFullYear();<\/script>\n</body></html>\n';
 }
 

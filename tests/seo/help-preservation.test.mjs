@@ -11,7 +11,7 @@ test('the real help builder retains published routes outside the current catalog
   const fixture = mkdtempSync(join(tmpdir(), 'moorecode-help-preservation-'));
   try {
     for (const dir of ['scripts', 'docs', 'help/previously-published']) mkdirSync(join(fixture, dir), { recursive: true });
-    for (const file of ['scripts/build-help.mjs', 'docs/help.json', 'sitemap.xml', 'llms.txt']) copyFileSync(join(root, file), join(fixture, file));
+    for (const file of ['scripts/build-help.mjs', 'docs/help.json', 'docs/page-photos.json', 'sitemap.xml', 'llms.txt']) copyFileSync(join(root, file), join(fixture, file));
     const retained = '<!doctype html><title>Previously published instructions</title><p>Retained source.</p>\n';
     const route = join(fixture, 'help/previously-published/index.html');
     writeFileSync(route, retained);
@@ -29,7 +29,7 @@ test('regeneration retains existing consent configuration and adapters once on p
   const fixture = mkdtempSync(join(tmpdir(), 'moorecode-help-analytics-'));
   try {
     for (const dir of ['scripts', 'docs', 'help']) mkdirSync(join(fixture, dir), { recursive: true });
-    for (const file of ['scripts/build-help.mjs', 'docs/help.json', 'sitemap.xml', 'llms.txt']) copyFileSync(join(root, file), join(fixture, file));
+    for (const file of ['scripts/build-help.mjs', 'docs/help.json', 'docs/page-photos.json', 'sitemap.xml', 'llms.txt']) copyFileSync(join(root, file), join(fixture, file));
     const config = '<script id="moore-analytics-config" type="application/json">{"product":"fixture.example","consentKind":"accepted"}</script>';
     const adapter = "<script defer src='/moore-product-analytics.js'></script>";
     const protection = '<script defer src="https://protection.example/click-shield.js"></script>';

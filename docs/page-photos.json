@@ -1,0 +1,91 @@
+{
+  "images": [
+    {
+      "src": "/assets/photos/writing-1.webp",
+      "alt": "An open book and a notebook lying next to a laptop.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/filament-1.webp",
+      "alt": "Spools of colorful filament for 3D printing.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/printing-1.webp",
+      "alt": "Close-up of 3D printer nozzle in action.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/printing-4.webp",
+      "alt": "Close-up of a 3D printer illuminated by blue light.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/workshop-2.webp",
+      "alt": "Tools on a desk in a workshop.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/printing-5.webp",
+      "alt": "A row of 3D printers creating blue plastic cylinders on a wooden workbench.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/printing-3.webp",
+      "alt": "A 3D printer creating a small object.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/writing-2.webp",
+      "alt": "High-Angle shot of a notebook and a pen beside a laptop.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/coding-2.webp",
+      "alt": "Close-up of programming code on screen.",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "src": "/assets/photos/coding-1.webp",
+      "alt": "Close-up of computer screen with code displayed.",
+      "width": 1200,
+      "height": 750
+    }
+  ],
+  "pages": {
+    "/contact.html": 0,
+    "/calculators/3d-printing-price-calculator.html": 1,
+    "/guides/3d-printing-at-home.html": 2,
+    "/guides/3d-printing-accessories.html": 3,
+    "/guides/start-a-3d-printing-business.html": 4,
+    "/guides/3d-printing-for-dentists.html": 5,
+    "/guides/3d-printing-jewelry.html": 6,
+    "/guides/3d-printing-manufacturing.html": 1,
+    "/guides/painting-3d-prints.html": 2,
+    "/guides/carbon-3d-printing.html": 3,
+    "/posthog-privacy.html": 7,
+    "/help": 8,
+    "/help/report-an-app-bug": 0,
+    "/help/find-app-privacy-information": 9,
+    "/help/review-website-analytics-consent": 7,
+    "/help/start-consulting-inquiry": 8,
+    "/help/send-consulting-email": 0,
+    "/help/write-prototype-brief": 5,
+    "/help/record-prototype-inspection": 6,
+    "/help/find-right-3d-printing-guide": 1,
+    "/help/compare-3d-printing-processes": 2,
+    "/help/estimate-3d-printing-cost": 3,
+    "/help/choose-prototype-production-route": 4,
+    "/help/use-blog-and-rss": 8,
+    "/help/check-project-availability": 0
+  }
+}
