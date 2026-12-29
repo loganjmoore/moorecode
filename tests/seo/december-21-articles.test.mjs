@@ -36,18 +36,24 @@ const december27 = [
   'directory-listings-are-boring-work-worth-doing-carefully',
   'what-shipped-means-to-me-as-a-solo-developer',
 ].map((slug) => 'blog/' + slug + '.html');
-const aiNews = [
-  'ai-automation-for-small-businesses-practical-examples',
-  'ai-coding-tools-in-2026-what-actually-works',
-  'claude-opus-5-6-3d-builds-and-what-i-noticed',
-  'gemini-helium-and-google-ai-year-in-review',
+// AI news posts in feed order (newest first by publish date)
+const aiNewsFeedOrder = [
   'gpt-6-3-astra-what-it-means-for-indie-developers',
+  'claude-opus-5-6-3d-builds-and-what-i-noticed',
   'open-source-ai-models-you-can-run-locally-december-2026',
-].map((slug) => 'blog/' + slug + '.html');
+  'gemini-helium-and-google-ai-year-in-review',
+  'ai-coding-tools-in-2026-what-actually-works',
+  'ai-automation-for-small-businesses-practical-examples',
+];
+const aiNews = aiNewsFeedOrder.map((slug) => 'blog/' + slug + '.html');
 assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27, ...aiNews].sort());
 assert.equal(new Set(urls).size, urls.length);
 assert.equal(feed.length, 188);
-assert.deepEqual(feedUrls.slice(0, 100), newPaths.map(path => `https://moorecode.com/${path}`));
+// AI news posts are newest (2026-12-29) so they come first in the feed
+const aiNewsUrls = aiNews.map(path => `https://moorecode.com/${path}`);
+const newPathUrls = newPaths.map(path => `https://moorecode.com/${path}`);
+assert.deepEqual(feedUrls.slice(0, 6), aiNewsUrls);
+assert.deepEqual(feedUrls.slice(6, 106), newPathUrls);
 assert.equal(posts.length, 188);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
