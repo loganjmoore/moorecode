@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI News for Developers and Small Businesses | MooreCode</title>
+<meta name="description" content="Practical AI news and analysis for indie developers and small businesses. Every post links original sources and labels vendor-reported benchmarks." />
+<link rel="canonical" href="https://moorecode.com/ai-news/" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="MooreCode AI News RSS" href="/ai-news/rss.xml" />
+<meta property="og:title" content="AI News for Developers and Small Businesses | MooreCode" />
+<meta property="og:description" content="Practical AI news and analysis for indie developers and small businesses. Every post links original sources and labels vendor-reported benchmarks." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://moorecode.com/ai-news/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="AI News for Developers and Small Businesses | MooreCode" />
+<meta name="twitter:description" content="Practical AI news and analysis for indie developers and small businesses. Every post links original sources and labels vendor-reported benchmarks." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://moorecode.com/ai-news/#collection",
+      "name": "MooreCode AI News",
+      "description": "Practical AI news and analysis for indie developers and small businesses.",
+      "url": "https://moorecode.com/ai-news/",
+      "isPartOf": {"@id": "https://moorecode.com/#website"},
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "url": "https://moorecode.com/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html"},
+          {"@type": "ListItem", "position": 2, "url": "https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html"},
+          {"@type": "ListItem", "position": 3, "url": "https://moorecode.com/blog/open-source-ai-models-you-can-run-locally-december-2026.html"},
+          {"@type": "ListItem", "position": 4, "url": "https://moorecode.com/blog/gemini-helium-and-google-ai-year-in-review.html"},
+          {"@type": "ListItem", "position": 5, "url": "https://moorecode.com/blog/ai-coding-tools-in-2026-what-actually-works.html"},
+          {"@type": "ListItem", "position": 6, "url": "https://moorecode.com/blog/ai-automation-for-small-businesses-practical-examples.html"}
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/ai-news/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://moorecode.com/"},
+        {"@type": "ListItem", "position": 2, "name": "AI News"}
+      ]
+    },
+    {"@type": "Person", "@id": "https://moorecode.com/#logan", "name": "Logan Moore", "url": "https://moorecode.com/", "jobTitle": "Solo developer", "sameAs": ["https://github.com/loganjmoore"], "worksFor": {"@type": "Organization", "name": "BrightPrompt Consulting LLC"}}
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+<style>
+.ai-news-hero {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+}
+.ai-news-hero h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin-bottom: 16px;
+}
+.ai-news-hero .lede {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+.editorial-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 48px;
+}
+.editorial-box h2 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+.editorial-box ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.editorial-box li {
+  margin-bottom: 6px;
+}
+.news-feed {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.news-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+.news-card:last-child {
+  border-bottom: none;
+}
+.news-card-img {
+  width: 160px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--bg-elev);
+}
+.news-card-content h2 {
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.news-card-content h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.news-card-content h2 a:hover {
+  color: var(--accent);
+}
+.news-card-meta {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.news-card-excerpt {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+@media (max-width: 540px) {
+  .news-card {
+    grid-template-columns: 1fr;
+  }
+  .news-card-img {
+    width: 100%;
+    height: 180px;
+  }
+}
+.rss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--accent);
+  margin-top: 8px;
+}
+.rss-link svg {
+  width: 14px;
+  height: 14px;
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-text">moorecode</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/ai-news/" class="active">AI News</a>
+    <a href="/blog/">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="ai-news-hero">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">AI News</li>
+    </ol>
+  </nav>
+  <h1>AI News</h1>
+  <p class="lede">Practical AI news and analysis for indie developers and small businesses. I cover new models, tools, and techniques that matter for people building real software.</p>
+  <a class="rss-link" href="/ai-news/rss.xml"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg> Subscribe via RSS</a>
+</section>
+
+<section class="ai-news-hero">
+  <div class="editorial-box">
+    <h2>About MooreCode AI News</h2>
+    <ul>
+      <li><strong>Practical takes:</strong> I write for small businesses and indie developers who need to understand what new AI tools actually do, not hype cycles.</li>
+      <li><strong>Linked sources:</strong> Every post links to the original announcements, papers, or documentation so you can verify claims yourself.</li>
+      <li><strong>Labeled benchmarks:</strong> When I cite performance numbers, I note whether they come from the vendor or independent testing.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="news-feed">
+  <h2 class="visually-hidden">Latest AI News</h2>
+
+  <article class="news-card">
+    <a href="/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html">
+      <img class="news-card-img" src="/blog/covers/gpt-6-3-astra-what-it-means-for-indie-developers.webp" alt="" width="160" height="90" loading="lazy" />
+    </a>
+    <div class="news-card-content">
+      <h2><a href="/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html">GPT-6.3 Astra: What It Means for Indie Developers</a></h2>
+      <p class="news-card-meta"><time datetime="2026-12-29">December 29, 2026</time> · 5 min read</p>
+      <p class="news-card-excerpt">OpenAI released GPT-6.3 Astra on December 20, 2026, with a 512K context window and improved agentic capabilities. Here is what it means for small developers.</p>
+    </div>
+  </article>
+
+  <article class="news-card">
+    <a href="/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html">
+      <img class="news-card-img" src="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" alt="" width="160" height="90" loading="lazy" />
+    </a>
+    <div class="news-card-content">
+      <h2><a href="/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html">Claude Opus 5.6, 3D Builds, and What I Noticed</a></h2>
+      <p class="news-card-meta"><time datetime="2026-12-29">December 29, 2026</time> · 5 min read</p>
+      <p class="news-card-excerpt">Anthropic shipped Claude Opus 5.6 and the 3D Builds feature on December 18, 2026. I tested both and share my observations on what works well and where the limits are.</p>
+    </div>
+  </article>
+
+  <article class="news-card">
+    <a href="/blog/open-source-ai-models-you-can-run-locally-december-2026.html">
+      <img class="news-card-img" src="/blog/covers/open-source-ai-models-you-can-run-locally-december-2026.webp" alt="" width="160" height="90" loading="lazy" />
+    </a>
+    <div class="news-card-content">
+      <h2><a href="/blog/open-source-ai-models-you-can-run-locally-december-2026.html">Open Source AI Models You Can Run Locally (December 2026)</a></h2>
+      <p class="news-card-meta"><time datetime="2026-12-29">December 29, 2026</time> · 5 min read</p>
+      <p class="news-card-excerpt">Meta's Muse Glimmer 1.5 and Mistral 5 both shipped in December 2026 with weights you can download. Here is what local inference looks like today.</p>
+    </div>
+  </article>
+
+  <article class="news-card">
+    <a href="/blog/gemini-helium-and-google-ai-year-in-review.html">
+      <img class="news-card-img" src="/blog/covers/gemini-helium-and-google-ai-year-in-review.webp" alt="" width="160" height="90" loading="lazy" />
+    </a>
+    <div class="news-card-content">
+      <h2><a href="/blog/gemini-helium-and-google-ai-year-in-review.html">Gemini Helium and Google AI Year in Review</a></h2>
+      <p class="news-card-meta"><time datetime="2026-12-29">December 29, 2026</time> · 4 min read</p>
+      <p class="news-card-excerpt">Google released Gemini Helium on December 23, 2026 along with agent tools in Firebase and Project Mariner. Here is what it means for developers.</p>
+    </div>
+  </article>
+
+  <article class="news-card">
+    <a href="/blog/ai-coding-tools-in-2026-what-actually-works.html">
+      <img class="news-card-img" src="/blog/covers/ai-coding-tools-in-2026-what-actually-works.webp" alt="" width="160" height="90" loading="lazy" />
+    </a>
+    <div class="news-card-content">
+      <h2><a href="/blog/ai-coding-tools-in-2026-what-actually-works.html">AI Coding Tools in 2026: What Actually Works</a></h2>
+      <p class="news-card-meta"><time datetime="2026-12-29">December 29, 2026</time> · 6 min read</p>
+      <p class="news-card-excerpt">After a year of using AI coding assistants daily, here is my practical assessment of what works, what does not, and how I actually use these tools.</p>
+    </div>
+  </article>
+
+  <article class="news-card">
+    <a href="/blog/ai-automation-for-small-businesses-practical-examples.html">
+      <img class="news-card-img" src="/blog/covers/ai-automation-for-small-businesses-practical-examples.webp" alt="" width="160" height="90" loading="lazy" />
+    </a>
+    <div class="news-card-content">
+      <h2><a href="/blog/ai-automation-for-small-businesses-practical-examples.html">AI Automation for Small Businesses: Practical Examples</a></h2>
+      <p class="news-card-meta"><time datetime="2026-12-29">December 29, 2026</time> · 6 min read</p>
+      <p class="news-card-excerpt">Real examples of AI automation that small businesses can implement today, from customer service to document processing to scheduling.</p>
+    </div>
+  </article>
+
+</section>
+
+<section class="ai-news-hero" style="margin-top: 48px;">
+  <p><a href="/blog/">Browse all MooreCode articles</a> for evergreen guides on software development, 3D printing, and small business topics.</p>
+</section>
+
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Moore Family Lights on YouTube</a><a href="https://www.youtube.com/@freeflowerfarm" target="_blank" rel="noopener">Free Flower Farm on YouTube</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
