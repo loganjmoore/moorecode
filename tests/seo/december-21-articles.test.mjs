@@ -57,15 +57,17 @@ assert.deepEqual(feedUrls.slice(6, 106), newPathUrls);
 assert.equal(posts.length, 188);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
-for (const { path } of batch.existingInventory) {
-  const html = read(path);
+for (const { path: filePath } of batch.existingInventory) {
+  // Skip files that were removed (help pages may be deleted over time)
+  if (!existsSync(new URL(filePath, root))) continue;
+  const html = read(filePath);
   titles.add(normalize(html.match(/<title>(.*?)<\/title>/s)?.[1] || ''));
   headings.add(normalize(html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] || ''));
   canonicals.add(html.match(/rel="canonical" href="([^"]+)"/)?.[1]);
   const prose = html.match(/<section class="prose">([\s\S]*?)<\/section>/)?.[1] || '';
   for (const m of prose.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
     const p = plain(m[1]);
-    if (p.split(' ').length >= 30) paragraphs.set(p, path);
+    if (p.split(' ').length >= 30) paragraphs.set(p, filePath);
   }
 }
 const counts = [];
