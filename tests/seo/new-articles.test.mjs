@@ -37,17 +37,25 @@ const december27 = [
   'directory-listings-are-boring-work-worth-doing-carefully',
   'what-shipped-means-to-me-as-a-solo-developer',
 ].map((slug) => 'blog/' + slug + '.html');
-assert.deepEqual(actualNew.sort(), [...newPaths, ...nextPaths, ...december27].sort(), 'Recorded batches must account for every added blog article');
+const aiNews = [
+  'ai-automation-for-small-businesses-practical-examples',
+  'ai-coding-tools-in-2026-what-actually-works',
+  'claude-opus-5-6-3d-builds-and-what-i-noticed',
+  'gemini-helium-and-google-ai-year-in-review',
+  'gpt-6-3-astra-what-it-means-for-indie-developers',
+  'open-source-ai-models-you-can-run-locally-december-2026',
+].map((slug) => 'blog/' + slug + '.html');
+assert.deepEqual(actualNew.sort(), [...newPaths, ...nextPaths, ...december27, ...aiNews].sort(), 'Recorded batches must account for every added blog article');
 const titles = new Set(existing.map(({ title }) => normalized(title)));
 const slugs = new Set(existing.map(({ path }) => path.startsWith('help/') ? path.split('/')[1] : path.split('/').at(-1).replace(/\.html$/, '')));
 const index = read('blog/index.html');
 const blog = graph(index).find((node) => node['@type'] === 'Blog');
-assert.equal(blog.blogPost.length, 182);
+assert.equal(blog.blogPost.length, 188);
 const feed = read('feed.xml');
 const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
-assert.equal(feedItems.length, 182);
+assert.equal(feedItems.length, 188);
 const feedUrls = feedItems.map((item) => item.match(/<link>([^<]+)<\/link>/)[1]);
-assert.equal(new Set(feedUrls).size, 182);
+assert.equal(new Set(feedUrls).size, 188);
 assert.deepEqual(feedUrls.slice(100, 150), newPaths.map((path) => `https://moorecode.com/${path}`));
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
