@@ -125,7 +125,7 @@ existing_post_ids = {post['@id'] for post in blog['blogPost']}
 blog['blogPost'] += [{'@id': url + '#post'} for url in urls if url + '#post' not in existing_post_ids]
 assert len(blog['blogPost']) == 188
 index = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(index_graph, indent=2, ensure_ascii=False) + '\n' + m[3], index)
-cards = '\n\n'.join(f'''  <li class="post-card">
+cards = '\n\n'.join(f'''  <li class="post-card" data-topic="{re.sub(r'[^a-z0-9]+', '-', a['category'].lower()).strip('-')}" data-search="{esc((a['title'] + ' ' + a['description'] + ' ' + a['category']).lower())}">
     <div>
       <h2><a href="/blog/{a['slug']}.html">{esc(a['title'])}</a></h2>
       <p>{esc(a['description'])}</p>
