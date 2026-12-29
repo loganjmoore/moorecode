@@ -4,11 +4,11 @@
 
 ## Main pages
 
-- [Logan Moore — iOS & Web Developer | MooreCode](https://moorecode.com/): Explore shipped iOS and web products by Logan Moore and product and software consulting through BrightPrompt Consulting LLC.
-- [About Logan Moore — iOS & Web Developer | MooreCode](https://moorecode.com/about.html): Logan Moore is the solo iOS and web developer behind MooreCode, runs BrightPrompt Consulting LLC, and documents hands-on maker projects.
+- [Logan Moore | iOS & Web Developer | MooreCode](https://moorecode.com/): Explore shipped iOS and web products by Logan Moore and product and software consulting through BrightPrompt Consulting LLC.
+- [About Logan Moore | iOS & Web Developer | MooreCode](https://moorecode.com/about.html): Logan Moore is the solo iOS and web developer behind MooreCode, runs BrightPrompt Consulting LLC, and documents hands-on maker projects.
 - [Software, Consulting and 3D Printing Guides · MooreCode](https://moorecode.com/blog/): Practical MooreCode guides for choosing software, scoping consulting projects, improving everyday workflows, and planning 3D-printing jobs.
 - [Product & Software Consulting by Logan Moore | BrightPrompt](https://moorecode.com/consulting.html): Product and software consulting by Logan Moore through BrightPrompt Consulting LLC for web presence, digital products, software platforms, and internal tooling.
-- [Contact Logan Moore — Software Consulting | MooreCode](https://moorecode.com/contact.html): Contact Logan Moore directly about iOS and web products or software consulting. Download a project brief to outline your goal and useful first result.
+- [Contact Logan Moore | Software Consulting | MooreCode](https://moorecode.com/contact.html): Contact Logan Moore directly about iOS and web products or software consulting. Download a project brief to outline your goal and useful first result.
 - [Hobbies · Logan Moore](https://moorecode.com/hobbies.html): The hands-on hobbies Logan Moore loves: flower farming, light shows, 3D printing, ham radio, robotics, and landscaping.
 - [Website analytics details](https://moorecode.com/posthog-privacy.html): Learn what MooreCode’s optional PostHog analytics collect, how consent works, and how to manage your analytics choice.
 - [iOS and Web Apps by Logan Moore | MooreCode](https://moorecode.com/projects.html): Explore 35 published iOS and web products by Logan Moore, limited to App Store apps and live websites.
