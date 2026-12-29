@@ -20,7 +20,9 @@
 <meta property="og:description" content="Preview a static website over HTTP because it exercises URL resolution and browser behavior more like a hosted site." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/preview-static-site-over-http.html" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/preview-static-site-over-http.svg" />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/preview-static-site-over-http.svg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +78,29 @@
       ]
     },
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/preview-static-site-over-http.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moorecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://moorecode.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Preview a Static Website Over..."
+        }
+      ]
+    },
+    {
       "@type": "Person",
       "@id": "https://moorecode.com/#logan",
       "name": "Logan Moore",
@@ -126,8 +151,15 @@
 
 <main>
 <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">Why Preview a Static Website Over...</li>
+  </ol>
+</nav>
 <header class="post-head">
-  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech · 3 min read</p>
   <h1>Why should I preview a static website over HTTP instead of opening HTML files?</h1>
 </header>
 <img class="post-cover" src="/blog/covers/preview-static-site-over-http.svg" width="1200" height="630" alt="Cover art for the MooreCode post: Why should I preview a static website over HTTP instead of opening HTML files?" decoding="async" />
@@ -187,6 +219,10 @@
 <p>Use the build directory for publication checks. Source previews can speed editing, but the final review should inspect the files and paths that the deployment process will actually publish.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
 
 </article>
 </main>

@@ -20,7 +20,9 @@
 <meta property="og:description" content="Prevent duplicate form submissions by giving each intended operation a stable identity and enforcing that identity where records are saved." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/prevent-double-submit.html" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/prevent-double-submit.svg" />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/prevent-double-submit.svg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +78,29 @@
       ]
     },
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/prevent-double-submit.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moorecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://moorecode.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "prevent duplicate form submissions?"
+        }
+      ]
+    },
+    {
       "@type": "Person",
       "@id": "https://moorecode.com/#logan",
       "name": "Logan Moore",
@@ -126,8 +151,15 @@
 
 <main>
 <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">prevent duplicate form submissions?</li>
+  </ol>
+</nav>
 <header class="post-head">
-  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering · 3 min read</p>
   <h1>How do you prevent duplicate form submissions?</h1>
 </header>
 <img class="post-cover" src="/blog/covers/prevent-double-submit.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you prevent duplicate form submissions?" decoding="async" />
@@ -185,6 +217,10 @@
 <p>Choose a retention period that covers the supported retry window and operational requirements. Document what happens after it expires. Do not promise duplicate protection beyond the period the system actually remembers.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
 
 </article>
 </main>

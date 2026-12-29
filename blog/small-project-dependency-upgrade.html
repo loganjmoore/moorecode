@@ -20,7 +20,9 @@
 <meta property="og:description" content="Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/small-project-dependency-upgrade.html" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/small-project-dependency-upgrade.svg" />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/small-project-dependency-upgrade.svg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +78,29 @@
       ]
     },
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/small-project-dependency-upgrade.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moorecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://moorecode.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "review a dependency upgrade in a..."
+        }
+      ]
+    },
+    {
       "@type": "Person",
       "@id": "https://moorecode.com/#logan",
       "name": "Logan Moore",
@@ -126,8 +151,15 @@
 
 <main>
 <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">review a dependency upgrade in a...</li>
+  </ol>
+</nav>
 <header class="post-head">
-  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering · 3 min read</p>
   <h1>How do you review a dependency upgrade in a small project?</h1>
 </header>
 <img class="post-cover" src="/blog/covers/small-project-dependency-upgrade.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you review a dependency upgrade in a small project?" decoding="async" />
@@ -190,6 +222,10 @@
 <p>No. Tests and builds exercise different boundaries. Run the relevant packaging or compilation step as well as tests that demonstrate the affected user behavior.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
 
 </article>
 </main>

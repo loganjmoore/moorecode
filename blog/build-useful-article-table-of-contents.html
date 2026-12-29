@@ -20,7 +20,9 @@
 <meta property="og:description" content="A table of contents is a navigation aid that links the article&#39;s main sections in reading order." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/build-useful-article-table-of-contents.html" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/build-useful-article-table-of-contents.svg" />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/build-useful-article-table-of-contents.svg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +78,29 @@
       ]
     },
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/build-useful-article-table-of-contents.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moorecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://moorecode.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "When a Long Article Needs a Table of..."
+        }
+      ]
+    },
+    {
       "@type": "Person",
       "@id": "https://moorecode.com/#logan",
       "name": "Logan Moore",
@@ -126,8 +151,15 @@
 
 <main>
 <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">When a Long Article Needs a Table of...</li>
+  </ol>
+</nav>
 <header class="post-head">
-  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech</p>
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Web and practical tech · 3 min read</p>
   <h1>When does a long article need a table of contents, and how should it work?</h1>
 </header>
 <img class="post-cover" src="/blog/covers/build-useful-article-table-of-contents.svg" width="1200" height="630" alt="Cover art for the MooreCode post: When does a long article need a table of contents, and how should it work?" decoding="async" />
@@ -187,6 +219,10 @@
 <p>Not necessarily. Basic positioning can often be handled by layout styles. Add scripting only for behavior that improves the experience, and preserve ordinary fragment navigation when that enhancement is unavailable.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
 
 </article>
 </main>
