@@ -3,39 +3,39 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>YouTube · Logan Moore</title>
-<meta name="description" content="Logan Moore's YouTube channels are coming soon." />
+<title>YouTube Channels · Logan Moore</title>
+<meta name="description" content="Watch Moore Family Lights animated light shows and Free Flower Farm growing content from Logan Moore's YouTube channels." />
 <link rel="canonical" href="https://moorecode.com/youtube.html" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
 <meta name="theme-color" content="#0b0c10" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="style.css" />
 <link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
-<meta property="og:title" content="YouTube · Logan Moore" />
-<meta property="og:description" content="Channels coming soon." />
+<meta property="og:title" content="YouTube Channels · Logan Moore" />
+<meta property="og:description" content="Watch Moore Family Lights animated light shows and Free Flower Farm growing content from Logan Moore's YouTube channels." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://moorecode.com/youtube.html" />
-<script src="navigation.js" defer></script>
+<meta property="og:image" content="https://i.ytimg.com/vi/XPNt3yNuMpA/maxresdefault.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="YouTube Channels · Logan Moore" />
+<meta name="twitter:description" content="Watch Moore Family Lights animated light shows and Free Flower Farm growing content." />
+<meta name="twitter:image" content="https://i.ytimg.com/vi/XPNt3yNuMpA/maxresdefault.jpg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": "https://moorecode.com/youtube.html#page",
       "url": "https://moorecode.com/youtube.html",
-      "name": "YouTube · Logan Moore",
-      "description": "Logan Moore's YouTube channels are coming soon.",
-      "isPartOf": {
-        "@id": "https://moorecode.com/#website"
-      },
-      "about": {
-        "@id": "https://moorecode.com/#logan"
-      }
+      "name": "YouTube Channels · Logan Moore",
+      "description": "Watch Moore Family Lights animated light shows and Free Flower Farm growing content from Logan Moore's YouTube channels.",
+      "isPartOf": {"@id": "https://moorecode.com/#website"},
+      "about": {"@id": "https://moorecode.com/#logan"}
     },
     {
       "@type": "Person",
@@ -43,18 +43,127 @@
       "name": "Logan Moore",
       "url": "https://moorecode.com/",
       "jobTitle": "Solo developer",
-      "sameAs": [
-        "https://github.com/loganjmoore"
-      ],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "BrightPrompt Consulting LLC"
-      }
+      "sameAs": ["https://github.com/loganjmoore", "https://www.youtube.com/@moorefamlights", "https://www.youtube.com/@freeflowerfarm"],
+      "worksFor": {"@type": "Organization", "name": "BrightPrompt Consulting LLC"}
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://moorecode.com/youtube.html#video-XPNt3yNuMpA",
+      "name": "Moore Family Lights 2024",
+      "description": "Animated holiday light show sequenced to music",
+      "thumbnailUrl": "https://i.ytimg.com/vi/XPNt3yNuMpA/maxresdefault.jpg",
+      "uploadDate": "2024-12-01",
+      "contentUrl": "https://www.youtube.com/watch?v=XPNt3yNuMpA",
+      "embedUrl": "https://www.youtube.com/embed/XPNt3yNuMpA"
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://moorecode.com/youtube.html#video-77MIiEtJ8kY",
+      "name": "Moore Family Lights Show",
+      "description": "Animated holiday light show sequenced to music",
+      "thumbnailUrl": "https://i.ytimg.com/vi/77MIiEtJ8kY/maxresdefault.jpg",
+      "uploadDate": "2024-01-01",
+      "contentUrl": "https://www.youtube.com/watch?v=77MIiEtJ8kY",
+      "embedUrl": "https://www.youtube.com/embed/77MIiEtJ8kY"
     }
   ]
 }
 </script>
+<script src="navigation.js" defer></script>
 <script defer src="/posthog-web.js"></script>
+<style>
+.yt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.yt-card {
+  background: var(--surface-2, #1a1b1e);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.yt-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.yt-thumb {
+  position: relative;
+  aspect-ratio: 16/9;
+  cursor: pointer;
+  overflow: hidden;
+}
+.yt-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.yt-thumb:hover img {
+  transform: scale(1.05);
+}
+.yt-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.yt-thumb:hover .yt-play {
+  opacity: 1;
+}
+.yt-play svg {
+  width: 68px;
+  height: 48px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+.yt-card-body {
+  padding: 1rem;
+}
+.yt-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+}
+.yt-card iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+}
+.channel-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 3rem 0 1.5rem;
+  flex-wrap: wrap;
+}
+.channel-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.channel-badge {
+  font-size: 2rem;
+}
+.channel-link {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--accent, #6c8aff);
+  text-decoration: none;
+}
+.channel-link:hover {
+  text-decoration: underline;
+}
+.channel-desc {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted, #9ca3af);
+  max-width: 60ch;
+}
+</style>
 </head>
 <body>
 
@@ -81,22 +190,93 @@
 <main>
 
 <section class="page-head">
-  <h1>YouTube</h1>
+  <h1>YouTube Channels</h1>
+  <p>I run two YouTube channels: Moore Family Lights for animated holiday light shows, and Free Flower Farm for our small flower growing operation in Alabama.</p>
 </section>
 
-<section class="coming-soon">
-  <div class="cs-badge">💡</div>
-  <h2>Moore Family Lights</h2>
-  <p>Moore Family Lights is my YouTube channel for animated light shows, where music is sequenced to thousands of individually controllable lights. More project builds and maker content are on the way.</p>
-  <a class="btn primary youtube-link" href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Watch Moore Family Lights on YouTube</a>
+<section>
+  <div class="channel-header">
+    <span class="channel-badge">💡</span>
+    <h2>Moore Family Lights</h2>
+    <a class="channel-link" href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Subscribe on YouTube →</a>
+  </div>
+  <p class="channel-desc">Animated holiday light shows where music is sequenced to thousands of individually controllable lights. Each video is a full light show recorded from our yard in Alabama.</p>
+  
+  <div class="yt-grid">
+    <article class="yt-card">
+      <div class="yt-thumb" data-video="XPNt3yNuMpA" role="button" tabindex="0" aria-label="Play video">
+        <img src="https://i.ytimg.com/vi/XPNt3yNuMpA/hqdefault.jpg" alt="Moore Family Lights 2024" width="480" height="360" loading="eager" />
+        <div class="yt-play"><svg viewBox="0 0 68 48"><path fill="#f00" d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.7c-2.9.8-5.2 3.1-6 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3.1 5.2 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5c2.9-.8 5.2-3.1 6-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path fill="#fff" d="M27 34l18-10-18-10z"/></svg></div>
+      </div>
+      <div class="yt-card-body">
+        <h3 class="yt-card-title">Holiday Light Show 2024</h3>
+      </div>
+    </article>
+    
+    <article class="yt-card">
+      <div class="yt-thumb" data-video="77MIiEtJ8kY" role="button" tabindex="0" aria-label="Play video">
+        <img src="https://i.ytimg.com/vi/77MIiEtJ8kY/hqdefault.jpg" alt="Light show" width="480" height="360" loading="lazy" />
+        <div class="yt-play"><svg viewBox="0 0 68 48"><path fill="#f00" d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.7c-2.9.8-5.2 3.1-6 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3.1 5.2 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5c2.9-.8 5.2-3.1 6-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path fill="#fff" d="M27 34l18-10-18-10z"/></svg></div>
+      </div>
+      <div class="yt-card-body">
+        <h3 class="yt-card-title">Christmas Light Show</h3>
+      </div>
+    </article>
+    
+    <article class="yt-card">
+      <div class="yt-thumb" data-video="_xh8vk-vcpA" role="button" tabindex="0" aria-label="Play video">
+        <img src="https://i.ytimg.com/vi/_xh8vk-vcpA/hqdefault.jpg" alt="Light show" width="480" height="360" loading="lazy" />
+        <div class="yt-play"><svg viewBox="0 0 68 48"><path fill="#f00" d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.7c-2.9.8-5.2 3.1-6 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3.1 5.2 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5c2.9-.8 5.2-3.1 6-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path fill="#fff" d="M27 34l18-10-18-10z"/></svg></div>
+      </div>
+      <div class="yt-card-body">
+        <h3 class="yt-card-title">Animated Light Display</h3>
+      </div>
+    </article>
+    
+    <article class="yt-card">
+      <div class="yt-thumb" data-video="AhKDSvY5TE0" role="button" tabindex="0" aria-label="Play video">
+        <img src="https://i.ytimg.com/vi/AhKDSvY5TE0/hqdefault.jpg" alt="Light show" width="480" height="360" loading="lazy" />
+        <div class="yt-play"><svg viewBox="0 0 68 48"><path fill="#f00" d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.7c-2.9.8-5.2 3.1-6 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3.1 5.2 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5c2.9-.8 5.2-3.1 6-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path fill="#fff" d="M27 34l18-10-18-10z"/></svg></div>
+      </div>
+      <div class="yt-card-body">
+        <h3 class="yt-card-title">Holiday Music Sequence</h3>
+      </div>
+    </article>
+    
+    <article class="yt-card">
+      <div class="yt-thumb" data-video="GjvO-RBzS7o" role="button" tabindex="0" aria-label="Play video">
+        <img src="https://i.ytimg.com/vi/GjvO-RBzS7o/hqdefault.jpg" alt="Light show" width="480" height="360" loading="lazy" />
+        <div class="yt-play"><svg viewBox="0 0 68 48"><path fill="#f00" d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.7c-2.9.8-5.2 3.1-6 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3.1 5.2 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5c2.9-.8 5.2-3.1 6-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path fill="#fff" d="M27 34l18-10-18-10z"/></svg></div>
+      </div>
+      <div class="yt-card-body">
+        <h3 class="yt-card-title">Synchronized Light Show</h3>
+      </div>
+    </article>
+    
+    <article class="yt-card">
+      <div class="yt-thumb" data-video="bqnDHiCpekM" role="button" tabindex="0" aria-label="Play video">
+        <img src="https://i.ytimg.com/vi/bqnDHiCpekM/hqdefault.jpg" alt="Light show" width="480" height="360" loading="lazy" />
+        <div class="yt-play"><svg viewBox="0 0 68 48"><path fill="#f00" d="M66.5 7.7c-.8-2.9-3.1-5.2-6-6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.7c-2.9.8-5.2 3.1-6 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3.1 5.2 6 6C12.8 47.8 34 47.8 34 47.8s21.2 0 26.5-1.5c2.9-.8 5.2-3.1 6-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path fill="#fff" d="M27 34l18-10-18-10z"/></svg></div>
+      </div>
+      <div class="yt-card-body">
+        <h3 class="yt-card-title">Light Show Performance</h3>
+      </div>
+    </article>
+  </div>
+  
+  <p><a href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">View all videos on YouTube →</a></p>
 </section>
 
-<section class="coming-soon">
-  <div class="cs-badge">🌸</div>
-  <h2>Free Flower Farm</h2>
-  <p>Free Flower Farm is our YouTube channel for our small flower farm in Alabama, where we grow flowers and give them away to others as a gesture of kindness.</p>
-  <a class="btn primary youtube-link" href="https://www.youtube.com/@freeflowerfarm" target="_blank" rel="noopener">Watch Free Flower Farm on YouTube</a>
-  <a class="btn primary" href="contact.html">Get in touch</a>
+<section>
+  <div class="channel-header">
+    <span class="channel-badge">🌸</span>
+    <h2>Free Flower Farm</h2>
+    <a class="channel-link" href="https://www.youtube.com/@freeflowerfarm" target="_blank" rel="noopener">Subscribe on YouTube →</a>
+  </div>
+  <p class="channel-desc">We are a small flower farm in Alabama, growing flowers on less than half an acre. We give our flowers away to others as a gesture of kindness. These videos show how we grow beautiful bouquets from seeds at home.</p>
+  
+  <p>Visit our channel to see videos about summer flowers, seed germination, zinnias, sunflowers, and flower arrangements.</p>
+  <p><a class="btn primary" href="https://www.youtube.com/@freeflowerfarm" target="_blank" rel="noopener">Watch Free Flower Farm on YouTube</a></p>
 </section>
 
 </main>
@@ -109,9 +289,31 @@
     <a href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Moore Family Lights on YouTube</a>
     <a href="https://www.youtube.com/@freeflowerfarm" target="_blank" rel="noopener">Free Flower Farm on YouTube</a>
   </div>
-<address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address>
+  <address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address>
 </footer>
 
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.querySelectorAll('.yt-thumb[data-video]').forEach(function(thumb) {
+  function play() {
+    var videoId = thumb.getAttribute('data-video');
+    var card = thumb.closest('.yt-card');
+    var iframe = document.createElement('iframe');
+    iframe.setAttribute('src', 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0');
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('title', 'YouTube video');
+    thumb.replaceWith(iframe);
+  }
+  thumb.addEventListener('click', play);
+  thumb.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      play();
+    }
+  });
+});
+</script>
 </body>
 </html>

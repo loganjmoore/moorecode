@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Claude Opus 5.6, 3D Builds, and What I Noticed</title>
+<meta name="description" content="Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026. Here is what a solo developer thinks about the new 3D Builds feature and improved coding." />
+<link rel="canonical" href="https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="MooreCode blog RSS" href="/rss.xml" />
+<meta property="og:title" content="Claude Opus 5.6, 3D Builds, and What I Noticed" />
+<meta property="og:description" content="Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026. Here is what a solo developer thinks about the new 3D Builds feature and improved coding." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Claude Opus 5.6, 3D Builds, and What I Noticed" />
+<meta name="twitter:description" content="Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026. Here is what a solo developer thinks about the new 3D Builds feature and improved coding." />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html#post",
+      "headline": "Claude Opus 5.6, 3D Builds, and What I Noticed",
+      "description": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026. Here is what a solo developer thinks about the new 3D Builds feature and improved coding.",
+      "url": "https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "articleSection": "AI news",
+      "wordCount": 820,
+      "image": "https://moorecode.com/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp",
+      "author": {"@id": "https://moorecode.com/#logan"},
+      "publisher": {"@id": "https://moorecode.com/#logan"},
+      "isPartOf": {"@id": "https://moorecode.com/blog/#blog"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://moorecode.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://moorecode.com/blog/"},
+        {"@type": "ListItem", "position": 3, "name": "Claude Opus 5.6, 3D Builds, and What I Noticed"}
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": ["https://github.com/loganjmoore"],
+      "worksFor": {"@type": "Organization", "name": "BrightPrompt Consulting LLC"}
+    },
+    {"@type": "Blog", "@id": "https://moorecode.com/blog/#blog", "name": "MooreCode blog", "url": "https://moorecode.com/blog/"}
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-text">moorecode</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">Claude Opus 5.6</li>
+  </ol>
+</nav>
+<header class="post-head">
+  <p class="post-meta"><time datetime="2026-12-29">December 29, 2026</time> · By Logan Moore · AI news · 4 min read</p>
+  <h1>Claude Opus 5.6, 3D Builds, and What I Noticed</h1>
+</header>
+<picture>
+  <source srcset="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" type="image/webp" />
+  <img class="post-cover" src="/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.jpg" width="1200" height="630" alt="Illustration of a 3D cube being constructed from code blocks with the Anthropic brand colors" loading="eager" decoding="async" />
+</picture>
+
+<section class="prose">
+<p class="lede">Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026, just before the holidays. I have been using Claude for coding and documentation work, so I wanted to share my initial thoughts on what changed and what it means for people building software.</p>
+
+<h2>The upgrade from 5.5</h2>
+<p>Both models improve on their September 2026 predecessors. According to <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic's announcement</a>, Opus 5.6 is "more conscientious than Opus 5.5, reading sources deeply and doing more to check its work." That phrasing stood out to me because it describes a behavior I actually want from an AI assistant.</p>
+<p>The improvements in vision and spatial awareness are significant. Anthropic specifically mentions building simulations and visualizations, front-end web work, reading dense charts and documents, and creating 3D models. For someone who does both iOS apps and web projects, that range of capabilities matters.</p>
+
+<h2>What is Claude 3D Builds?</h2>
+<p>The headline feature is Claude 3D Builds, a new artifact type where Claude can create and refine 3D models from instructions. I do 3D printing as a hobby, so this caught my attention immediately.</p>
+<p>The idea is that you describe what you want, and Claude generates a 3D model you can iterate on. Anthropic shows examples of things like mechanical parts and simple objects. For someone who already knows CAD software, this might feel like a shortcut for quick prototypes. For someone who does not, it lowers the barrier to getting a rough 3D shape to start from.</p>
+<p>I have not tested this extensively yet, but the concept connects to real work I do. When I print custom brackets or mounts, I often start with a rough idea and refine it through several print iterations. If an AI can get me closer to the final shape in the first draft, that saves filament and time.</p>
+
+<h2>The safety guardrails</h2>
+<p>Anthropic held back the Opus 5.6 release to strengthen safeguards around biology, cybersecurity, cryptography, and AI research. They note that the model meets their CB-2 threshold, which triggers additional protections under their Responsible Scaling Policy.</p>
+<p>For everyday development work, these guardrails are mostly invisible. But it is worth knowing they exist. If you work in areas that touch on those topics, some requests may get redirected to earlier models. Anthropic says they started conservative and will narrow the restrictions over time as they reduce false positives.</p>
+
+<h2>Sonnet 5.6 on the free plan</h2>
+<p>Sonnet 5.6 is now the default model on Claude's free tier. That is a meaningful change for people who want to try the technology without committing to a subscription. The free plan getting "near-frontier intelligence" (Anthropic's words) makes it easier to experiment and decide if the paid features are worth it.</p>
+<p>For small businesses evaluating AI tools, being able to test real capabilities without a credit card is helpful. It lowers the risk of adopting something that does not fit your workflow.</p>
+
+<h2>Pricing stayed flat</h2>
+<p>The API pricing for both models matches the 5.5 versions: $4 per million input tokens and $20 per million output tokens for Opus, $2 and $10 for Sonnet. That consistency makes budget planning easier. If you are already using Claude in your workflow, the cost structure does not change when you upgrade.</p>
+
+<h2>My practical view</h2>
+<p>Claude Opus 5.6 looks like a solid upgrade. The improved source reading and self-checking behavior could reduce the back-and-forth I sometimes have when the model misses context. The 3D Builds feature is genuinely interesting for anyone who does design or prototyping work.</p>
+<p>I will keep using Claude for coding assistance and documentation. The models have been reliable for my work, and this release seems to make them better at the things I already value: understanding what I am asking, reading code carefully, and generating useful responses without excessive hand-holding.</p>
+
+<h2>Further reading</h2>
+<ul>
+  <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic's Claude Opus 5.6 and Sonnet 5.6 announcement</a></li>
+  <li><a href="https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/" target="_blank" rel="noopener">TechCrunch coverage of the release</a></li>
+</ul>
+
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
+
+</article>
+</main>
+
+<footer><p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Moore Family Lights on YouTube</a><a href="https://www.youtube.com/@freeflowerfarm" target="_blank" rel="noopener">Free Flower Farm on YouTube</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
