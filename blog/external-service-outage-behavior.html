@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>How should an app behave when an external service is unavailable?</title>
-<meta name="description" content="When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features." />
+<meta name="description" content="When an external service is down, stop promising dependent results, preserve recoverable user work, and keep independent features usable." />
 <link rel="canonical" href="https://moorecode.com/blog/external-service-outage-behavior.html" />
 <meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
 <meta name="theme-color" content="#151715" />
@@ -16,7 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
 <link rel="alternate" type="application/rss+xml" title="MooreCode blog RSS" href="/rss.xml" />
 <meta property="og:title" content="How should an app behave when an external service is unavailable?" />
-<meta property="og:description" content="When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior." />
+<meta property="og:description" content="When an external service is down, stop promising dependent results, preserve recoverable user work, and keep independent features usable." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/external-service-outage-behavior.html" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -30,7 +30,7 @@
       "@type": "BlogPosting",
       "@id": "https://moorecode.com/blog/external-service-outage-behavior.html#post",
       "headline": "How should an app behave when an external service is unavailable?",
-      "description": "When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior.",
+      "description": "When an external service is down, stop promising dependent results, preserve recoverable user work, and keep independent features usable.",
       "url": "https://moorecode.com/blog/external-service-outage-behavior.html",
       "mainEntityOfPage": "https://moorecode.com/blog/external-service-outage-behavior.html",
       "datePublished": "2026-12-21",
@@ -173,7 +173,7 @@
 <nav class="toc" aria-label="Table of contents">
   <h2>Contents</h2>
   <ol>
-    <li><a href="#map-the-dependency-39-s-role">Map the dependency&#39;s role</a></li>
+    <li><a href="#map-the-dependency-s-role">Map the dependency&#39;s role</a></li>
     <li><a href="#bound-waiting-and-repetition">Bound waiting and repetition</a></li>
     <li><a href="#communicate-the-actual-state">Communicate the actual state</a></li>
     <li><a href="#a-fictional-report-conversion-outage">A fictional report conversion outage</a></li>
@@ -182,9 +182,10 @@
   </ol>
 </nav>
 
-<p class="lede">When an external service is unavailable, stop promising results that depend on it, preserve recoverable user work, and keep independent features usable where the product supports that behavior. Degraded operation is a deliberately limited mode in which some capabilities remain available. It should be designed and tested, not improvised by swallowing errors and showing success.</p>
 
-<h2 id="map-the-dependency-39-s-role">Map the dependency&#39;s role</h2>
+<p class="lede">When an external service is down, stop promising dependent results, preserve recoverable user work, and keep independent features usable. Degraded operation is a deliberately limited mode in which some capabilities remain available. It should be designed and tested, not improvised by swallowing errors and showing success.</p>
+
+<h2 id="map-the-dependency-s-role">Map the dependency&#39;s role</h2>
 
 <p>Identify whether the service is essential to every request or only to a specific action. A document conversion service may affect exports while leaving browsing intact. An identity service may affect new sign-ins differently from already authenticated sessions. The appropriate response depends on the application&#39;s actual architecture and access rules.</p>
 

@@ -166,7 +166,7 @@ Only for the behavior the flag actually controls. It does not reverse migrations
 
 @ plan-app-release-rollback | What makes an app release rollback plan usable? | Software engineering
 
-A usable rollback plan identifies the last known working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work again. It must account for data and configuration changes as well as application code. "Deploy the previous version" is incomplete when the new release has changed what that version expects to read. A rollback plan is a documented route back to a verified working state.
+A usable rollback plan names the last working release, the conditions for reverting, the exact recovery action, and the checks that prove users can work. It must account for data and configuration changes as well as application code. "Deploy the previous version" is incomplete when the new release has changed what that version expects to read. A rollback plan is a documented route back to a verified working state.
 
 ## Define the decision before release
 
@@ -222,7 +222,7 @@ After the representative affected workflow succeeds and the recovered environmen
 
 @ small-project-dependency-upgrade | How do you review a dependency upgrade in a small project? | Software engineering
 
-Review a dependency upgrade by identifying where the dependency affects your application, reading the changes relevant to that usage, and testing the user workflows that cross that boundary. A successful installation is only the first check. Keep the upgrade narrow enough that a failure can be connected to a specific change and reversed if necessary. A dependency upgrade is a change to software that your project relies on to build or run.
+Review a dependency upgrade: find where it affects your app, read the changes relevant to that usage, and test the user workflows that cross it. A successful installation is only the first check. Keep the upgrade narrow enough that a failure can be connected to a specific change and reversed if necessary. A dependency upgrade is a change to software that your project relies on to build or run.
 
 ## Find the actual usage surface
 
