@@ -29,8 +29,8 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "BlogPosting",
-      "@id": "https://moorecode.com/blog/open-source-ai-models-you-can-run-locally-december-2026.html#post",
+      "@type": "NewsArticle",
+      "@id": "https://moorecode.com/blog/open-source-ai-models-you-can-run-locally-december-2026.html#article",
       "headline": "Open Source AI Models You Can Run Locally (December 2026)",
       "description": "Meta released Muse Glimmer 1.5 and Mistral shipped Mistral 5 in December 2026. Here is what local AI models mean for indie developers.",
       "url": "https://moorecode.com/blog/open-source-ai-models-you-can-run-locally-december-2026.html",
@@ -73,6 +73,7 @@
     <a href="/hobbies.html">Hobbies</a>
     <a href="/youtube.html">YouTube</a>
     <a href="/about.html">About</a>
+    <a href="/ai-news/">AI News</a>
     <a href="/blog/" class="active">Blog</a>
     <a href="/contact.html">Contact</a>
   </nav>
@@ -115,9 +116,9 @@
 <p>The tradeoff is capability. Cloud models from OpenAI and Anthropic are still ahead in raw intelligence. But the gap keeps narrowing, and for many everyday tasks, a good local model is plenty capable.</p>
 
 <h2>Mistral 5 Flash and Nano</h2>
-<p>Mistral released two models on December 17: Mistral 5 Flash (422B total parameters, 24B active) and Mistral 5 Nano (95B total, 7B active). Both are mixture-of-experts architectures with 1 million token context windows.</p>
+<p>Mistral released two models on December 17: Mistral 5 Flash (422B total parameters, 24B active) and Mistral 5 Nano (95B total, 6.7B active). Both are mixture-of-experts architectures with 1 million token context windows (vendor-reported specifications).</p>
 <p>These models are multimodal, accepting text and images. Mistral trained them jointly with NVIDIA, which suggests the hardware optimization is solid.</p>
-<p>The licensing is more complex than Meta's Apache 2.0 approach. Mistral 5 uses a "Mistral 5 Ecosystem License" that requires a separate commercial agreement if your company has more than $1 billion in revenue, or if you are running a model-as-a-service business. For most small businesses and indie developers, this is not a barrier. But it is worth reading the terms before you build something commercial on top of it.</p>
+<p>The licensing is more complex than Meta's Apache 2.0 approach. Mistral 5 uses the "Mistral Ecosystem Open-Weight License" that requires a separate commercial agreement if your company has more than $1 billion in revenue, or if you are running a model-as-a-service business. For most small businesses and indie developers, this is not a barrier. But it is worth reading the terms before you build something commercial on top of it.</p>
 
 <h2>Hardware requirements</h2>
 <p>The practical question is whether you can actually run these models:</p>
