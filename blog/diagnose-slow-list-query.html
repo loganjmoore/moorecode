@@ -20,7 +20,9 @@
 <meta property="og:description" content="Investigate a slow list by measuring where its time goes, reproducing the same query with representative data, and checking how much work the database and application perform." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/diagnose-slow-list-query.html" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/diagnose-slow-list-query.svg" />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/diagnose-slow-list-query.svg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +78,29 @@
       ]
     },
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/diagnose-slow-list-query.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moorecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://moorecode.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "investigate a slow database-backed list?"
+        }
+      ]
+    },
+    {
       "@type": "Person",
       "@id": "https://moorecode.com/#logan",
       "name": "Logan Moore",
@@ -126,8 +151,15 @@
 
 <main>
 <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">investigate a slow database-backed list?</li>
+  </ol>
+</nav>
 <header class="post-head">
-  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering · 3 min read</p>
   <h1>How do you investigate a slow database-backed list?</h1>
 </header>
 <img class="post-cover" src="/blog/covers/diagnose-slow-list-query.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you investigate a slow database-backed list?" decoding="async" />
@@ -190,6 +222,10 @@
 <p>Only within their tested conditions. Data size, concurrency, hardware, and caching can differ. Report those limits and verify the relevant environment before making broader claims.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
 
 </article>
 </main>

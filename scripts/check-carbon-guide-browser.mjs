@@ -24,6 +24,7 @@ try {
     try {
       assert.equal((await page.goto(origin + '/blog/')).status(), 200);
       await page.getByRole('button', { name: 'No thanks', exact: true }).click();
+      await page.locator('details.blog-browse summary').click();
       const link = page.getByRole('link', { name: 'Understand carbon 3D printing', exact: true });
       assert.equal(await link.count(), 1);
       await link.focus();

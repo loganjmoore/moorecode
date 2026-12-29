@@ -338,6 +338,17 @@ section h2 {
   padding: 22px 0;
   border-bottom: 1px solid var(--border);
 }
+.proof-list.has-logos li {
+  grid-template-columns: 48px 72px minmax(180px, 0.55fr) minmax(260px, 1fr);
+  align-items: center;
+}
+.proof-list.has-logos li img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  align-self: center;
+}
 
 .proof-list h3,
 .proof-list p {
@@ -1685,6 +1696,16 @@ section h2 {
   letter-spacing: 1px;
 }
 
+.hobby-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.hobby-thumbs img {
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
 /* ---------- Coming soon (YouTube) ---------- */
 .coming-soon {
   max-width: 720px;
@@ -1774,6 +1795,7 @@ footer p { margin: 0; }
 
 footer .foot-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
 }
 
@@ -1858,6 +1880,10 @@ footer .foot-links a:hover { color: var(--accent); }
   .page-head { padding: 48px 24px 16px; }
   .apps, .explore, .coverage, .portfolio-proof, .consulting-bridge, .consulting-capabilities, .prose, .contact, .hobby { padding-left: 20px; padding-right: 20px; }
   .proof-list li { grid-template-columns: 1fr; gap: 8px; }
+  .proof-list.has-logos li { grid-template-columns: 48px 1fr; gap: 12px; align-items: start; }
+  .proof-list.has-logos li .platform { grid-column: 2; }
+  .proof-list.has-logos li h3 { grid-column: 2; }
+  .proof-list.has-logos li p { grid-column: 2; }
   .proof-list .platform { margin-top: 0; }
   .coverage-links { grid-template-columns: 1fr; }
   .consulting-capabilities th,

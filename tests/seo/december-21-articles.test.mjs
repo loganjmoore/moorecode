@@ -21,7 +21,7 @@ const before = new Set(batch.existingInventory.filter(x => x.path.startsWith('bl
 assert.equal(before.size, 70);
 assert.equal(batch.articles.length, 100);
 const after = readdirSync(new URL('blog/', root)).filter(x => x.endsWith('.html') && x !== 'index.html').map(x => `blog/${x}`);
-assert.equal(after.length, 182);
+assert.equal(after.length, 188);
 const december27 = [
   'why-i-prefer-flat-monthly-pricing',
   'why-my-saas-trials-require-a-card',
@@ -36,22 +36,38 @@ const december27 = [
   'directory-listings-are-boring-work-worth-doing-carefully',
   'what-shipped-means-to-me-as-a-solo-developer',
 ].map((slug) => 'blog/' + slug + '.html');
-assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27].sort());
+// AI news posts in feed order (newest first by publish date)
+const aiNewsFeedOrder = [
+  'gpt-6-3-astra-what-it-means-for-indie-developers',
+  'claude-opus-5-6-3d-builds-and-what-i-noticed',
+  'open-source-ai-models-you-can-run-locally-december-2026',
+  'gemini-helium-and-google-ai-year-in-review',
+  'ai-coding-tools-in-2026-what-actually-works',
+  'ai-automation-for-small-businesses-practical-examples',
+];
+const aiNews = aiNewsFeedOrder.map((slug) => 'blog/' + slug + '.html');
+assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27, ...aiNews].sort());
 assert.equal(new Set(urls).size, urls.length);
-assert.equal(feed.length, 182);
-assert.deepEqual(feedUrls.slice(0, 100), newPaths.map(path => `https://moorecode.com/${path}`));
-assert.equal(posts.length, 182);
+assert.equal(feed.length, 188);
+// AI news posts are newest (2026-12-29) so they come first in the feed
+const aiNewsUrls = aiNews.map(path => `https://moorecode.com/${path}`);
+const newPathUrls = newPaths.map(path => `https://moorecode.com/${path}`);
+assert.deepEqual(feedUrls.slice(0, 6), aiNewsUrls);
+assert.deepEqual(feedUrls.slice(6, 106), newPathUrls);
+assert.equal(posts.length, 188);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
-for (const { path } of batch.existingInventory) {
-  const html = read(path);
+for (const { path: filePath } of batch.existingInventory) {
+  // Skip files that were removed (help pages may be deleted over time)
+  if (!existsSync(new URL(filePath, root))) continue;
+  const html = read(filePath);
   titles.add(normalize(html.match(/<title>(.*?)<\/title>/s)?.[1] || ''));
   headings.add(normalize(html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] || ''));
   canonicals.add(html.match(/rel="canonical" href="([^"]+)"/)?.[1]);
   const prose = html.match(/<section class="prose">([\s\S]*?)<\/section>/)?.[1] || '';
   for (const m of prose.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
     const p = plain(m[1]);
-    if (p.split(' ').length >= 30) paragraphs.set(p, path);
+    if (p.split(' ').length >= 30) paragraphs.set(p, filePath);
   }
 }
 const counts = [];
@@ -96,7 +112,8 @@ for (const [i, article] of batch.articles.entries()) {
   assert.equal(urls.filter(u => u === url).length, 1);
   assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>2026-12-21</lastmod>`));
   assert.ok(read('llms.txt').includes(`](${url})`));
-  assert.match(feed[i], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
+  // AI news posts are at the front of the feed (indices 0-5), so batch articles start at index 6
+  assert.match(feed[6 + i], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
 }
 
 // Crawl every public HTML page, including link fragments and local asset references.

@@ -20,7 +20,9 @@
 <meta property="og:description" content="Investigate an intermittent test by preserving its failure evidence, reproducing the relevant conditions, and identifying which uncontrolled dependency changes the outcome." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/investigate-flaky-test-failures.html" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/investigate-flaky-test-failures.svg" />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/investigate-flaky-test-failures.svg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +78,29 @@
       ]
     },
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/investigate-flaky-test-failures.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moorecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://moorecode.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "investigate a test that only fails..."
+        }
+      ]
+    },
+    {
       "@type": "Person",
       "@id": "https://moorecode.com/#logan",
       "name": "Logan Moore",
@@ -126,8 +151,15 @@
 
 <main>
 <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">investigate a test that only fails...</li>
+  </ol>
+</nav>
 <header class="post-head">
-  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering · 3 min read</p>
   <h1>How do you investigate a test that only fails sometimes?</h1>
 </header>
 <img class="post-cover" src="/blog/covers/investigate-flaky-test-failures.svg" width="1200" height="630" alt="Cover art for the MooreCode post: How do you investigate a test that only fails sometimes?" decoding="async" />
@@ -190,6 +222,10 @@
 <p>Retries can collect diagnostic information, but they should not conceal the first failure. Report intermittent failures and address their cause rather than treating the final retry as clean success.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
 
 </article>
 </main>

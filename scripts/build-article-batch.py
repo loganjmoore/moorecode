@@ -69,23 +69,42 @@ existing = {x['path'] for x in manifest['existingInventory']}
 assert not existing & {f"blog/{a['slug']}.html" for a in articles}
 
 template = (ROOT / "blog/acceptance-criteria-internal-business-tool.html").read_text()
-old_title = "Acceptance criteria template for an internal business tool"
+old_title_full = "Acceptance criteria template for an internal business tool | MooreCode"
+old_title_base = "Acceptance criteria template for an internal business tool"
 old_description = "Write observable acceptance checks for an internal tool, including invalid inputs, permissions, exports, and handover evidence."
 old_slug = "acceptance-criteria-internal-business-tool"
 graph_pattern = r'(<script type="application/ld\+json">)\s*([\s\S]*?)(</script>)'
 base_graph = json.loads(re.search(graph_pattern, template)[2])
+old_breadcrumb_name = "Acceptance criteria template for an..."
 for a in articles:
     url = f"{SITE}/blog/{a['slug']}.html"
-    page = template.replace(old_title, esc(a['title'])).replace(old_description, esc(a['description'])).replace(old_slug, a['slug'])
+    # Replace title in all locations (og:title, h1, alt text, <title>)
+    page = template.replace(old_title_base, esc(a['title']))
+    page = page.replace(old_description, esc(a['description'])).replace(old_slug, a['slug'])
     graph = json.loads(json.dumps(base_graph))
     post = graph['@graph'][0]
     post.update({'@id': url + '#post', 'headline': a['title'], 'description': a['description'],
                  'url': url, 'mainEntityOfPage': url, 'datePublished': DATE, 'dateModified': DATE,
                  'articleSection': a['category']})
     graph['@graph'][1].update({'@id': url + '#faq', 'mainEntity': a['faq']})
+    # Update BreadcrumbList JSON-LD (match update-blog-posts.py logic)
+    def get_short_title(full_title):
+        title = re.sub(r'^(How do you|What is|When should|Why does|Can you|Should you)\s+', '', full_title, flags=re.IGNORECASE)
+        if len(title) > 40:
+            title = title[:37].rsplit(' ', 1)[0] + '...'
+        return title
+    breadcrumb = next((n for n in graph['@graph'] if n['@type'] == 'BreadcrumbList'), None)
+    if breadcrumb:
+        breadcrumb['@id'] = url + '#breadcrumb'
+        breadcrumb_name = get_short_title(a['title'])
+        breadcrumb['itemListElement'][2]['name'] = breadcrumb_name
     page = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(graph, indent=2, ensure_ascii=False).replace('<', '\\u003c') + '\n' + m[3], page)
     page = page.replace('December 20, 2026 · By Logan Moore · Consulting decisions',
                         'December 21, 2026 · By Logan Moore · ' + esc(a['category']))
+    # Update visual breadcrumb (using same short title logic)
+    visual_breadcrumb_name = get_short_title(a['title'])
+    page = page.replace(f'<li aria-current="page">{old_breadcrumb_name}</li>',
+                        f'<li aria-current="page">{esc(visual_breadcrumb_name)}</li>')
     page = re.sub(r'<section class="prose">[\s\S]*?</section>',
                   lambda _: '<section class="prose">\n' + a['body'] + '\n<p><a href="/blog/">Browse all MooreCode articles</a></p>\n</section>', page)
     outputs[f"blog/{a['slug']}.html"] = page
@@ -103,7 +122,7 @@ index = (ROOT / 'blog/index.html').read_text()
 index_graph = json.loads(re.search(graph_pattern, index)[2])
 blog = next(n for n in index_graph['@graph'] if n['@type'] == 'Blog')
 blog['blogPost'] = [{'@id': url + '#post'} for url in urls] + [x for x in blog['blogPost'] if x['@id'].removesuffix('#post') not in urls]
-assert len(blog['blogPost']) == 182
+assert len(blog['blogPost']) == 188
 index = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(index_graph, indent=2, ensure_ascii=False) + '\n' + m[3], index)
 cards = '\n\n'.join(f'''  <li class="post-card">
     <div>
@@ -146,7 +165,7 @@ outputs['sitemap.xml'] = sitemap
 llms = (ROOT / 'llms.txt').read_text()
 section = '\n## December 21 engineering and maker articles\n\n'
 llms = re.sub(re.escape(section) + r'[\s\S]*?(?=\n## Help center)', '', llms)
-lines = '\n'.join(f"- [{a['title']} | MooreCode]({url}): {a['description']}" for a, url in zip(articles, urls))
+lines = '\n'.join(f"- [{a['title']}]({url}): {a['description']}" for a, url in zip(articles, urls))
 assert '\n## Help center' in llms
 outputs['llms.txt'] = llms.replace('\n## Help center', section + lines + '\n\n## Help center', 1)
 manifest['articles'] = [{k: v for k, v in a.items() if k not in ('body', 'faq')} for a in articles]

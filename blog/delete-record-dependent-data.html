@@ -20,7 +20,9 @@
 <meta property="og:description" content="Decide what happens to related data before allowing a record to be deleted." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://moorecode.com/blog/delete-record-dependent-data.html" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/delete-record-dependent-data.svg" />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/delete-record-dependent-data.svg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +78,29 @@
       ]
     },
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/delete-record-dependent-data.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moorecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://moorecode.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What should happen to related data..."
+        }
+      ]
+    },
+    {
       "@type": "Person",
       "@id": "https://moorecode.com/#logan",
       "name": "Logan Moore",
@@ -126,8 +151,15 @@
 
 <main>
 <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">What should happen to related data...</li>
+  </ol>
+</nav>
 <header class="post-head">
-  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering</p>
+  <p class="post-meta">December 21, 2026 · By Logan Moore · Software engineering · 3 min read</p>
   <h1>What should happen to related data when a record is deleted?</h1>
 </header>
 <img class="post-cover" src="/blog/covers/delete-record-dependent-data.svg" width="1200" height="630" alt="Cover art for the MooreCode post: What should happen to related data when a record is deleted?" decoding="async" />
@@ -190,6 +222,10 @@
 <p>That depends on the operation&#39;s design. Either restore a consistent state or retain an explicit pending-deletion state with a repair path. Do not silently leave the application between those two outcomes.</p>
 <p><a href="/blog/">Browse all MooreCode articles</a></p>
 </section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
 
 </article>
 </main>

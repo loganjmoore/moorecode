@@ -38,9 +38,15 @@
       "datePublished": "2026-10-17",
       "dateModified": "2026-10-17",
       "image": "https://moorecode.com/blog/images/3d-scanning-to-printing-repair-scale-slice.svg",
-      "author": { "@id": "https://moorecode.com/#logan" },
-      "publisher": { "@id": "https://moorecode.com/#logan" },
-      "isPartOf": { "@id": "https://moorecode.com/blog/#blog" }
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
     },
     {
       "@type": "FAQPage",
@@ -49,22 +55,57 @@
         {
           "@type": "Question",
           "name": "Can a 3D scan be printed directly?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A 3D scan can be printed directly only when its mesh is already closed, correctly scaled, free of unwanted geometry, thick enough, and accepted by the slicer. Most scans need at least cleanup, a scale check, and a layer-by-layer preview first." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 3D scan can be printed directly only when its mesh is already closed, correctly scaled, free of unwanted geometry, thick enough, and accepted by the slicer. Most scans need at least cleanup, a scale check, and a layer-by-layer preview first."
+          }
         },
         {
           "@type": "Question",
           "name": "Is STL or 3MF better for a repaired scan?",
-          "acceptedAnswer": { "@type": "Answer", "text": "3MF is safer when the software supports it because the format records a unit of scale. STL remains widely compatible, but confirm the import unit and measure the model again after opening it in the slicer." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3MF is safer when the software supports it because the format records a unit of scale. STL remains widely compatible, but confirm the import unit and measure the model again after opening it in the slicer."
+          }
         },
         {
           "@type": "Question",
           "name": "How do you make a 3D scan watertight?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Remove stray shells, merge duplicate vertices where appropriate, correct flipped normals, close only unintended holes, and resolve non-manifold edges. Inspect the repaired surface because an automatic remesh can close the model while changing useful detail." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Remove stray shells, merge duplicate vertices where appropriate, correct flipped normals, close only unintended holes, and resolve non-manifold edges. Inspect the repaired surface because an automatic remesh can close the model while changing useful detail."
+          }
         },
         {
           "@type": "Question",
           "name": "How accurate does a 3D scan need to be for printing?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A 3D scan needs to be accurate enough for the part's intended test. A display copy can tolerate more surface and dimensional error than a mating cover, clip, bearing seat, or hole pattern, which should be rebuilt or verified with controlled dimensions." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 3D scan needs to be accurate enough for the part's intended test. A display copy can tolerate more surface and dimensional error than a mating cover, clip, bearing seat, or hole pattern, which should be rebuilt or verified with controlled dimensions."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/3d-scanning-to-printing-repair-scale-slice.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moorecode.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://moorecode.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3D Scanning to Printing: Repair,..."
         }
       ]
     },
@@ -74,8 +115,13 @@
       "name": "Logan Moore",
       "url": "https://moorecode.com/",
       "jobTitle": "Solo developer",
-      "sameAs": ["https://github.com/loganjmoore"],
-      "worksFor": { "@type": "Organization", "name": "BrightPrompt Consulting LLC" }
+      "sameAs": [
+        "https://github.com/loganjmoore"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
     },
     {
       "@type": "Blog",
@@ -114,8 +160,15 @@
 
 <main>
 <article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">3D Scanning to Printing: Repair,...</li>
+  </ol>
+</nav>
 <header class="post-head">
-  <p class="post-meta">October 17, 2026 · By Logan Moore</p>
+  <p class="post-meta">October 17, 2026 · By Logan Moore · 2 min read</p>
   <h1>3D Scanning to Printing: Repair, Scale, Slice</h1>
 </header>
 
@@ -206,6 +259,11 @@
   <h3>How accurate does a 3D scan need to be for printing?</h3>
   <p>A 3D scan needs to be accurate enough for the part's intended test. A display copy can tolerate more surface and dimensional error than a mating cover, clip, bearing seat, or hole pattern, which should be rebuilt or verified with controlled dimensions.</p>
 </section>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
+
 </article>
 </main>
 
