@@ -6,7 +6,7 @@
     <description>Practical guides and project notes by Logan Moore about software choices, consulting decisions, everyday app workflows, and 3D printing.</description>
     <language>en-us</language>
     <atom:link href="https://moorecode.com/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
     <image>
       <url>https://moorecode.com/favicon.svg</url>
       <title>MooreCode Blog</title>
@@ -16,7 +16,7 @@
       <title>GPT-6.3 Astra: What It Means for Indie Developers</title>
       <link>https://moorecode.com/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html</guid>
-      <pubDate>Mon, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
       <description>OpenAI released GPT-6.3 Astra in December 2026. Here is what a solo developer in Alabama thinks about the new flagship model and its persistent mode.</description>
       <media:content url="https://moorecode.com/blog/covers/gpt-6-3-astra-what-it-means-for-indie-developers.webp" medium="image" type="image/webp" />
     </item>
@@ -24,7 +24,7 @@
       <title>Claude Opus 5.6, 3D Builds, and What I Noticed</title>
       <link>https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html</guid>
-      <pubDate>Mon, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
       <description>Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026. Here is what a solo developer thinks about the new 3D Builds feature and improved coding.</description>
       <media:content url="https://moorecode.com/blog/covers/claude-opus-5-6-3d-builds-and-what-i-noticed.webp" medium="image" type="image/webp" />
     </item>
@@ -32,7 +32,7 @@
       <title>Open Source AI Models You Can Run Locally (December 2026)</title>
       <link>https://moorecode.com/blog/open-source-ai-models-you-can-run-locally-december-2026.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/open-source-ai-models-you-can-run-locally-december-2026.html</guid>
-      <pubDate>Mon, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
       <description>Meta released Muse Glimmer 1.5 and Mistral shipped Mistral 5 in December 2026. Here is what local AI models mean for indie developers.</description>
       <media:content url="https://moorecode.com/blog/covers/open-source-ai-models-you-can-run-locally-december-2026.webp" medium="image" type="image/webp" />
     </item>
@@ -40,7 +40,7 @@
       <title>Gemini Helium and Google AI Year in Review</title>
       <link>https://moorecode.com/blog/gemini-helium-and-google-ai-year-in-review.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/gemini-helium-and-google-ai-year-in-review.html</guid>
-      <pubDate>Mon, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
       <description>Google released Gemini 2.5 Helium on December 23, 2026 along with agent tools in Firebase and Project Mariner. Here is what it means for developers.</description>
       <media:content url="https://moorecode.com/blog/covers/gemini-helium-and-google-ai-year-in-review.webp" medium="image" type="image/webp" />
     </item>
@@ -48,7 +48,7 @@
       <title>AI Coding Tools in 2026: What Actually Works</title>
       <link>https://moorecode.com/blog/ai-coding-tools-in-2026-what-actually-works.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/ai-coding-tools-in-2026-what-actually-works.html</guid>
-      <pubDate>Mon, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
       <description>A solo developer's honest take on AI coding assistants at the end of 2026, covering Cursor, GitHub Copilot, and what helps versus what just adds noise.</description>
       <media:content url="https://moorecode.com/blog/covers/ai-coding-tools-in-2026-what-actually-works.webp" medium="image" type="image/webp" />
     </item>
@@ -56,7 +56,7 @@
       <title>AI Automation for Small Businesses: Practical Examples</title>
       <link>https://moorecode.com/blog/ai-automation-for-small-businesses-practical-examples.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/ai-automation-for-small-businesses-practical-examples.html</guid>
-      <pubDate>Mon, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
       <description>Real examples of how small businesses are using AI automation in 2026 for customer service, scheduling, invoicing, and inventory without enterprise budgets.</description>
       <media:content url="https://moorecode.com/blog/covers/ai-automation-for-small-businesses-practical-examples.webp" medium="image" type="image/webp" />
     </item>
