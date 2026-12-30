@@ -50,22 +50,23 @@ const aiNews = [
   'gemini-helium-and-google-ai-year-in-review',
   'gpt-6-3-astra-what-it-means-for-indie-developers',
   'open-source-ai-models-you-can-run-locally-december-2026',
+  'google-gemini-4-code-stolen-what-we-know',
 ].map((slug) => 'blog/' + slug + '.html');
 assert.deepEqual(actualNew.sort(), [...newPaths, ...nextPaths, ...december27, ...aiNews].sort(), 'Recorded batches must account for every added blog article');
 const titles = new Set(existing.map(({ title }) => normalized(title)));
 const slugs = new Set(existing.map(({ path }) => path.startsWith('help/') ? path.split('/')[1] : path.split('/').at(-1).replace(/\.html$/, '')));
 const index = read('blog/index.html');
 const blog = graph(index).find((node) => node['@type'] === 'Blog');
-assert.equal(blog.blogPost.length, 194);
+assert.equal(blog.blogPost.length, 195);
 const feed = read('feed.xml');
 const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
-assert.equal(feedItems.length, 194);
+assert.equal(feedItems.length, 195);
 const feedUrls = feedItems.map((item) => item.match(/<link>([^<]+)<\/link>/)[1]);
-assert.equal(new Set(feedUrls).size, 194);
-// Feed order: AI news (6), Dec 21 batch (100), Dec 20 batch (50), older posts
-// AI news at indices 0-5, Dec 21 batch at 6-105, Dec 20 batch at 106-155
+assert.equal(new Set(feedUrls).size, 195);
+// Feed order: AI news (7), Dec 21 batch (100), Dec 20 batch (50), older posts
+// AI news at indices 0-6, Dec 21 batch at 7-106, Dec 20 batch at 107-156
 const newPathUrls = newPaths.map((path) => `https://moorecode.com/${path}`);
-assert.deepEqual(feedUrls.slice(106, 156), newPathUrls);
+assert.deepEqual(feedUrls.slice(107, 157), newPathUrls);
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.equal(locations.length, new Set(locations).size, 'No duplicate sitemap URLs');

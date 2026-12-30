@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Google Gemini 4 Code Stolen: What We Know</title>
+<meta name="description" content="Google disclosed that an attacker copied Gemini 4 Hydrogen and Carbon code from a testing environment. Here is what that means for small teams." />
+<link rel="canonical" href="https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html" />
+<meta name="google-site-verification" content="RFPllP4BgVWSoG0OLAEUH6cb2_dLrIh-16tGoYtjLp8" />
+<meta name="theme-color" content="#151715" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+<link rel="stylesheet" href="/style.css" />
+<link rel="alternate" type="application/rss+xml" title="moorecode" href="/feed.xml" />
+<link rel="alternate" type="application/rss+xml" title="MooreCode blog RSS" href="/rss.xml" />
+<meta property="og:title" content="Google Gemini 4 Code Stolen: What We Know" />
+<meta property="og:description" content="Google disclosed that an attacker copied Gemini 4 Hydrogen and Carbon code from a testing environment. Here is what that means for small teams." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html" />
+<meta property="og:image" content="https://moorecode.com/blog/covers/google-gemini-4-code-stolen-what-we-know.webp" />
+<meta property="og:image:alt" content="A padlock beside a glass wall etched with a neural network, with a server rack behind it." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Google Gemini 4 Code Stolen: What We Know" />
+<meta name="twitter:description" content="Google disclosed that an attacker copied Gemini 4 Hydrogen and Carbon code from a testing environment. Here is what that means for small teams." />
+<meta name="twitter:image" content="https://moorecode.com/blog/covers/google-gemini-4-code-stolen-what-we-know.webp" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "@id": "https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html#post",
+      "headline": "Google Gemini 4 Code Stolen: What We Know",
+      "description": "Google disclosed that an attacker copied Gemini 4 Hydrogen and Carbon code from a testing environment. Here is what that means for small teams.",
+      "url": "https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html",
+      "mainEntityOfPage": "https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "articleSection": "AI news",
+      "keywords": ["Gemini 4", "Google", "AI security", "Gemini 4 Hydrogen", "Gemini 4 Carbon"],
+      "wordCount": 1460,
+      "image": "https://moorecode.com/blog/covers/google-gemini-4-code-stolen-what-we-know.webp",
+      "author": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "publisher": {
+        "@id": "https://moorecode.com/#logan"
+      },
+      "isPartOf": {
+        "@id": "https://moorecode.com/blog/#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://moorecode.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://moorecode.com/blog/"},
+        {"@type": "ListItem", "position": 3, "name": "Google Gemini 4 Code Stolen: What We Know"}
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://moorecode.com/#logan",
+      "name": "Logan Moore",
+      "url": "https://moorecode.com/",
+      "jobTitle": "Solo developer",
+      "sameAs": ["https://github.com/loganjmoore"],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrightPrompt Consulting LLC"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://moorecode.com/blog/#blog",
+      "name": "MooreCode blog",
+      "url": "https://moorecode.com/blog/"
+    }
+  ]
+}
+</script>
+<script src="/navigation.js" defer></script>
+<script defer src="/posthog-web.js"></script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fold" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fold" />
+<script id="moore-analytics-config" type="application/json">{"key":"phc_rzsEPcKXHuAsgbJpU3CV4SayZG274HWxuqu66GqaKNiF","host":"https://us.i.posthog.com","product":"moorecode.com","hosts":["moorecode.com","www.moorecode.com"],"surface":"marketing","consentKey":"website_posthog_consent_v1","consentKind":"accepted"}</script>
+<script defer src="/moore-product-analytics.js"></script>
+<script defer src="https://click-shield.loganjmoore.workers.dev/shield.js?site=moorecode"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="navlinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links" id="navlinks">
+    <a href="/">Home</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/consulting.html">Consulting</a>
+    <a href="/hobbies.html">Hobbies</a>
+    <a href="/youtube.html">YouTube</a>
+    <a href="/about.html">About</a>
+    <a href="/ai-news/">AI News</a>
+    <a href="/blog/" class="active">Blog</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li aria-current="page">Gemini 4 code theft</li>
+  </ol>
+</nav>
+<header class="post-head">
+  <p class="post-meta"><time datetime="2026-12-30">December 30, 2026</time> · By Logan Moore · AI news · 6 min read</p>
+  <h1>Google Gemini 4 Code Stolen: What We Know</h1>
+</header>
+<img class="post-cover" src="/blog/covers/google-gemini-4-code-stolen-what-we-know.webp" width="1280" height="720" alt="A padlock beside a glass wall etched with a neural network, with a server rack behind it." loading="eager" decoding="async" />
+
+<section class="prose">
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#what-google-actually-disclosed">What Google actually disclosed</a></li>
+    <li><a href="#what-this-incident-is-not">What this incident is not</a></li>
+    <li><a href="#why-stolen-model-code-is-a-business-story">Why stolen model code is a business story</a></li>
+    <li><a href="#what-i-would-check-if-i-shipped-on-gemini">What I would check if I shipped on Gemini</a></li>
+    <li><a href="#what-small-businesses-should-tell-customers">What small businesses should tell customers</a></li>
+    <li><a href="#how-this-fits-the-rest-of-the-ai-market">How this fits the rest of the AI market</a></li>
+    <li><a href="#my-practical-takeaway">My practical takeaway</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<p class="lede">The Google Gemini 4 code theft is a cybersecurity incident Google disclosed on December 29, 2026. Alphabet told the SEC that an attacker copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon after breaking into a standalone cloud testing environment on December 24 and 25. I build SaaS and iOS apps from Southside, Alabama, and I use hosted models the same way a lot of small shops do. This story is about Google's own systems. It still matters if your business depends on those models staying available, unchanged, and trustworthy.</p>
+
+<h2 id="what-google-actually-disclosed">What Google actually disclosed</h2>
+<p>Google's security post, written by Heather Adkins, VP of Security Engineering, and Chris Betz, CISO of Google Cloud, says the attacker exploited a vulnerability involving an employee credential. The company says its security teams blocked the attacker's access to the testing environment. Alphabet filed a <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091.txt" target="_blank" rel="noopener">Form 8-K</a> the same day under Item 1.05, the material cybersecurity incident item. The filing and the <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Google blog post</a> use nearly the same facts.</p>
+<p>Google says there are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data. It also says it has seen no indication that the attacker accessed other models, including unreleased next-generation offerings. Products and operations, Google says, continue to operate normally. The company is working with law enforcement to investigate the incident and identify the attacker.</p>
+<p>Google did not publish how much code was copied, which files were taken, or how the credential vulnerability worked. I am not going to fill those gaps with guesses. <a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/" target="_blank" rel="noopener">BleepingComputer</a> made the same point after reading the filing: Google did not disclose details about the exploited vulnerability or how much AI model code was stolen.</p>
+
+<h2 id="what-this-incident-is-not">What this incident is not</h2>
+<p>This is not a report that Gemini apps went down. It is not a report that customer chats, uploaded files, or training sets were taken. Google's public statements draw a line around a testing environment and copies of model code from versions of two widely available models.</p>
+<p>That distinction matters for a small business owner who hears that Gemini was hacked and wonders whether last week's invoices or customer emails are now public. Based on what Google has said so far, that is not the incident they disclosed. The open question is narrower and still serious: someone outside Google obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon.</p>
+<p><a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" target="_blank" rel="noopener">CNBC</a> reported the same core facts from the SEC filing, including Google's statement that there were no signs of tampering, insider involvement, or unauthorized access to customer, user, or training data. <a href="https://www.theverge.com/tech/1063227/google-says-a-hacker-stole-code-from-its-ai-testing-environment" target="_blank" rel="noopener">The Verge</a> quoted Google's statement that the security teams blocked the attacker's access.</p>
+
+<h2 id="why-stolen-model-code-is-a-business-story">Why stolen model code is a business story</h2>
+<p>Gemini 4 Hydrogen and Gemini 4 Carbon are products people already use. Google introduced <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" target="_blank" rel="noopener">Gemini 4 Carbon</a> in October 2026 as its strongest frontier model at the time, and later made Carbon available to developers, enterprises, scientists, and consumers. Google introduced <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener">Gemini 4 Hydrogen</a> in November 2026 for everyday coding and agentic workflows. I wrote earlier about Google's later December model work in <a href="/blog/gemini-helium-and-google-ai-year-in-review.html">Gemini Helium and Google AI Year in Review</a>. Helium is a later efficiency-focused model. Hydrogen and Carbon are the Gemini 4 models named in this disclosure.</p>
+<p>When model code leaves a lab, the risk is not only Google's competitive position. Code can reveal how a system is built, which can help someone study it, copy pieces of it, or look for weaknesses. Google itself said it has seen a number of attempts to access, distill, or exfiltrate AI model code from Google and other companies. Distillation, in this context, means using a stronger model's outputs or internals to improve another model.</p>
+<p>For an indie developer, the practical issue is vendor concentration. If your quoting tool, support inbox, or coding workflow sits on one hosted model, a security incident at that vendor is now part of your operations, even when your own servers were never touched.</p>
+
+<h2 id="what-i-would-check-if-i-shipped-on-gemini">What I would check if I shipped on Gemini</h2>
+<p>I would not rip Gemini out of a working product because of this disclosure. Google says the live products kept running and customer data was not accessed. Panic migrations create their own bugs.</p>
+<p>I would do four quieter things.</p>
+<p>First, I would read the primary sources myself: the Google blog post and the Alphabet 8-K. News stories are useful. The company's own filing is the record.</p>
+<p>Second, I would confirm that my app does not send more customer data to any model vendor than the feature needs. Prompts, files, and logs are business records, even when this particular incident did not involve customer data.</p>
+<p>Third, I would keep a fallback path for the one workflow that would hurt most if a model API changed or paused. That might be a second provider, a cached response, or a manual step. I covered how I actually use coding assistants in <a href="/blog/ai-coding-tools-in-2026-what-actually-works.html">AI Coding Tools in 2026: What Actually Works</a>. The same habit applies here: know which jobs depend on a specific model.</p>
+<p>Fourth, I would watch for follow-up from Google. The company has not said whether it will change access controls, rotate credentials more aggressively, or publish more technical detail. Until it does, I would treat the public facts as incomplete.</p>
+
+<h2 id="what-small-businesses-should-tell-customers">What small businesses should tell customers</h2>
+<p>If a customer asks whether their data was exposed, the honest answer is that Google says it found no unauthorized access to customer, user, or training data. I would not invent a stronger promise than that. I would also not tell them to ignore it. I would say Google disclosed a theft of model code from a testing environment, that Google says live products kept working, and that I will update them if Google changes that account.</p>
+<p>Small shops that use Gemini inside Google Workspace or a custom app should also check their own admin settings. This incident is about Google's testing environment, not a customer's Workspace login. Still, employee credentials were the reported entry point on Google's side. That is a useful reminder to protect the accounts that can reach billing, source code, and customer records. I am not saying those customer accounts were involved. I am saying credential hygiene is the part a small business can actually control.</p>
+
+<h2 id="how-this-fits-the-rest-of-the-ai-market">How this fits the rest of the AI market</h2>
+<p>Frontier labs are shipping models quickly. OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus 5.6 are the other recent flagship stories I have covered, in <a href="/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html">GPT-6.3 Astra: What It Means for Indie Developers</a> and <a href="/blog/claude-opus-5-6-3d-builds-and-what-i-noticed.html">Claude Opus 5.6, 3D Builds, and What I Noticed</a>. Faster releases do not reduce the value of the underlying code. If anything, they raise it.</p>
+<p>Google said it counters these campaigns with automated detection, anti-distillation sampling, rapid account enforcement, and the layered controls in its Secure AI Framework. Those are vendor-described defenses, not an independent audit. I would treat them as Google's account of how it tries to limit this class of attack.</p>
+<p>For small businesses using AI automation, the lesson is operational. I wrote about practical automation in <a href="/blog/ai-automation-for-small-businesses-practical-examples.html">AI Automation for Small Businesses: Practical Examples</a>. The useful automations are the ones with a human check, a clear data boundary, and a way to keep working if a vendor has a bad week.</p>
+
+<h2 id="my-practical-takeaway">My practical takeaway</h2>
+<p>The Google Gemini 4 code theft is real news because Google and Alphabet said it happened, named the models, and filed it with the SEC. The limits of the disclosure matter just as much. Google says customer data was not accessed, models were not tampered with, and products kept running. Those statements are Google's, and they are the statements I would rely on until the company or investigators publish more.</p>
+<p>I would keep using Gemini where it already earns its place. I would also keep my prompts, files, and fallbacks under my own control. A stolen copy of model code is Google's incident to investigate. A small business still has to decide how much of its daily work depends on any one AI vendor, and it still has to check the controls it already owns: who can sign in, what data leaves the building, and how the work continues if one API has a bad day.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Google: Unauthorized exfiltration from a testing environment</a></li>
+  <li><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091.txt" target="_blank" rel="noopener">Alphabet Form 8-K filed December 29, 2026</a></li>
+  <li><a href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" target="_blank" rel="noopener">CNBC coverage of the Gemini code theft disclosure</a></li>
+  <li><a href="https://www.theverge.com/tech/1063227/google-says-a-hacker-stole-code-from-its-ai-testing-environment" target="_blank" rel="noopener">The Verge on the Google testing environment breach</a></li>
+  <li><a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/" target="_blank" rel="noopener">BleepingComputer on the Alphabet 8-K</a></li>
+</ul>
+
+<p><a href="/blog/">Browse all MooreCode articles</a></p>
+</section>
+
+<aside class="related-posts" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related posts</h2>
+  <ul>
+  <li>
+    <a href="/blog/gemini-helium-and-google-ai-year-in-review.html">
+      <img class="related-cover" src="/assets/photos/coding-2-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />
+      <span class="related-title">Gemini Helium and Google AI Year in Review</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html">
+      <img class="related-cover" src="/assets/photos/coding-3-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />
+      <span class="related-title">GPT-6.3 Astra: What It Means for Indie Developers</span>
+    </a>
+  </li>
+  <li>
+    <a href="/blog/ai-coding-tools-in-2026-what-actually-works.html">
+      <img class="related-cover" src="/assets/photos/mobile-2-thumb.webp" width="720" height="450" alt="" loading="lazy" decoding="async" />
+      <span class="related-title">AI Coding Tools in 2026: What Actually Works</span>
+    </a>
+  </li>
+  </ul>
+</aside>
+
+<nav class="prev-next" aria-label="Post navigation">
+    <a href="/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html" class="prev-link" rel="prev"><span class="nav-label">Previous</span><span class="nav-title">GPT-6.3 Astra: What It Means for Indie Developers</span></a>
+  <a href="/blog/what-i-am-doing-so-ai-search-can-find-my-websites.html" class="next-link" rel="next"><span class="nav-label">Next</span><span class="nav-title">What I Am Doing So AI Search Can Find My Websites</span></a>
+</nav>
+
+<aside class="author-box">
+  <p><strong>About the author:</strong> Logan Moore is a solo iOS and web developer based in Southside, Alabama. He builds focused software for small businesses and writes about practical development topics on the <a href="/blog/">MooreCode blog</a>.</p>
+</aside>
+
+</article>
+</main>
+
+<footer>
+  <div class="footer-brand"><a class="brand" href="/" aria-label="moorecode home"><img src="/assets/brand/moorecode-logo.svg" alt="moorecode" width="188" height="39" /></a><p>Useful software and hands-on projects by Logan Moore, in Southside, Alabama.</p></div>
+  <nav class="footer-nav" aria-label="Footer navigation"><a href="/projects.html">Projects</a><a href="/blog/">Blog</a><a href="/ai-news/">AI News</a><a href="/hobbies.html">Hobbies</a><a href="/youtube.html">YouTube</a><a href="/consulting.html">Consulting</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+ <p>&copy; <span id="year"></span> Logan Moore, moorecode.com</p><div class="foot-links"><a href="mailto:loganjmoore@gmail.com">loganjmoore@gmail.com</a><a href="https://github.com/loganjmoore" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@moorefamlights" target="_blank" rel="noopener">Moore Family Lights on YouTube</a><a href="https://www.youtube.com/@freeflowerfarm" target="_blank" rel="noopener">Free Flower Farm on YouTube</a></div><address style="font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 16px;"><strong>Mailing address</strong><br />3060 Mercer University Dr Ste 110<br />Atlanta, GA 30341</address></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

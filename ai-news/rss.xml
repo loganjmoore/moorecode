@@ -5,13 +5,22 @@
     <link>https://moorecode.com/ai-news/</link>
     <description>Practical AI news and analysis for indie developers and small businesses. Every post links original sources and labels vendor-reported benchmarks.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 14:00:00 +0000</lastBuildDate>
     <atom:link href="https://moorecode.com/ai-news/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://moorecode.com/favicon.svg</url>
       <title>MooreCode AI News</title>
       <link>https://moorecode.com/ai-news/</link>
     </image>
+
+    <item>
+      <title>Google Gemini 4 Code Stolen: What We Know</title>
+      <link>https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html</guid>
+      <pubDate>Wed, 30 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Google disclosed that an attacker copied Gemini 4 Hydrogen and Carbon code from a testing environment. Here is what that means for small teams.</description>
+      <media:content url="https://moorecode.com/blog/covers/google-gemini-4-code-stolen-what-we-know.webp" medium="image" type="image/webp" width="1280" height="720"/>
+    </item>
 
     <item>
       <title>GPT-6.3 Astra: What It Means for Indie Developers</title>

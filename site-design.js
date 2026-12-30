@@ -7,8 +7,12 @@
     var path = location.pathname;
     var isArticle = /^\/(blog|ai-news)\/.+/.test(path);
     var legacyBrand = document.querySelector('.brand .brand-mark');
+    function publishedCover(src) {
+      src = src || '';
+      return src.indexOf('/assets/photos/') === 0 || src.indexOf('/blog/covers/') === 0;
+    }
     var legacyCover = isArticle && Array.prototype.some.call(document.querySelectorAll('.post-cover'), function (im) {
-      return (im.getAttribute('src') || '').indexOf('/assets/photos/') !== 0;
+      return !publishedCover(im.getAttribute('src'));
     });
     var missingCover = isArticle && document.querySelector('main article .post-head') && !document.querySelector('main article .post-cover');
     var footer = document.querySelector('body > footer');
@@ -18,7 +22,7 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('#blog-posts .post-card, .news-card, .ai-news-preview li, .related-posts li'));
     var oldCards = cards.some(function (c) {
       var im = c.querySelector('img');
-      return im && (im.getAttribute('src') || '').indexOf('/assets/photos/') !== 0;
+      return im && !publishedCover(im.getAttribute('src'));
     });
     if (!legacyBrand && !legacyCover && !missingCover && (!footer || footer.querySelector('.footer-brand')) && !oldIcon && !oldCards) return;
 
@@ -78,7 +82,7 @@
       cards.forEach(function(c){
         var a=c.querySelector('h2 a,h3 a,a[href]');
         var im=c.querySelector('img');
-        if(!a || !im || (im.getAttribute('src')||'').indexOf('/assets/photos/')===0)return;
+        if(!a || !im || publishedCover(im.getAttribute('src')))return;
         var u=new URL(a.href,location.href);
         if(!/^\/(blog|ai-news)\//.test(u.pathname))return;
         var item=info(u.pathname,c.getAttribute('data-topic'));

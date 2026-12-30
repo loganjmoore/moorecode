@@ -6,12 +6,20 @@
     <description>Practical guides and project notes by Logan Moore about software choices, consulting decisions, everyday app workflows, and 3D printing.</description>
     <language>en-us</language>
     <atom:link href="https://moorecode.com/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 14:00:00 +0000</lastBuildDate>
     <image>
       <url>https://moorecode.com/favicon.svg</url>
       <title>MooreCode Blog</title>
       <link>https://moorecode.com/blog/</link>
     </image>
+    <item>
+      <title>Google Gemini 4 Code Stolen: What We Know</title>
+      <link>https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/google-gemini-4-code-stolen-what-we-know.html</guid>
+      <pubDate>Wed, 30 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Google disclosed that an attacker copied Gemini 4 Hydrogen and Carbon code from a testing environment. Here is what that means for small teams.</description>
+      <media:content url="https://moorecode.com/blog/covers/google-gemini-4-code-stolen-what-we-know.webp" medium="image" type="image/webp" />
+    </item>
     <item>
       <title>GPT-6.3 Astra: What It Means for Indie Developers</title>
       <link>https://moorecode.com/blog/gpt-6-3-astra-what-it-means-for-indie-developers.html</link>
