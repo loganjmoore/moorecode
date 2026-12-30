@@ -498,6 +498,12 @@
       "excerpt": "Look at Gemini Helium, Firebase agent tools, and Project Mariner through the questions that matter to small developers.",
       "search": "gemini helium and google ai year in review google released gemini 2.5 helium on december 23 2026 along with agent tools in firebase and project mariner. here is what it means for developers. ai news"
     },
+    "google-gemini-4-code-stolen-what-we-know": {
+      "category": "ai-news",
+      "image": "coding-3",
+      "excerpt": "I look at Google's disclosure that an attacker copied Gemini 4 Hydrogen and Carbon code from a testing environment, and what that means for small teams.",
+      "search": "google gemini 4 code stolen what we know google disclosed that an attacker copied gemini 4 hydrogen and carbon code from a testing environment. here is what that means for small teams. ai news"
+    },
     "gpt-6-3-astra-what-it-means-for-indie-developers": {
       "category": "ai-news",
       "image": "coding-3",

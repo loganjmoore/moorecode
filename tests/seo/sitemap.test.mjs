@@ -22,7 +22,7 @@ for (const location of entries.keys()) {
 }
 
 for (const [location, contentDate] of [
-  ['https://moorecode.com/', '2026-12-29'],
+  ['https://moorecode.com/', '2026-12-30'],
   ['https://moorecode.com/projects.html', '2026-12-01'],
   ['https://moorecode.com/hobbies.html', '2026-12-29'],
   ['https://moorecode.com/posthog-privacy.html', '2026-10-06'],
@@ -55,7 +55,7 @@ for (const [location, contentDate] of [
 }
 
 for (const [location, expectedLastmod] of [
-  ['https://moorecode.com/', '2026-12-29'],
+  ['https://moorecode.com/', '2026-12-30'],
   ['https://moorecode.com/about.html', '2026-10-25'],
   ['https://moorecode.com/contact.html', '2026-10-25'],
   ['https://moorecode.com/calculators/3d-printing-price-calculator.html', '2026-10-25'],

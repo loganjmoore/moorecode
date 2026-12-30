@@ -21,7 +21,7 @@ const before = new Set(batch.existingInventory.filter(x => x.path.startsWith('bl
 assert.equal(before.size, 70);
 assert.equal(batch.articles.length, 100);
 const after = readdirSync(new URL('blog/', root)).filter(x => x.endsWith('.html') && x !== 'index.html').map(x => `blog/${x}`);
-assert.equal(after.length, 194);
+assert.equal(after.length, 195);
 const december27 = [
   'why-i-prefer-flat-monthly-pricing',
   'why-my-saas-trials-require-a-card',
@@ -44,6 +44,7 @@ const december27 = [
 ].map((slug) => 'blog/' + slug + '.html');
 // AI news posts in feed order (newest first by publish date)
 const aiNewsFeedOrder = [
+  'google-gemini-4-code-stolen-what-we-know',
   'gpt-6-3-astra-what-it-means-for-indie-developers',
   'claude-opus-5-6-3d-builds-and-what-i-noticed',
   'open-source-ai-models-you-can-run-locally-december-2026',
@@ -54,13 +55,13 @@ const aiNewsFeedOrder = [
 const aiNews = aiNewsFeedOrder.map((slug) => 'blog/' + slug + '.html');
 assert.deepEqual(after.filter(x => !before.has(x)).sort(), [...newPaths, ...december27, ...aiNews].sort());
 assert.equal(new Set(urls).size, urls.length);
-assert.equal(feed.length, 194);
-// AI news posts are newest (2026-12-29) so they come first in the feed
+assert.equal(feed.length, 195);
+// AI news posts are newest so they come first in the feed
 const aiNewsUrls = aiNews.map(path => `https://moorecode.com/${path}`);
 const newPathUrls = newPaths.map(path => `https://moorecode.com/${path}`);
-assert.deepEqual(feedUrls.slice(0, 6), aiNewsUrls);
-assert.deepEqual(feedUrls.slice(6, 106), newPathUrls);
-assert.equal(posts.length, 194);
+assert.deepEqual(feedUrls.slice(0, 7), aiNewsUrls);
+assert.deepEqual(feedUrls.slice(7, 107), newPathUrls);
+assert.equal(posts.length, 195);
 
 const titles = new Set(), headings = new Set(), canonicals = new Set(), paragraphs = new Map();
 for (const { path: filePath } of batch.existingInventory) {
@@ -116,8 +117,8 @@ for (const [i, article] of batch.articles.entries()) {
   assert.equal(urls.filter(u => u === url).length, 1);
   assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>2026-12-21</lastmod>`));
   assert.ok(read('llms.txt').includes(`](${url})`));
-  // AI news posts are at the front of the feed (indices 0-5), so batch articles start at index 6
-  assert.match(feed[6 + i], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
+  // AI news posts are at the front of the feed (indices 0-6), so batch articles start at index 7
+  assert.match(feed[7 + i], /<pubDate>Mon, 21 Dec 2026 12:00:00 \+0000<\/pubDate>/);
 }
 
 // Crawl every public HTML page, including link fragments and local asset references.
