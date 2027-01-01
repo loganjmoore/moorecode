@@ -5,13 +5,22 @@
     <link>https://moorecode.com/ai-news/</link>
     <description>Practical AI news and analysis for indie developers and small businesses. Every post links original sources and labels vendor-reported benchmarks.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://moorecode.com/ai-news/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://moorecode.com/favicon.svg</url>
       <title>MooreCode AI News</title>
       <link>https://moorecode.com/ai-news/</link>
     </image>
+
+    <item>
+      <title>Grok 5 Beta: What It Means for Indie Developers</title>
+      <link>https://moorecode.com/blog/grok-5-beta-what-it-means-for-indie-developers.html</link>
+      <guid isPermaLink="true">https://moorecode.com/blog/grok-5-beta-what-it-means-for-indie-developers.html</guid>
+      <pubDate>Thu, 01 Jan 2027 12:00:00 +0000</pubDate>
+      <description>SpaceXSI launched Grok 5 in beta on December 31, 2026. Here is what the new frontier model means for solo developers and small businesses.</description>
+      <media:content url="https://moorecode.com/blog/covers/grok-5-beta-what-it-means-for-indie-developers.webp" medium="image" type="image/webp" width="1280" height="720"/>
+    </item>
 
     <item>
       <title>Google Gemini 4 Code Stolen: What We Know</title>
