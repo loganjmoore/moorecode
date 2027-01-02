@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/3d-printing-near-me-library-makerspace-or-shop.html",
+  "artifact": ".seo-evidence/63696caaa207831d3f5269d7.json",
+  "verifiedAt": "2027-01-02T01:33:31.985Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.html",
+      "sha256": "ccf4c589fa894a20b24a2af010d549a6860a8f474b525a66f99e1b44143622c5",
+      "excerpt": "Estimate only. Excludes taxes, shipping, marketplace fees, and any overhead you did not enter."
+    },
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const suggestedPrice = pricingMode === 'markup'\n      ? total * (1 + pricingPercentage / 100)\n      : total / (1 - pricingPercentage / 100);"
+    }
+  ],
+  "example": {
+    "description": "Read the cited tracked calculator helper and formula, then reproduce the hypothetical arithmetic in the post. Inputs are illustrative; the source walkthrough is not a measured print or provider quote.",
+    "operation": "source_walkthrough",
+    "inputs": [],
+    "result": null,
+    "excerpt": "Comparing pickup with delivery starts by identifying what an estimate excludes. The MooreCode calculator source states: Estimate only. Excludes taxes, shipping, marketplace fees, and any overhead you did not enter. To reproduce this source walkthrough, open calculators/3d-printing-price-calculator.html and find the estimate-caveat paragraph. Its text establishes the estimate boundary; it does not establish a local supplier’s price or delivery charge. For a hypothetical pricing comparison, assume USD 100 in total direct cost. The pricing formula in calculators/3d-printing-price-calculator.js gives 100 × (1 + 25 ÷ 100) = USD 125 with 25% markup, but 100 ÷ (1 - 25 ÷ 100) = USD 133.33 with a 25% target gross margin, rounded to cents. These are different pricing methods applied to the same assumed cost, not quotes from nearby providers. Taxes, shipping, marketplace fees, and overhead not entered remain excluded.",
+    "reproducedBy": "worker source inspection"
+  },
+  "references": [
+    {
+      "url": "https://thelibrarydistrict.org/3DPrinting/",
+      "status": 200,
+      "sha256": "afd1855a74d1e209bd5ad93f8227942932e6f2a3c30ca64b3194ab4ada0a5e4f",
+      "sourceExcerpt": "3D prints will be restricted by size and project time (up to four hours per day).",
+      "supportingClaim": "The Las Vegas-Clark County Library District limits 3D prints to four hours per day.",
+      "primarySourceRationale": "The Las Vegas-Clark County Library District operates the described service and publishes its own printing rules. The directly fetched guidelines state the four-hour daily limit; they do not establish availability, prices, or policies at another library."
+    }
+  ],
+  "claimRationale": "The exact tracked helper text establishes input scope and exclusions. The JavaScript formula supports the worked arithmetic with explicitly hypothetical inputs, not customer results, market prices, or measured print performance. The Las Vegas-Clark County Library District operates the described service and publishes its own printing rules. The directly fetched guidelines state the four-hour daily limit; they do not establish availability, prices, or policies at another library."
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/pla-filament-accept-or-reject-new-spool.html",
+  "artifact": ".seo-evidence/327bf16dc5bf60e0d052883e.json",
+  "verifiedAt": "2027-01-02T01:33:24.649Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.html",
+      "sha256": "ccf4c589fa894a20b24a2af010d549a6860a8f474b525a66f99e1b44143622c5",
+      "excerpt": "Use the net material weight, not the empty spool."
+    },
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const material = quantity * number(values.materialGrams) / spoolWeight * number(values.spoolPrice);"
+    }
+  ],
+  "example": {
+    "description": "Read the cited tracked calculator helper and formula, then reproduce the hypothetical arithmetic in the post. Inputs are illustrative; the source walkthrough is not a measured print or provider quote.",
+    "operation": "source_walkthrough",
+    "inputs": [],
+    "result": null,
+    "excerpt": "PLA material planning should use net filament mass and the slicer’s estimate for the prepared job. The MooreCode calculator source gives a short instruction beside its package-weight input: Use the net material weight, not the empty spool. To reproduce this source walkthrough, find the spoolWeight field in calculators/3d-printing-price-calculator.html and read that helper text. It rules out entering a weighed plastic spool as if all of it were printable filament. For a hypothetical material-only example, take one part using 100 g from a 1,000 g net spool costing USD 25. The material formula in calculators/3d-printing-price-calculator.js gives 1 × 100 ÷ 1,000 × 25 = USD 2.50. This is allocated filament cost, not a complete job price, a measured consumption result, or proof that the spool will print successfully.",
+    "reproducedBy": "worker source inspection"
+  },
+  "references": [
+    {
+      "url": "https://www.creality.com/blog/pla-print-temperature",
+      "status": 200,
+      "sha256": "da7b202eadcce43151c20801a1a7e5eefb574018bd32d8849dd1bf9b65f2b48c",
+      "sourceExcerpt": "Start with the provided temperature settings from the manufacturer for the filament.",
+      "supportingClaim": "Creality’s PLA guide recommends starting with the filament manufacturer’s temperature settings.",
+      "primarySourceRationale": "Creality manufactures 3D printers and filament and publishes this guidance on its own website. The directly fetched page recommends starting with the filament manufacturer’s settings; it does not certify a universal temperature, first-layer profile, or spool performance."
+    }
+  ],
+  "claimRationale": "The exact tracked helper text establishes input scope and exclusions. The JavaScript formula supports the worked arithmetic with explicitly hypothetical inputs, not customer results, market prices, or measured print performance. Creality manufactures 3D printers and filament and publishes this guidance on its own website. The directly fetched page recommends starting with the filament manufacturer’s settings; it does not certify a universal temperature, first-layer profile, or spool performance."
+}

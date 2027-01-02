@@ -7,7 +7,10 @@
     <language>en-us</language>
     <atom:link href="https://moorecode.com/feed.xml" rel="self" type="application/rss+xml" />
 <!-- articles-2027-01-01:start -->
-    <item>
+    <item><title>PLA Filament: Accept or Reject a New Spool</title><link>https://moorecode.com/blog/pla-filament-accept-or-reject-new-spool.html</link><guid isPermaLink="true">https://moorecode.com/blog/pla-filament-accept-or-reject-new-spool.html</guid><pubDate>Sat, 02 Jan 2027 12:00:00 +0000</pubDate><description>PLA Filament: Accept or Reject a New Spool</description></item>
+<item><title>Awesome Things to 3D Print: 6 Ideas Worth Finishing</title><link>https://moorecode.com/blog/awesome-things-to-3d-print-six-ideas-worth-finishing.html</link><guid isPermaLink="true">https://moorecode.com/blog/awesome-things-to-3d-print-six-ideas-worth-finishing.html</guid><pubDate>Sat, 02 Jan 2027 12:00:00 +0000</pubDate><description>Awesome Things to 3D Print: 6 Ideas Worth Finishing</description></item>
+<item><title>3D Printing Near Me: Library, Makerspace, or Shop?</title><link>https://moorecode.com/blog/3d-printing-near-me-library-makerspace-or-shop.html</link><guid isPermaLink="true">https://moorecode.com/blog/3d-printing-near-me-library-makerspace-or-shop.html</guid><pubDate>Sat, 02 Jan 2027 12:00:00 +0000</pubDate><description>3D Printing Near Me: Library, Makerspace, or Shop?</description></item>
+<item>
       <title>Grok 5 Beta: What It Means for Indie Developers</title>
       <link>https://moorecode.com/blog/grok-5-beta-what-it-means-for-indie-developers.html</link>
       <guid isPermaLink="true">https://moorecode.com/blog/grok-5-beta-what-it-means-for-indie-developers.html</guid>
