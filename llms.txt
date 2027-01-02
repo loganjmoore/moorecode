@@ -251,3 +251,8 @@
 - [Decide whether to print a prototype or outsource it](https://moorecode.com/help/choose-prototype-production-route/): Compare your evidence requirements with the material, tolerance, finish, size, and inspection limits of your local process.
 - [Find project notes and ask about the RSS feed](https://moorecode.com/help/use-blog-and-rss/): Browse MooreCode’s practical guides, identify the article you need, and request the RSS feed address if necessary.
 - [Check an app’s availability and find its support route](https://moorecode.com/help/check-project-availability/): Use the projects page to see which published App Store apps and live web products are listed.
+
+## New blog posts
+- [PLA Filament: Accept or Reject a New Spool](https://moorecode.com/blog/pla-filament-accept-or-reject-new-spool.html): pla filament practical decision guide.
+- [Awesome Things to 3D Print: 6 Ideas Worth Finishing](https://moorecode.com/blog/awesome-things-to-3d-print-six-ideas-worth-finishing.html): awesome things to 3d print practical decision guide.
+- [3D Printing Near Me: Library, Makerspace, or Shop?](https://moorecode.com/blog/3d-printing-near-me-library-makerspace-or-shop.html): 3d printing near me practical decision guide.

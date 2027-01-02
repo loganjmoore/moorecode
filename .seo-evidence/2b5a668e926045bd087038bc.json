@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "verifier": "seo-worker-v1",
+  "postFile": "blog/awesome-things-to-3d-print-six-ideas-worth-finishing.html",
+  "artifact": ".seo-evidence/2b5a668e926045bd087038bc.json",
+  "verifiedAt": "2027-01-02T01:33:25.678Z",
+  "sourceFiles": [
+    {
+      "path": "calculators/3d-printing-price-calculator.html",
+      "sha256": "ccf4c589fa894a20b24a2af010d549a6860a8f474b525a66f99e1b44143622c5",
+      "excerpt": "Include preparation, support removal, and cleanup."
+    },
+    {
+      "path": "calculators/3d-printing-price-calculator.js",
+      "sha256": "2fda1a0cdbd26fc5216130d3d6b494f8959ec6abd3186eaf8184f32bb714cb97",
+      "excerpt": "const labor = number(values.laborHours) * number(values.laborRate);"
+    }
+  ],
+  "example": {
+    "description": "Read the cited tracked calculator helper and formula, then reproduce the hypothetical arithmetic in the post. Inputs are illustrative; the source walkthrough is not a measured print or provider quote.",
+    "operation": "source_walkthrough",
+    "inputs": [],
+    "result": null,
+    "excerpt": "Project planning should include the work needed to turn the print into the object you pictured. The MooreCode calculator’s labor helper says: Include preparation, support removal, and cleanup. Reproduce this source walkthrough by opening calculators/3d-printing-price-calculator.html and finding the laborHours input. That sentence explains the intended scope of hands-on labor; it does not measure how long any project above will take. For a hypothetical finishing allowance, enter 0.5 hands-on labor hours at USD 30 per hour. The labor formula in calculators/3d-printing-price-calculator.js gives 0.5 × 30 = USD 15 for the job. Labor is entered for the whole job and is not multiplied by the number of parts. These assumed hours and rate are an arithmetic example, not measured finishing time or a market rate.",
+    "reproducedBy": "worker source inspection"
+  },
+  "references": [
+    {
+      "url": "https://www.creality.com/blog/24-cool-things-to-print",
+      "status": 200,
+      "sha256": "37458427d6c3d825d17d7f56d00b0b1169ccde421f873ce492b86efaab94d955",
+      "sourceExcerpt": "Phone Stand: One of the best beginner-friendly 3D models and easy to personalize to hold your phone while it’s charging.",
+      "supportingClaim": "Creality identifies phone stands as beginner-friendly models that can hold a phone while charging.",
+      "primarySourceRationale": "Creality manufactures 3D printers and publishes this project guide on its own website. The directly fetched article identifies a phone stand as beginner-friendly and mentions charging; it does not test a particular model, phone case, connector, or print duration."
+    }
+  ],
+  "claimRationale": "The exact tracked helper text establishes input scope and exclusions. The JavaScript formula supports the worked arithmetic with explicitly hypothetical inputs, not customer results, market prices, or measured print performance. Creality manufactures 3D printers and publishes this project guide on its own website. The directly fetched article identifies a phone stand as beginner-friendly and mentions charging; it does not test a particular model, phone case, connector, or print duration."
+}
