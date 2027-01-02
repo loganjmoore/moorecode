@@ -293,9 +293,9 @@ const billingGraph = JSON.parse(billingGuide.match(/<script type="application\/l
 const billingPost = billingGraph.find((item) => item['@type'] === 'BlogPosting');
 const billingFaq = billingGraph.find((item) => item['@type'] === 'FAQPage');
 const priceRangeQuestion = 'What are typical billing software price ranges?';
-const priceRangeAnswer = "In this five-provider sample, entry-level billing plans run from free to $10 a month when billed annually, mid-tier billing plans run from $10 to $29 a month when billed annually, and Jobber's all-in-one field-service plans run from $29 to $399 a month when billed annually. Jobber lists one included user on Core and five on Plus, making Plus about $79.80 per included user per month; these are sample bands, not market-wide ranges.";
-assert.equal(billingPost.dateModified, '2026-12-01');
-assert.match(billingGuide, /<title>Billing Software Pricing:/);
+const priceRangeAnswer = "Among these five tools, Zoho Invoice is free up to 500 invoices a year. At 60 invoices a month, two people could use Billdu Standard at $9.99 a month with annual billing if they serve up to 50 clients. Tofu Team costs $50 a month with annual billing and includes the owner and up to five workers.";
+assert.equal(billingPost.dateModified, '2027-01-02');
+assert.match(billingGuide, /<title>Billing Software Pricing for One or Two Users/);
 assert.match(billingGuide, /<h1>Billing &amp; Invoicing Software Pricing/);
 assert.match(firstParagraphAfterH1(billingGuide), /^Billing software pricing is /);
 assert.match(billingGuide, /<h2 id="typical-price-ranges">Typical billing software price ranges<\/h2>/);
@@ -829,10 +829,16 @@ for (const destination of ['/blog/desktop-3d-printing-setup-safe-workspace.html'
 assert.match(homePrintingGuide, /Eight useful first projects for home 3D printing[\s\S]*<ol>/);
 
 const invoicingGuide = read('blog/simple-invoicing-app-pricing-service-businesses.html');
-assert.match(invoicingGuide, /<title>Billing Software Pricing: Free to \$499 a Month \(2026\)<\/title>/);
-assert.match(invoicingGuide, /Assessment method and date:/);
-assert.match(invoicingGuide, /checked all five publishers' primary pricing or help pages on November 17, 2026/);
-assert.match(invoicingGuide, /The example is an illustrative calculation, not a quote/);
+assert.match(invoicingGuide, /<title>Billing Software Pricing for One or Two Users \(2027\)<\/title>/);
+assert.match(invoicingGuide, /Assessment method and date/);
+assert.match(invoicingGuide, /checked all five publishers' primary pricing or help pages on January 2, 2027/);
+assert.match(invoicingGuide, /The example illustrates the calculation. Verify the final amount at checkout/);
+assert.match(invoicingGuide, /data-billing-comparison hidden/);
+assert.match(invoicingGuide, /id="two-user-price"[^>]*value="119.88"/);
+assert.match(invoicingGuide, /Exceeds the annual cap by 220 invoices/);
+for (const { name, acceptedAnswer } of billingFaq.mainEntity) {
+  assert.ok(invoicingGuide.includes(`<h3>${name}</h3>\n  <p>${acceptedAnswer.text}</p>`));
+}
 
 const resinGuide = read('blog/when-resin-3d-printing-beats-fdm.html');
 const resinSchemas = JSON.parse(resinGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];

@@ -44,6 +44,7 @@ const december27 = [
   '3d-printer-program-prusaslicer-cura-orcaslicer-compared',
 ].map((slug) => 'blog/' + slug + '.html');
 const aiNews = [
+  'grok-5-beta-what-it-means-for-indie-developers',
   'ai-automation-for-small-businesses-practical-examples',
   'ai-coding-tools-in-2026-what-actually-works',
   'claude-opus-5-6-3d-builds-and-what-i-noticed',
@@ -57,16 +58,15 @@ const titles = new Set(existing.map(({ title }) => normalized(title)));
 const slugs = new Set(existing.map(({ path }) => path.startsWith('help/') ? path.split('/')[1] : path.split('/').at(-1).replace(/\.html$/, '')));
 const index = read('blog/index.html');
 const blog = graph(index).find((node) => node['@type'] === 'Blog');
-assert.equal(blog.blogPost.length, 195);
+assert.equal(blog.blogPost.length, 196);
 const feed = read('feed.xml');
 const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
-assert.equal(feedItems.length, 195);
+assert.equal(feedItems.length, 196);
 const feedUrls = feedItems.map((item) => item.match(/<link>([^<]+)<\/link>/)[1]);
-assert.equal(new Set(feedUrls).size, 195);
-// Feed order: AI news (7), Dec 21 batch (100), Dec 20 batch (50), older posts
-// AI news at indices 0-6, Dec 21 batch at 7-106, Dec 20 batch at 107-156
+assert.equal(new Set(feedUrls).size, 196);
+const december20Start = aiNews.length + nextPaths.length;
 const newPathUrls = newPaths.map((path) => `https://moorecode.com/${path}`);
-assert.deepEqual(feedUrls.slice(107, 157), newPathUrls);
+assert.deepEqual(feedUrls.slice(december20Start, december20Start + newPathUrls.length), newPathUrls);
 const sitemap = read('sitemap.xml');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.equal(locations.length, new Set(locations).size, 'No duplicate sitemap URLs');
