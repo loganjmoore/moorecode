@@ -124,7 +124,10 @@ index_graph = json.loads(re.search(graph_pattern, index)[2])
 blog = next(n for n in index_graph['@graph'] if n['@type'] == 'Blog')
 existing_post_ids = {post['@id'] for post in blog['blogPost']}
 blog['blogPost'] += [{'@id': url + '#post'} for url in urls if url + '#post' not in existing_post_ids]
-assert len(blog['blogPost']) == 195
+published = {f"{SITE}/blog/{p.name}#post" for p in (ROOT / 'blog').glob('*.html') if p.name != 'index.html'}
+published.update(url + '#post' for url in urls)
+assert len(blog['blogPost']) == len(published)
+assert {post['@id'] for post in blog['blogPost']} == published
 index = re.sub(graph_pattern, lambda m: m[1] + '\n' + json.dumps(index_graph, indent=2, ensure_ascii=False) + '\n' + m[3], index)
 cards = '\n\n'.join(f'''  <li class="post-card" data-topic="{re.sub(r'[^a-z0-9]+', '-', a['category'].lower()).strip('-')}" data-search="{esc((a['title'] + ' ' + a['description'] + ' ' + a['category']).lower())}">
     <div>
@@ -164,7 +167,9 @@ outputs['feed.xml'] = replace_region(feed, 'articles-2026-12-21', items,
 
 sitemap = (ROOT / 'sitemap.xml').read_text()
 sitemap = '\n'.join(line for line in sitemap.split('\n') if not any(f'<loc>{url}</loc>' in line for url in urls))
-sitemap = re.sub(r'(<loc>https://moorecode.com/blog/</loc><lastmod>)[^<]+', r'\g<1>' + DATE, sitemap)
+# Rebuilding this historical batch must not backdate later updates to the index.
+sitemap = re.sub(r'(<loc>https://moorecode.com/blog/</loc><lastmod>)(\d{4}-\d{2}-\d{2})',
+                 lambda match: match[1] + max(DATE, match[2]), sitemap)
 entries = '\n'.join(f'  <url><loc>{url}</loc><lastmod>{DATE}</lastmod></url>' for url in urls) + '\n'
 anchor = '  <url><loc>https://moorecode.com/help/</loc>'
 assert anchor in sitemap
